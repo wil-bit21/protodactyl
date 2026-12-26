@@ -30,7 +30,9 @@ Iterating on a design is harder than it should be. Mockup platforms that live in
 
 It is also expensive. Without a prototype to work from, an agent spends costly tokens building the application before anyone knows whether it understood what you wanted. When it gets it wrong, it spends even more tokens fixing it.
 
-Protodactyl moves that iteration to before the build. The agent sketches the mockup in a compact text format that is much cheaper to write and change than application code. You look at it, ask for changes and repeat. Once you are happy with the design, the agent goes ahead and builds the app.
+Protodactyl moves that iteration to before the build. The agent sketches the mockup in a text format, you look at it, ask for changes and repeat. Once you are happy with the design, the agent builds the app from it and checks the result against it.
+
+This does not make every project cheaper. In our [benchmark](#benchmarks), a change to the mockup cost about the same as a change to the code of a small static web app, and the whole job cost $0.31 with a mockup against $0.23 without one. The mockup pays off when the code is larger than the design, and when you want the result checked against what you approved.
 
 ## What agents get from it
 
@@ -47,10 +49,21 @@ You talk to your coding agent, and the agent uses the `protodactyl` commands. Yo
 
 ### 1. Sketch the screens
 
-The agent starts from an iOS or Material 3 kit, inserts ready-made screen parts with `snippet insert` and changes them with `apply`. Each screen is one JSON file in `design/screens/`.
+The agent starts from an iOS or Material 3 kit and draws the screens with `protodactyl sketch`, a notation of a few indented lines for each screen. One command applies the sketch, checks it and renders the pictures. Each screen is stored as one JSON file in `design/screens/`.
+
+```text
+screen home iphone-15 gap=12
+  large-title "Hungry, Sam?"
+  search-bar "Search dishes"
+  chip-row All|Ramen|Tacos
+  scroll pad=16 gap=12
+    dish-card#ramen ramen "Miso Ramen" "25 min · $12.00" -> dish
+```
+
+A change is a few lines as well, such as `~ ramen "Shoyu Ramen"` to reword a card or `> chip-row before search-bar` to move the chips.
 
 <p align="center">
-  <img src="media/app-screens.png" alt="Three phone mockups of a food delivery app: a home screen with search, filters and dish cards, a dish screen with options, and a basket with a pay button" width="860" />
+  <img src="media/app-screens.png" alt="Three phone mockups of a food delivery app: a home screen with search, filters and dish cards, a dish screen with options, and a basket with a total and a pay button" width="860" />
 </p>
 
 ### 2. Connect them into a flow
@@ -58,7 +71,7 @@ The agent starts from an iOS or Material 3 kit, inserts ready-made screen parts 
 `flow link` records what each tap does in `design/flows.json`. The editor draws the links and lets you click through the screens as a prototype.
 
 ```sh
-protodactyl flow link home/card --on tap --action navigate --to dish --transition push:250
+protodactyl flow link home/ramen-card --on tap --action navigate --to dish --transition push:250
 protodactyl flow start home
 ```
 
@@ -70,7 +83,7 @@ protodactyl flow start home
 
 ### 3. Review and change
 
-`protodactyl serve` opens the editor. It follows the files, so the agent's changes appear while you watch, and edits you make in the Properties panel go into the same files. Press **Preview** in the flow view to tap through the app on a device frame, starting from the screen set with `flow start`, then ask for changes until you are happy.
+`protodactyl serve` opens the editor. It follows the files, so the agent's changes appear while you watch, and edits you make in the browser go into the same files. Press **Preview** in the flow view to tap through the app on a device frame, starting from the screen set with `flow start`, then ask for changes until you are happy.
 
 <p align="center">
   <img src="media/app-preview.png" alt="The preview before and after tapping a dish card: the home screen, then the dish screen" width="600" />
@@ -81,10 +94,12 @@ protodactyl flow start home
 Before writing code, the agent asks for a brief with `protodactyl context <screen> --target web` (or `flutter`, `compose` or `rn`; `protodactyl init --target web` sets a default for the project). It lists every element with its size, spacing, tokens (under the framework's own names), flows and states. Trimmed from a login screen for the web:
 
 ```text
-`root`  frame  layout column gap 16 (space.md) pad 24,24,24,24  fill #FFFFFF (color.surface → var(--color-surface))
-  `title`  text role=heading  text "Welcome back" (type.headline → .type-headline)
-  `submit`  frame role=button  fill(364)×fixed(48)  component button  fill #2563EB (color.primary → var(--color-primary))
+`root`  frame  layout column gap 16 (space.md) pad 24,24,24,24  fill #FFFFFF (var(--color-surface))
+  `title`  text role=heading  text "Welcome back" (.type-headline)
+  `submit`  frame role=button  fill(364)×fixed(48)  component button  fill #2563EB (var(--color-primary))
 ```
+
+For the web the agent does not have to write the pages at all. `protodactyl scaffold html` writes one HTML page for each screen and state, with a shared stylesheet, the tokens and the fonts. The pages match the mockup when they are written, and the agent goes on from there with data and behavior.
 
 ### 5. Check what was built
 
@@ -111,7 +126,16 @@ protodactyl init --target web
 protodactyl screen add dashboard --device web-desktop
 ```
 
-Once the design is approved, connect it to your code. This works with any web stack, because Protodactyl reads the rendered page in a browser.
+Once the design is approved, the shortest way to code is to let Protodactyl write the pages:
+
+```sh
+protodactyl scaffold html
+protodactyl compare --all
+```
+
+The first command writes a page for each screen with `screens.css`, `tokens.css` and the fonts, tags every element and records the page addresses. The second confirms that the pages match the mockup.
+
+To connect a mockup to code you write yourself, in any web stack, follow these steps. Protodactyl reads the rendered page in a browser, so the stack does not matter.
 
 1. **Share the tokens.** Export colors, spacing and type as CSS variables:
 
@@ -137,12 +161,51 @@ Already have a site? `protodactyl import web <screen> --url <page> --device web-
 - **Developer context.** `protodactyl context <screen>` produces a Markdown or JSON brief with layout, tokens mapped to each framework's names, components and states.
 - **Compare without an emulator.** Captures run through each framework's own test tooling (Flutter, Jetpack Compose, React Native, web), then `protodactyl compare` reports structural and visual differences with fix hints.
 - **Batched, safe edits.** Every change from the CLI or the editor goes through one operation path, with dry runs, revision checks, undo and redo.
-- **Browser editor.** `protodactyl serve` opens a local editor that follows the files and shows what the agent changes as it happens. The Properties panel edits a node's fields, and its edits share undo and redo with the CLI. The editor also shows compare and import reports. It binds to `127.0.0.1` only.
+- **Browser editor.** `protodactyl serve` opens a local editor that follows the files and shows what the agent changes as it happens. You can draw, move and resize elements on the canvas, insert snippets, photos and components, edit properties, tokens, states and links, and run commands from the palette (Ctrl+K). Edits share undo and redo with the CLI. The editor also shows compare and import reports. It binds to `127.0.0.1` only.
 - **States and notes.** Screens have named states such as `home@loading` that render, compare and appear in `context`. `protodactyl annotation add` attaches a note to a node, and the note shows up in `context` and `render` output.
 - **Rendering options.** `render --frame` draws the device frame and system UI, `--mode dark` renders the dark tokens, and `render --all` and `compare --all` cover every screen in one run.
 - **Phone and emulator capture.** `compare --source device|emulator` takes the screen from an Android phone or emulator over adb, and `device add --from-adb` makes a matching device profile.
 - **Import existing screens.** `protodactyl import` turns screens an app has already built into draft mockups.
-- **Bundled icons and parts.** Search and export the 2,199 Lucide icons from the CLI. Eight device profiles, two starter kits (iOS and Material 3) and 13 ready-made snippets are built in.
+- **Bundled icons, photos and parts.** Search and export the 2,199 Lucide icons and 54 public-domain photos from the CLI. Eight device profiles, two starter kits (iOS and Material 3) and 13 ready-made snippets are built in.
+
+## Benchmarks
+
+Measured on 26 December 2026 on a Windows 10 desktop with 8 logical processors. The scripts, method and raw results are in [`benchmarks`](benchmarks).
+
+### Mockup first against building directly
+
+Claude Code (Sonnet 5.6, medium effort) made the same 3-screen static web app both ways, with the same three rounds of change requests, three runs each. **For this small app, building directly was still a little cheaper: $0.23 against $0.31.** Values are medians, with the range in brackets.
+
+| | Built directly | Mockup first |
+| --- | ---: | ---: |
+| Cost | $0.23 ($0.22 to $0.35) | $0.31 ($0.31 to $0.33) |
+| Agent time | 73 s (70 to 111 s) | 101 s (100 to 122 s) |
+| Output tokens | 10,463 (10,113 to 14,457) | 8,271 (8,070 to 9,274) |
+| Automatic checks passed, of 12 | 12 (12 to 12) | 12 (12 to 12) |
+
+| Step | Built directly | Mockup first |
+| --- | ---: | ---: |
+| First version | $0.12, 35 s | $0.14, 35 s |
+| Change 1: colors and order | $0.04, 13 s | $0.03, 12 s |
+| Change 2: compact cards | $0.05, 18 s | $0.03, 12 s |
+| Change 3: empty state and wording | $0.02, 9 s | $0.03, 11 s |
+| Build from the mockup and compare | | $0.08, 31 s |
+
+A change cost about the same on the mockup as on this app's code. The extra cost of mockup first is the build step at the end, in which the pages are generated from the mockup and checked against it. In every mockup run the built pages passed `protodactyl compare`.
+
+An earlier version of Protodactyl cost $0.95 and 232 s on the same task. The `sketch` notation and `scaffold html` account for most of the difference. We have not measured larger apps, native apps, or the time a person spends reviewing.
+
+### Command speed
+
+| Command | Median |
+| --- | ---: |
+| Apply a 3-screen app | 58 ms |
+| Validate | 52 ms |
+| Render one screen, 1x | 82 ms |
+| Render one screen, 3x | 298 ms |
+| Context for one screen | 251 ms |
+| Compare a saved capture | 273 ms |
+| Compare a live web page, with browser start | 1.8 s |
 
 ## Install
 
@@ -160,18 +223,38 @@ curl -fsSL https://github.com/wil-bit21/protodactyl/releases/latest/download/ins
 irm https://github.com/wil-bit21/protodactyl/releases/latest/download/install.ps1 | iex
 ```
 
-The installer downloads a ready-made binary for your system, checks its SHA-256, puts it on your PATH and adds the Protodactyl skill for Claude Code and Codex if you have them. The binary goes to `~/.local/bin` on macOS and Linux and to `%LOCALAPPDATA%\Programs\protodactyl` on Windows. Open a new terminal afterwards and run `protodactyl --version`.
+The installer downloads a ready-made binary for your system, checks its SHA-256, puts it on your PATH and adds the [Protodactyl skills](#agent-skills) for Claude Code and Codex if you have them. The binary goes to `~/.local/bin` on macOS and Linux and to `%LOCALAPPDATA%\Programs\protodactyl` on Windows. Open a new terminal afterwards and run `protodactyl --version`.
 
 | Variable | Effect |
 | --- | --- |
 | `PROTODACTYL_VERSION` | Install a specific version, such as `0.1.0` |
 | `PROTODACTYL_INSTALL_DIR` | Install somewhere else |
-| `PROTODACTYL_NO_SKILL` | Do not add the agent skill |
+| `PROTODACTYL_NO_SKILL` | Do not add the agent skills |
 | `PROTODACTYL_NO_PATH` | Do not change your PATH |
 | `PROTODACTYL_REPO` | Download from another repository, such as a fork, as `owner/name` |
 | `PROTODACTYL_DOWNLOAD_URL` | Download from another address, such as a mirror, instead of GitHub releases |
 
-To uninstall, delete the `protodactyl` binary and the `skills/protodactyl` folder in `~/.claude` or `~/.codex`, and remove the install folder from your PATH: the `export PATH` line the installer added to your shell profile, or the user Path entry on Windows.
+To uninstall, delete the `protodactyl` binary and the `skills/protodactyl*` folders in `~/.claude` and `~/.codex`, and remove the install folder from your PATH: the `export PATH` line the installer added to your shell profile, or the user Path entry on Windows.
+
+## Agent skills
+
+The repository is also a Claude Code plugin with five skills. The install script above adds them for you. To add only the skills, run this in Claude Code:
+
+```text
+/plugin install protodactyl --marketplace wil-bit21/protodactyl
+```
+
+On Claude Code older than 2.1.275, run `/plugin marketplace add wil-bit21/protodactyl` and then `/plugin install protodactyl@protodactyl`.
+
+| Skill | Claude uses it to |
+| --- | --- |
+| `protodactyl` | Set up the tool and go from an idea to a checked app |
+| `protodactyl-mockup` | Design and change screens, and show them to you |
+| `protodactyl-build` | Write app code from an approved mockup |
+| `protodactyl-check` | Compare a built screen with its mockup and fix the differences |
+| `protodactyl-import` | Turn an existing app's screens into mockups |
+
+Claude picks the right skill from what you ask. For another agent, or to change a skill for your team, copy the folders from [`skills`](skills) into the agent's skills folder, such as `.claude/skills` in your own repository. The skills do not include the `protodactyl` binary, so install that too.
 
 ## Your first mockup
 
@@ -232,7 +315,8 @@ Colors, spacing, radii and type styles refer to tokens such as `{color.primary}`
 | --- | --- |
 | `protodactyl init` | Create a `design/` project in the current folder |
 | `protodactyl guide` | Print the guide that teaches an agent how to use Protodactyl |
-| `protodactyl apply` | Apply a batch of operations atomically (the main way agents write mockups) |
+| `protodactyl sketch` | Draw and change screens from a few indented lines, then check and render them (the main way agents write mockups) |
+| `protodactyl apply` | Apply a batch of JSON operations atomically (what `sketch` writes underneath) |
 | `protodactyl kit`, `snippet` | Start from an iOS or Material 3 kit and insert ready-made screen parts |
 | `protodactyl schema` | Show the file formats and every operation |
 | `protodactyl screen`, `node`, `token`, `component`, `flow`, `device` | Create, read and change individual parts of the design |
@@ -247,13 +331,13 @@ Colors, spacing, radii and type styles refer to tokens such as `{color.primary}`
 | `protodactyl capture` | Capture a built app's screens through its framework's test tooling |
 | `protodactyl compare` | Compare built screens against the design and report differences |
 | `protodactyl import` | Create draft mockups from screens an app has already built |
-| `protodactyl scaffold` | Generate starter files for a framework adapter |
+| `protodactyl scaffold` | Write the web pages from the mockup (`scaffold html`), or starter files for a framework adapter |
 | `protodactyl report` | Open a saved compare report |
 | `protodactyl serve` | Run the local browser editor, kept in sync with CLI changes |
 | `protodactyl undo`, `redo`, `history` | Step through recorded changes |
-| `protodactyl icon` | Find, print and export bundled icons |
+| `protodactyl icon`, `photo` | Find, show and export bundled icons and photos |
 
-There are 30 commands in all. Run `protodactyl <command> --help` for options. Add `--json` for stable, machine-readable output with error codes.
+There are 32 commands in all. Run `protodactyl <command> --help` for options. Add `--json` for stable, machine-readable output with error codes.
 
 ## Framework adapters
 
@@ -319,6 +403,23 @@ npx vitest run
 npx playwright test --grep-invert @perf
 ```
 
+The framework adapters have their own tests, each run from the repository root. Flutter needs version 3.50.3. Compose needs JDK 17 and an Android SDK with platform 37, with `JAVA_HOME` and `ANDROID_HOME` set.
+
+```sh
+(cd adapters/flutter && flutter pub get && flutter test)
+(cd adapters/compose && ./gradlew :protodactyl-compose:testDebugUnitTest)
+(cd adapters/react-native && npm ci && npm test)
+```
+
+`examples/flutter/e2e.sh` and `examples/compose/e2e.sh` test a whole example app with the `protodactyl` on your PATH, or the one `PROTODACTYL_BIN` names. On Windows, use the `.ps1` files next to them.
+
+The pictures in this README come from the projects in [`examples/showcase`](examples/showcase). Take them again after a change to the editor's look, with a debug build of the binary in place:
+
+```sh
+cd editor
+npm run screenshots
+```
+
 The workspace is organized as one Rust crate per concern: model, operations, layout, text, renderer (and its wasm build for the editor), icons, context, capture, compare, import, server and CLI. Each framework adapter is a small library in its own language.
 
 ## Releasing
@@ -334,7 +435,7 @@ The tag must match the version in `crates/protodactyl-cli/Cargo.toml`. Running t
 
 ## Status
 
-Protodactyl is in early development at version 0.1.0. The CLI, the renderer, compare and the flow preview are built. Editing in the browser goes only as far as the Properties panel for now, and bundled photos are still being finished. The file format, command set and output may change before a stable release. Please pin a commit if you depend on it.
+Protodactyl is in early development at version 0.1.0. The CLI, the renderer, compare, the browser editor and the flow preview are built. The file format, command set and output may change before a stable release. Please pin a commit if you depend on it.
 
 ## Contributing
 

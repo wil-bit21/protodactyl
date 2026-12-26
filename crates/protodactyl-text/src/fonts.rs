@@ -18,6 +18,54 @@ const BUNDLED: [&[u8]; 4] = [
 
 pub(crate) const FALLBACK_FAMILY: &str = "Inter";
 
+const BUNDLED_NAMES: [&str; 4] = [
+    "Inter-Regular.ttf",
+    "Inter-Medium.ttf",
+    "Inter-SemiBold.ttf",
+    "Inter-Bold.ttf",
+];
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FontFile {
+    pub family: String,
+    pub weight: u16,
+    pub italic: bool,
+    pub name: String,
+    pub bytes: Vec<u8>,
+}
+
+fn describe(family: &str, name: &str, bytes: Vec<u8>) -> Option<FontFile> {
+    let mut db = fontdb::Database::new();
+    let ids = db.load_font_source(fontdb::Source::Binary(Arc::new(bytes.clone())));
+    let face = db.face(*ids.first()?)?;
+    Some(FontFile {
+        family: family.to_string(),
+        weight: face.weight.0,
+        italic: face.style != fontdb::Style::Normal,
+        name: name.to_string(),
+        bytes,
+    })
+}
+
+pub fn font_files(manifest: &Manifest, assets: &dyn Assets) -> Vec<FontFile> {
+    let declared = |family: &str| manifest.fonts.iter().any(|decl| decl.family == family);
+    let mut files = Vec::new();
+    if !declared(FALLBACK_FAMILY) {
+        for (name, bytes) in BUNDLED_NAMES.iter().zip(BUNDLED) {
+            files.extend(describe(FALLBACK_FAMILY, name, bytes.to_vec()));
+        }
+    }
+    for decl in &manifest.fonts {
+        for file in &decl.files {
+            let name = file.rsplit('/').next().unwrap_or(file);
+            if let Some(bytes) = assets.read(file) {
+                files.extend(describe(&decl.family, name, bytes));
+            }
+        }
+    }
+    files
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct FaceId(pub(crate) fontdb::ID);
 

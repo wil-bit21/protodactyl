@@ -6,6 +6,7 @@ use crate::output::emit_ok;
 
 const BASE: &str = include_str!("../../guide/base.md");
 const AUTHORING: &str = include_str!("../../guide/authoring.md");
+const SKETCH: &str = include_str!("../../guide/sketch.md");
 const LAYOUT: &str = include_str!("../../guide/layout.md");
 const VISUALS: &str = include_str!("../../guide/visuals.md");
 const FLUTTER: &str = include_str!("../../guide/flutter.md");
@@ -30,8 +31,9 @@ fn section(heading: &str) -> String {
 
 fn topic_text(topic: GuideTopic) -> String {
     match topic {
-        GuideTopic::All => format!("{BASE}\n{AUTHORING}\n{LAYOUT}\n{VISUALS}"),
+        GuideTopic::All => format!("{BASE}\n{SKETCH}\n{AUTHORING}\n{LAYOUT}\n{VISUALS}"),
         GuideTopic::Authoring => AUTHORING.to_string(),
+        GuideTopic::Sketch => SKETCH.to_string(),
         GuideTopic::Layout => LAYOUT.to_string(),
         GuideTopic::Visuals => VISUALS.to_string(),
         GuideTopic::Editing => section("## Editing"),

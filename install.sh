@@ -68,12 +68,17 @@ add_to_path() {
 }
 
 install_skill() {
-    fetch "$base/SKILL.md" "$tmp/SKILL.md"
+    skills="protodactyl protodactyl-mockup protodactyl-build protodactyl-check protodactyl-import"
+    for skill in $skills; do
+        fetch "$base/$skill.SKILL.md" "$tmp/$skill.SKILL.md"
+    done
     for agent in "$HOME/.claude" "$HOME/.codex"; do
         if [ -d "$agent" ]; then
-            mkdir -p "$agent/skills/protodactyl"
-            cp "$tmp/SKILL.md" "$agent/skills/protodactyl/SKILL.md"
-            echo "Added the protodactyl skill to $agent/skills"
+            for skill in $skills; do
+                mkdir -p "$agent/skills/$skill"
+                cp "$tmp/$skill.SKILL.md" "$agent/skills/$skill/SKILL.md"
+            done
+            echo "Added the protodactyl skills to $agent/skills"
         fi
     done
 }

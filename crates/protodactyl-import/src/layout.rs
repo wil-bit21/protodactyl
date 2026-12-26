@@ -1,5 +1,6 @@
 use protodactyl_model::{
-    Align, Dim, Layout, LayoutMode, Padding, Scroll, ScrollAxis, Size, SizeValue, Tolerances,
+    Align, Dim, Justify, Layout, LayoutMode, Padding, Scroll, ScrollAxis, Size, SizeValue,
+    Tolerances,
 };
 
 use crate::clean::{CleanNode, CleanTree};
@@ -27,6 +28,8 @@ pub struct InferredContainer {
     pub confidence: Confidence,
     pub note: Option<String>,
 }
+
+const LEFTOVER_GAP: f64 = 48.0;
 
 pub fn infer_layout(tree: &CleanTree, tol: &Tolerances) -> Vec<InferredContainer> {
     let mut out = Vec::new();
@@ -433,6 +436,23 @@ fn infer(node: &CleanNode, tol: &Tolerances, own: Option<&Size>) -> InferredCont
             .collect()
     };
 
+    let styled_gap = node.element.style.gap.unwrap_or(0.0);
+    let spread = dir == Dir::Row
+        && n >= 2
+        && captured.is_some()
+        && !overflow
+        && !scrolls
+        && !own_main_hug
+        && spacers.is_empty()
+        && gap - styled_gap >= LEFTOVER_GAP
+        && (last_end - main_content_end).abs() <= t
+        && child_sizes
+            .iter()
+            .all(|size| size.w != Some(SizeValue::Fill));
+    if spread {
+        gap = styled_gap;
+    }
+
     if node.element.text.is_some() {
         confidence = Confidence::Low;
         note = Some("text with children".to_string());
@@ -468,7 +488,7 @@ fn infer(node: &CleanNode, tol: &Tolerances, own: Option<&Size>) -> InferredCont
             gap: if n >= 2 { Some(Dim::Px(gap)) } else { None },
             padding: padding_value(pads),
             align: Some(align),
-            justify: None,
+            justify: spread.then_some(Justify::SpaceBetween),
             columns: None,
             rows: None,
         },

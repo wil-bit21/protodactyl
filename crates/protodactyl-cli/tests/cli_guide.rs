@@ -828,7 +828,8 @@ fn bare_number_token_set_stores_a_dimension() {
     );
 }
 
-const TOPICS: [&str; 8] = [
+const TOPICS: [&str; 9] = [
+    "sketch",
     "authoring",
     "layout",
     "visuals",

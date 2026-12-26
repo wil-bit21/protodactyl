@@ -1,0 +1,59 @@
+{
+  "speed": {
+    "apply a 3-screen app": {
+      "median_ms": 58.3,
+      "min_ms": 57.0,
+      "max_ms": 66.1,
+      "runs": 10
+    },
+    "validate": {
+      "median_ms": 52.3,
+      "min_ms": 49.1,
+      "max_ms": 57.5,
+      "runs": 10
+    },
+    "render one screen, 1x": {
+      "median_ms": 81.9,
+      "min_ms": 80.3,
+      "max_ms": 83.0,
+      "runs": 10
+    },
+    "render one screen, 3x": {
+      "median_ms": 298.2,
+      "min_ms": 288.4,
+      "max_ms": 301.5,
+      "runs": 10
+    },
+    "context for one screen": {
+      "median_ms": 251.2,
+      "min_ms": 246.5,
+      "max_ms": 257.8,
+      "runs": 10
+    },
+    "compare a saved capture": {
+      "median_ms": 273.1,
+      "min_ms": 266.1,
+      "max_ms": 296.4,
+      "runs": 10
+    },
+    "compare a live page (starts a browser)": {
+      "median_ms": 1838.4,
+      "min_ms": 1805.4,
+      "max_ms": 2186.1,
+      "runs": 5
+    }
+  },
+  "characters": {
+    "login screen, mockup file": 1923,
+    "login screen, web code": 3258,
+    "login screen, React Native code": 2655,
+    "login screen, Flutter code": 3107,
+    "login screen, Compose code": 3705,
+    "login screen, context for the web": 4453,
+    "food app (3 screens), operations an agent writes": 5812,
+    "food app (3 screens), resulting screen files": 83331,
+    "guide, first page": 22094,
+    "guide, all chapters": 86947,
+    "protodactyl-mockup skill": 6262
+  }
+}

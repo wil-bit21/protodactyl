@@ -384,10 +384,15 @@ fn check_node(target: &str, sref: &str, node: &Value, lines: &BTreeMap<String, S
         .get(id)
         .unwrap_or_else(|| panic!("{target} {sref}: no md line for {id}"));
     if node["layout"].is_object() {
-        assert!(
-            line.contains(" align ") && line.contains(" justify "),
-            "{target} {sref}: {line}"
-        );
+        assert!(line.contains("  layout "), "{target} {sref}: {line}");
+        for (key, default) in [("align", "start"), ("justify", "start")] {
+            let value = node["layout"][key].as_str().unwrap_or(default);
+            assert_eq!(
+                line.contains(&format!(" {key} {value}")),
+                value != default,
+                "{target} {sref}: {line}"
+            );
+        }
     }
     if let Some(component) = node["component"].as_str() {
         assert!(
@@ -407,7 +412,7 @@ fn check_node(target: &str, sref: &str, node: &Value, lines: &BTreeMap<String, S
         );
     }
     if node["type"] == "text" {
-        assert!(line.contains("  text-align "), "{target} {sref}: {line}");
+        assert!(line.contains("  text "), "{target} {sref}: {line}");
     }
     for child in node["children"].as_array().unwrap() {
         check_node(target, sref, child, lines);

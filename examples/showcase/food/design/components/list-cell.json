@@ -1,0 +1,428 @@
+{
+  "base": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "fill": "{color.on-primary}",
+                    "id": "tile-icon",
+                    "size": {
+                      "h": 18,
+                      "w": 18
+                    },
+                    "src": "{props.leading-icon}",
+                    "type": "icon"
+                  }
+                ],
+                "fill": "{color.primary}",
+                "id": "tile",
+                "layout": {
+                  "align": "center",
+                  "justify": "center",
+                  "mode": "row"
+                },
+                "radius": 7,
+                "size": {
+                  "h": 29,
+                  "w": 29
+                },
+                "type": "frame"
+              },
+              {
+                "children": [
+                  {
+                    "fill": "{color.on-surface}",
+                    "id": "title",
+                    "maxLines": 1,
+                    "overflow": "ellipsis",
+                    "size": {
+                      "h": "hug",
+                      "w": "fill"
+                    },
+                    "style": "{type.body}",
+                    "text": "{props.title}",
+                    "type": "text"
+                  },
+                  {
+                    "fill": "{color.on-surface-variant}",
+                    "id": "subtitle",
+                    "maxLines": 1,
+                    "overflow": "ellipsis",
+                    "size": {
+                      "h": "hug",
+                      "w": "fill"
+                    },
+                    "style": "{type.subhead}",
+                    "text": "{props.subtitle}",
+                    "type": "text"
+                  }
+                ],
+                "id": "text",
+                "layout": {
+                  "gap": 1,
+                  "mode": "column"
+                },
+                "size": {
+                  "h": "hug",
+                  "w": "fill"
+                },
+                "type": "frame"
+              },
+              {
+                "fill": "{color.on-surface-variant}",
+                "id": "value",
+                "maxLines": 1,
+                "style": "{type.body}",
+                "text": "{props.value}",
+                "type": "text"
+              },
+              {
+                "id": "trailing",
+                "layout": {
+                  "align": "center",
+                  "mode": "row"
+                },
+                "size": {
+                  "h": "hug",
+                  "w": "hug"
+                },
+                "type": "frame"
+              },
+              {
+                "fill": "{color.placeholder}",
+                "id": "chevron",
+                "size": {
+                  "h": 18,
+                  "w": 18
+                },
+                "src": "chevron-right",
+                "type": "icon"
+              },
+              {
+                "fill": "{color.primary}",
+                "id": "check",
+                "size": {
+                  "h": 20,
+                  "w": 20
+                },
+                "src": "check",
+                "type": "icon"
+              }
+            ],
+            "id": "content",
+            "layout": {
+              "align": "center",
+              "gap": 12,
+              "mode": "row",
+              "padding": [
+                10,
+                16,
+                10,
+                16
+              ]
+            },
+            "size": {
+              "h": "hug",
+              "minH": 44,
+              "w": "fill"
+            },
+            "type": "frame"
+          },
+          {
+            "children": [
+              {
+                "fill": "{color.outline-variant}",
+                "id": "rule",
+                "size": {
+                  "h": 0.5,
+                  "w": "fill"
+                },
+                "type": "frame"
+              }
+            ],
+            "id": "separator",
+            "layout": {
+              "mode": "row",
+              "padding": [
+                0,
+                0,
+                0,
+                16
+              ]
+            },
+            "size": {
+              "h": 0.5,
+              "w": "fill"
+            },
+            "type": "frame"
+          }
+        ],
+        "clip": true,
+        "fill": "{color.surface-grouped}",
+        "id": "surface",
+        "layout": {
+          "mode": "column"
+        },
+        "radius": "{radius.md}",
+        "size": {
+          "h": "hug",
+          "w": "fill"
+        },
+        "type": "frame"
+      }
+    ],
+    "id": "list-cell",
+    "layout": {
+      "mode": "column",
+      "padding": [
+        0,
+        16,
+        0,
+        16
+      ]
+    },
+    "name": "List cell",
+    "role": "listitem",
+    "size": {
+      "h": "hug",
+      "w": "fill"
+    },
+    "type": "frame"
+  },
+  "id": "list-cell",
+  "props": {
+    "leading-icon": {
+      "default": "settings",
+      "type": "icon"
+    },
+    "subtitle": {
+      "default": null,
+      "type": "text"
+    },
+    "title": {
+      "default": "Title",
+      "type": "text"
+    },
+    "value": {
+      "default": null,
+      "type": "text"
+    }
+  },
+  "schema": "protodactyl/1",
+  "slots": [
+    "trailing"
+  ],
+  "variantRules": [
+    {
+      "set": {
+        "visible": false
+      },
+      "target": "separator",
+      "when": {
+        "group": "single"
+      }
+    },
+    {
+      "set": {
+        "visible": false
+      },
+      "target": "separator",
+      "when": {
+        "group": "bottom"
+      }
+    },
+    {
+      "set": {
+        "radius": [
+          10,
+          10,
+          0,
+          0
+        ]
+      },
+      "target": "surface",
+      "when": {
+        "group": "top"
+      }
+    },
+    {
+      "set": {
+        "radius": 0
+      },
+      "target": "surface",
+      "when": {
+        "group": "middle"
+      }
+    },
+    {
+      "set": {
+        "radius": [
+          0,
+          0,
+          10,
+          10
+        ]
+      },
+      "target": "surface",
+      "when": {
+        "group": "bottom"
+      }
+    },
+    {
+      "set": {
+        "visible": false
+      },
+      "target": "chevron",
+      "when": {
+        "accessory": "none"
+      }
+    },
+    {
+      "set": {
+        "visible": false
+      },
+      "target": "check",
+      "when": {
+        "accessory": "none"
+      }
+    },
+    {
+      "set": {
+        "visible": false
+      },
+      "target": "check",
+      "when": {
+        "accessory": "chevron"
+      }
+    },
+    {
+      "set": {
+        "visible": false
+      },
+      "target": "chevron",
+      "when": {
+        "accessory": "checkmark"
+      }
+    },
+    {
+      "set": {
+        "visible": false
+      },
+      "target": "tile",
+      "when": {
+        "leading": "none"
+      }
+    },
+    {
+      "set": {
+        "layout": {
+          "mode": "row",
+          "padding": [
+            0,
+            0,
+            0,
+            57
+          ]
+        }
+      },
+      "target": "separator",
+      "when": {
+        "leading": "tile"
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.success}"
+      },
+      "target": "tile",
+      "when": {
+        "tint": "green"
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.orange}"
+      },
+      "target": "tile",
+      "when": {
+        "tint": "orange"
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.destructive}"
+      },
+      "target": "tile",
+      "when": {
+        "tint": "red"
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.gray}"
+      },
+      "target": "tile",
+      "when": {
+        "tint": "gray"
+      }
+    },
+    {
+      "set": {
+        "layout": {
+          "mode": "column",
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "target": "list-cell",
+      "when": {
+        "inset": false
+      }
+    },
+    {
+      "set": {
+        "radius": 0
+      },
+      "target": "surface",
+      "when": {
+        "inset": false
+      }
+    }
+  ],
+  "variants": {
+    "accessory": [
+      "chevron",
+      "none",
+      "checkmark"
+    ],
+    "group": [
+      "single",
+      "top",
+      "middle",
+      "bottom"
+    ],
+    "inset": [
+      true,
+      false
+    ],
+    "leading": [
+      "none",
+      "tile"
+    ],
+    "tint": [
+      "blue",
+      "green",
+      "orange",
+      "red",
+      "gray"
+    ]
+  }
+}

@@ -7,7 +7,8 @@ Protodactyl keeps a mockup project in `design/` inside your app: `protodactyl.js
 You have not used Protodactyl before. This guide and `--help` on every command are all you need.
 
 1. In the app's root folder run `protodactyl init --kit ios` (iPhone look) or `protodactyl init --kit material3` (Android look). It creates `design/` with colours, spacing, type styles and components. `protodactyl kit list` describes the kits. The `json ops` examples in the chapters are written for a project made with `protodactyl init --kit ios` and are applied in order to one project: later blocks use screens and components that earlier blocks create. On another kit, token, component and variant names differ: see "Using the examples on another kit" in the authoring chapter and swap the names before you apply a block. Snippets work on every kit unchanged.
-2. Read the three build chapters next, one at a time. Print one with `protodactyl guide --topic <name>`:
+2. Read the sketch chapter first: it is the shortest way to draw and change screens. The three build chapters after it cover the JSON underneath. Print one with `protodactyl guide --topic <name>`:
+   - sketch: draw and change screens with `protodactyl sketch`, a few indented lines for each screen. It applies, checks and renders in one command.
    - authoring: build a screen with `protodactyl apply`: tokens, rows and columns, icons, placeholder pictures, components, states, flow links, snippets, undo. Its `json ops` blocks build a coffee-shop app on the iOS kit.
    - layout: how sizes, rows, columns, scrolling, safe areas and bottom bars behave.
    - visuals: icons, placeholder pictures, shadows, text decoration, device frames and system UI.
@@ -23,8 +24,8 @@ You have not used Protodactyl before. This guide and `--help` on every command a
 How to print the guide:
 
 - `protodactyl guide` prints this page only.
-- `protodactyl guide --topic <name>` prints one topic: `authoring`, `layout`, `visuals`, `editing`, `import`, `compare`, `serve` or `errors`. A wrong value is `USAGE` (exit 1) and the hint lists the possible values.
-- `protodactyl guide --topic all` prints everything: this page, then authoring, layout and visuals (about 80 KB, so print it only when you need it all).
+- `protodactyl guide --topic <name>` prints one topic: `sketch`, `authoring`, `layout`, `visuals`, `editing`, `import`, `compare`, `serve` or `errors`. A wrong value is `USAGE` (exit 1) and the hint lists the possible values.
+- `protodactyl guide --topic all` prints everything: this page, then sketch, authoring, layout and visuals (about 90 KB, so print it only when you need it all).
 - `--target flutter|compose|rn|web` appends that framework's tagging, theme export, capture and compare setup at the end. It works alone and together with `--topic`.
 
 ## Workflow
@@ -34,7 +35,7 @@ How to print the guide:
 3. Compare: run `protodactyl compare <screen> --target <target>`. It captures the running app, diffs it against the mockup and writes a report. Use `protodactyl render <screen> --out <file.png>` only to look at the mockup alone. The target guide (`protodactyl guide --target <target>`) has the capture and compare setup.
 4. Fix: change the app to match the mockup, or change the mockup if the design is wrong. Then run `protodactyl validate`.
 
-Author the design with `protodactyl apply <ops.json>`, a JSON array of ops such as `node.add`, `node.set`, `token.set` and `state.add`. Use `protodactyl validate` to check the project after changes. The authoring chapter (`protodactyl guide --topic authoring`) walks through building a screen. `protodactyl undo` takes back the last write.
+Author the design with `protodactyl sketch <file>`, a short indented notation (`protodactyl guide --topic sketch`). Underneath it is `protodactyl apply <ops.json>`, a JSON array of ops such as `node.add`, `node.set`, `token.set` and `state.add`, which you can also write yourself. Use `protodactyl validate` to check the project after changes. The authoring chapter (`protodactyl guide --topic authoring`) walks through building a screen. `protodactyl undo` takes back the last write.
 
 - `screen.add` takes `id` plus optional `device`, `name`, `from` (copy a screen) or `root` (a full node tree for the new screen). `from` and `root` cannot be combined.
 - `token.rename` takes `from` and `to`, moves the token and rewrites every `{from}` reference in screens, components, overrides, variant rules and alias tokens. `protodactyl token rename <from> <to>` does the same.
@@ -74,6 +75,7 @@ Author the design with `protodactyl apply <ops.json>`, a JSON array of ops such 
 - Untagged captured elements inside the region of a node marked `compare.ignore` are dropped without a finding.
 - Host captures (the Flutter, Compose and web test harnesses) have zero safe-area insets. App code that uses `SafeArea` or its equivalent then agrees with the mockup, because `compare` resolves the mockup with the capture's insets. The report note "the mockup was resolved with zero insets because the capture carries no `safeArea`" only says which insets it used and needs no action.
 - `protodactyl context` can list nodes that are off-screen at the designed offset. Two lists can appear. The first is for the device as designed, with its safe-area insets. The second is for a host capture, which has zero insets. When the second list appears it applies to `compare`: only those nodes are not expected, and every other node, including any the first list names, is. When only one list appears, it names the nodes a lazy list does not build, and `compare` does not expect them.
+- `compare --all` prints the summary table and then the errors and warnings of each failing screen, so the report files need not be opened. With five or more size errors on one screen it adds a line about the font, the usual cause.
 - `compare` also sees untagged images, `svg`, `canvas` and `video` elements as unmatched candidates; they are never reported as extras.
 
 ## Serve

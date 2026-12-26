@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Acme Store</title>
+<style>
+@font-face { font-family: "Inter"; font-weight: 400; src: url("../../web/fonts/Inter-Regular.ttf"); }
+@font-face { font-family: "Inter"; font-weight: 500; src: url("../../web/fonts/Inter-Medium.ttf"); }
+@font-face { font-family: "Inter"; font-weight: 600; src: url("../../web/fonts/Inter-SemiBold.ttf"); }
+@font-face { font-family: "Inter"; font-weight: 700; src: url("../../web/fonts/Inter-Bold.ttf"); }
+* { box-sizing: border-box; margin: 0; }
+body { font: 400 14px/20px Inter; color: #0F172A; }
+.root { display: flex; width: 1440px; height: 900px; background: #F8FAFC; }
+.side { display: flex; flex-direction: column; gap: 4px; width: 248px; padding: 24px 16px; background: #0F172A; color: #E2E8F0; }
+.brand { padding-bottom: 20px; font: 600 18px/24px Inter; color: #FFFFFF; }
+.nav { display: flex; align-items: center; height: 40px; padding: 0 12px; border-radius: 8px; }
+.nav.on { background: #1E293B; }
+.main { display: flex; flex-direction: column; gap: 24px; flex: 1; padding: 32px; }
+.head { display: flex; justify-content: space-between; align-items: center; }
+.titles { display: flex; flex-direction: column; gap: 4px; }
+h1 { font: 600 28px/36px Inter; }
+.muted { color: #64748B; }
+.new-order { display: flex; align-items: center; height: 40px; padding: 0 20px; border-radius: 8px; background: #2563EB; color: #FFFFFF; font-weight: 500; }
+.cards { display: flex; gap: 24px; }
+.card { display: flex; flex-direction: column; gap: 6px; width: 360px; padding: 20px; border: 1px solid #E2E8F0; border-radius: 12px; background: #FFFFFF; }
+.value { font: 700 32px/40px Inter; }
+.up { color: #15803D; }
+.table { display: flex; flex-direction: column; gap: 8px; padding: 24px; border: 1px solid #E2E8F0; border-radius: 12px; background: #FFFFFF; }
+h2 { font: 600 18px/24px Inter; }
+.row { display: flex; align-items: center; height: 48px; }
+.num { width: 156px; font-weight: 600; }
+.who { flex: 1; }
+.sum { width: 156px; }
+.pill { display: flex; justify-content: center; width: 88px; padding: 4px 0; border-radius: 14px; font-size: 13px; font-weight: 600; }
+.paid { background: #DCFCE7; }
+.pending { background: #FEF3C7; }
+</style>
+</head>
+<body>
+<div class="root" data-mock-id="root">
+<nav class="side" data-mock-id="sidebar">
+<p class="brand" data-mock-id="brand">Acme Store</p>
+<a class="nav on" data-mock-id="nav-overview"><span data-mock-id="nav-overview-label">Overview</span></a>
+<a class="nav" data-mock-id="nav-orders"><span data-mock-id="nav-orders-label">Orders</span></a>
+<a class="nav" data-mock-id="nav-products"><span data-mock-id="nav-products-label">Products</span></a>
+<a class="nav" data-mock-id="nav-customers"><span data-mock-id="nav-customers-label">Customers</span></a>
+<a class="nav" data-mock-id="nav-settings"><span data-mock-id="nav-settings-label">Settings</span></a>
+</nav>
+<main class="main" data-mock-id="main">
+<header class="head" data-mock-id="header"><div class="titles" data-mock-id="titles"><h1 data-mock-id="title">Overview</h1><p class="muted" data-mock-id="date">Friday, 25 December</p></div><button class="new-order" style="border:0;font-family:inherit;font-size:14px" data-mock-id="new-order"><span data-mock-id="new-order-label">New order</span></button></header>
+<div class="cards" data-mock-id="cards">
+<section class="card" data-mock-id="revenue"><p class="muted" data-mock-id="revenue-label">Revenue</p><p class="value" data-mock-id="revenue-value">$48,210</p><p class="up" data-mock-id="revenue-delta">Up 12% on last week</p></section>
+<section class="card" data-mock-id="orders"><p class="muted" data-mock-id="orders-label">Orders</p><p class="value" data-mock-id="orders-value">1,284</p><p class="up" data-mock-id="orders-delta">Up 8% on last week</p></section>
+<section class="card" data-mock-id="customers"><p class="muted" data-mock-id="customers-label">New customers</p><p class="value" data-mock-id="customers-value">312</p><p class="up" data-mock-id="customers-delta">Up 3% on last week</p></section>
+</div>
+<section class="table" data-mock-id="recent"><h2 data-mock-id="recent-title">Recent orders</h2>
+<div class="row" data-mock-id="row-1048"><span class="num" data-mock-id="row-1048-id">#1048</span><span class="who" data-mock-id="row-1048-name">Priya Raman</span><span class="sum" data-mock-id="row-1048-total">$129.00</span><span class="pill paid" data-mock-id="row-1048-status"><span data-mock-id="row-1048-status-label">Paid</span></span></div>
+<div class="row" data-mock-id="row-1047"><span class="num" data-mock-id="row-1047-id">#1047</span><span class="who" data-mock-id="row-1047-name">Marcus Lee</span><span class="sum" data-mock-id="row-1047-total">$54.50</span><span class="pill paid" data-mock-id="row-1047-status"><span data-mock-id="row-1047-status-label">Paid</span></span></div>
+<div class="row" data-mock-id="row-1046"><span class="num" data-mock-id="row-1046-id">#1046</span><span class="who" data-mock-id="row-1046-name">Sofia Alvarez</span><span class="sum" data-mock-id="row-1046-total">$312.90</span><span class="pill pending" data-mock-id="row-1046-status"><span data-mock-id="row-1046-status-label">Pending</span></span></div>
+<div class="row" data-mock-id="row-1045"><span class="num" data-mock-id="row-1045-id">#1045</span><span class="who" data-mock-id="row-1045-name">Jonah Weiss</span><span class="sum" data-mock-id="row-1045-total">$88.00</span><span class="pill paid" data-mock-id="row-1045-status"><span data-mock-id="row-1045-status-label">Paid</span></span></div>
+<div class="row" data-mock-id="row-1044"><span class="num" data-mock-id="row-1044-id">#1044</span><span class="who" data-mock-id="row-1044-name">Amara Okafor</span><span class="sum" data-mock-id="row-1044-total">$41.20</span><span class="pill pending" data-mock-id="row-1044-status"><span data-mock-id="row-1044-status-label">Pending</span></span></div>
+</section>
+</main>
+</div>
+</body>
+</html>

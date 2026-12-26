@@ -686,6 +686,11 @@ fn compare_all(s: &Settings, format: CompareFormat, capturer: &mut Capturer) -> 
         &crate::commands::terminal_text::from_working_directory(s.root, &summary_dir),
         true,
     );
+    if format == CompareFormat::Md {
+        for d in done.iter().filter(|d| !d.report.summary.pass) {
+            text.push_str(&findings_text(s.root, d)?);
+        }
+    }
     if format != CompareFormat::Json && !failed.is_empty() {
         text.push_str("\nfailed screens:\n");
         for failure in &failures {
@@ -711,6 +716,51 @@ fn compare_all(s: &Settings, format: CompareFormat, capturer: &mut Capturer) -> 
     let mut reply = Reply::new(data, text).with_exit(exit);
     reply.warnings = dedup_diagnostics(done.iter().flat_map(|d| d.warnings.clone()).collect());
     Ok(reply)
+}
+
+const FONT_HINT_FROM: usize = 5;
+
+fn findings_text(root: &Path, done: &Done) -> Result<String> {
+    let markdown = read_text(&done.dir.join("report.md"))?;
+    let body: Vec<&str> = markdown
+        .lines()
+        .skip_while(|line| !line.starts_with("## "))
+        .take_while(|line| {
+            !line.starts_with("## ")
+                || line.starts_with("## Errors")
+                || line.starts_with("## Warnings")
+        })
+        .filter(|line| !line.trim().is_empty())
+        .collect();
+    let folder = crate::commands::terminal_text::from_working_directory(root, &done.dir);
+    let shown = crate::commands::terminal_text::compare_report(
+        CompareFormat::Md,
+        body.join("\n"),
+        &folder,
+        false,
+    );
+    let shown = shown
+        .lines()
+        .filter(|line| !line.starts_with("report: "))
+        .collect::<Vec<_>>()
+        .join("\n");
+    let text_sizes = done
+        .report
+        .findings
+        .iter()
+        .filter(|f| f.kind == FindingKind::Size && f.severity == Severity::Error)
+        .count();
+    let hint = if text_sizes >= FONT_HINT_FROM {
+        "many size differences usually mean the page does not load the mockup's font: link the file from protodactyl token export, which carries the font\n"
+    } else {
+        ""
+    };
+    Ok(format!(
+        "\n### {}@{}\n{}\n{hint}",
+        done.report.screen,
+        done.report.state,
+        shown.replace("## ", "#### ")
+    ))
 }
 
 fn code_name(error: &ProtodactylError) -> String {
@@ -816,6 +866,34 @@ mod tests {
         assert_eq!(page["code"], "USAGE");
         assert_eq!(value["failed"], 2);
         assert_eq!(value["total"], 3);
+    }
+
+    #[test]
+    fn all_prints_the_findings_of_each_failing_screen() {
+        let (dir, mut project) = fixture();
+        project
+            .manifest
+            .capture
+            .web
+            .insert("login".into(), "http://localhost/login".into());
+        let s = settings(dir.path(), &project);
+        let source =
+            Path::new(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/compare/captures/shifted");
+        let mut capturer = |_: &ScreenRef, _: &DeviceProfile, _: &str, out: &Path| {
+            copy_dir(&source, out);
+            Ok(1)
+        };
+        let reply = compare_all(&s, CompareFormat::Md, &mut capturer).unwrap();
+        assert_eq!(reply.exit, 3);
+        let (table, findings) = reply.text.split_once("\n### login@default\n").unwrap();
+        assert!(table.contains("| login | default | FAIL |"), "{table}");
+        assert!(findings.starts_with("#### Errors ("), "{findings}");
+        assert!(findings.contains("| error | position | "), "{findings}");
+        for absent in ["#### Info", "#### Images", "#### Files", "### solid@"] {
+            assert!(!findings.contains(absent), "{absent}: {findings}");
+        }
+        let json = compare_all(&s, CompareFormat::Json, &mut capturer).unwrap();
+        assert!(!json.text.contains("### login@default"));
     }
 
     #[test]

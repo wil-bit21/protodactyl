@@ -1,0 +1,963 @@
+{
+  "schema": "protodactyl/1",
+  "id": "dashboard",
+  "device": "web-desktop",
+  "root": {
+    "id": "root",
+    "type": "frame",
+    "layout": {
+      "mode": "row",
+      "gap": 0,
+      "align": "stretch"
+    },
+    "size": {
+      "w": "fill",
+      "h": "fill"
+    },
+    "fill": "{color.page}",
+    "children": [
+      {
+        "id": "sidebar",
+        "type": "frame",
+        "layout": {
+          "mode": "column",
+          "gap": "{space.xs}",
+          "padding": [
+            "{space.lg}",
+            "{space.md}",
+            "{space.lg}",
+            "{space.md}"
+          ],
+          "align": "stretch"
+        },
+        "size": {
+          "w": 248,
+          "h": "fill"
+        },
+        "fill": "{color.text}",
+        "children": [
+          {
+            "id": "brand",
+            "type": "text",
+            "text": "Acme Store",
+            "style": "{type.section}",
+            "size": {
+              "w": "fill",
+              "h": 44
+            },
+            "fill": "{color.surface}"
+          },
+          {
+            "id": "nav-overview",
+            "type": "frame",
+            "role": "link",
+            "layout": {
+              "mode": "column",
+              "padding": [
+                "{space.s4}",
+                "{space.s5}",
+                0,
+                "{space.s5}"
+              ],
+              "align": "start"
+            },
+            "size": {
+              "w": "fill",
+              "h": 40
+            },
+            "fill": "{color.nav-active}",
+            "radius": "{radius.sm}",
+            "children": [
+              {
+                "id": "nav-overview-label",
+                "type": "text",
+                "text": "Overview",
+                "style": "{type.body}",
+                "size": {
+                  "w": "hug",
+                  "h": "hug"
+                },
+                "fill": "{color.border}"
+              }
+            ]
+          },
+          {
+            "id": "nav-orders",
+            "type": "frame",
+            "role": "link",
+            "layout": {
+              "mode": "column",
+              "padding": [
+                "{space.s4}",
+                "{space.s5}",
+                0,
+                "{space.s5}"
+              ],
+              "align": "start"
+            },
+            "size": {
+              "w": "fill",
+              "h": 40
+            },
+            "radius": "{radius.sm}",
+            "children": [
+              {
+                "id": "nav-orders-label",
+                "type": "text",
+                "text": "Orders",
+                "style": "{type.body}",
+                "size": {
+                  "w": "hug",
+                  "h": "hug"
+                },
+                "fill": "{color.border}"
+              }
+            ]
+          },
+          {
+            "id": "nav-products",
+            "type": "frame",
+            "role": "link",
+            "layout": {
+              "mode": "column",
+              "padding": [
+                "{space.s4}",
+                "{space.s5}",
+                0,
+                "{space.s5}"
+              ],
+              "align": "start"
+            },
+            "size": {
+              "w": "fill",
+              "h": 40
+            },
+            "radius": "{radius.sm}",
+            "children": [
+              {
+                "id": "nav-products-label",
+                "type": "text",
+                "text": "Products",
+                "style": "{type.body}",
+                "size": {
+                  "w": "hug",
+                  "h": "hug"
+                },
+                "fill": "{color.border}"
+              }
+            ]
+          },
+          {
+            "id": "nav-customers",
+            "type": "frame",
+            "role": "link",
+            "layout": {
+              "mode": "column",
+              "padding": [
+                "{space.s4}",
+                "{space.s5}",
+                0,
+                "{space.s5}"
+              ],
+              "align": "start"
+            },
+            "size": {
+              "w": "fill",
+              "h": 40
+            },
+            "radius": "{radius.sm}",
+            "children": [
+              {
+                "id": "nav-customers-label",
+                "type": "text",
+                "text": "Customers",
+                "style": "{type.body}",
+                "size": {
+                  "w": "hug",
+                  "h": "hug"
+                },
+                "fill": "{color.border}"
+              }
+            ]
+          },
+          {
+            "id": "nav-settings",
+            "type": "frame",
+            "role": "link",
+            "layout": {
+              "mode": "column",
+              "padding": [
+                "{space.s4}",
+                "{space.s5}",
+                0,
+                "{space.s5}"
+              ],
+              "align": "start"
+            },
+            "size": {
+              "w": "fill",
+              "h": 40
+            },
+            "radius": "{radius.sm}",
+            "children": [
+              {
+                "id": "nav-settings-label",
+                "type": "text",
+                "text": "Settings",
+                "style": "{type.body}",
+                "size": {
+                  "w": "hug",
+                  "h": "hug"
+                },
+                "fill": "{color.border}"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "main",
+        "type": "frame",
+        "layout": {
+          "mode": "column",
+          "gap": "{space.lg}",
+          "padding": "{space.xl}",
+          "align": "stretch"
+        },
+        "size": {
+          "w": "fill",
+          "h": "fill"
+        },
+        "children": [
+          {
+            "id": "header",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 0,
+              "align": "center",
+              "justify": "space-between"
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "children": [
+              {
+                "id": "titles",
+                "type": "frame",
+                "layout": {
+                  "mode": "column",
+                  "gap": "{space.xs}",
+                  "align": "stretch"
+                },
+                "size": {
+                  "w": "hug",
+                  "h": "hug"
+                },
+                "children": [
+                  {
+                    "id": "title",
+                    "type": "text",
+                    "role": "heading",
+                    "text": "Overview",
+                    "style": "{type.page-title}",
+                    "size": {
+                      "w": "fill",
+                      "h": "hug"
+                    },
+                    "fill": "{color.text}"
+                  },
+                  {
+                    "id": "date",
+                    "type": "text",
+                    "text": "Friday, 25 December",
+                    "style": "{type.body}",
+                    "size": {
+                      "w": "fill",
+                      "h": "hug"
+                    },
+                    "fill": "{color.text-muted}"
+                  }
+                ]
+              },
+              {
+                "id": "new-order",
+                "type": "frame",
+                "role": "button",
+                "layout": {
+                  "mode": "column",
+                  "padding": [
+                    "{space.s5}",
+                    "{space.s7}",
+                    0,
+                    "{space.s7}"
+                  ],
+                  "align": "stretch"
+                },
+                "size": {
+                  "w": "hug",
+                  "h": 40
+                },
+                "fill": "{color.primary}",
+                "radius": "{radius.sm}",
+                "children": [
+                  {
+                    "id": "new-order-label",
+                    "type": "text",
+                    "text": "New order",
+                    "style": "{type.button}",
+                    "size": {
+                      "w": "fill",
+                      "h": "hug"
+                    },
+                    "fill": "{color.on-primary}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "cards",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": "{space.lg}",
+              "align": "stretch"
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "children": [
+              {
+                "id": "revenue",
+                "type": "frame",
+                "layout": {
+                  "mode": "column",
+                  "gap": "{space.s2}",
+                  "padding": [
+                    "{space.s8}",
+                    "{space.s7}",
+                    "{space.s7}",
+                    "{space.s7}"
+                  ],
+                  "align": "stretch"
+                },
+                "size": {
+                  "w": 360,
+                  "h": "hug"
+                },
+                "fill": "{color.surface}",
+                "stroke": {
+                  "color": "{color.border}",
+                  "width": 1
+                },
+                "radius": "{radius.md}",
+                "children": [
+                  {
+                    "id": "revenue-label",
+                    "type": "text",
+                    "text": "Revenue",
+                    "style": "{type.body}",
+                    "size": {
+                      "w": "fill",
+                      "h": "hug"
+                    },
+                    "fill": "{color.text-muted}"
+                  },
+                  {
+                    "id": "revenue-value",
+                    "type": "text",
+                    "text": "$48,210",
+                    "style": "{type.figure}",
+                    "size": {
+                      "w": "fill",
+                      "h": "hug"
+                    },
+                    "fill": "{color.text}"
+                  },
+                  {
+                    "id": "revenue-delta",
+                    "type": "text",
+                    "text": "Up 12% on last week",
+                    "style": "{type.body}",
+                    "size": {
+                      "w": "fill",
+                      "h": "hug"
+                    },
+                    "fill": "{color.positive}"
+                  }
+                ]
+              },
+              {
+                "id": "orders",
+                "type": "frame",
+                "layout": {
+                  "mode": "column",
+                  "gap": "{space.s2}",
+                  "padding": [
+                    "{space.s8}",
+                    "{space.s7}",
+                    "{space.s7}",
+                    "{space.s7}"
+                  ],
+                  "align": "stretch"
+                },
+                "size": {
+                  "w": 360,
+                  "h": "hug"
+                },
+                "fill": "{color.surface}",
+                "stroke": {
+                  "color": "{color.border}",
+                  "width": 1
+                },
+                "radius": "{radius.md}",
+                "children": [
+                  {
+                    "id": "orders-label",
+                    "type": "text",
+                    "text": "Orders",
+                    "style": "{type.body}",
+                    "size": {
+                      "w": "fill",
+                      "h": "hug"
+                    },
+                    "fill": "{color.text-muted}"
+                  },
+                  {
+                    "id": "orders-value",
+                    "type": "text",
+                    "text": "1,284",
+                    "style": "{type.figure}",
+                    "size": {
+                      "w": "fill",
+                      "h": "hug"
+                    },
+                    "fill": "{color.text}"
+                  },
+                  {
+                    "id": "orders-delta",
+                    "type": "text",
+                    "text": "Up 8% on last week",
+                    "style": "{type.body}",
+                    "size": {
+                      "w": "fill",
+                      "h": "hug"
+                    },
+                    "fill": "{color.positive}"
+                  }
+                ]
+              },
+              {
+                "id": "customers",
+                "type": "frame",
+                "layout": {
+                  "mode": "column",
+                  "gap": "{space.s2}",
+                  "padding": [
+                    "{space.s8}",
+                    "{space.s7}",
+                    "{space.s7}",
+                    "{space.s7}"
+                  ],
+                  "align": "stretch"
+                },
+                "size": {
+                  "w": 360,
+                  "h": "hug"
+                },
+                "fill": "{color.surface}",
+                "stroke": {
+                  "color": "{color.border}",
+                  "width": 1
+                },
+                "radius": "{radius.md}",
+                "children": [
+                  {
+                    "id": "customers-label",
+                    "type": "text",
+                    "text": "New customers",
+                    "style": "{type.body}",
+                    "size": {
+                      "w": "fill",
+                      "h": "hug"
+                    },
+                    "fill": "{color.text-muted}"
+                  },
+                  {
+                    "id": "customers-value",
+                    "type": "text",
+                    "text": "312",
+                    "style": "{type.figure}",
+                    "size": {
+                      "w": "fill",
+                      "h": "hug"
+                    },
+                    "fill": "{color.text}"
+                  },
+                  {
+                    "id": "customers-delta",
+                    "type": "text",
+                    "text": "Up 3% on last week",
+                    "style": "{type.body}",
+                    "size": {
+                      "w": "fill",
+                      "h": "hug"
+                    },
+                    "fill": "{color.positive}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "recent",
+            "type": "frame",
+            "layout": {
+              "mode": "column",
+              "gap": "{space.sm}",
+              "padding": [
+                "{space.s10}",
+                "{space.lg}",
+                "{space.lg}",
+                "{space.lg}"
+              ],
+              "align": "stretch"
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "{color.surface}",
+            "stroke": {
+              "color": "{color.border}",
+              "width": 1
+            },
+            "radius": "{radius.md}",
+            "children": [
+              {
+                "id": "recent-title",
+                "type": "text",
+                "role": "heading",
+                "text": "Recent orders",
+                "style": "{type.section}",
+                "size": {
+                  "w": "fill",
+                  "h": "hug"
+                },
+                "fill": "{color.text}"
+              },
+              {
+                "id": "row-1048",
+                "type": "frame",
+                "layout": {
+                  "mode": "row",
+                  "gap": 0,
+                  "align": "center"
+                },
+                "size": {
+                  "w": "fill",
+                  "h": 48
+                },
+                "children": [
+                  {
+                    "id": "row-1048-id",
+                    "type": "text",
+                    "text": "#1048",
+                    "style": "{type.strong}",
+                    "size": {
+                      "w": 156,
+                      "h": "hug"
+                    },
+                    "fill": "{color.text}"
+                  },
+                  {
+                    "id": "row-1048-name",
+                    "type": "text",
+                    "text": "Priya Raman",
+                    "style": "{type.body}",
+                    "size": {
+                      "w": "fill",
+                      "h": "hug"
+                    },
+                    "fill": "{color.text}"
+                  },
+                  {
+                    "id": "row-1048-total",
+                    "type": "text",
+                    "text": "$129.00",
+                    "style": "{type.body}",
+                    "size": {
+                      "w": 156,
+                      "h": "hug"
+                    },
+                    "fill": "{color.text}"
+                  },
+                  {
+                    "id": "row-1048-status",
+                    "type": "frame",
+                    "layout": {
+                      "mode": "column",
+                      "padding": [
+                        "{space.xs}",
+                        0,
+                        "{space.xs}",
+                        0
+                      ],
+                      "align": "center"
+                    },
+                    "size": {
+                      "w": 88,
+                      "h": "hug"
+                    },
+                    "fill": "{color.paid}",
+                    "radius": "{radius.r3}",
+                    "children": [
+                      {
+                        "id": "row-1048-status-label",
+                        "type": "text",
+                        "text": "Paid",
+                        "style": "{type.badge}",
+                        "size": {
+                          "w": "hug",
+                          "h": "hug"
+                        },
+                        "fill": "{color.text}"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "row-1047",
+                "type": "frame",
+                "layout": {
+                  "mode": "row",
+                  "gap": 0,
+                  "align": "center"
+                },
+                "size": {
+                  "w": "fill",
+                  "h": 48
+                },
+                "children": [
+                  {
+                    "id": "row-1047-id",
+                    "type": "text",
+                    "text": "#1047",
+                    "style": "{type.strong}",
+                    "size": {
+                      "w": 156,
+                      "h": "hug"
+                    },
+                    "fill": "{color.text}"
+                  },
+                  {
+                    "id": "row-1047-name",
+                    "type": "text",
+                    "text": "Marcus Lee",
+                    "style": "{type.body}",
+                    "size": {
+                      "w": "fill",
+                      "h": "hug"
+                    },
+                    "fill": "{color.text}"
+                  },
+                  {
+                    "id": "row-1047-total",
+                    "type": "text",
+                    "text": "$54.50",
+                    "style": "{type.body}",
+                    "size": {
+                      "w": 156,
+                      "h": "hug"
+                    },
+                    "fill": "{color.text}"
+                  },
+                  {
+                    "id": "row-1047-status",
+                    "type": "frame",
+                    "layout": {
+                      "mode": "column",
+                      "padding": [
+                        "{space.xs}",
+                        0,
+                        "{space.xs}",
+                        0
+                      ],
+                      "align": "center"
+                    },
+                    "size": {
+                      "w": 88,
+                      "h": "hug"
+                    },
+                    "fill": "{color.paid}",
+                    "radius": "{radius.r3}",
+                    "children": [
+                      {
+                        "id": "row-1047-status-label",
+                        "type": "text",
+                        "text": "Paid",
+                        "style": "{type.badge}",
+                        "size": {
+                          "w": "hug",
+                          "h": "hug"
+                        },
+                        "fill": "{color.text}"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "row-1046",
+                "type": "frame",
+                "layout": {
+                  "mode": "row",
+                  "gap": 0,
+                  "align": "center"
+                },
+                "size": {
+                  "w": "fill",
+                  "h": 48
+                },
+                "children": [
+                  {
+                    "id": "row-1046-id",
+                    "type": "text",
+                    "text": "#1046",
+                    "style": "{type.strong}",
+                    "size": {
+                      "w": 156,
+                      "h": "hug"
+                    },
+                    "fill": "{color.text}"
+                  },
+                  {
+                    "id": "row-1046-name",
+                    "type": "text",
+                    "text": "Sofia Alvarez",
+                    "style": "{type.body}",
+                    "size": {
+                      "w": "fill",
+                      "h": "hug"
+                    },
+                    "fill": "{color.text}"
+                  },
+                  {
+                    "id": "row-1046-total",
+                    "type": "text",
+                    "text": "$312.90",
+                    "style": "{type.body}",
+                    "size": {
+                      "w": 156,
+                      "h": "hug"
+                    },
+                    "fill": "{color.text}"
+                  },
+                  {
+                    "id": "row-1046-status",
+                    "type": "frame",
+                    "layout": {
+                      "mode": "column",
+                      "padding": [
+                        "{space.xs}",
+                        0,
+                        "{space.xs}",
+                        0
+                      ],
+                      "align": "center"
+                    },
+                    "size": {
+                      "w": 88,
+                      "h": "hug"
+                    },
+                    "fill": "{color.pending}",
+                    "radius": "{radius.r3}",
+                    "children": [
+                      {
+                        "id": "row-1046-status-label",
+                        "type": "text",
+                        "text": "Pending",
+                        "style": "{type.badge}",
+                        "size": {
+                          "w": "hug",
+                          "h": "hug"
+                        },
+                        "fill": "{color.text}"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "row-1045",
+                "type": "frame",
+                "layout": {
+                  "mode": "row",
+                  "gap": 0,
+                  "align": "center"
+                },
+                "size": {
+                  "w": "fill",
+                  "h": 48
+                },
+                "children": [
+                  {
+                    "id": "row-1045-id",
+                    "type": "text",
+                    "text": "#1045",
+                    "style": "{type.strong}",
+                    "size": {
+                      "w": 156,
+                      "h": "hug"
+                    },
+                    "fill": "{color.text}"
+                  },
+                  {
+                    "id": "row-1045-name",
+                    "type": "text",
+                    "text": "Jonah Weiss",
+                    "style": "{type.body}",
+                    "size": {
+                      "w": "fill",
+                      "h": "hug"
+                    },
+                    "fill": "{color.text}"
+                  },
+                  {
+                    "id": "row-1045-total",
+                    "type": "text",
+                    "text": "$88.00",
+                    "style": "{type.body}",
+                    "size": {
+                      "w": 156,
+                      "h": "hug"
+                    },
+                    "fill": "{color.text}"
+                  },
+                  {
+                    "id": "row-1045-status",
+                    "type": "frame",
+                    "layout": {
+                      "mode": "column",
+                      "padding": [
+                        "{space.xs}",
+                        0,
+                        "{space.xs}",
+                        0
+                      ],
+                      "align": "center"
+                    },
+                    "size": {
+                      "w": 88,
+                      "h": "hug"
+                    },
+                    "fill": "{color.paid}",
+                    "radius": "{radius.r3}",
+                    "children": [
+                      {
+                        "id": "row-1045-status-label",
+                        "type": "text",
+                        "text": "Paid",
+                        "style": "{type.badge}",
+                        "size": {
+                          "w": "hug",
+                          "h": "hug"
+                        },
+                        "fill": "{color.text}"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "row-1044",
+                "type": "frame",
+                "layout": {
+                  "mode": "row",
+                  "gap": 0,
+                  "align": "center"
+                },
+                "size": {
+                  "w": "fill",
+                  "h": 48
+                },
+                "children": [
+                  {
+                    "id": "row-1044-id",
+                    "type": "text",
+                    "text": "#1044",
+                    "style": "{type.strong}",
+                    "size": {
+                      "w": 156,
+                      "h": "hug"
+                    },
+                    "fill": "{color.text}"
+                  },
+                  {
+                    "id": "row-1044-name",
+                    "type": "text",
+                    "text": "Amara Okafor",
+                    "style": "{type.body}",
+                    "size": {
+                      "w": "fill",
+                      "h": "hug"
+                    },
+                    "fill": "{color.text}"
+                  },
+                  {
+                    "id": "row-1044-total",
+                    "type": "text",
+                    "text": "$41.20",
+                    "style": "{type.body}",
+                    "size": {
+                      "w": 156,
+                      "h": "hug"
+                    },
+                    "fill": "{color.text}"
+                  },
+                  {
+                    "id": "row-1044-status",
+                    "type": "frame",
+                    "layout": {
+                      "mode": "column",
+                      "padding": [
+                        "{space.xs}",
+                        0,
+                        "{space.xs}",
+                        0
+                      ],
+                      "align": "center"
+                    },
+                    "size": {
+                      "w": 88,
+                      "h": "hug"
+                    },
+                    "fill": "{color.pending}",
+                    "radius": "{radius.r3}",
+                    "children": [
+                      {
+                        "id": "row-1044-status-label",
+                        "type": "text",
+                        "text": "Pending",
+                        "style": "{type.badge}",
+                        "size": {
+                          "w": "hug",
+                          "h": "hug"
+                        },
+                        "fill": "{color.text}"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

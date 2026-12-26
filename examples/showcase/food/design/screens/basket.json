@@ -1,0 +1,663 @@
+{
+  "schema": "protodactyl/1",
+  "id": "basket",
+  "name": "Basket",
+  "device": "iphone-15",
+  "root": {
+    "id": "root",
+    "type": "frame",
+    "layout": {
+      "mode": "column"
+    },
+    "size": {
+      "w": "fill",
+      "h": "fill"
+    },
+    "fill": "{color.background}",
+    "children": [
+      {
+        "id": "app-bar",
+        "type": "frame",
+        "name": "App bar",
+        "layout": {
+          "mode": "column"
+        },
+        "size": {
+          "w": "fill",
+          "h": "hug"
+        },
+        "fill": "{color.surface}",
+        "safeArea": [
+          "top"
+        ],
+        "children": [
+          {
+            "id": "app-bar-bar",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "padding": [
+                0,
+                6,
+                0,
+                6
+              ],
+              "align": "center"
+            },
+            "size": {
+              "w": "fill",
+              "h": 56
+            },
+            "platformSet": {
+              "android": {
+                "layout.padding": [
+                  0,
+                  4,
+                  0,
+                  4
+                ],
+                "size.h": 64
+              }
+            },
+            "children": [
+              {
+                "id": "app-bar-leading",
+                "type": "frame",
+                "role": "button",
+                "layout": {
+                  "mode": "row",
+                  "align": "center",
+                  "justify": "center"
+                },
+                "size": {
+                  "w": 44,
+                  "h": 44
+                },
+                "platformSet": {
+                  "android": {
+                    "size.h": 48,
+                    "size.w": 48
+                  }
+                },
+                "children": [
+                  {
+                    "id": "app-bar-leading-icon",
+                    "type": "icon",
+                    "src": "chevron-left",
+                    "size": {
+                      "w": 24,
+                      "h": 24
+                    },
+                    "fill": "{color.on-surface}",
+                    "platformSet": {
+                      "android": {
+                        "src": "arrow-left"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "app-bar-title",
+                "type": "text",
+                "role": "heading",
+                "text": "Your basket",
+                "style": "{type.label}",
+                "maxLines": 1,
+                "overflow": "ellipsis",
+                "size": {
+                  "w": "fill",
+                  "h": "hug"
+                },
+                "fill": "{color.on-surface}",
+                "platformSet": {
+                  "android": {
+                    "style": {
+                      "fontFamily": "Inter",
+                      "fontSize": 22,
+                      "fontWeight": 400,
+                      "lineHeight": 28
+                    }
+                  }
+                }
+              },
+              {
+                "id": "app-bar-action",
+                "type": "frame",
+                "role": "button",
+                "layout": {
+                  "mode": "row",
+                  "align": "center",
+                  "justify": "center"
+                },
+                "size": {
+                  "w": 44,
+                  "h": 44
+                },
+                "platformSet": {
+                  "android": {
+                    "size.h": 48,
+                    "size.w": 48
+                  }
+                },
+                "children": [
+                  {
+                    "id": "app-bar-action-icon",
+                    "type": "icon",
+                    "src": "ellipsis",
+                    "size": {
+                      "w": 24,
+                      "h": 24
+                    },
+                    "fill": "{color.on-surface}",
+                    "platformSet": {
+                      "android": {
+                        "fill": "{color.on-surface-variant}",
+                        "src": "ellipsis-vertical"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "body",
+        "type": "frame",
+        "layout": {
+          "mode": "column",
+          "gap": "{space.md}",
+          "padding": [
+            16,
+            0,
+            16,
+            0
+          ]
+        },
+        "size": {
+          "w": "fill",
+          "h": "fill"
+        },
+        "children": [
+          {
+            "id": "lines",
+            "type": "frame",
+            "layout": {
+              "mode": "column"
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "{color.surface}",
+            "children": [
+              {
+                "id": "ramen-line",
+                "type": "frame",
+                "name": "List row",
+                "role": "listitem",
+                "layout": {
+                  "mode": "column"
+                },
+                "size": {
+                  "w": "fill",
+                  "h": "hug"
+                },
+                "fill": "{color.surface}",
+                "children": [
+                  {
+                    "id": "ramen-line-content",
+                    "type": "frame",
+                    "layout": {
+                      "mode": "row",
+                      "gap": "{space.md}",
+                      "padding": [
+                        "{space.sm}",
+                        "{space.md}",
+                        "{space.sm}",
+                        "{space.md}"
+                      ],
+                      "align": "center"
+                    },
+                    "size": {
+                      "w": "fill",
+                      "h": "hug",
+                      "minH": 56
+                    },
+                    "platformSet": {
+                      "android": {
+                        "layout.gap": 16,
+                        "layout.padding": [
+                          0,
+                          16,
+                          0,
+                          16
+                        ]
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "ramen-line-leading",
+                        "type": "frame",
+                        "layout": {
+                          "mode": "row",
+                          "align": "center",
+                          "justify": "center"
+                        },
+                        "size": {
+                          "w": 40,
+                          "h": 40
+                        },
+                        "fill": "{color.surface-container}",
+                        "radius": "{radius.full}",
+                        "platformSet": {
+                          "android": {
+                            "fill": null,
+                            "size.h": 24,
+                            "size.w": 24
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "ramen-line-leading-icon",
+                            "type": "icon",
+                            "src": "shopping-bag",
+                            "size": {
+                              "w": 24,
+                              "h": 24
+                            },
+                            "fill": "{color.on-surface-variant}"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "ramen-line-text",
+                        "type": "frame",
+                        "layout": {
+                          "mode": "column",
+                          "gap": 2
+                        },
+                        "size": {
+                          "w": "fill",
+                          "h": "hug"
+                        },
+                        "platformSet": {
+                          "android": {
+                            "layout.gap": 0,
+                            "layout.padding": [
+                              14,
+                              0,
+                              14,
+                              0
+                            ]
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "ramen-line-title",
+                            "type": "text",
+                            "text": "Miso Ramen",
+                            "style": "{type.body}",
+                            "maxLines": 1,
+                            "overflow": "ellipsis",
+                            "size": {
+                              "w": "fill",
+                              "h": "hug"
+                            },
+                            "fill": "{color.on-surface}",
+                            "platformSet": {
+                              "android": {
+                                "style": {
+                                  "fontFamily": "Inter",
+                                  "fontSize": 16,
+                                  "fontWeight": 400,
+                                  "lineHeight": 24
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "id": "ramen-line-subtitle",
+                            "type": "text",
+                            "text": "1 × $12.00",
+                            "style": "{type.caption}",
+                            "maxLines": 1,
+                            "overflow": "ellipsis",
+                            "size": {
+                              "w": "fill",
+                              "h": "hug"
+                            },
+                            "fill": "{color.on-surface-variant}",
+                            "platformSet": {
+                              "android": {
+                                "style": {
+                                  "fontFamily": "Inter",
+                                  "fontSize": 14,
+                                  "fontWeight": 400,
+                                  "lineHeight": 20
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "ramen-line-chevron",
+                        "type": "icon",
+                        "src": "chevron-right",
+                        "size": {
+                          "w": 20,
+                          "h": 20
+                        },
+                        "fill": "{color.on-surface-variant}",
+                        "platform": "ios"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "ramen-line-separator",
+                    "type": "frame",
+                    "layout": {
+                      "mode": "row",
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        72
+                      ]
+                    },
+                    "size": {
+                      "w": "fill",
+                      "h": "hug"
+                    },
+                    "platform": "ios",
+                    "children": [
+                      {
+                        "id": "ramen-line-rule",
+                        "type": "frame",
+                        "size": {
+                          "w": "fill",
+                          "h": 1
+                        },
+                        "fill": "{color.outline-variant}"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "delivery-line",
+                "type": "frame",
+                "name": "List row",
+                "role": "listitem",
+                "layout": {
+                  "mode": "column"
+                },
+                "size": {
+                  "w": "fill",
+                  "h": "hug"
+                },
+                "fill": "{color.surface}",
+                "children": [
+                  {
+                    "id": "delivery-line-content",
+                    "type": "frame",
+                    "layout": {
+                      "mode": "row",
+                      "gap": "{space.md}",
+                      "padding": [
+                        "{space.sm}",
+                        "{space.md}",
+                        "{space.sm}",
+                        "{space.md}"
+                      ],
+                      "align": "center"
+                    },
+                    "size": {
+                      "w": "fill",
+                      "h": "hug",
+                      "minH": 56
+                    },
+                    "platformSet": {
+                      "android": {
+                        "layout.gap": 16,
+                        "layout.padding": [
+                          0,
+                          16,
+                          0,
+                          16
+                        ]
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "delivery-line-leading",
+                        "type": "frame",
+                        "layout": {
+                          "mode": "row",
+                          "align": "center",
+                          "justify": "center"
+                        },
+                        "size": {
+                          "w": 40,
+                          "h": 40
+                        },
+                        "fill": "{color.surface-container}",
+                        "radius": "{radius.full}",
+                        "platformSet": {
+                          "android": {
+                            "fill": null,
+                            "size.h": 24,
+                            "size.w": 24
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "delivery-line-leading-icon",
+                            "type": "icon",
+                            "src": "bike",
+                            "size": {
+                              "w": 24,
+                              "h": 24
+                            },
+                            "fill": "{color.on-surface-variant}"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "delivery-line-text",
+                        "type": "frame",
+                        "layout": {
+                          "mode": "column",
+                          "gap": 2
+                        },
+                        "size": {
+                          "w": "fill",
+                          "h": "hug"
+                        },
+                        "platformSet": {
+                          "android": {
+                            "layout.gap": 0,
+                            "layout.padding": [
+                              14,
+                              0,
+                              14,
+                              0
+                            ]
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "delivery-line-title",
+                            "type": "text",
+                            "text": "Delivery",
+                            "style": "{type.body}",
+                            "maxLines": 1,
+                            "overflow": "ellipsis",
+                            "size": {
+                              "w": "fill",
+                              "h": "hug"
+                            },
+                            "fill": "{color.on-surface}",
+                            "platformSet": {
+                              "android": {
+                                "style": {
+                                  "fontFamily": "Inter",
+                                  "fontSize": 16,
+                                  "fontWeight": 400,
+                                  "lineHeight": 24
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "id": "delivery-line-subtitle",
+                            "type": "text",
+                            "text": "25 min · $2.00",
+                            "style": "{type.caption}",
+                            "maxLines": 1,
+                            "overflow": "ellipsis",
+                            "size": {
+                              "w": "fill",
+                              "h": "hug"
+                            },
+                            "fill": "{color.on-surface-variant}",
+                            "platformSet": {
+                              "android": {
+                                "style": {
+                                  "fontFamily": "Inter",
+                                  "fontSize": 14,
+                                  "fontWeight": 400,
+                                  "lineHeight": 20
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "delivery-line-chevron",
+                        "type": "icon",
+                        "src": "chevron-right",
+                        "size": {
+                          "w": 20,
+                          "h": 20
+                        },
+                        "fill": "{color.on-surface-variant}",
+                        "platform": "ios"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "delivery-line-separator",
+                    "type": "frame",
+                    "layout": {
+                      "mode": "row",
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        72
+                      ]
+                    },
+                    "size": {
+                      "w": "fill",
+                      "h": "hug"
+                    },
+                    "platform": "ios",
+                    "children": [
+                      {
+                        "id": "delivery-line-rule",
+                        "type": "frame",
+                        "size": {
+                          "w": "fill",
+                          "h": 1
+                        },
+                        "fill": "{color.outline-variant}"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "total",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "padding": [
+                14,
+                16,
+                14,
+                16
+              ],
+              "align": "center",
+              "justify": "space-between"
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "{color.surface}",
+            "children": [
+              {
+                "id": "total-label",
+                "type": "text",
+                "text": "Total",
+                "style": "{type.headline}",
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "total-value",
+                "type": "text",
+                "text": "$14.00",
+                "style": "{type.headline}",
+                "fill": "{color.on-surface}"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bar",
+        "type": "frame",
+        "layout": {
+          "mode": "column",
+          "padding": [
+            12,
+            16,
+            12,
+            16
+          ]
+        },
+        "size": {
+          "w": "fill",
+          "h": "hug"
+        },
+        "fill": "{color.surface}",
+        "safeArea": [
+          "bottom"
+        ],
+        "children": [
+          {
+            "id": "pay",
+            "type": "instance",
+            "component": "button",
+            "variant": {
+              "kind": "filled"
+            },
+            "props": {
+              "label": "Pay $14.00"
+            },
+            "size": {
+              "w": "fill"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -81,6 +81,16 @@ function edgePoint(from: CardBox, to: CardBox): { x: number; y: number } {
   return { x: to.x + to.w / 2, y: to.y + to.h };
 }
 
+export function labelPoint(from: CardBox, origin: { x: number; y: number }, end: { x: number; y: number }): { x: number; y: number } {
+  const dx = end.x - origin.x;
+  const dy = end.y - origin.y;
+  const across = dx > 0 ? (from.x + from.w - origin.x) / dx : dx < 0 ? (from.x - origin.x) / dx : Infinity;
+  const down = dy > 0 ? (from.y + from.h - origin.y) / dy : dy < 0 ? (from.y - origin.y) / dy : Infinity;
+  const leaves = Math.max(0, Math.min(1, across, down));
+  const middle = (leaves + 1) / 2;
+  return { x: origin.x + dx * middle, y: origin.y + dy * middle };
+}
+
 function endLabel(link: FlowLink): string {
   if (link.action === "set-state") return `set-state ${link.state ?? ""}`.trim();
   if (link.action === "open-url") return "url";
@@ -149,10 +159,11 @@ function FlowMap(props: { renderer: Renderer; fit: boolean }) {
       );
     }
     const end = edgePoint(source, target);
+    const label = labelPoint(source, origin, end);
     return (
       <g key={index} data-testid={`flow-arrow-${index}`} data-action={link.action}>
         <line class="flow-line" x1={origin.x} y1={origin.y} x2={end.x} y2={end.y} marker-end="url(#flow-head)" />
-        <text class="flow-label" x={(origin.x + end.x) / 2 + 4} y={(origin.y + end.y) / 2 - 4}>
+        <text class="flow-label" x={label.x} y={label.y - 8} text-anchor="middle">
           {link.on}
         </text>
       </g>

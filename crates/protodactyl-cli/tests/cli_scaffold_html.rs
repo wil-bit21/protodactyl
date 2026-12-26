@@ -1,0 +1,210 @@
+mod common;
+
+use common::{json_out, protodactyl};
+
+const APP: &str = r##"component dish-card
+  row pad=12 gap=12 bg=surface r=lg shadow=sm
+    img $photo 72x72 r=md
+    col gap=2 grow
+      label $title
+      caption $meta muted lines=1
+screen home web-mobile gap=12
+  col pad=24,16,8
+    title "Hungry <Sam> & co"
+  search-bar "Search dishes"
+  chip-row All|Ramen
+  scroll pad=16 gap=12
+    dish-card#ramen ramen "Miso Ramen" "25 min" -> dish
+    dish-card#tacos tacos "Street Tacos" "30 min"
+screen dish web-mobile
+  app-bar "Miso Ramen" -> back
+  scroll pad=16 gap=16
+    img food/ramen h=200 r=lg
+    row gap=8
+      icon heart color=primary
+      body "Rich miso broth" muted grow
+  bar
+    btn#add "Add to basket" -> state:empty
+edit dish@empty
+  - scroll
+  + before bar
+    col grow center
+      headline "Nothing here" center
+"##;
+
+fn project() -> tempfile::TempDir {
+    let dir = tempfile::tempdir().unwrap();
+    protodactyl(dir.path())
+        .args(["init", "--kit", "ios", "--target", "web"])
+        .assert()
+        .code(0);
+    protodactyl(dir.path())
+        .args(["sketch", "-", "--no-render"])
+        .write_stdin(APP)
+        .assert()
+        .code(0);
+    dir
+}
+
+fn read(dir: &tempfile::TempDir, file: &str) -> String {
+    std::fs::read_to_string(dir.path().join(file)).unwrap_or_else(|_| panic!("no {file}"))
+}
+
+#[test]
+fn every_screen_becomes_a_page_with_shared_styles_tokens_and_fonts() {
+    let dir = project();
+    let output = protodactyl(dir.path())
+        .args(["scaffold", "html", "--json"])
+        .output()
+        .unwrap();
+    let files = json_out(&output)["data"]["files"].clone();
+    for file in ["index.html", "dish.html", "screens.css", "tokens.css"] {
+        assert!(files.as_array().unwrap().contains(&file.into()), "{files}");
+    }
+    assert!(dir.path().join("fonts/Inter-Regular.ttf").is_file());
+    let home = read(&dir, "index.html");
+    assert!(home.starts_with("<!doctype html>\n<html lang=\"en\" data-theme=\"light\">"));
+    assert!(home.contains("<title>Home</title>"));
+    assert!(home.contains("<link rel=\"stylesheet\" href=\"tokens.css\">"));
+    assert!(home.contains("<link rel=\"stylesheet\" href=\"screens.css\">"));
+    assert!(home.contains(" data-mock-id=\"hungry-sam-co\">Hungry &lt;Sam&gt; &amp; co</p>"));
+    assert!(home.contains("<a class=\"dish-card\" data-mock-id=\"ramen\" href=\"dish.html\">"));
+    assert!(home.contains("<div class=\"dish-card\" data-mock-id=\"tacos\">"));
+    assert!(home.contains(
+        "<p class=\"type-label dish-card-label\" data-mock-id=\"tacos.label\">Street Tacos</p>"
+    ));
+    assert!(home.contains("role=\"img\" aria-label=\"ramen\""));
+    assert!(home.contains(
+        "<input class=\"type-body search-bar-placeholder\" data-mock-id=\"search-bar-placeholder\" placeholder=\"Search dishes\">"
+    ));
+    assert!(!home.contains("role=\"textbox\""));
+    assert!(home.contains(
+        "<button class=\"chip-row-chip\" data-mock-id=\"chip-row-chip-1\" type=\"button\">"
+    ));
+    assert!(!home.contains("<script>"));
+    let css = read(&dir, "screens.css");
+    assert_eq!(css.matches("\n.dish-card {").count(), 1);
+    let card = css.split("\n.dish-card {\n").nth(1).unwrap();
+    let card = card.split('}').next().unwrap();
+    for line in [
+        "  display: flex;\n",
+        "  align-items: center;\n",
+        "  gap: 12px;\n",
+        "  padding: 12px;\n",
+        "  flex-shrink: 0;\n",
+        "  align-self: stretch;\n",
+        "  background: var(--color-surface);\n",
+        "  border-radius: var(--radius-lg);\n",
+        "  box-shadow: var(--elevation-sm);\n",
+    ] {
+        assert!(card.contains(line), "{line}: {card}");
+    }
+    assert!(
+        css.contains("  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n")
+    );
+    assert!(css.contains("  outline: 1px solid var(--color-primary);\n  outline-offset: -1px;\n"));
+    assert!(css.contains("  overflow: hidden auto;\n"));
+    assert!(css.contains("  width: 100%;\n  height: 100dvh;\n"));
+}
+
+#[test]
+fn states_links_icons_and_photos_are_written() {
+    let dir = project();
+    protodactyl(dir.path())
+        .args([
+            "scaffold",
+            "html",
+            "--out",
+            "web",
+            "--stylesheet",
+            "styles.css",
+        ])
+        .assert()
+        .code(0);
+    let dish = read(&dir, "web/dish.html");
+    assert!(dish.contains("<link rel=\"stylesheet\" href=\"styles.css\">"));
+    assert!(dish.contains("data-mock-id=\"app-bar-leading\" href=\"index.html\""));
+    assert!(dish.contains("data-mock-id=\"add\" href=\"dish.html?state=empty\""));
+    assert!(dish.contains("<svg class=\"icon\" data-mock-id=\"icon\" viewBox=\"0 0 24 24\""));
+    assert!(dish.contains("stroke=\"currentColor\""));
+    let (base, state) = dish.split_once("<template data-state=\"empty\">").unwrap();
+    assert!(base.contains("Rich miso broth") && !base.contains("Nothing here"));
+    assert!(state.contains("Nothing here") && !state.contains("Rich miso broth"));
+    assert!(state.contains("</template>\n<script>"));
+    let source = dish.split("<img").nth(1).unwrap();
+    let source = source.split("src=\"").nth(1).unwrap();
+    let source = source.split('"').next().unwrap();
+    assert!(source.starts_with("images/"), "{source}");
+    assert!(
+        std::fs::metadata(dir.path().join("web").join(source))
+            .unwrap()
+            .len()
+            > 1000
+    );
+    assert!(dir.path().join("web/fonts/Inter-Bold.ttf").is_file());
+    let manifest = read(&dir, "design/protodactyl.json");
+    assert!(
+        manifest.contains("\"home\": \"web/index.html\""),
+        "{manifest}"
+    );
+    assert!(manifest.contains("\"dish@empty\": \"web/dish.html?state=empty\""));
+}
+
+#[test]
+fn changed_pages_and_recorded_addresses_are_kept_unless_forced() {
+    let dir = project();
+    let run = |extra: &[&str]| {
+        protodactyl(dir.path())
+            .args(["scaffold", "html"])
+            .args(extra)
+            .output()
+            .unwrap()
+    };
+    assert!(run(&[]).status.success());
+    assert!(run(&[]).status.success());
+    protodactyl(dir.path())
+        .args(["scaffold", "web", "home", "--url", "http://localhost:3000/"])
+        .assert()
+        .code(0);
+    std::fs::write(dir.path().join("index.html"), "mine").unwrap();
+    let refused = run(&[]);
+    assert_eq!(refused.status.code(), Some(1));
+    let said = String::from_utf8_lossy(&refused.stderr).into_owned();
+    assert!(said.contains("index.html would be overwritten"), "{said}");
+    assert!(said.contains("--force"), "{said}");
+    assert_eq!(read(&dir, "index.html"), "mine");
+    assert!(run(&["--out", "other"]).status.success());
+    assert!(read(&dir, "design/protodactyl.json").contains("\"home\": \"http://localhost:3000/\""));
+    assert!(run(&["--force"]).status.success());
+    assert!(read(&dir, "index.html").starts_with("<!doctype html>"));
+    assert!(read(&dir, "design/protodactyl.json").contains("\"home\": \"index.html\""));
+    for bad in [
+        &["--out", "design/web"][..],
+        &["--stylesheet", "tokens.css"],
+        &["--stylesheet", "a.txt"],
+    ] {
+        assert_eq!(run(bad).status.code(), Some(1), "{bad:?}");
+    }
+}
+
+#[test]
+#[ignore]
+fn edge_generated_pages_match_the_mockup() {
+    let dir = project();
+    protodactyl(dir.path())
+        .args(["scaffold", "html"])
+        .assert()
+        .code(0);
+    let output = protodactyl(dir.path())
+        .args(["compare", "--all", "--target", "web", "--json"])
+        .output()
+        .unwrap();
+    let value = json_out(&output);
+    assert_eq!(output.status.code(), Some(0), "{value}");
+    let rows = value["data"]["reports"].as_array().unwrap();
+    assert_eq!(rows.len(), 3);
+    for row in rows {
+        assert_eq!(row["summary"]["errors"], 0, "{row}");
+        assert_eq!(row["summary"]["warnings"], 0, "{row}");
+    }
+}

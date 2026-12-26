@@ -260,8 +260,10 @@ fn append_node_lines(
             .style
             .get("textAlign")
             .and_then(|entry| entry.value.as_str())
-            .unwrap_or("left");
-        parts.push(format!("text-align {align}"));
+            .filter(|align| *align != "left");
+        if let Some(align) = align {
+            parts.push(format!("text-align {align}"));
+        }
     }
     if node.tag {
         parts.push("[tag]".to_string());
@@ -348,15 +350,16 @@ fn round2(value: f64) -> f64 {
 }
 
 fn layout_text(layout: &ContextLayout) -> String {
-    let mut text = format!(
-        "layout {} gap {}",
-        enum_name(&layout.mode),
-        number(layout.gap)
-    );
+    let mut text = format!("layout {}", enum_name(&layout.mode));
+    if layout.gap != 0.0 || layout.gap_token.is_some() {
+        text.push_str(&format!(" gap {}", number(layout.gap)));
+    }
     if let Some(token) = &layout.gap_token {
         text.push_str(&format!(" ({token})"));
     }
-    text.push_str(&format!(" pad {}", layout.padding.map(number).join(",")));
+    if layout.padding.iter().any(|side| *side != 0.0) || layout.padding_tokens.is_some() {
+        text.push_str(&format!(" pad {}", layout.padding.map(number).join(",")));
+    }
     if let Some(tokens) = &layout.padding_tokens {
         let values = tokens
             .iter()
@@ -365,11 +368,14 @@ fn layout_text(layout: &ContextLayout) -> String {
             .join(",");
         text.push_str(&format!(" (pad tokens {values})"));
     }
-    text.push_str(&format!(
-        " align {} justify {}",
-        enum_name(&layout.align),
-        enum_name(&layout.justify)
-    ));
+    let align = enum_name(&layout.align);
+    if align != "start" {
+        text.push_str(&format!(" align {align}"));
+    }
+    let justify = enum_name(&layout.justify);
+    if justify != "start" {
+        text.push_str(&format!(" justify {justify}"));
+    }
     if let Some(columns) = layout.columns {
         text.push_str(&format!(" columns {columns}"));
     }
@@ -453,7 +459,7 @@ fn token_suffix(token: Option<&str>, bundle: &ContextBundle) -> String {
         return String::new();
     };
     match bundle.tokens.iter().find(|entry| entry.path == token) {
-        Some(entry) => format!(" ({token} → {})", entry.export),
+        Some(entry) => format!(" ({})", entry.export),
         None => format!(" ({token})"),
     }
 }
@@ -854,12 +860,10 @@ fn tagging_lines(bundle: &ContextBundle) -> String {
     let nodes = if tagging.nodes.is_empty() {
         "none".to_string()
     } else {
-        tagging
-            .nodes
-            .iter()
-            .map(|node| format!("`{node}`"))
-            .collect::<Vec<_>>()
-            .join(", ")
+        format!(
+            "the {} marked `[tag]` in Layout and States",
+            tagging.nodes.len()
+        )
     };
     lines.push(format!("- Nodes: {nodes}"));
     lines.join("\n")

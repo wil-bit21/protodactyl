@@ -41,3 +41,21 @@ opt-level = 3
 strip = "symbols"
 lto = "fat"
 codegen-units = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.dev.package.protodactyl-compare]
+opt-level = 2
+
+[profile.dev.package.protodactyl-render]
+opt-level = 2
+
+[profile.dev.package.protodactyl-text]
+opt-level = 2
+
+[profile.dev.package.protodactyl-layout]
+opt-level = 2
+
+[profile.dev.package.protodactyl-import]
+opt-level = 2

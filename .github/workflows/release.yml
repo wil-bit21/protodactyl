@@ -109,9 +109,10 @@ jobs:
           path: dist
           merge-multiple: true
       - run: |
-          cp skills/protodactyl/SKILL.md install.sh install.ps1 dist/
-          sed -i "s#OWNER/protodactyl#$GITHUB_REPOSITORY#g" dist/SKILL.md dist/install.sh dist/install.ps1
-          (cd dist && sha256sum protodactyl-* > SHA256SUMS)
+          cp install.sh install.ps1 dist/
+          for skill in skills/*/SKILL.md; do cp "$skill" "dist/$(basename "$(dirname "$skill")").SKILL.md"; done
+          sed -i -e "s#OWNER/protodactyl#$GITHUB_REPOSITORY#g" -e "s#wil-bit21/protodactyl#$GITHUB_REPOSITORY#g" dist/*.SKILL.md dist/install.sh dist/install.ps1
+          (cd dist && sha256sum protodactyl-*.tar.gz protodactyl-*.zip > SHA256SUMS)
           gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}

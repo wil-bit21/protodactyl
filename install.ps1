@@ -37,15 +37,19 @@
         Write-Host "Installed $installed to $installDir" -ForegroundColor Green
 
         if (-not $env:PROTODACTYL_NO_SKILL) {
-            $skill = Join-Path $tmp 'SKILL.md'
-            Invoke-WebRequest -UseBasicParsing "$base/SKILL.md" -OutFile $skill
+            $skills = 'protodactyl', 'protodactyl-mockup', 'protodactyl-build', 'protodactyl-check', 'protodactyl-import'
+            foreach ($skill in $skills) {
+                Invoke-WebRequest -UseBasicParsing "$base/$skill.SKILL.md" -OutFile (Join-Path $tmp "$skill.SKILL.md")
+            }
             foreach ($agent in '.claude', '.codex') {
                 $agentDir = Join-Path $env:USERPROFILE $agent
                 if (Test-Path $agentDir) {
-                    $skillDir = Join-Path $agentDir 'skills\protodactyl'
-                    New-Item -ItemType Directory -Force $skillDir | Out-Null
-                    Copy-Item -Force $skill (Join-Path $skillDir 'SKILL.md')
-                    Write-Host "Added the protodactyl skill to $skillDir"
+                    foreach ($skill in $skills) {
+                        $skillDir = Join-Path $agentDir "skills\$skill"
+                        New-Item -ItemType Directory -Force $skillDir | Out-Null
+                        Copy-Item -Force (Join-Path $tmp "$skill.SKILL.md") (Join-Path $skillDir 'SKILL.md')
+                    }
+                    Write-Host "Added the protodactyl skills to $agentDir\skills"
                 }
             }
         }

@@ -1,0 +1,131 @@
+# Sketch
+
+A sketch is the shortest way to draw and change screens. Write a few indented lines to a file and run `protodactyl sketch <file>` (or `-` for stdin). One command applies the sketch as a single undo step, checks it, renders the screens that changed to `design/.protodactyl/renders/` and prints the ids of new screens. A mistake changes nothing and names its line. `--dry-run` shows the diff, `--no-render` skips the pictures and `protodactyl sketch --ids [screen]` prints ids later.
+
+A sketch writes the same JSON files as `protodactyl apply`. Use `apply` for what a sketch cannot say: variants of your own components, gradients, per-platform values and custom devices.
+
+```sketch
+color.primary #2F6B4F
+component plant-card
+  row pad=12 gap=12 bg=surface r=lg shadow=sm
+    img $photo 72x72 r=md
+    col gap=2 grow
+      label $name
+      caption $care muted
+screen shop iphone-15 gap=12
+  large-title "Fern & Co"
+  search-bar "Search plants"
+  chip-row All|Indoor|Outdoor
+  scroll pad=16 gap=12
+    plant-card#monstera monstera "Monstera" "Bright light · $24.00" -> plant
+    plant-card#pothos pothos "Golden Pothos" "Low light · $12.00"
+screen plant iphone-15
+  app-bar "Monstera" -> back
+  scroll pad=16 gap=16
+    img monstera h=200 r=lg
+    body "Easy to grow, with large split leaves" muted
+    row justify=between
+      body "Ceramic pot"
+      body "$8.00" muted
+  bar
+    btn#add "Add to cart" -> shop
+```
+
+## Lines
+
+A line without indentation is a statement. Lines indented under it belong to it. Indent with two spaces. `//` starts a comment line.
+
+| Statement | Meaning |
+| --- | --- |
+| `screen <id> [device] ["Name"]` | Draw a screen from the elements under it. Drawing an existing screen again replaces its elements and keeps its states. Attributes after the id go to the root, which is a full-size column: `screen home gap=12`. |
+| `component <id>` | Define a reusable element from the one element under it. `$name` in a text, icon or picture becomes a value that each use fills in. |
+| `edit <screen>`, `edit <screen>@<state>`, `edit <component>` | Change what exists with the steps under it. A state is created when it is missing. |
+| `drop <screen>`, `drop <screen>@<state>`, `drop <component>` | Delete it. Put `drop` lines first. |
+| `start <screen>` | Choose the first screen of the flow. Without it, the first screen drawn is the start. |
+| `color.primary #0F766E` | Set a token. One value sets every mode, and the see-through tints of the old color follow it. Two values set light then dark. Also `space.md 20`, `radius.lg 16`, `type.title 28/700/34` (size, weight, line height). |
+
+## Elements
+
+`<kind>[#id] <values> <attributes> [-> target]`
+
+| Kind | Draws |
+| --- | --- |
+| `col`, `row`, `grid`, `wrap`, `stack` | A container: full width, as high as its content. `row` centers its children vertically. `stack` places children freely; give them `abs=x,y`. |
+| `scroll` | A column that takes the remaining height and scrolls. |
+| `bar` | A bottom bar: padded, above the home indicator. |
+| `box` | A column as small as its content. With a size and a color it is a plain block: `box 72x72 bg=surface-container r=md`. |
+| `spacer` | Empty space that pushes its neighbours apart. |
+| `divider` | A hairline. |
+| `title`, `headline`, `body`, `label`, `caption` and every other `type.` token | Text in that style: `caption "Free" muted`. `text "…" style=body` is the long form. |
+| `icon <name>` | A 24 by 24 icon. Names: `protodactyl icon search <word>`. |
+| `img <subject>` | A picture, full width and 160 high unless sized. One word draws a placeholder for that subject; `nature/fern` picks a bundled photo of that category; `photo:<id>` pins one. |
+| `btn "Label"` | The kit's button. `kind=tinted`, `icon=plus`, `hug` for a narrow one. |
+| any component id | That component. Quoted values fill its texts in order, bare words fill its pictures and icons, `name=value` sets one value or variant. |
+| `app-bar "Title"` | Top bar with a back button. `action=search` adds an icon at the end. `-> back` links the back button. |
+| `large-title "Title"`, `sheet "Title"`, `toast "Text"` | Ready-made parts. |
+| `search-bar "Placeholder"`, `text-field "Label" "Placeholder"` | Fields. |
+| `chip-row A\|B\|C` | Filter chips. `selected=2`. |
+| `list-row "Title" "Subtitle"` | A list row. `leading=<icon>` or `avatar="Ana Ruiz"`. |
+| `card "Title" "meta"` | A photo card. `category=nature`. |
+| `tab-bar house:Home\|search:Search` | Bottom tabs, each `icon:Label`. `selected=2`. Give the `scroll` above it `pad=0,0,100`. |
+| `skeleton`, `keyboard`, `status-pad` | Loading lines, an on-screen keyboard, room for the status bar. |
+
+The first screen element clears the status bar by itself.
+
+Attributes:
+
+| Attribute | Values |
+| --- | --- |
+| `w`, `h`, or `72x72` | A number, `fill` or `hug`. Also `minw`, `maxw`, `minh`, `maxh`. |
+| `pad` | `16`, `12,16` (vertical, horizontal), `24,16,8` (top, sides, bottom) or four values. Token names work: `pad=md`. On a text, icon or picture it adds a container named `<id>-pad` around the element. |
+| `gap` | A number or a `space` token name. |
+| `align`, `justify` | `start`, `center`, `end`, `stretch`; `justify` also takes `between` and `around`. On text, `align` is the text alignment. |
+| `cols` | Columns of a `grid`. |
+| `bg`, `color` | A `color` token name or `#RRGGBB`. Both set the fill: the background of a container, the color of text and icons. `none` clears it. |
+| `r` | A number or a `radius` token name. Four values set each corner. |
+| `shadow` | `sm`, `md`, `lg` or `none`. |
+| `border` | `outline-variant` or `outline-variant,2` (color, width). |
+| `opacity`, `lines`, `role`, `fit`, `note` | `opacity=0.5`; `lines=2` cuts text with an ellipsis; `note="…"` is a remark for the builder. |
+| `abs` | `abs=12,8` places it freely from the top left of its parent; a negative number measures from the right or bottom. |
+| `safe` | `safe=top,bottom` keeps it clear of the system bars. |
+| a dotted path | Any field of the node, as in `protodactyl schema node`: `layout.rows=2`. |
+
+Flags: `fill` (full width; `h=fill` is full height), `grow` (take the space that is left), `hug`, `center`, `muted` (secondary text color), `scroll`, `clip`, `hidden`, `show`, `strike`, `underline`.
+
+Links: `-> <screen>`, `-> back`, `-> overlay:<screen>`, `-> close`, `-> state:<name>`, `-> https://…` and `-> none` to remove a link.
+
+## Ids
+
+`#id` after the kind names an element. Without it the id comes from the quoted text (`"Add to cart"` becomes `add-to-cart`, at most four words) and otherwise from the kind (`scroll`, then `scroll-2`). The command prints the ids of each screen it draws. Elements inside a ready-made part start with its id, such as `app-bar-title`.
+
+## Changing what exists
+
+Under `edit`, each line is one step. `root` names the outermost element of a screen or a component.
+
+| Step | Meaning |
+| --- | --- |
+| `~ <id> ["new text"] <attributes> [-> target]` | Change an element. On a component use, quoted text and `name=value` change its values. |
+| `+ before <id>`, `+ after <id>`, `+ into <id>`, `+ first <id>` | Add the elements indented under the step. |
+| `- <id> <id>` | Remove elements. Links from them go too. |
+| `> <id> before <id>` | Move an element. Also `after`, `into` and `first`. |
+| `= <id>` | Draw the element again from the one element under the step. It keeps its place and id. |
+
+```sketch
+color.primary #1D4ED8
+edit shop
+  > chip-row before search-bar
+  ~ monstera "Monstera Deliciosa"
+  - pothos
+  + into scroll
+    plant-card#fern fern "Boston Fern" "Shade · $15.00"
+edit plant-card
+  ~ label color=primary
+edit plant@sold-out
+  - scroll bar
+  + into root
+    col grow center gap=16
+      headline "Sold out" center
+      btn#browse "Browse plants" -> shop
+```
+
+A state takes `~`, `+` and `-`. Its changes apply to that state only, so `edit plant@sold-out` leaves `plant` as it is. Render one with `protodactyl render plant@sold-out`.

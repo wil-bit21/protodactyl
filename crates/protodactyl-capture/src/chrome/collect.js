@@ -84,8 +84,15 @@ function (idAttr) {
     }
     return text;
   };
+  const typed = new Set(["text", "search", "email", "tel", "url", "number"]);
+  const fieldText = (el) => {
+    const tag = el.tagName.toLowerCase();
+    const type = (el.getAttribute("type") || "text").toLowerCase();
+    if (tag !== "textarea" && !(tag === "input" && typed.has(type))) return "";
+    return el.value || el.getAttribute("placeholder") || "";
+  };
   const ownText = (el) => {
-    const text = rawText(el).replace(/\s+/g, " ").trim();
+    const text = (rawText(el) || fieldText(el)).replace(/\s+/g, " ").trim();
     return text.length ? text : null;
   };
   const styleOf = (el, cs) => {

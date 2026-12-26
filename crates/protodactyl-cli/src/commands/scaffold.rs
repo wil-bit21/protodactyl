@@ -38,6 +38,14 @@ fn execute(project: Option<PathBuf>, command: ScaffoldCommand) -> Result<Reply> 
             reply.text = text;
             Ok(reply)
         }
+        ScaffoldCommand::Html {
+            out,
+            stylesheet,
+            force,
+        } => {
+            let (root, loaded) = load(project.clone())?;
+            crate::commands::html::scaffold(&root, project, &loaded, out, &stylesheet, force)
+        }
         ScaffoldCommand::Rn {
             screen,
             component,

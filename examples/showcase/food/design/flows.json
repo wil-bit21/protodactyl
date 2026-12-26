@@ -1,0 +1,26 @@
+{
+  "schema": "protodactyl/1",
+  "start": "home",
+  "links": [
+    {
+      "from": "home/ramen-card",
+      "on": "tap",
+      "action": "navigate",
+      "to": "dish",
+      "transition": {
+        "type": "push",
+        "duration": 250
+      }
+    },
+    {
+      "from": "dish/add",
+      "on": "tap",
+      "action": "navigate",
+      "to": "basket",
+      "transition": {
+        "type": "push",
+        "duration": 250
+      }
+    }
+  ]
+}

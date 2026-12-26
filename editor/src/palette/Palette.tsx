@@ -1,5 +1,5 @@
 import { signal } from "@preact/signals";
-import { useEffect, useMemo, useRef, useState } from "preact/hooks";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "preact/hooks";
 import { getApiJson } from "../api";
 import { COVERED_BY_COMMAND, goToScreenActions, paletteActions, registerEditorActions, sourcedActions, type PaletteAction } from "./actions";
 import { behaviourOf, keywordsOf, prepare, EDITOR_COMMANDS, type Behaviour, type CliCommand } from "./commands";
@@ -120,7 +120,7 @@ export function Palette(props: { loadCommands?: () => Promise<CliCommand[]> }) {
 
   useEffect(() => registerEditorActions(), []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!open) return;
     setQuery("");
     setIndex(0);
@@ -145,7 +145,7 @@ export function Palette(props: { loadCommands?: () => Promise<CliCommand[]> }) {
     };
   }, [open]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!open) return;
     const root = dialog.current;
     if (stage.kind === "list") input.current?.focus();
@@ -162,7 +162,7 @@ export function Palette(props: { loadCommands?: () => Promise<CliCommand[]> }) {
     return rank(entriesFor(commands ?? [], actions), query, recent);
   }, [open, commands, query, recent, screenIds, sourced]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!open) return;
     const guard = (event: KeyboardEvent) => {
       const root = dialog.current;

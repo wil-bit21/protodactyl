@@ -116,6 +116,10 @@ pub enum Command {
         about = "Apply a JSON array of ops from a file (or - for stdin) as one all-or-nothing write"
     )]
     Apply(ApplyArgs),
+    #[command(
+        about = "Draw or change screens from a short indented sketch, then render what changed; the cheapest way to author. See protodactyl guide --topic sketch"
+    )]
+    Sketch(SketchArgs),
     #[command(about = "Undo the most recent recorded write (CLI or editor)")]
     Undo(StepArgs),
     #[command(about = "Redo what undo took back")]
@@ -916,6 +920,11 @@ pub enum TokenCommand {
         out: PathBuf,
         #[arg(long, help = "print the file instead of writing it")]
         dry_run: bool,
+        #[arg(
+            long,
+            help = "web only: do not write the mockup's font files to fonts/ beside the theme file or add @font-face rules for them"
+        )]
+        no_fonts: bool,
     },
 }
 
@@ -1141,6 +1150,28 @@ pub struct ApplyArgs {
 }
 
 #[derive(Debug, Args)]
+pub struct SketchArgs {
+    #[arg(
+        value_name = "FILE",
+        help = "path of a sketch file, or - for stdin; see protodactyl guide --topic sketch"
+    )]
+    pub source: Option<String>,
+    #[arg(
+        long,
+        value_name = "SCREEN",
+        num_args = 0..=1,
+        default_missing_value = "",
+        conflicts_with = "source",
+        help = "print the element ids of a screen (or of every screen) and change nothing"
+    )]
+    pub ids: Option<String>,
+    #[arg(long, help = "do not render the screens that changed")]
+    pub no_render: bool,
+    #[command(flatten)]
+    pub write: WriteFlags,
+}
+
+#[derive(Debug, Args)]
 pub struct GuideArgs {
     #[arg(
         long,
@@ -1153,7 +1184,7 @@ pub struct GuideArgs {
         long,
         value_enum,
         value_name = "TOPIC",
-        help = "print one chapter or section: authoring, layout, visuals, editing, import, compare, serve or errors; all prints everything (about 80 KB); default is the Start here page only"
+        help = "print one chapter or section: sketch, authoring, layout, visuals, editing, import, compare, serve or errors; all prints everything (about 90 KB); default is the Start here page only"
     )]
     pub topic: Option<GuideTopic>,
 }
@@ -1162,6 +1193,7 @@ pub struct GuideArgs {
 pub enum GuideTopic {
     All,
     Authoring,
+    Sketch,
     Layout,
     Visuals,
     Editing,
@@ -1187,6 +1219,26 @@ pub enum ScaffoldCommand {
         url: String,
         #[command(flatten)]
         write: WriteFlags,
+    },
+    #[command(
+        about = "Write an HTML page for every screen and state, built from the mockup, with a shared stylesheet"
+    )]
+    Html {
+        #[arg(
+            long,
+            value_name = "DIR",
+            help = "folder inside the app to write to; default is the app's root folder"
+        )]
+        out: Option<PathBuf>,
+        #[arg(
+            long,
+            value_name = "FILE",
+            default_value = "screens.css",
+            help = "name of the stylesheet the pages share"
+        )]
+        stylesheet: String,
+        #[arg(long, help = "overwrite pages that already exist and differ")]
+        force: bool,
     },
     #[command(about = "Write a React Native test harness file that renders a screen")]
     Rn {

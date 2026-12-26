@@ -1,0 +1,15 @@
+{
+  "name": "protodactyl",
+  "owner": { "name": "Protodactyl" },
+  "description": "Skills that teach Claude Code to mock up, build and check app screens with Protodactyl.",
+  "plugins": [
+    {
+      "name": "protodactyl",
+      "source": "./skills",
+      "description": "Mock up app and web screens as local files, build from them, and check the built app against the design.",
+      "category": "design",
+      "license": "MIT",
+      "homepage": "https://github.com/wil-bit21/protodactyl"
+    }
+  ]
+}

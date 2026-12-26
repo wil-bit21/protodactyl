@@ -122,7 +122,7 @@ fn stroke_radius_opacity_and_effects_parts() {
     );
     assert_eq!(
         title_line(&bundle),
-        "  `title`  text role=heading  hug(364)×hug(32)  fill #0F172A (color.on-surface → AppColors.onSurface)  stroke 2 #112233 outside dash 4,2  radius 1,2,3,4  opacity 0.5  effects 2 (drop-shadow, layer-blur)  text \"Welcome back\" (type.headline → AppTypography.headline)  text-align left  [tag]"
+        "  `title`  text role=heading  hug(364)×hug(32)  fill #0F172A (AppColors.onSurface)  stroke 2 #112233 outside dash 4,2  radius 1,2,3,4  opacity 0.5  effects 2 (drop-shadow, layer-blur)  text \"Welcome back\" (AppTypography.headline)  [tag]"
     );
 }
 
@@ -154,7 +154,7 @@ fn stroke_and_radius_tokens_and_single_effect() {
     );
     let line = title_line(&bundle);
     assert!(line.contains(
-        "  stroke 1 #2563EB inside (color.primary → AppColors.primary)  radius 12 (radius.md → AppRadius.md)  effects 1 (drop-shadow)  text "
+        "  stroke 1 #2563EB inside (AppColors.primary)  radius 12 (AppRadius.md)  effects 1 (drop-shadow)  text "
     ));
     assert!(!line.contains("opacity"));
 }
@@ -249,10 +249,7 @@ fn extra_node_facts_are_printed() {
     );
     assert!(hero.contains("  clip"), "{hero}");
     let canvas = line_of(&markdown, "canvas");
-    assert!(
-        canvas.contains("layout none gap 0 pad 0,0,0,0 align start justify start"),
-        "{canvas}"
-    );
+    assert!(canvas.ends_with("layout none"), "{canvas}");
     assert!(
         line_of(&markdown, "dot").contains("  at 10,20"),
         "{markdown}"

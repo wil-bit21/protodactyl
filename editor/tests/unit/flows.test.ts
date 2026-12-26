@@ -15,6 +15,7 @@ import {
   syncPreview,
   type FlowLink,
 } from "../../src/panels/flows-model";
+import { labelPoint } from "../../src/panels/Flows";
 
 const link = (patch: Partial<FlowLink>): FlowLink => ({ from: "a/x", on: "tap", action: "navigate", ...patch });
 
@@ -187,5 +188,14 @@ describe("overlayRect", () => {
     expect(overlayRect("bottom", base, sheet, 10)).toEqual({ left: 10, top: 510, width: 400, height: 300 });
     expect(overlayRect("top", base, sheet, 0)).toEqual({ left: 0, top: 0, width: 400, height: 300 });
     expect(overlayRect("center", base, { w: 200, h: 200 }, 0)).toEqual({ left: 100, top: 300, width: 200, height: 200 });
+  });
+});
+
+describe("flow labels", () => {
+  it("a label sits between the edge of its card and the arrow's end", () => {
+    const card = { id: "a", x: 0, y: 0, w: 100, h: 200 };
+    expect(labelPoint(card, { x: 50, y: 100 }, { x: 200, y: 100 })).toEqual({ x: 150, y: 100 });
+    expect(labelPoint({ ...card, x: 300 }, { x: 350, y: 100 }, { x: 200, y: 100 })).toEqual({ x: 250, y: 100 });
+    expect(labelPoint(card, { x: 50, y: 150 }, { x: 50, y: 300 })).toEqual({ x: 50, y: 250 });
   });
 });

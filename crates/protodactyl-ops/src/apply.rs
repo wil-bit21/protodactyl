@@ -532,6 +532,19 @@ fn state_rm(project: &mut Project, screen: &str, state: &str, cascade: bool) -> 
     }
     refs::drop_state_references(project, screen, state);
     project.screen_mut(screen)?.states.remove(state);
+    if cascade {
+        let left = project.screen(screen)?;
+        let mut alive = refs::subtree_ids(&left.root);
+        alive.extend(left.state_added_nodes().map(|(_, n)| n.id.to_string()));
+        project.flows.links.retain(|link| {
+            link.from.screen.as_str() != screen
+                || link
+                    .from
+                    .path
+                    .first()
+                    .is_none_or(|id| alive.contains(id.as_str()))
+        });
+    }
     Ok(())
 }
 

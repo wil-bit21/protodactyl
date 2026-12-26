@@ -76,7 +76,7 @@ fn the_card_line_names_the_shadow_token_and_its_exported_symbol() {
         let line = markdown.lines().find(|l| l.contains("`promo`")).unwrap();
         assert!(
             line.contains(&format!(
-                "effects 2 (drop-shadow, drop-shadow) shadow token (elevation.md → {export})"
+                "effects 2 (drop-shadow, drop-shadow) shadow token ({export})"
             )),
             "{line}"
         );

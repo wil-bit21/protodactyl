@@ -1,0 +1,11 @@
+{
+  "name": "protodactyl",
+  "version": "0.1.0",
+  "description": "Mock up app and web screens as local files, build from them, and check the built app against the design.",
+  "author": { "name": "Protodactyl" },
+  "homepage": "https://github.com/wil-bit21/protodactyl",
+  "repository": "https://github.com/wil-bit21/protodactyl",
+  "license": "MIT",
+  "keywords": ["mockup", "design", "ui", "prototype", "design-tokens"],
+  "skills": ["./protodactyl", "./protodactyl-mockup", "./protodactyl-build", "./protodactyl-check", "./protodactyl-import"]
+}

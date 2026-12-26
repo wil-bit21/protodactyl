@@ -15,6 +15,7 @@ mod flutter;
 mod gradle_wire;
 mod guide;
 mod history;
+pub mod html;
 mod icon;
 mod import;
 mod import_all;
@@ -32,6 +33,7 @@ mod schema;
 mod screen;
 mod serve;
 mod shared;
+mod sketch;
 mod snippet;
 mod state;
 mod terminal_text;
@@ -63,6 +65,7 @@ pub fn run(cli: Cli) -> i32 {
         Command::Flow(command) => flow::run(json, project, command),
         Command::Device(command) => device::run(json, project, command),
         Command::Apply(args) => apply::run(json, project, args),
+        Command::Sketch(args) => sketch::run(json, project, args),
         Command::Undo(args) => history::run_undo(json, project, args),
         Command::Redo(args) => history::run_redo(json, project, args),
         Command::History(args) => history::run_history(json, project, args),

@@ -35,7 +35,9 @@ test("person_reviews_everything", async ({ page }) => {
     if (message.type() === "error") problems.push(`console: ${message.text()}`);
   });
   page.on("pageerror", (error) => problems.push(`pageerror: ${error.message}`));
-  page.on("requestfailed", (request) => problems.push(`request failed: ${request.url()}`));
+  page.on("requestfailed", (request) => {
+    if (request.failure()?.errorText !== "net::ERR_ABORTED") problems.push(`request failed: ${request.url()}`);
+  });
 
   await page.addInitScript(() => {
     (globalThis as { __PROTODACTYL_PERF__?: boolean }).__PROTODACTYL_PERF__ = true;

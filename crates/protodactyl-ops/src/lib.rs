@@ -6,6 +6,7 @@ pub mod lock;
 pub mod op;
 pub mod refs;
 pub mod run;
+pub mod sketch;
 pub mod snippets;
 pub mod store;
 

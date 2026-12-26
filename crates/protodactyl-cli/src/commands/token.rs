@@ -4,9 +4,12 @@ use protodactyl_context::{ExportTarget, export_tokens, first_mode_only_tokens, t
 
 use protodactyl_model::path::parse_cli_value;
 use protodactyl_model::validate::{DiagCode, Diagnostic, Severity};
-use protodactyl_model::{ErrorCode, ProtodactylError, Result, TokenType, Tokens};
+use protodactyl_model::{
+    DiskAssets, ErrorCode, Project, ProtodactylError, Result, TokenType, Tokens,
+};
 use protodactyl_ops::Op;
 use protodactyl_ops::refs::references_to_token;
+use protodactyl_text::{FontFile, font_files};
 use serde_json::{Value, json};
 
 use crate::cli::{TokenCommand, WriteFlags};
@@ -169,11 +172,62 @@ fn first_mode_warnings(target: ExportTarget, tokens: &Tokens) -> Vec<Diagnostic>
         .collect()
 }
 
+fn used_families(tokens: &Tokens) -> Vec<String> {
+    let modes: Vec<Option<&str>> = match tokens.modes.as_slice() {
+        [] => vec![None],
+        modes => modes.iter().map(|mode| Some(mode.as_str())).collect(),
+    };
+    let mut families = Vec::new();
+    for (path, token) in tokens.entries() {
+        for mode in &modes {
+            let family = match (token.kind, tokens.resolve(path, *mode)) {
+                (TokenType::Typography, Ok(value)) => {
+                    value["fontFamily"].as_str().map(String::from)
+                }
+                (TokenType::FontFamily, Ok(value)) => value.as_str().map(String::from),
+                _ => None,
+            };
+            if let Some(family) = family.filter(|family| !families.contains(family)) {
+                families.push(family);
+            }
+        }
+    }
+    families
+}
+
+fn web_fonts(loaded: &Project) -> (String, Vec<FontFile>) {
+    let assets = DiskAssets::new(loaded.design_dir());
+    let used = used_families(&loaded.tokens);
+    let files: Vec<FontFile> = font_files(&loaded.manifest, &assets)
+        .into_iter()
+        .filter(|file| used.contains(&file.family))
+        .collect();
+    let rules: String = files
+        .iter()
+        .map(|file| {
+            let family = file.family.replace('\\', "\\\\").replace('"', "\\\"");
+            let style = if file.italic { "italic" } else { "normal" };
+            format!(
+                "@font-face {{ font-family: \"{family}\"; font-weight: {}; font-style: {style}; src: url(\"fonts/{}\"); }}\n",
+                file.weight,
+                file.name.replace(' ', "%20")
+            )
+        })
+        .collect();
+    let rules = if rules.is_empty() {
+        rules
+    } else {
+        format!("{rules}\n")
+    };
+    (rules, files)
+}
+
 fn export(
     project: Option<PathBuf>,
     target: Option<String>,
     out: PathBuf,
     dry_run: bool,
+    no_fonts: bool,
 ) -> Result<Reply> {
     let (_, loaded) = load(project)?;
     let target = resolve_target(&loaded, target.as_deref())?;
@@ -187,7 +241,14 @@ fn export(
             "choose an --out path outside the design folder",
         ));
     }
-    let content = export_tokens(target, &loaded.tokens)?;
+    let mut content = export_tokens(target, &loaded.tokens)?;
+    let fonts = if target == ExportTarget::Web && !no_fonts {
+        let (rules, files) = web_fonts(&loaded);
+        content.insert_str(0, &rules);
+        files
+    } else {
+        Vec::new()
+    };
     let warnings = first_mode_warnings(target, &loaded.tokens);
     if dry_run {
         let mut reply = Reply::new(json!({"content": content}), content);
@@ -195,11 +256,33 @@ fn export(
         return Ok(reply);
     }
     write_atomic(&out, content.as_bytes())?;
+    let folder = out.parent().unwrap_or(Path::new("")).join("fonts");
+    for font in &fonts {
+        let path = folder.join(&font.name);
+        if std::fs::read(&path).ok().as_deref() != Some(font.bytes.as_slice()) {
+            write_atomic(&path, &font.bytes)?;
+        }
+    }
     let file = out.to_string_lossy().replace('\\', "/");
-    let text = format!("wrote {file} ({} bytes)", content.len());
-    let mut reply = Reply::new(json!({"file": file, "bytes": content.len()}), text);
+    let mut text = format!("wrote {file} ({} bytes)", content.len());
+    let names: Vec<String> = fonts.iter().map(|font| font.name.clone()).collect();
+    if !fonts.is_empty() {
+        text.push_str(&format!(
+            "\nwrote {} font files to {} and their @font-face rules to {file}: link that file and the page uses the mockup's font",
+            fonts.len(),
+            folder.to_string_lossy().replace('\\', "/")
+        ));
+    }
+    let mut reply = Reply::new(
+        json!({"file": file, "bytes": content.len(), "fonts": names}),
+        text,
+    );
     reply.warnings = warnings;
     Ok(reply)
+}
+
+pub fn export_web(project: Option<PathBuf>, out: PathBuf) -> Result<Reply> {
+    export(project, Some("web".to_string()), out, false, false)
 }
 
 fn rename(project: Option<PathBuf>, from: String, to: String, write: &WriteFlags) -> Result<Reply> {
@@ -268,7 +351,8 @@ fn execute(project: Option<PathBuf>, command: TokenCommand) -> Result<Reply> {
             target,
             out,
             dry_run,
-        } => export(project, target, out, dry_run),
+            no_fonts,
+        } => export(project, target, out, dry_run, no_fonts),
         TokenCommand::Rm { path, write } => {
             submit(project, vec![Op::TokenRm { path }], &write, None)
         }

@@ -1,7 +1,7 @@
 use protodactyl_import::{CleanNode, CleanTree, Confidence, Spacer, clean, infer_layout};
 use protodactyl_model::{
-    Align, Capture, CaptureSource, CapturedStyle, Color, Dim, Element, Layout, LayoutMode, Padding,
-    Scroll, ScrollAxis, Size, SizeValue, StyleSource, SystemUi, Tolerances, Viewport,
+    Align, Capture, CaptureSource, CapturedStyle, Color, Dim, Element, Justify, Layout, LayoutMode,
+    Padding, Scroll, ScrollAxis, Size, SizeValue, StyleSource, SystemUi, Tolerances, Viewport,
 };
 
 fn el(id: Option<&str>, bounds: [f64; 4]) -> Element {
@@ -1198,4 +1198,38 @@ fn a_row_that_overflows_scrolls_along_x() {
     let c = box_container(&cap);
     assert_eq!(c.layout.mode, LayoutMode::Row);
     assert_eq!(c.scroll.map(|s| s.axis), Some(ScrollAxis::X));
+}
+
+fn header(gap: Option<f64>, second_x: f64) -> protodactyl_import::InferredContainer {
+    let mut row = el(Some("box"), [0.0, 0.0, 400.0, 40.0]);
+    row.style = CapturedStyle {
+        padding: Some([0.0; 4]),
+        gap,
+        ..bg()
+    };
+    row.children = vec![
+        text_el("title", [0.0, 0.0, 90.4, 40.0], "Overview"),
+        text_el("action", [second_x, 0.0, 60.0, 40.0], "New"),
+    ];
+    box_container(&rooted(vec![row]))
+}
+
+#[test]
+fn a_row_spread_to_both_edges_keeps_its_gap_free() {
+    let spread = header(None, 340.0);
+    assert_eq!(spread.layout.justify, Some(Justify::SpaceBetween));
+    assert_eq!(spread.layout.gap, Some(Dim::Px(0.0)));
+    let styled = header(Some(8.0), 340.0);
+    assert_eq!(styled.layout.justify, Some(Justify::SpaceBetween));
+    assert_eq!(styled.layout.gap, Some(Dim::Px(8.0)));
+}
+
+#[test]
+fn a_row_with_an_ordinary_gap_or_loose_end_keeps_its_gap() {
+    let loose = header(None, 200.0);
+    assert_eq!(loose.layout.justify, None);
+    assert_eq!(loose.layout.gap, Some(Dim::Px(110.0)));
+    let set = header(Some(250.0), 340.0);
+    assert_eq!(set.layout.justify, None);
+    assert_eq!(set.layout.gap, Some(Dim::Px(250.0)));
 }

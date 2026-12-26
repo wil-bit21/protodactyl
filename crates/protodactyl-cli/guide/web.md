@@ -18,13 +18,36 @@ protodactyl token export --target web --out src/styles/tokens.css
 
 Import it once in your global styles. Set `data-theme` on the root element to choose a mode, and use the CSS variables in your styles. Re-run the export after token changes.
 
+The export also carries the mockup's font. It writes the font files to `fonts/` beside the stylesheet and starts the stylesheet with their `@font-face` rules, so a page that links it measures text as the mockup does. This covers the bundled Inter and the fonts declared in `protodactyl.json`. Pass `--no-fonts` when the app loads the font in another way.
+
 Shadow tokens (type `shadow`, for example `elevation.card`) export as the CSS variable `--elevation-card`, for example `box-shadow: var(--elevation-card)`.
+
+## Pages from the mockup
+
+`protodactyl scaffold html` writes the web pages for you, so you start from markup that already matches:
+
+```sh
+protodactyl scaffold html
+protodactyl compare --all --target web
+```
+
+- It writes one page for each screen, named `<screen>.html`. The first screen of the flow is `index.html`. All pages share `screens.css` (`--stylesheet <name>.css` renames it) and link `tokens.css`, which is exported with the fonts beside them. `--out <folder>` writes into a folder of the app instead of its root.
+- Layout is flexbox and grid with token variables: a mockup row is `display: flex`, a `fill` size is `flex: 1 1 0` or `align-self: stretch`, a stroke is an `outline`, so it takes no room, as in the mockup.
+- Every element carries `data-mock-id`. A component is one set of classes named after it, such as `.dish-card` and `.dish-card-label`, shared by all its uses.
+- A state is a `<template data-state="<name>">` in the page of its screen. A short script shows it for `page.html?state=<name>`.
+- Tap links from the flows become `<a href>`: another page, for back the one page that leads here (`javascript:history.back()` when several do), `?state=<name>` for a state change.
+- Icons are inline SVG in the element's color. Bundled photos and project images are copied to `images/`. A placeholder picture is an empty block with `role="img"`.
+- A text inside an element with the role `textfield` becomes an `<input>`: a `placeholder` when its id contains `placeholder` or `hint`, a `value` otherwise.
+- It records each page in `capture.web`, including one entry for each state, unless the screen has an address already. It refuses to replace a page that differs; `--force` replaces pages and addresses.
+
+Edit the pages from there: add behavior and data, or move the markup into your framework. Keep the `data-mock-id` attributes so `compare` keeps matching by id.
 
 ## Capture
 
 - `protodactyl scaffold web <screen[@state]> --url <page>` stores the page in `capture.web` of `design/protodactyl.json` and prints the tagging pattern. Entries are keyed `screen` or `screen@state`, for example `"login": "index.html"` and `"login@error": "index.html?protodactyl-state=error"`.
 - `--url` is a full page URL (`http://localhost:5173/login`) or a path to an HTML file relative to the app root. It is not a base URL: it cannot be combined with `--all`, which uses the `capture.web` entries.
 - `protodactyl capture web <screen[@state]> [--url page] [--mode name]` opens the page in headless Edge or Chrome at the device viewport and records each `data-mock-id` element's bounds, text and computed styles. A state without its own entry appends `?protodactyl-state=<state>` to the screen's page, so make the page read that parameter. An explicit `--url` is used as given: no `?protodactyl-state=` is appended.
+- The text of an `<input>` or `<textarea>` is its value, or its placeholder while it is empty, so a mockup text such as "Search" matches `<input placeholder="Search">`.
 - Elements without `data-mock-id` are not matched exactly; the compare falls back to a heuristic match and reports an info finding that says to tag them.
 
 ## Compare

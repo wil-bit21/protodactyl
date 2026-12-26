@@ -1,0 +1,547 @@
+{
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "date": "2026-12-26",
+  "results": [
+    {
+      "arm": "direct",
+      "run": 1,
+      "steps": [
+        {
+          "step": "first version",
+          "seconds": 33.2,
+          "cost_usd": 0.119624,
+          "turns": 7,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 14043,
+            "cache_read_input_tokens": 70296,
+            "output_tokens": 5641
+          },
+          "denied": 2,
+          "result": "success"
+        },
+        {
+          "step": "revision 1",
+          "seconds": 11.3,
+          "cost_usd": 0.034862,
+          "turns": 7,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 2921,
+            "cache_read_input_tokens": 64607,
+            "output_tokens": 1671
+          },
+          "denied": 1,
+          "result": "success"
+        },
+        {
+          "step": "revision 2",
+          "seconds": 10.2,
+          "cost_usd": 0.031416,
+          "turns": 5,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 2620,
+            "cache_read_input_tokens": 70081,
+            "output_tokens": 1392
+          },
+          "denied": 1,
+          "result": "success"
+        },
+        {
+          "step": "revision 3",
+          "seconds": 6.1,
+          "cost_usd": 0.01835,
+          "turns": 3,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 1191,
+            "cache_read_input_tokens": 75278,
+            "output_tokens": 605
+          },
+          "denied": 1,
+          "result": "success"
+        }
+      ],
+      "cost_usd": 0.2043,
+      "seconds": 60.8,
+      "turns": 22,
+      "output_tokens": 9309,
+      "checks_passed": 12,
+      "checks_total": 12,
+      "checks": {
+        "home has its content": true,
+        "home chips are above the search field": true,
+        "home cards are compact rows": true,
+        "home uses the accent color": true,
+        "home fits the screen width": true,
+        "the ramen card opens the dish": true,
+        "dish has its content": true,
+        "dish button is pinned and in the accent color": true,
+        "the dish button opens the basket": true,
+        "basket has its content": true,
+        "basket button is pinned and in the accent color": true,
+        "the empty basket opens home": true
+      },
+      "error": null
+    },
+    {
+      "arm": "mockup",
+      "run": 1,
+      "steps": [
+        {
+          "step": "first version",
+          "seconds": 66.5,
+          "cost_usd": 0.27074,
+          "turns": 16,
+          "usage": {
+            "input_tokens": 22,
+            "cache_creation_input_tokens": 31368,
+            "cache_read_input_tokens": 408836,
+            "output_tokens": 10434
+          },
+          "denied": 2,
+          "result": "success"
+        },
+        {
+          "step": "revision 1",
+          "seconds": 11.8,
+          "cost_usd": 0.044078,
+          "turns": 6,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 3780,
+            "cache_read_input_tokens": 150164,
+            "output_tokens": 1393
+          },
+          "denied": 0,
+          "result": "success"
+        },
+        {
+          "step": "revision 2",
+          "seconds": 16.6,
+          "cost_usd": 0.053482,
+          "turns": 5,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 3770,
+            "cache_read_input_tokens": 161796,
+            "output_tokens": 2221
+          },
+          "denied": 0,
+          "result": "success"
+        },
+        {
+          "step": "revision 3",
+          "seconds": 12.1,
+          "cost_usd": 0.046516,
+          "turns": 6,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 3612,
+            "cache_read_input_tokens": 172262,
+            "output_tokens": 1483
+          },
+          "denied": 0,
+          "result": "success"
+        },
+        {
+          "step": "build",
+          "seconds": 150.5,
+          "cost_usd": 0.530555,
+          "turns": 43,
+          "usage": {
+            "input_tokens": 34,
+            "cache_creation_input_tokens": 49619,
+            "cache_read_input_tokens": 1518215,
+            "output_tokens": 18019
+          },
+          "denied": 2,
+          "result": "success"
+        }
+      ],
+      "cost_usd": 0.9454,
+      "seconds": 257.5,
+      "turns": 76,
+      "output_tokens": 33550,
+      "checks_passed": 12,
+      "checks_total": 12,
+      "checks": {
+        "home has its content": true,
+        "home chips are above the search field": true,
+        "home cards are compact rows": true,
+        "home uses the accent color": true,
+        "home fits the screen width": true,
+        "the ramen card opens the dish": true,
+        "dish has its content": true,
+        "dish button is pinned and in the accent color": true,
+        "the dish button opens the basket": true,
+        "basket has its content": true,
+        "basket button is pinned and in the accent color": true,
+        "the empty basket opens home": true
+      },
+      "error": null
+    },
+    {
+      "arm": "direct",
+      "run": 2,
+      "steps": [
+        {
+          "step": "first version",
+          "seconds": 31.5,
+          "cost_usd": 0.119209,
+          "turns": 8,
+          "usage": {
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 14033,
+            "cache_read_input_tokens": 101706,
+            "output_tokens": 5289
+          },
+          "denied": 2,
+          "result": "success"
+        },
+        {
+          "step": "revision 1",
+          "seconds": 12.8,
+          "cost_usd": 0.037417,
+          "turns": 7,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 3261,
+            "cache_read_input_tokens": 64351,
+            "output_tokens": 1793
+          },
+          "denied": 1,
+          "result": "success"
+        },
+        {
+          "step": "revision 2",
+          "seconds": 16.1,
+          "cost_usd": 0.047755,
+          "turns": 6,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 3629,
+            "cache_read_input_tokens": 108975,
+            "output_tokens": 2233
+          },
+          "denied": 0,
+          "result": "success"
+        },
+        {
+          "step": "revision 3",
+          "seconds": 6.1,
+          "cost_usd": 0.018403,
+          "turns": 3,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 1082,
+            "cache_read_input_tokens": 77969,
+            "output_tokens": 627
+          },
+          "denied": 0,
+          "result": "success"
+        }
+      ],
+      "cost_usd": 0.2228,
+      "seconds": 66.5,
+      "turns": 24,
+      "output_tokens": 9942,
+      "checks_passed": 11,
+      "checks_total": 12,
+      "checks": {
+        "home has its content": true,
+        "home chips are above the search field": true,
+        "home cards are compact rows": true,
+        "home uses the accent color": false,
+        "home fits the screen width": true,
+        "the ramen card opens the dish": true,
+        "dish has its content": true,
+        "dish button is pinned and in the accent color": true,
+        "the dish button opens the basket": true,
+        "basket has its content": true,
+        "basket button is pinned and in the accent color": true,
+        "the empty basket opens home": true
+      },
+      "error": null
+    },
+    {
+      "arm": "mockup",
+      "run": 2,
+      "steps": [
+        {
+          "step": "first version",
+          "seconds": 68.6,
+          "cost_usd": 0.270893,
+          "turns": 19,
+          "usage": {
+            "input_tokens": 24,
+            "cache_creation_input_tokens": 30465,
+            "cache_read_input_tokens": 436146,
+            "output_tokens": 10537
+          },
+          "denied": 1,
+          "result": "success"
+        },
+        {
+          "step": "revision 1",
+          "seconds": 14.7,
+          "cost_usd": 0.056746,
+          "turns": 7,
+          "usage": {
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 5148,
+            "cache_read_input_tokens": 198988,
+            "output_tokens": 1624
+          },
+          "denied": 0,
+          "result": "success"
+        },
+        {
+          "step": "revision 2",
+          "seconds": 14.9,
+          "cost_usd": 0.047842,
+          "turns": 4,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 2975,
+            "cache_read_input_tokens": 162997,
+            "output_tokens": 1963
+          },
+          "denied": 0,
+          "result": "success"
+        },
+        {
+          "step": "revision 3",
+          "seconds": 12.2,
+          "cost_usd": 0.044094,
+          "turns": 5,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 3039,
+            "cache_read_input_tokens": 171356,
+            "output_tokens": 1479
+          },
+          "denied": 0,
+          "result": "success"
+        },
+        {
+          "step": "build",
+          "seconds": 121.4,
+          "cost_usd": 0.53691,
+          "turns": 30,
+          "usage": {
+            "input_tokens": 32,
+            "cache_creation_input_tokens": 61863,
+            "cache_read_input_tokens": 1486540,
+            "output_tokens": 14074
+          },
+          "denied": 3,
+          "result": "success"
+        }
+      ],
+      "cost_usd": 0.9565,
+      "seconds": 231.8,
+      "turns": 65,
+      "output_tokens": 29677,
+      "checks_passed": 12,
+      "checks_total": 12,
+      "checks": {
+        "home has its content": true,
+        "home chips are above the search field": true,
+        "home cards are compact rows": true,
+        "home uses the accent color": true,
+        "home fits the screen width": true,
+        "the ramen card opens the dish": true,
+        "dish has its content": true,
+        "dish button is pinned and in the accent color": true,
+        "the dish button opens the basket": true,
+        "basket has its content": true,
+        "basket button is pinned and in the accent color": true,
+        "the empty basket opens home": true
+      },
+      "error": null
+    },
+    {
+      "arm": "direct",
+      "run": 3,
+      "steps": [
+        {
+          "step": "first version",
+          "seconds": 38.2,
+          "cost_usd": 0.138383,
+          "turns": 10,
+          "usage": {
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 15137,
+            "cache_read_input_tokens": 156305,
+            "output_tokens": 6218
+          },
+          "denied": 2,
+          "result": "success"
+        },
+        {
+          "step": "revision 1",
+          "seconds": 16.6,
+          "cost_usd": 0.049145,
+          "turns": 10,
+          "usage": {
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 4499,
+            "cache_read_input_tokens": 136735,
+            "output_tokens": 1746
+          },
+          "denied": 0,
+          "result": "success"
+        },
+        {
+          "step": "revision 2",
+          "seconds": 33.1,
+          "cost_usd": 0.108904,
+          "turns": 19,
+          "usage": {
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 9215,
+            "cache_read_input_tokens": 204838,
+            "output_tokens": 5154
+          },
+          "denied": 1,
+          "result": "success"
+        },
+        {
+          "step": "revision 3",
+          "seconds": 9.9,
+          "cost_usd": 0.031663,
+          "turns": 6,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 2413,
+            "cache_read_input_tokens": 141796,
+            "output_tokens": 782
+          },
+          "denied": 0,
+          "result": "success"
+        }
+      ],
+      "cost_usd": 0.3281,
+      "seconds": 97.8,
+      "turns": 45,
+      "output_tokens": 13900,
+      "checks_passed": 12,
+      "checks_total": 12,
+      "checks": {
+        "home has its content": true,
+        "home chips are above the search field": true,
+        "home cards are compact rows": true,
+        "home uses the accent color": true,
+        "home fits the screen width": true,
+        "the ramen card opens the dish": true,
+        "dish has its content": true,
+        "dish button is pinned and in the accent color": true,
+        "the dish button opens the basket": true,
+        "basket has its content": true,
+        "basket button is pinned and in the accent color": true,
+        "the empty basket opens home": true
+      },
+      "error": null
+    },
+    {
+      "arm": "mockup",
+      "run": 3,
+      "steps": [
+        {
+          "step": "first version",
+          "seconds": 49.0,
+          "cost_usd": 0.221252,
+          "turns": 20,
+          "usage": {
+            "input_tokens": 22,
+            "cache_creation_input_tokens": 27785,
+            "cache_read_input_tokens": 372979,
+            "output_tokens": 7277
+          },
+          "denied": 1,
+          "result": "success"
+        },
+        {
+          "step": "revision 1",
+          "seconds": 10.6,
+          "cost_usd": 0.040162,
+          "turns": 6,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 3453,
+            "cache_read_input_tokens": 138876,
+            "output_tokens": 1245
+          },
+          "denied": 0,
+          "result": "success"
+        },
+        {
+          "step": "revision 2",
+          "seconds": 19.7,
+          "cost_usd": 0.068586,
+          "turns": 9,
+          "usage": {
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 5467,
+            "cache_read_input_tokens": 203223,
+            "output_tokens": 2638
+          },
+          "denied": 0,
+          "result": "success"
+        },
+        {
+          "step": "revision 3",
+          "seconds": 12.8,
+          "cost_usd": 0.047182,
+          "turns": 6,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 3690,
+            "cache_read_input_tokens": 165701,
+            "output_tokens": 1584
+          },
+          "denied": 0,
+          "result": "success"
+        },
+        {
+          "step": "build",
+          "seconds": 124.8,
+          "cost_usd": 0.449083,
+          "turns": 40,
+          "usage": {
+            "input_tokens": 28,
+            "cache_creation_input_tokens": 46650,
+            "cache_read_input_tokens": 1125774,
+            "output_tokens": 14985
+          },
+          "denied": 1,
+          "result": "success"
+        }
+      ],
+      "cost_usd": 0.8263,
+      "seconds": 216.9,
+      "turns": 81,
+      "output_tokens": 27729,
+      "checks_passed": 12,
+      "checks_total": 12,
+      "checks": {
+        "home has its content": true,
+        "home chips are above the search field": true,
+        "home cards are compact rows": true,
+        "home uses the accent color": true,
+        "home fits the screen width": true,
+        "the ramen card opens the dish": true,
+        "dish has its content": true,
+        "dish button is pinned and in the accent color": true,
+        "the dish button opens the basket": true,
+        "basket has its content": true,
+        "basket button is pinned and in the accent color": true,
+        "the empty basket opens home": true
+      },
+      "error": null
+    }
+  ]
+}

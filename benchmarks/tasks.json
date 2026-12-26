@@ -1,0 +1,9 @@
+{
+  "brief": "The product is Foodie, a food-delivery web app used on a phone (390 by 844). It has three screens. Home: the greeting 'Hungry, Sam?', a search field with the placeholder 'Search dishes and places', filter chips All, Ramen, Tacos, Salads, and two dish cards: 'Miso Ramen' (Sakura Ramen House, 25 min, $12.00) and 'Street Tacos' (Casa Verde, 30 min, $10.50). Dish: the title 'Miso Ramen', the text 'Rich miso broth, corn, soft egg', the options 'Extra egg' (Add $1.50) and 'No corn' (Free), and a button 'Add to basket'. Basket: the title 'Your basket', the lines 'Miso Ramen' (1 x $12.00) and 'Delivery' ($2.00), a total of $14.00 and a button 'Pay $14.00'. Tapping the Miso Ramen card opens Dish. Tapping 'Add to basket' opens Basket. Use a simple modern look with the accent color #E63E00. Use plain colored blocks where photos go.",
+  "revisions": [
+    "Change the accent color to #0F766E everywhere. On Home, put the filter chips above the search field. Add the line 'Free delivery today' under the greeting.",
+    "Make the dish cards on Home compact: a small square picture on the left and the text on the right, one card per row, and add a third card 'Halloumi Salad' (Green Bowl, 20 min, $11.00). Keep the button on Dish and on Basket fixed at the bottom of the screen.",
+    "Add an empty state for Basket with the text 'Your basket is empty' and a button 'Browse dishes' that opens Home. Rename 'Add to basket' to 'Add to order'."
+  ],
+  "deliver": "Deliver static files with no build step and no external requests: index.html (Home), dish.html and basket.html, sharing one styles.css. basket.html?state=empty shows the empty state. Screens link to each other with normal navigation."
+}

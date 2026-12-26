@@ -14,19 +14,19 @@
 ## Layout
 
 ```
-`root`  frame  fill(412)×fill(915)  layout column gap 16 (space.md) pad 24,24,24,24 align stretch justify start  fill #FFFFFF (color.surface → AppColors.surface)  [tag]
-  `title`  text role=heading  hug(364)×hug(32)  fill #0F172A (color.on-surface → AppColors.onSurface)  text "Welcome back" (type.headline → AppTypography.headline)  text-align left  [tag]
-  `email`  frame  fill(364)×hug(112)  component text-field  variant error=false, obscured=false  props label="Email"  layout column gap 8 (space.sm) pad 0,0,0,0 align stretch justify start  [tag]
-    `email.label`  text  hug(364)×hug(24)  fill #0F172A (color.on-surface → AppColors.onSurface)  text "Email" (type.body → AppTypography.body)  text-align left  [tag]
-    `email.input`  frame  fill(364)×fixed(48)  stroke 1 #0F172A inside (color.on-surface → AppColors.onSurface)  radius 12 (radius.md → AppRadius.md)
-    `email.helper`  text  hug(364)×hug(24)  fill #0F172A (color.on-surface → AppColors.onSurface)  text "" (type.body → AppTypography.body)  text-align left  [tag]
-  `password`  frame  fill(364)×hug(112)  component text-field  variant error=false, obscured=true  props label="Password"  layout column gap 8 (space.sm) pad 0,0,0,0 align stretch justify start  [tag]
-    `password.label`  text  hug(364)×hug(24)  fill #0F172A (color.on-surface → AppColors.onSurface)  text "Password" (type.body → AppTypography.body)  text-align left  [tag]
-    `password.input`  frame  fill(364)×fixed(48)  stroke 1 #0F172A inside (color.on-surface → AppColors.onSurface)  radius 12 (radius.md → AppRadius.md)
-    `password.helper`  text  hug(364)×hug(24)  fill #0F172A (color.on-surface → AppColors.onSurface)  text "" (type.body → AppTypography.body)  text-align left  [tag]
+`root`  frame  fill(412)×fill(915)  layout column gap 16 (space.md) pad 24,24,24,24 align stretch  fill #FFFFFF (AppColors.surface)  [tag]
+  `title`  text role=heading  hug(364)×hug(32)  fill #0F172A (AppColors.onSurface)  text "Welcome back" (AppTypography.headline)  [tag]
+  `email`  frame  fill(364)×hug(112)  component text-field  variant error=false, obscured=false  props label="Email"  layout column gap 8 (space.sm) align stretch  [tag]
+    `email.label`  text  hug(364)×hug(24)  fill #0F172A (AppColors.onSurface)  text "Email" (AppTypography.body)  [tag]
+    `email.input`  frame  fill(364)×fixed(48)  stroke 1 #0F172A inside (AppColors.onSurface)  radius 12 (AppRadius.md)
+    `email.helper`  text  hug(364)×hug(24)  fill #0F172A (AppColors.onSurface)  text "" (AppTypography.body)  [tag]
+  `password`  frame  fill(364)×hug(112)  component text-field  variant error=false, obscured=true  props label="Password"  layout column gap 8 (space.sm) align stretch  [tag]
+    `password.label`  text  hug(364)×hug(24)  fill #0F172A (AppColors.onSurface)  text "Password" (AppTypography.body)  [tag]
+    `password.input`  frame  fill(364)×fixed(48)  stroke 1 #0F172A inside (AppColors.onSurface)  radius 12 (AppRadius.md)
+    `password.helper`  text  hug(364)×hug(24)  fill #0F172A (AppColors.onSurface)  text "" (AppTypography.body)  [tag]
   `spacer`  frame  fill(364)×fill(499)
-  `submit`  frame role=button  fill(364)×fixed(48)  component button  variant disabled=false, kind=primary, loading=false  props label="Sign in"  layout row gap 8 (space.sm) pad 12,20,12,20 align center justify center  fill #2563EB (color.primary → AppColors.primary)  radius 12 (radius.md → AppRadius.md)  [tag]
-    `submit.label`  text  hug(52.41)×hug(24)  fill #FFFFFF (color.on-primary → AppColors.onPrimary)  text "Sign in" (type.label → AppTypography.label)  text-align left  [tag]
+  `submit`  frame role=button  fill(364)×fixed(48)  component button  variant disabled=false, kind=primary, loading=false  props label="Sign in"  layout row gap 8 (space.sm) pad 12,20,12,20 align center justify center  fill #2563EB (AppColors.primary)  radius 12 (AppRadius.md)  [tag]
+    `submit.label`  text  hug(52.41)×hug(24)  fill #FFFFFF (AppColors.onPrimary)  text "Sign in" (AppTypography.label)  [tag]
 ```
 
 ## Components
@@ -60,7 +60,7 @@ Access: Colors are fields of a ThemeExtension, not static: `final colors = Theme
 - Target: `flutter`
 - Pattern: `key: const ValueKey('<id>')`
 - Alternative: `Semantics(identifier: '<id>')`
-- Nodes: `root`, `title`, `email`, `email.label`, `email.helper`, `password`, `password.label`, `password.helper`, `submit`, `submit.label`
+- Nodes: the 10 marked `[tag]` in Layout and States
 
 ## States
 
