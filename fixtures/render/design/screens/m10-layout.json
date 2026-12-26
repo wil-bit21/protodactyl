@@ -1,0 +1,269 @@
+{
+  "schema": "protodactyl/1",
+  "id": "m10-layout",
+  "name": "M10 layout",
+  "device": "pixel-8",
+  "root": {
+    "id": "root",
+    "type": "frame",
+    "layout": {
+      "mode": "column",
+      "gap": 0
+    },
+    "size": {
+      "w": "fill",
+      "h": "fill"
+    },
+    "children": [
+      {
+        "id": "squeeze",
+        "type": "frame",
+        "layout": {
+          "mode": "column",
+          "gap": 0
+        },
+        "size": {
+          "w": "fill",
+          "h": 200
+        },
+        "children": [
+          {
+            "id": "pad",
+            "type": "frame",
+            "size": {
+              "w": "fill",
+              "h": 54
+            },
+            "fill": "#EEEEEE"
+          },
+          {
+            "id": "body",
+            "type": "frame",
+            "size": {
+              "w": "fill",
+              "h": 180
+            },
+            "fill": "#DDDDDD"
+          },
+          {
+            "id": "bar",
+            "type": "frame",
+            "size": {
+              "w": "fill",
+              "h": 40
+            },
+            "fill": "#CCCCCC"
+          }
+        ]
+      },
+      {
+        "id": "chips",
+        "type": "frame",
+        "layout": {
+          "mode": "row",
+          "gap": 8
+        },
+        "size": {
+          "w": 120,
+          "h": 40
+        },
+        "children": [
+          {
+            "id": "chip-1",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "hug",
+              "h": "hug"
+            },
+            "children": [
+              {
+                "id": "chip-1-label",
+                "type": "text",
+                "text": "Burgers",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 20,
+                  "fontWeight": 500
+                }
+              }
+            ]
+          },
+          {
+            "id": "chip-2",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "hug",
+              "h": "hug"
+            },
+            "children": [
+              {
+                "id": "chip-2-label",
+                "type": "text",
+                "text": "Burgers",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 20,
+                  "fontWeight": 500
+                }
+              }
+            ]
+          },
+          {
+            "id": "chip-3",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "hug",
+              "h": "hug"
+            },
+            "children": [
+              {
+                "id": "chip-3-label",
+                "type": "text",
+                "text": "Burgers",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 20,
+                  "fontWeight": 500
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "abs",
+        "type": "frame",
+        "layout": {
+          "mode": "none"
+        },
+        "size": {
+          "w": "fill",
+          "h": 120
+        },
+        "children": [
+          {
+            "id": "abs-left",
+            "type": "frame",
+            "position": {
+              "x": 16,
+              "y": 8
+            },
+            "size": {
+              "w": "fill",
+              "h": 20
+            },
+            "fill": "#3B82F6"
+          },
+          {
+            "id": "abs-right",
+            "type": "frame",
+            "position": {
+              "x": 16,
+              "y": 36
+            },
+            "constraints": {
+              "h": "right",
+              "v": "top"
+            },
+            "size": {
+              "w": "fill",
+              "h": 20
+            },
+            "fill": "#10B981"
+          },
+          {
+            "id": "abs-center",
+            "type": "frame",
+            "position": {
+              "x": 0,
+              "y": 64
+            },
+            "constraints": {
+              "h": "center",
+              "v": "top"
+            },
+            "size": {
+              "w": "fill",
+              "h": 20
+            },
+            "fill": "#F59E0B"
+          },
+          {
+            "id": "abs-bottom",
+            "type": "frame",
+            "position": {
+              "x": 0,
+              "y": 8
+            },
+            "constraints": {
+              "h": "left",
+              "v": "bottom"
+            },
+            "size": {
+              "w": 100,
+              "h": 20
+            },
+            "fill": "#EF4444"
+          }
+        ]
+      },
+      {
+        "id": "anchor",
+        "type": "frame",
+        "layout": {
+          "mode": "none"
+        },
+        "size": {
+          "w": "fill",
+          "h": 200
+        },
+        "children": [
+          {
+            "id": "tabbar",
+            "type": "frame",
+            "position": {
+              "x": 0,
+              "y": 150
+            },
+            "constraints": {
+              "h": "left",
+              "v": "bottom"
+            },
+            "size": {
+              "w": "fill",
+              "h": 40
+            },
+            "fill": "#111827"
+          }
+        ]
+      }
+    ]
+  }
+}

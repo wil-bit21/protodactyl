@@ -1,0 +1,162 @@
+{
+  "base": {
+    "children": [
+      {
+        "fill": "{color.on-surface-variant}",
+        "id": "label",
+        "maxLines": 1,
+        "style": "{type.subhead}",
+        "text": "{props.label}",
+        "type": "text"
+      },
+      {
+        "children": [
+          {
+            "fill": "{color.on-surface}",
+            "id": "value",
+            "maxLines": 1,
+            "overflow": "ellipsis",
+            "size": {
+              "h": "hug",
+              "w": "fill"
+            },
+            "style": "{type.body}",
+            "text": "{props.value}",
+            "type": "text"
+          },
+          {
+            "fill": "{color.placeholder}",
+            "id": "placeholder",
+            "maxLines": 1,
+            "overflow": "ellipsis",
+            "size": {
+              "h": "hug",
+              "w": "fill"
+            },
+            "style": "{type.body}",
+            "text": "{props.placeholder}",
+            "type": "text"
+          }
+        ],
+        "fill": "{color.surface-container}",
+        "id": "field",
+        "layout": {
+          "align": "center",
+          "mode": "row",
+          "padding": [
+            0,
+            12,
+            0,
+            12
+          ]
+        },
+        "radius": "{radius.md}",
+        "size": {
+          "h": 44,
+          "w": "fill"
+        },
+        "type": "frame"
+      },
+      {
+        "fill": "{color.on-surface-variant}",
+        "id": "helper",
+        "style": "{type.footnote}",
+        "text": "{props.helper}",
+        "type": "text"
+      }
+    ],
+    "id": "text-field",
+    "layout": {
+      "align": "stretch",
+      "gap": 6,
+      "mode": "column"
+    },
+    "name": "Text field",
+    "role": "textfield",
+    "size": {
+      "h": "hug",
+      "w": "fill"
+    },
+    "type": "frame"
+  },
+  "id": "text-field",
+  "props": {
+    "helper": {
+      "default": null,
+      "type": "text"
+    },
+    "label": {
+      "default": "Label",
+      "type": "text"
+    },
+    "placeholder": {
+      "default": "Placeholder",
+      "type": "text"
+    },
+    "value": {
+      "default": "Value",
+      "type": "text"
+    }
+  },
+  "schema": "protodactyl/1",
+  "variantRules": [
+    {
+      "set": {
+        "visible": false
+      },
+      "target": "value",
+      "when": {
+        "content": "placeholder"
+      }
+    },
+    {
+      "set": {
+        "visible": false
+      },
+      "target": "placeholder",
+      "when": {
+        "content": "value"
+      }
+    },
+    {
+      "set": {
+        "stroke": {
+          "color": "{color.destructive}",
+          "width": 1
+        }
+      },
+      "target": "field",
+      "when": {
+        "error": true
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.destructive}"
+      },
+      "target": "helper",
+      "when": {
+        "error": true
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.destructive}"
+      },
+      "target": "label",
+      "when": {
+        "error": true
+      }
+    }
+  ],
+  "variants": {
+    "content": [
+      "placeholder",
+      "value"
+    ],
+    "error": [
+      false,
+      true
+    ]
+  }
+}

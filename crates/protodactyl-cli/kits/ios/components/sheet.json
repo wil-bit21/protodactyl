@@ -1,0 +1,183 @@
+{
+  "base": {
+    "children": [
+      {
+        "children": [
+          {
+            "fill": "{color.placeholder}",
+            "id": "grabber",
+            "radius": "{radius.full}",
+            "size": {
+              "h": 5,
+              "w": 36
+            },
+            "type": "frame"
+          }
+        ],
+        "id": "grabber-row",
+        "layout": {
+          "align": "center",
+          "justify": "center",
+          "mode": "row"
+        },
+        "size": {
+          "h": 16,
+          "w": "fill"
+        },
+        "type": "frame"
+      },
+      {
+        "children": [
+          {
+            "id": "header-start",
+            "size": {
+              "h": 1,
+              "w": "fill"
+            },
+            "type": "frame"
+          },
+          {
+            "align": "center",
+            "fill": "{color.on-surface}",
+            "id": "title",
+            "maxLines": 1,
+            "overflow": "ellipsis",
+            "role": "heading",
+            "style": "{type.headline}",
+            "text": "{props.title}",
+            "type": "text"
+          },
+          {
+            "children": [
+              {
+                "fill": "{color.primary}",
+                "id": "action",
+                "maxLines": 1,
+                "style": "{type.headline}",
+                "text": "{props.action}",
+                "type": "text"
+              }
+            ],
+            "id": "header-end",
+            "layout": {
+              "align": "center",
+              "justify": "end",
+              "mode": "row"
+            },
+            "size": {
+              "h": "fill",
+              "w": "fill"
+            },
+            "type": "frame"
+          }
+        ],
+        "id": "header",
+        "layout": {
+          "align": "center",
+          "mode": "row",
+          "padding": [
+            0,
+            16,
+            0,
+            16
+          ]
+        },
+        "size": {
+          "h": 44,
+          "w": "fill"
+        },
+        "type": "frame"
+      },
+      {
+        "id": "content",
+        "layout": {
+          "gap": 12,
+          "mode": "column",
+          "padding": [
+            8,
+            16,
+            16,
+            16
+          ]
+        },
+        "size": {
+          "h": "hug",
+          "minH": 120,
+          "w": "fill"
+        },
+        "type": "frame"
+      }
+    ],
+    "clip": true,
+    "constraints": {
+      "h": "left-right",
+      "v": "bottom"
+    },
+    "effects": [
+      "{elevation.lg}"
+    ],
+    "fill": "{color.surface-grouped}",
+    "id": "sheet",
+    "layout": {
+      "mode": "column",
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "name": "Sheet",
+    "position": {
+      "absolute": true,
+      "x": 0,
+      "y": 0
+    },
+    "radius": [
+      20,
+      20,
+      0,
+      0
+    ],
+    "safeArea": [
+      "bottom"
+    ],
+    "size": {
+      "h": "hug",
+      "w": "fill"
+    },
+    "type": "frame"
+  },
+  "id": "sheet",
+  "props": {
+    "action": {
+      "default": "Done",
+      "type": "text"
+    },
+    "title": {
+      "default": "Title",
+      "type": "text"
+    }
+  },
+  "schema": "protodactyl/1",
+  "slots": [
+    "content"
+  ],
+  "variantRules": [
+    {
+      "set": {
+        "visible": false
+      },
+      "target": "grabber-row",
+      "when": {
+        "grabber": false
+      }
+    }
+  ],
+  "variants": {
+    "grabber": [
+      true,
+      false
+    ]
+  }
+}

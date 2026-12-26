@@ -1,0 +1,16 @@
+{
+  "recorded": false,
+  "calls": [
+    {"args": ["shell", "wm", "size"], "out": "wm_size.txt"},
+    {"args": ["shell", "wm", "density"], "out": "wm_density.txt"},
+    {"args": ["shell", "getprop", "ro.build.version.release"], "text": "14\n"},
+    {"args": ["shell", "getprop", "ro.build.version.sdk"], "text": "34\n"},
+    {"args": ["shell", "settings", "get", "system", "font_scale"], "text": "1.3\n"},
+    {"args": ["shell", "cmd", "uimode", "night"], "text": "Night mode: yes\n"},
+    {"args": ["shell", "dumpsys", "window"], "out": "window.txt"},
+    {"args": ["shell", "uiautomator", "dump", "/sdcard/protodactyl-dump.xml"], "text": "UI hierchary dumped to: /sdcard/protodactyl-dump.xml"},
+    {"args": ["exec-out", "cat", "/sdcard/protodactyl-dump.xml"], "out": "dump.xml"},
+    {"args": ["shell", "rm", "-f", "/sdcard/protodactyl-dump.xml"], "text": ""},
+    {"args": ["exec-out", "screencap", "-p"], "out": "screen.png"}
+  ]
+}

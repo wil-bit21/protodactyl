@@ -1,0 +1,32 @@
+WINDOW MANAGER DISPLAY CONTENTS (dumpsys window displays)
+  Display: mDisplayId=0 (organized)
+    init=1344x2992 480dpi mMinSizeOfResizeableTaskDp=220 cur=1344x2992 app=1344x2992 rng=1344x1344-2992x2992
+  mCurrentFocus=Window{12cb1b3 u0 com.android.settings/com.android.settings.Settings$DisplaySettingsActivity}
+  mFocusedApp=ActivityRecord{200744947 u0 com.android.settings/.Settings$DisplaySettingsActivity t51}
+  WindowInsetsStateController
+    InsetsState
+      mDisplayFrame=Rect(0, 0 - 1344, 2992)
+      mDisplayCutout=DisplayCutout{insets=Rect(0, 159 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(615, 0 - 730, 159), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1344 displayHeight=2992 physicalDisplayWidth=1344 physicalDisplayHeight=2992 density={3.0} cutoutSpec={m 719,99.5 a 47,47 0 0 0 -94,0 47,47 0 0 0 94,0 z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}} sideOverrides={}}
+      mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=153, center=Point(153, 153)}, RoundedCorner{position=TopRight, radius=153, center=Point(1191, 153)}, RoundedCorner{position=BottomRight, radius=153, center=Point(1191, 2839)}, RoundedCorner{position=BottomLeft, radius=153, center=Point(153, 2839)}]}
+      mRoundedCornerFrame=Rect(0, 0 - 0, 0)
+      mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1056, 0 - 1302, 159) rotation=0}
+      mDisplayShape=DisplayShape{type=2, displayWidth=1344, displayHeight=2992, physicalPixelDisplaySizeRatio=1.0, rotation=0, offsetX=0, offsetY=0, scale=1.0}
+        InsetsSource id=3 type=ime frame=[0,0][0,0] visible=false flags=INVALID sideHint=NONE
+        InsetsSource id=27 type=displayCutout frame=[0,0][1344,159] visible=true flags= sideHint=TOP
+        InsetsSource id=4cc60001 type=navigationBars frame=[0,2920][1344,2992] visible=true flags=SUPPRESS_SCRIM|ANIMATE_RESIZING sideHint=BOTTOM
+        InsetsSource id=4cc60004 type=systemGestures frame=[0,0][90,2992] visible=true flags= sideHint=LEFT
+        InsetsSource id=4cc60005 type=mandatorySystemGestures frame=[0,2896][1344,2992] visible=true flags= sideHint=BOTTOM
+        InsetsSource id=4cc60006 type=tappableElement frame=[0,0][0,0] visible=true flags= sideHint=NONE
+        InsetsSource id=4cc60024 type=systemGestures frame=[1254,0][1344,2992] visible=true flags= sideHint=RIGHT
+        InsetsSource id=51a00000 type=statusBars frame=[0,0][1344,159] visible=true flags= sideHint=TOP
+        InsetsSource id=51a00005 type=mandatorySystemGestures frame=[0,0][1344,195] visible=true flags= sideHint=TOP
+        InsetsSource id=51a00006 type=tappableElement frame=[0,0][1344,159] visible=true flags= sideHint=TOP
+WINDOW MANAGER WINDOWS (dumpsys window windows)
+  Window #5 Window{6ba7028 u0 StatusBar}:
+    mDisplayId=0 mSession=Session{a63532e 1012:u0a10192} mClient=android.os.BinderProxy@f463a09
+    mOwnerUid=10192 showForAllUsers=true package=com.android.systemui appop=NONE
+    mAttrs={(0,0)(fillx159) gr=TOP CENTER_VERTICAL sim={adjust=pan} layoutInDisplayCutoutMode=always ty=STATUS_BAR fmt=TRANSLUCENT
+  Window #8 Window{12cb1b3 u0 com.android.settings/com.android.settings.Settings$DisplaySettingsActivity}:
+    mDisplayId=0 taskId=51 mSession=Session{3e454d4 1316:1000} mClient=android.os.BinderProxy@e941322
+    mOwnerUid=1000 showForAllUsers=false package=com.android.settings appop=NONE
+    mAttrs={(0,0)(fillxfill) sim={adjust=resize forwardNavigation} layoutInDisplayCutoutMode=always ty=BASE_APPLICATION wanim=0x1030301

@@ -1,0 +1,445 @@
+{
+  "base": {
+    "children": [
+      {
+        "fill": "{color.outline-variant}",
+        "id": "divider",
+        "size": {
+          "h": 0.5,
+          "w": "fill"
+        },
+        "type": "frame"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "fill": "{color.on-surface-variant}",
+                "id": "dest-1-icon",
+                "size": {
+                  "h": 24,
+                  "w": 24
+                },
+                "src": "{props.icon-1}",
+                "type": "icon"
+              },
+              {
+                "align": "center",
+                "fill": "{color.on-surface-variant}",
+                "id": "dest-1-label",
+                "maxLines": 1,
+                "overflow": "ellipsis",
+                "size": {
+                  "h": "hug",
+                  "w": "fill"
+                },
+                "style": "{type.tab-label}",
+                "text": "{props.label-1}",
+                "type": "text"
+              }
+            ],
+            "id": "dest-1",
+            "layout": {
+              "align": "center",
+              "gap": 2,
+              "justify": "center",
+              "mode": "column"
+            },
+            "name": "Tab 1",
+            "role": "tab",
+            "size": {
+              "h": "fill",
+              "w": "fill"
+            },
+            "type": "frame"
+          },
+          {
+            "children": [
+              {
+                "fill": "{color.on-surface-variant}",
+                "id": "dest-2-icon",
+                "size": {
+                  "h": 24,
+                  "w": 24
+                },
+                "src": "{props.icon-2}",
+                "type": "icon"
+              },
+              {
+                "align": "center",
+                "fill": "{color.on-surface-variant}",
+                "id": "dest-2-label",
+                "maxLines": 1,
+                "overflow": "ellipsis",
+                "size": {
+                  "h": "hug",
+                  "w": "fill"
+                },
+                "style": "{type.tab-label}",
+                "text": "{props.label-2}",
+                "type": "text"
+              }
+            ],
+            "id": "dest-2",
+            "layout": {
+              "align": "center",
+              "gap": 2,
+              "justify": "center",
+              "mode": "column"
+            },
+            "name": "Tab 2",
+            "role": "tab",
+            "size": {
+              "h": "fill",
+              "w": "fill"
+            },
+            "type": "frame"
+          },
+          {
+            "children": [
+              {
+                "fill": "{color.on-surface-variant}",
+                "id": "dest-3-icon",
+                "size": {
+                  "h": 24,
+                  "w": 24
+                },
+                "src": "{props.icon-3}",
+                "type": "icon"
+              },
+              {
+                "align": "center",
+                "fill": "{color.on-surface-variant}",
+                "id": "dest-3-label",
+                "maxLines": 1,
+                "overflow": "ellipsis",
+                "size": {
+                  "h": "hug",
+                  "w": "fill"
+                },
+                "style": "{type.tab-label}",
+                "text": "{props.label-3}",
+                "type": "text"
+              }
+            ],
+            "id": "dest-3",
+            "layout": {
+              "align": "center",
+              "gap": 2,
+              "justify": "center",
+              "mode": "column"
+            },
+            "name": "Tab 3",
+            "role": "tab",
+            "size": {
+              "h": "fill",
+              "w": "fill"
+            },
+            "type": "frame"
+          },
+          {
+            "children": [
+              {
+                "fill": "{color.on-surface-variant}",
+                "id": "dest-4-icon",
+                "size": {
+                  "h": 24,
+                  "w": 24
+                },
+                "src": "{props.icon-4}",
+                "type": "icon"
+              },
+              {
+                "align": "center",
+                "fill": "{color.on-surface-variant}",
+                "id": "dest-4-label",
+                "maxLines": 1,
+                "overflow": "ellipsis",
+                "size": {
+                  "h": "hug",
+                  "w": "fill"
+                },
+                "style": "{type.tab-label}",
+                "text": "{props.label-4}",
+                "type": "text"
+              }
+            ],
+            "id": "dest-4",
+            "layout": {
+              "align": "center",
+              "gap": 2,
+              "justify": "center",
+              "mode": "column"
+            },
+            "name": "Tab 4",
+            "role": "tab",
+            "size": {
+              "h": "fill",
+              "w": "fill"
+            },
+            "type": "frame"
+          },
+          {
+            "children": [
+              {
+                "fill": "{color.on-surface-variant}",
+                "id": "dest-5-icon",
+                "size": {
+                  "h": 24,
+                  "w": 24
+                },
+                "src": "{props.icon-5}",
+                "type": "icon"
+              },
+              {
+                "align": "center",
+                "fill": "{color.on-surface-variant}",
+                "id": "dest-5-label",
+                "maxLines": 1,
+                "overflow": "ellipsis",
+                "size": {
+                  "h": "hug",
+                  "w": "fill"
+                },
+                "style": "{type.tab-label}",
+                "text": "{props.label-5}",
+                "type": "text"
+              }
+            ],
+            "id": "dest-5",
+            "layout": {
+              "align": "center",
+              "gap": 2,
+              "justify": "center",
+              "mode": "column"
+            },
+            "name": "Tab 5",
+            "role": "tab",
+            "size": {
+              "h": "fill",
+              "w": "fill"
+            },
+            "type": "frame"
+          }
+        ],
+        "id": "row",
+        "layout": {
+          "align": "center",
+          "mode": "row",
+          "padding": [
+            0,
+            4,
+            0,
+            4
+          ]
+        },
+        "size": {
+          "h": 49,
+          "w": "fill"
+        },
+        "type": "frame"
+      }
+    ],
+    "constraints": {
+      "h": "left-right",
+      "v": "bottom"
+    },
+    "fill": "{color.surface}",
+    "id": "tab-bar",
+    "layout": {
+      "mode": "column"
+    },
+    "name": "Tab bar",
+    "position": {
+      "absolute": true,
+      "x": 0,
+      "y": 0
+    },
+    "safeArea": [
+      "bottom"
+    ],
+    "size": {
+      "h": "hug",
+      "w": "fill"
+    },
+    "type": "frame"
+  },
+  "id": "tab-bar",
+  "props": {
+    "icon-1": {
+      "default": "house",
+      "type": "icon"
+    },
+    "icon-2": {
+      "default": "search",
+      "type": "icon"
+    },
+    "icon-3": {
+      "default": "heart",
+      "type": "icon"
+    },
+    "icon-4": {
+      "default": "user",
+      "type": "icon"
+    },
+    "icon-5": {
+      "default": "settings",
+      "type": "icon"
+    },
+    "label-1": {
+      "default": "Home",
+      "type": "text"
+    },
+    "label-2": {
+      "default": "Search",
+      "type": "text"
+    },
+    "label-3": {
+      "default": "Favorites",
+      "type": "text"
+    },
+    "label-4": {
+      "default": "Profile",
+      "type": "text"
+    },
+    "label-5": {
+      "default": "Settings",
+      "type": "text"
+    }
+  },
+  "schema": "protodactyl/1",
+  "variantRules": [
+    {
+      "set": {
+        "visible": false
+      },
+      "target": "dest-4",
+      "when": {
+        "count": 3
+      }
+    },
+    {
+      "set": {
+        "visible": false
+      },
+      "target": "dest-5",
+      "when": {
+        "count": 3
+      }
+    },
+    {
+      "set": {
+        "visible": false
+      },
+      "target": "dest-5",
+      "when": {
+        "count": 4
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.primary}"
+      },
+      "target": "dest-1-icon",
+      "when": {
+        "selected": 1
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.primary}"
+      },
+      "target": "dest-1-label",
+      "when": {
+        "selected": 1
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.primary}"
+      },
+      "target": "dest-2-icon",
+      "when": {
+        "selected": 2
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.primary}"
+      },
+      "target": "dest-2-label",
+      "when": {
+        "selected": 2
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.primary}"
+      },
+      "target": "dest-3-icon",
+      "when": {
+        "selected": 3
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.primary}"
+      },
+      "target": "dest-3-label",
+      "when": {
+        "selected": 3
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.primary}"
+      },
+      "target": "dest-4-icon",
+      "when": {
+        "selected": 4
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.primary}"
+      },
+      "target": "dest-4-label",
+      "when": {
+        "selected": 4
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.primary}"
+      },
+      "target": "dest-5-icon",
+      "when": {
+        "selected": 5
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.primary}"
+      },
+      "target": "dest-5-label",
+      "when": {
+        "selected": 5
+      }
+    }
+  ],
+  "variants": {
+    "count": [
+      4,
+      3,
+      5
+    ],
+    "selected": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  }
+}

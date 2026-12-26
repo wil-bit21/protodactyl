@@ -1,0 +1,9 @@
+{
+  "recorded": false,
+  "calls": [
+    {"args": ["shell", "uiautomator", "dump", "/sdcard/x.xml"], "fail": "ERROR: could not get idle state.", "times": 2},
+    {"args": ["shell", "uiautomator", "dump", "/sdcard/x.xml"], "text": "UI hierarchy dumped"},
+    {"args": ["exec-out", "cat", "/sdcard/x.xml"], "out": "dump.xml"},
+    {"args": ["shell", "rm", "-f", "/sdcard/x.xml"], "text": ""}
+  ]
+}

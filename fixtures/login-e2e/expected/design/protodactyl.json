@@ -1,0 +1,16 @@
+{
+  "schema": "protodactyl/1",
+  "name": "Acme Mobile",
+  "defaultDevice": "pixel-8",
+  "targets": [],
+  "fonts": [],
+  "idTagPrefix": "",
+  "tolerances": {
+    "position": 2,
+    "size": 2,
+    "colorDeltaE": 3,
+    "fontSize": 0.5,
+    "pixelThreshold": 0.1
+  },
+  "devices": []
+}

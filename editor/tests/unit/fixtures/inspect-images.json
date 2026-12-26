@@ -1,0 +1,681 @@
+{
+ "device": "iphone-15",
+ "height": 852,
+ "insets": [
+  59,
+  0,
+  34,
+  0
+ ],
+ "mode": "light",
+ "root": {
+  "box": [
+   0,
+   0,
+   393,
+   852
+  ],
+  "children": [
+   {
+    "box": [
+     16,
+     16,
+     361,
+     252
+    ],
+    "children": [
+     {
+      "box": [
+       16,
+       16,
+       160,
+       120
+      ],
+      "children": [],
+      "id": "burger",
+      "placeholder": {
+       "label": "Smash Burger",
+       "seed": "burger",
+       "style": "photo"
+      },
+      "resolved": {
+       "fill": {
+        "placeholder": {
+         "label": "Smash Burger",
+         "seed": "burger",
+         "style": "photo"
+        }
+       },
+       "radius": [
+        16,
+        16,
+        16,
+        16
+       ]
+      },
+      "size": {
+       "h": 120,
+       "w": 160
+      },
+      "tokens": {},
+      "type": "frame"
+     },
+     {
+      "box": [
+       188,
+       16,
+       160,
+       120
+      ],
+      "children": [],
+      "id": "pizza",
+      "placeholder": {
+       "seed": "pizza",
+       "style": "photo"
+      },
+      "resolved": {
+       "fill": {
+        "placeholder": {
+         "label": null,
+         "seed": "pizza",
+         "style": "photo"
+        }
+       },
+       "radius": [
+        16,
+        16,
+        16,
+        16
+       ]
+      },
+      "size": {
+       "h": 120,
+       "w": 160
+      },
+      "tokens": {},
+      "type": "frame"
+     },
+     {
+      "box": [
+       16,
+       148,
+       160,
+       120
+      ],
+      "children": [],
+      "id": "sushi",
+      "placeholder": {
+       "label": "Salmon Sushi",
+       "seed": "sushi",
+       "style": "photo"
+      },
+      "resolved": {
+       "fill": {
+        "placeholder": {
+         "label": "Salmon Sushi",
+         "seed": "sushi",
+         "style": "photo"
+        }
+       },
+       "radius": [
+        16,
+        16,
+        16,
+        16
+       ]
+      },
+      "size": {
+       "h": 120,
+       "w": 160
+      },
+      "tokens": {},
+      "type": "frame"
+     },
+     {
+      "box": [
+       188,
+       148,
+       160,
+       120
+      ],
+      "children": [],
+      "id": "salad",
+      "placeholder": {
+       "seed": "salad",
+       "style": "photo"
+      },
+      "resolved": {
+       "fill": {
+        "placeholder": {
+         "label": null,
+         "seed": "salad",
+         "style": "photo"
+        }
+       },
+       "radius": [
+        16,
+        16,
+        16,
+        16
+       ]
+      },
+      "size": {
+       "h": 120,
+       "w": 160
+      },
+      "tokens": {},
+      "type": "frame"
+     }
+    ],
+    "id": "cards",
+    "resolved": {
+     "layout": {
+      "gap": 12,
+      "mode": "wrap"
+     }
+    },
+    "size": {
+     "h": "hug",
+     "w": "fill"
+    },
+    "tokens": {},
+    "type": "frame"
+   },
+   {
+    "box": [
+     16,
+     284,
+     361,
+     64
+    ],
+    "children": [
+     {
+      "box": [
+       16,
+       288,
+       56,
+       56
+      ],
+      "children": [],
+      "id": "sam",
+      "placeholder": {
+       "label": "Sam Lee",
+       "seed": "sam-lee",
+       "style": "avatar"
+      },
+      "resolved": {
+       "fill": {
+        "placeholder": {
+         "label": "Sam Lee",
+         "seed": "sam-lee",
+         "style": "avatar"
+        }
+       },
+       "radius": [
+        28,
+        28,
+        28,
+        28
+       ]
+      },
+      "size": {
+       "h": 56,
+       "w": 56
+      },
+      "tokens": {},
+      "type": "frame"
+     },
+     {
+      "box": [
+       88,
+       288,
+       56,
+       56
+      ],
+      "children": [],
+      "id": "priya",
+      "placeholder": {
+       "label": "Priya",
+       "seed": "priya",
+       "style": "avatar"
+      },
+      "resolved": {
+       "fill": {
+        "placeholder": {
+         "label": "Priya",
+         "seed": "priya",
+         "style": "avatar"
+        }
+       },
+       "radius": [
+        28,
+        28,
+        28,
+        28
+       ]
+      },
+      "size": {
+       "h": 56,
+       "w": 56
+      },
+      "tokens": {},
+      "type": "frame"
+     },
+     {
+      "box": [
+       160,
+       284,
+       64,
+       64
+      ],
+      "children": [],
+      "id": "tiny",
+      "placeholder": {
+       "label": "Extra large smash burger combo",
+       "seed": "combo",
+       "style": "photo"
+      },
+      "resolved": {
+       "fill": {
+        "placeholder": {
+         "label": "Extra large smash burger combo",
+         "seed": "combo",
+         "style": "photo"
+        }
+       },
+       "radius": [
+        12,
+        12,
+        12,
+        12
+       ]
+      },
+      "size": {
+       "h": 64,
+       "w": 64
+      },
+      "tokens": {},
+      "type": "frame"
+     },
+     {
+      "box": [
+       240,
+       284,
+       64,
+       64
+      ],
+      "children": [],
+      "id": "thumb",
+      "placeholder": {
+       "seed": "thumb",
+       "style": "photo"
+      },
+      "resolved": {
+       "fill": {
+        "placeholder": {
+         "label": null,
+         "seed": "thumb",
+         "style": "photo"
+        }
+       },
+       "radius": [
+        32,
+        32,
+        32,
+        32
+       ]
+      },
+      "size": {
+       "h": 64,
+       "w": 64
+      },
+      "src": "placeholder:thumb",
+      "tokens": {},
+      "type": "image"
+     }
+    ],
+    "id": "people",
+    "resolved": {
+     "layout": {
+      "align": "center",
+      "gap": 16,
+      "mode": "row"
+     }
+    },
+    "size": {
+     "h": "hug",
+     "w": "fill"
+    },
+    "tokens": {},
+    "type": "frame"
+   },
+   {
+    "box": [
+     16,
+     364,
+     361,
+     96
+    ],
+    "children": [],
+    "fit": "contain",
+    "id": "hero",
+    "placeholder": {
+     "seed": "hero",
+     "style": "photo"
+    },
+    "resolved": {
+     "fill": {
+      "placeholder": {
+       "label": null,
+       "seed": "hero",
+       "style": "photo"
+      }
+     },
+     "radius": [
+      12,
+      12,
+      12,
+      12
+     ]
+    },
+    "size": {
+     "h": 96,
+     "w": "fill"
+    },
+    "src": "placeholder:hero",
+    "tokens": {},
+    "type": "image"
+   },
+   {
+    "box": [
+     16,
+     476,
+     361,
+     80
+    ],
+    "children": [
+     {
+      "box": [
+       136.5,
+       476,
+       120,
+       80
+      ],
+      "children": [],
+      "fit": "contain",
+      "id": "photo",
+      "resolved": {},
+      "size": {
+       "h": 80,
+       "w": 120
+      },
+      "src": "images/photo.png",
+      "tokens": {},
+      "type": "image"
+     }
+    ],
+    "id": "letterbox",
+    "resolved": {
+     "fill": {
+      "color": "#E5E7EB"
+     },
+     "layout": {
+      "align": "center",
+      "justify": "center",
+      "mode": "row"
+     },
+     "radius": [
+      12,
+      12,
+      12,
+      12
+     ]
+    },
+    "size": {
+     "h": 80,
+     "w": "fill"
+    },
+    "tokens": {},
+    "type": "frame"
+   },
+   {
+    "box": [
+     16,
+     572,
+     361,
+     19.203125
+    ],
+    "children": [
+     {
+      "box": [
+       16,
+       572,
+       50.921875,
+       19.203125
+      ],
+      "children": [],
+      "id": "was",
+      "resolved": {
+       "fill": {
+        "color": "#0F172A"
+       }
+      },
+      "size": {
+       "h": "hug",
+       "w": "hug"
+      },
+      "text": "$12.00",
+      "textDecoration": "line-through",
+      "tokens": {
+       "fill": "color.on-surface"
+      },
+      "type": "text"
+     },
+     {
+      "box": [
+       78.921875,
+       572,
+       45.96875,
+       19.203125
+      ],
+      "children": [],
+      "id": "now",
+      "resolved": {
+       "fill": {
+        "color": "#0F172A"
+       },
+       "textStyle": {
+        "fontWeight": 600
+       }
+      },
+      "size": {
+       "h": "hug",
+       "w": "hug"
+      },
+      "text": "$9.00",
+      "tokens": {
+       "fill": "color.on-surface"
+      },
+      "type": "text"
+     },
+     {
+      "box": [
+       136.890625,
+       572,
+       50.546875,
+       19.203125
+      ],
+      "children": [],
+      "id": "all",
+      "resolved": {
+       "fill": {
+        "color": "#2563EB"
+       },
+       "textStyle": {
+        "fontWeight": 500
+       }
+      },
+      "size": {
+       "h": "hug",
+       "w": "hug"
+      },
+      "text": "See all",
+      "textDecoration": "underline",
+      "tokens": {
+       "fill": "color.primary"
+      },
+      "type": "text"
+     }
+    ],
+    "id": "prices",
+    "resolved": {
+     "layout": {
+      "align": "center",
+      "gap": 12,
+      "mode": "row"
+     }
+    },
+    "size": {
+     "h": "hug",
+     "w": "fill"
+    },
+    "tokens": {},
+    "type": "frame"
+   },
+   {
+    "box": [
+     16,
+     607.203125,
+     180,
+     38.40625
+    ],
+    "children": [],
+    "id": "wrapped",
+    "resolved": {
+     "fill": {
+      "color": "#0F172A"
+     }
+    },
+    "size": {
+     "h": "hug",
+     "w": 180
+    },
+    "text": "Limited time offer on every smash burger",
+    "textDecoration": "underline",
+    "tokens": {
+     "fill": "color.on-surface"
+    },
+    "type": "text"
+   },
+   {
+    "box": [
+     16,
+     661.59375,
+     240,
+     19.203125
+    ],
+    "children": [],
+    "id": "centred",
+    "resolved": {
+     "fill": {
+      "color": "#0F172A"
+     }
+    },
+    "size": {
+     "h": "hug",
+     "w": 240
+    },
+    "text": "Limited time offer",
+    "textDecoration": "underline",
+    "tokens": {
+     "fill": "color.on-surface"
+    },
+    "type": "text"
+   },
+   {
+    "box": [
+     16,
+     696.796875,
+     240,
+     19.203125
+    ],
+    "children": [],
+    "id": "right",
+    "resolved": {
+     "fill": {
+      "color": "#0F172A"
+     }
+    },
+    "size": {
+     "h": "hug",
+     "w": 240
+    },
+    "text": "Was $14.00 today",
+    "textDecoration": "line-through",
+    "tokens": {
+     "fill": "color.on-surface"
+    },
+    "type": "text"
+   },
+   {
+    "box": [
+     16,
+     732,
+     200,
+     19.203125
+    ],
+    "children": [],
+    "id": "cut",
+    "resolved": {
+     "fill": {
+      "color": "#0F172A"
+     }
+    },
+    "size": {
+     "h": "hug",
+     "w": 200
+    },
+    "text": "A very long caption that will be cut short",
+    "textDecoration": "underline",
+    "tokens": {
+     "fill": "color.on-surface"
+    },
+    "type": "text"
+   }
+  ],
+  "id": "root",
+  "insets": [
+   59,
+   0,
+   34,
+   0
+  ],
+  "resolved": {
+   "fill": {
+    "color": "#FFFFFF"
+   },
+   "layout": {
+    "gap": 16,
+    "mode": "column",
+    "padding": [
+     16,
+     16,
+     16,
+     16
+    ]
+   }
+  },
+  "size": {
+   "h": "fill",
+   "w": "fill"
+  },
+  "tokens": {
+   "fill": "color.surface"
+  },
+  "type": "frame"
+ },
+ "screen": "m10-images",
+ "state": null,
+ "statusBar": "auto",
+ "width": 393
+}

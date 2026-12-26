@@ -1,0 +1,196 @@
+{
+  "description": "Bottom sheet pinned to the bottom edge: centred grabber, title and a content area, top corners rounded, lifted with a shadow, padded by the bottom inset; on Android the Material 3 bottom sheet with a 48 high handle area and 28 corners",
+  "params": {
+    "platform": {
+      "kind": "choice",
+      "default": "adaptive",
+      "description": "adaptive draws the iOS form on iOS and web devices and the Material 3 form on Android devices, decided when rendering; ios or android fix one form",
+      "choices": [
+        "adaptive",
+        "ios",
+        "android"
+      ]
+    },
+    "title": {
+      "kind": "text",
+      "default": "Sheet title",
+      "description": "sheet title, one line with an ellipsis"
+    }
+  },
+  "tokens": [
+    "color.on-surface",
+    "color.on-surface-variant",
+    "color.outline-variant",
+    "color.surface-container",
+    "elevation.lg",
+    "elevation.sm",
+    "radius.lg",
+    "space.lg",
+    "space.md",
+    "space.sm",
+    "type.label"
+  ],
+  "template": {
+    "id": "sheet",
+    "type": "frame",
+    "name": "Sheet",
+    "layout": {
+      "mode": "column"
+    },
+    "size": {
+      "w": "fill",
+      "h": "hug"
+    },
+    "position": {
+      "x": 0,
+      "y": 0,
+      "absolute": true
+    },
+    "constraints": {
+      "h": "left-right",
+      "v": "bottom"
+    },
+    "fill": "{color.surface-container}",
+    "stroke": {
+      "$switch": "platform",
+      "ios": {
+        "color": "{color.outline-variant}",
+        "width": 1
+      },
+      "android": null
+    },
+    "radius": {
+      "$switch": "platform",
+      "ios": [
+        "{radius.lg}",
+        "{radius.lg}",
+        0,
+        0
+      ],
+      "android": [
+        28,
+        28,
+        0,
+        0
+      ]
+    },
+    "effects": [
+      {
+        "$switch": "platform",
+        "ios": "{elevation.lg}",
+        "android": "{elevation.sm}"
+      }
+    ],
+    "safeArea": [
+      "bottom"
+    ],
+    "children": [
+      {
+        "id": "grabber-row",
+        "type": "frame",
+        "layout": {
+          "mode": "row",
+          "align": "center",
+          "justify": "center"
+        },
+        "size": {
+          "w": "fill",
+          "h": {
+            "$switch": "platform",
+            "ios": 24,
+            "android": 48
+          }
+        },
+        "children": [
+          {
+            "id": "grabber",
+            "type": "frame",
+            "size": {
+              "$switch": "platform",
+              "ios": {
+                "w": 36,
+                "h": 5
+              },
+              "android": {
+                "w": 32,
+                "h": 4
+              }
+            },
+            "radius": {
+              "$switch": "platform",
+              "ios": 3,
+              "android": 2
+            },
+            "fill": {
+              "$switch": "platform",
+              "ios": "{color.outline-variant}",
+              "android": "{color.on-surface-variant}"
+            }
+          }
+        ]
+      },
+      {
+        "id": "heading",
+        "type": "frame",
+        "layout": {
+          "mode": "row",
+          "align": "center",
+          "padding": [
+            0,
+            "{space.lg}",
+            "{space.sm}",
+            "{space.lg}"
+          ]
+        },
+        "size": {
+          "w": "fill",
+          "h": "hug"
+        },
+        "children": [
+          {
+            "id": "title",
+            "type": "text",
+            "text": "{param.title}",
+            "style": {
+              "$switch": "platform",
+              "ios": "{type.label}",
+              "android": {
+                "fontFamily": "Inter",
+                "fontSize": 22,
+                "fontWeight": 400,
+                "lineHeight": 28
+              }
+            },
+            "fill": "{color.on-surface}",
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "role": "heading",
+            "maxLines": 1,
+            "overflow": "ellipsis"
+          }
+        ]
+      },
+      {
+        "id": "content",
+        "type": "frame",
+        "layout": {
+          "mode": "column",
+          "gap": "{space.md}",
+          "padding": [
+            "{space.sm}",
+            "{space.lg}",
+            "{space.lg}",
+            "{space.lg}"
+          ]
+        },
+        "size": {
+          "w": "fill",
+          "h": "hug",
+          "minH": 120
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+[package]
+name = "protodactyl-model"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+sha2.workspace = true
+schemars.workspace = true
+serde_path_to_error.workspace = true
+strsim.workspace = true
+resvg.workspace = true
+svgtypes.workspace = true
+protodactyl-icons = { path = "../protodactyl-icons" }
+protodactyl-photos = { path = "../protodactyl-photos" }
+
+[dev-dependencies]
+tempfile.workspace = true

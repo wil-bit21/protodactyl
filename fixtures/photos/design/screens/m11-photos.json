@@ -1,0 +1,276 @@
+{
+  "schema": "protodactyl/1",
+  "id": "m11-photos",
+  "name": "M11 photos",
+  "device": "iphone-15",
+  "root": {
+    "id": "root",
+    "type": "frame",
+    "layout": {
+      "mode": "column",
+      "gap": 12,
+      "padding": [
+        16,
+        16,
+        16,
+        16
+      ]
+    },
+    "size": {
+      "w": "fill",
+      "h": "fill"
+    },
+    "fill": "{color.surface}",
+    "children": [
+      {
+        "id": "cards",
+        "type": "frame",
+        "layout": {
+          "mode": "wrap",
+          "gap": 12
+        },
+        "size": {
+          "w": "fill",
+          "h": "hug"
+        },
+        "children": [
+          {
+            "id": "card-burger",
+            "type": "image",
+            "src": "photo:food/burger",
+            "size": {
+              "w": 160,
+              "h": 120
+            },
+            "radius": 16
+          },
+          {
+            "id": "card-ramen",
+            "type": "image",
+            "src": "photo:food/ramen",
+            "size": {
+              "w": 160,
+              "h": 120
+            },
+            "radius": 16
+          },
+          {
+            "id": "card-pizza",
+            "type": "image",
+            "src": "photo:food/pizza",
+            "size": {
+              "w": 160,
+              "h": 120
+            },
+            "radius": 16
+          },
+          {
+            "id": "card-salad",
+            "type": "image",
+            "src": "photo:food/salad",
+            "size": {
+              "w": 160,
+              "h": 120
+            },
+            "radius": 16
+          },
+          {
+            "id": "card-sushi",
+            "type": "image",
+            "src": "photo:food/sushi",
+            "size": {
+              "w": 160,
+              "h": 120
+            },
+            "radius": 16
+          },
+          {
+            "id": "card-tacos",
+            "type": "image",
+            "src": "photo:food/tacos",
+            "size": {
+              "w": 160,
+              "h": 120
+            },
+            "radius": 16
+          }
+        ]
+      },
+      {
+        "id": "hero",
+        "type": "frame",
+        "clip": true,
+        "radius": 16,
+        "layout": {
+          "mode": "column",
+          "justify": "end"
+        },
+        "size": {
+          "w": 361,
+          "h": 200
+        },
+        "fill": {
+          "type": "image",
+          "src": "photo:place",
+          "fit": "cover"
+        },
+        "children": [
+          {
+            "id": "scrim",
+            "type": "frame",
+            "layout": {
+              "mode": "column",
+              "gap": 2,
+              "padding": [
+                16,
+                16,
+                12,
+                16
+              ],
+              "justify": "end"
+            },
+            "size": {
+              "w": "fill",
+              "h": 96
+            },
+            "fill": {
+              "type": "linear",
+              "angle": 180,
+              "stops": [
+                {
+                  "at": 0,
+                  "color": "#00000000"
+                },
+                {
+                  "at": 1,
+                  "color": "#000000CC"
+                }
+              ]
+            },
+            "children": [
+              {
+                "id": "hero-title",
+                "type": "text",
+                "text": "Old Town Square",
+                "style": {
+                  "fontSize": 20,
+                  "fontWeight": 700
+                },
+                "fill": "#FFFFFF"
+              },
+              {
+                "id": "hero-sub",
+                "type": "text",
+                "text": "Open until 11 pm",
+                "style": {
+                  "fontSize": 14,
+                  "fontWeight": 400
+                },
+                "fill": "#FFFFFF"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bottom",
+        "type": "frame",
+        "layout": {
+          "mode": "row",
+          "gap": 12,
+          "align": "start"
+        },
+        "size": {
+          "w": "fill",
+          "h": 200
+        },
+        "children": [
+          {
+            "id": "pinned-box",
+            "type": "frame",
+            "size": {
+              "w": 100,
+              "h": 200
+            },
+            "fill": "#E2E8F0",
+            "radius": 8,
+            "children": [
+              {
+                "id": "interior",
+                "type": "image",
+                "src": "photo:interior",
+                "fit": "contain",
+                "size": {
+                  "w": 100,
+                  "h": 200
+                }
+              }
+            ]
+          },
+          {
+            "id": "pinned-a",
+            "type": "image",
+            "src": "photo:food-01",
+            "size": {
+              "w": 80,
+              "h": 80
+            },
+            "radius": 12
+          },
+          {
+            "id": "pinned-b",
+            "type": "image",
+            "src": "photo:food-01",
+            "size": {
+              "w": 80,
+              "h": 80
+            },
+            "radius": 12
+          },
+          {
+            "id": "people",
+            "type": "frame",
+            "layout": {
+              "mode": "column",
+              "gap": 12
+            },
+            "size": {
+              "w": 56,
+              "h": 124
+            },
+            "children": [
+              {
+                "id": "face",
+                "type": "ellipse",
+                "size": {
+                  "w": 56,
+                  "h": 56
+                },
+                "fill": {
+                  "type": "image",
+                  "src": "photo:people",
+                  "fit": "cover"
+                }
+              },
+              {
+                "id": "initials",
+                "type": "frame",
+                "size": {
+                  "w": 56,
+                  "h": 56
+                },
+                "radius": 28,
+                "fill": {
+                  "type": "placeholder",
+                  "seed": "sam-lee",
+                  "label": "Sam Lee",
+                  "style": "avatar"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

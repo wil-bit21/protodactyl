@@ -1,0 +1,240 @@
+{
+  "description": "Horizontally scrolling row of 32 high chips: pills on iOS with the selected one filled with the primary colour, Material 3 filter chips on Android with a tint and a check on the selected one",
+  "params": {
+    "items": {
+      "kind": "list",
+      "default": [
+        "All",
+        "Popular",
+        "New",
+        "Nearby"
+      ],
+      "description": "chip labels as a JSON list of strings, or of {label}",
+      "itemFields": {
+        "label": "text"
+      },
+      "itemShorthand": "label",
+      "minItems": 1,
+      "maxItems": 20,
+      "maxItemsHint": "twenty chips is plenty for one row; use a filter sheet for more"
+    },
+    "platform": {
+      "kind": "choice",
+      "default": "adaptive",
+      "description": "adaptive draws the iOS form on iOS and web devices and the Material 3 form on Android devices, decided when rendering; ios or android fix one form",
+      "choices": [
+        "adaptive",
+        "ios",
+        "android"
+      ]
+    },
+    "selected": {
+      "kind": "number",
+      "default": 1,
+      "description": "which chip is selected, counting from 1: 1 is the first chip; 0 is refused",
+      "indexOf": "items"
+    }
+  },
+  "tokens": [
+    "color.on-primary",
+    "color.on-surface",
+    "color.on-surface-variant",
+    "color.outline-variant",
+    "color.primary",
+    "color.surface",
+    "radius.full",
+    "space.md",
+    "space.sm",
+    "type.caption"
+  ],
+  "template": {
+    "id": "chip-row",
+    "type": "frame",
+    "name": "Chip row",
+    "layout": {
+      "mode": "row",
+      "align": "center",
+      "gap": {
+        "$switch": "platform",
+        "ios": "{space.sm}",
+        "android": 8
+      },
+      "padding": [
+        0,
+        "{space.md}",
+        0,
+        "{space.md}"
+      ]
+    },
+    "size": {
+      "w": "fill",
+      "h": "hug"
+    },
+    "scroll": {
+      "axis": "x"
+    },
+    "children": [
+      {
+        "$switch": "platform",
+        "ios": [
+          {
+            "$repeat": "items",
+            "node": {
+              "id": "chip-{item.index}",
+              "type": "frame",
+              "role": "button",
+              "layout": {
+                "mode": "row",
+                "align": "center",
+                "justify": "center",
+                "padding": [
+                  0,
+                  12,
+                  0,
+                  12
+                ]
+              },
+              "size": {
+                "w": "hug",
+                "h": 32
+              },
+              "fill": "{color.surface}",
+              "radius": "{radius.full}",
+              "stroke": {
+                "color": "{color.outline-variant}",
+                "width": 1
+              },
+              "children": [
+                {
+                  "id": "chip-{item.index}-label",
+                  "type": "text",
+                  "text": "{item.label}",
+                  "style": "{type.caption}",
+                  "fill": "{color.on-surface}",
+                  "size": {
+                    "w": "hug",
+                    "h": "hug"
+                  },
+                  "maxLines": 1,
+                  "overflow": "ellipsis"
+                }
+              ]
+            },
+            "selected": {
+              "chip-{item.index}": {
+                "fill": "{color.primary}",
+                "stroke.color": "{color.primary}"
+              },
+              "chip-{item.index}-label": {
+                "fill": "{color.on-primary}"
+              }
+            }
+          }
+        ],
+        "android": [
+          {
+            "$repeat": "items",
+            "node": {
+              "id": "chip-{item.index}",
+              "type": "frame",
+              "role": "button",
+              "layout": {
+                "mode": "row",
+                "align": "center",
+                "justify": "center",
+                "gap": 8,
+                "padding": [
+                  0,
+                  16,
+                  0,
+                  16
+                ]
+              },
+              "size": {
+                "w": "hug",
+                "h": 32
+              },
+              "radius": 8,
+              "stroke": {
+                "color": "{color.outline-variant}",
+                "width": 1
+              },
+              "children": [
+                {
+                  "id": "chip-{item.index}-tint",
+                  "type": "rect",
+                  "size": {
+                    "w": "fill",
+                    "h": "fill"
+                  },
+                  "position": {
+                    "x": 0,
+                    "y": 0,
+                    "absolute": true
+                  },
+                  "constraints": {
+                    "h": "left-right",
+                    "v": "top-bottom"
+                  },
+                  "fill": "{color.primary}",
+                  "opacity": 0.16,
+                  "radius": 8,
+                  "visible": false
+                },
+                {
+                  "id": "chip-{item.index}-check",
+                  "type": "icon",
+                  "src": "check",
+                  "size": {
+                    "w": 18,
+                    "h": 18
+                  },
+                  "fill": "{color.on-surface}",
+                  "visible": false
+                },
+                {
+                  "id": "chip-{item.index}-label",
+                  "type": "text",
+                  "text": "{item.label}",
+                  "style": {
+                    "fontFamily": "Inter",
+                    "fontSize": 14,
+                    "fontWeight": 500,
+                    "lineHeight": 20
+                  },
+                  "fill": "{color.on-surface-variant}",
+                  "size": {
+                    "w": "hug",
+                    "h": "hug"
+                  },
+                  "maxLines": 1,
+                  "overflow": "ellipsis"
+                }
+              ]
+            },
+            "selected": {
+              "chip-{item.index}": {
+                "stroke": null,
+                "layout.padding": [
+                  0,
+                  16,
+                  0,
+                  8
+                ]
+              },
+              "chip-{item.index}-tint": {
+                "visible": true
+              },
+              "chip-{item.index}-check": {
+                "visible": true
+              },
+              "chip-{item.index}-label": {
+                "fill": "{color.on-surface}"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

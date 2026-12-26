@@ -1,0 +1,123 @@
+{
+  "description": "Short message pinned near the bottom edge: a dark pill on iOS, a full-width Material 3 snackbar on Android; it always sits high enough to clear a tab-bar and the system bar",
+  "params": {
+    "platform": {
+      "kind": "choice",
+      "default": "adaptive",
+      "description": "adaptive draws the iOS form on iOS and web devices and the Material 3 form on Android devices, decided when rendering; ios or android fix one form",
+      "choices": [
+        "adaptive",
+        "ios",
+        "android"
+      ]
+    },
+    "text": {
+      "kind": "text",
+      "default": "Changes saved",
+      "description": "toast message, up to two lines"
+    }
+  },
+  "tokens": [
+    "color.on-surface",
+    "color.surface",
+    "elevation.md",
+    "radius.md",
+    "space.md",
+    "type.body"
+  ],
+  "template": {
+    "id": "toast",
+    "type": "frame",
+    "name": "Toast",
+    "layout": {
+      "mode": "row",
+      "align": "center",
+      "padding": {
+        "$switch": "platform",
+        "ios": [
+          12,
+          "{space.md}",
+          12,
+          "{space.md}"
+        ],
+        "android": [
+          14,
+          16,
+          14,
+          16
+        ]
+      }
+    },
+    "size": {
+      "$switch": "platform",
+      "ios": {
+        "w": "hug",
+        "h": "hug",
+        "maxW": 340
+      },
+      "android": {
+        "w": "fill",
+        "h": "hug",
+        "minH": 48
+      }
+    },
+    "position": {
+      "x": {
+        "$switch": "platform",
+        "ios": 0,
+        "android": 12
+      },
+      "y": {
+        "$switch": "platform",
+        "ios": 96,
+        "android": 136
+      },
+      "absolute": true
+    },
+    "constraints": {
+      "h": {
+        "$switch": "platform",
+        "ios": "center",
+        "android": "left-right"
+      },
+      "v": "bottom"
+    },
+    "fill": "{color.on-surface}",
+    "radius": {
+      "$switch": "platform",
+      "ios": "{radius.md}",
+      "android": 4
+    },
+    "effects": [
+      "{elevation.md}"
+    ],
+    "children": [
+      {
+        "id": "text",
+        "type": "text",
+        "text": "{param.text}",
+        "style": {
+          "$switch": "platform",
+          "ios": "{type.body}",
+          "android": {
+            "fontFamily": "Inter",
+            "fontSize": 14,
+            "fontWeight": 400,
+            "lineHeight": 20
+          }
+        },
+        "fill": "{color.surface}",
+        "size": {
+          "w": {
+            "$switch": "platform",
+            "ios": "hug",
+            "android": "fill"
+          },
+          "h": "hug"
+        },
+        "maxLines": 2,
+        "overflow": "ellipsis"
+      }
+    ]
+  }
+}

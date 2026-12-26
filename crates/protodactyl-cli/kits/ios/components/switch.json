@@ -1,0 +1,82 @@
+{
+  "base": {
+    "children": [
+      {
+        "effects": [
+          "{elevation.knob}"
+        ],
+        "fill": "{color.knob}",
+        "id": "thumb",
+        "size": {
+          "h": 27,
+          "w": 27
+        },
+        "type": "ellipse"
+      }
+    ],
+    "fill": "{color.switch-off}",
+    "id": "switch",
+    "layout": {
+      "align": "center",
+      "justify": "start",
+      "mode": "row",
+      "padding": [
+        0,
+        2,
+        0,
+        2
+      ]
+    },
+    "name": "Switch",
+    "radius": "{radius.full}",
+    "role": "switch",
+    "size": {
+      "h": 31,
+      "w": 51
+    },
+    "type": "frame"
+  },
+  "id": "switch",
+  "schema": "protodactyl/1",
+  "variantRules": [
+    {
+      "set": {
+        "fill": "{color.success}",
+        "layout": {
+          "align": "center",
+          "justify": "end",
+          "mode": "row",
+          "padding": [
+            0,
+            2,
+            0,
+            2
+          ]
+        }
+      },
+      "target": "switch",
+      "when": {
+        "checked": true
+      }
+    },
+    {
+      "set": {
+        "opacity": 0.4
+      },
+      "target": "switch",
+      "when": {
+        "disabled": true
+      }
+    }
+  ],
+  "variants": {
+    "checked": [
+      false,
+      true
+    ],
+    "disabled": [
+      false,
+      true
+    ]
+  }
+}

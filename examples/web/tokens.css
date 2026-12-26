@@ -1,0 +1,91 @@
+:root {
+  --color-on-primary: #FFFFFF;
+  --color-on-surface: #0F172A;
+  --color-primary: #2563EB;
+  --color-surface: #FFFFFF;
+  --radius-md: 12px;
+  --space-lg: 24px;
+  --space-md: 16px;
+  --space-sm: 8px;
+  --type-body-font-family: Inter;
+  --type-body-font-size: 16px;
+  --type-body-font-weight: 400;
+  --type-body-line-height: 24px;
+  --type-headline-font-family: Inter;
+  --type-headline-font-size: 24px;
+  --type-headline-font-weight: 700;
+  --type-headline-line-height: 32px;
+  --type-label-font-family: Inter;
+  --type-label-font-size: 16px;
+  --type-label-font-weight: 600;
+  --type-label-line-height: 24px;
+}
+
+[data-theme="dark"] {
+  --color-on-primary: #0B1220;
+  --color-on-surface: #E2E8F0;
+  --color-primary: #60A5FA;
+  --color-surface: #0B1220;
+  --radius-md: 12px;
+  --space-lg: 24px;
+  --space-md: 16px;
+  --space-sm: 8px;
+  --type-body-font-family: Inter;
+  --type-body-font-size: 16px;
+  --type-body-font-weight: 400;
+  --type-body-line-height: 24px;
+  --type-headline-font-family: Inter;
+  --type-headline-font-size: 24px;
+  --type-headline-font-weight: 700;
+  --type-headline-line-height: 32px;
+  --type-label-font-family: Inter;
+  --type-label-font-size: 16px;
+  --type-label-font-weight: 600;
+  --type-label-line-height: 24px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --color-on-primary: #0B1220;
+    --color-on-surface: #E2E8F0;
+    --color-primary: #60A5FA;
+    --color-surface: #0B1220;
+    --radius-md: 12px;
+    --space-lg: 24px;
+    --space-md: 16px;
+    --space-sm: 8px;
+    --type-body-font-family: Inter;
+    --type-body-font-size: 16px;
+    --type-body-font-weight: 400;
+    --type-body-line-height: 24px;
+    --type-headline-font-family: Inter;
+    --type-headline-font-size: 24px;
+    --type-headline-font-weight: 700;
+    --type-headline-line-height: 32px;
+    --type-label-font-family: Inter;
+    --type-label-font-size: 16px;
+    --type-label-font-weight: 600;
+    --type-label-line-height: 24px;
+  }
+}
+
+.type-body {
+  font-family: var(--type-body-font-family);
+  font-size: var(--type-body-font-size);
+  font-weight: var(--type-body-font-weight);
+  line-height: var(--type-body-line-height);
+}
+
+.type-headline {
+  font-family: var(--type-headline-font-family);
+  font-size: var(--type-headline-font-size);
+  font-weight: var(--type-headline-font-weight);
+  line-height: var(--type-headline-line-height);
+}
+
+.type-label {
+  font-family: var(--type-label-font-family);
+  font-size: var(--type-label-font-size);
+  font-weight: var(--type-label-font-weight);
+  line-height: var(--type-label-line-height);
+}

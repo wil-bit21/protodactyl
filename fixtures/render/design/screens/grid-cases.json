@@ -1,0 +1,60 @@
+{
+  "schema": "protodactyl/1",
+  "id": "grid-cases",
+  "name": "Grid cases",
+  "device": "pixel-8",
+  "root": {
+    "id": "root",
+    "type": "frame",
+    "layout": {
+      "mode": "grid",
+      "columns": 3,
+      "rows": 2,
+      "gap": 8,
+      "padding": 16
+    },
+    "size": {
+      "w": "fill",
+      "h": 128
+    },
+    "children": [
+      {
+        "id": "c1",
+        "type": "frame",
+        "size": {
+          "w": "fill",
+          "h": 48
+        },
+        "fill": "#EF4444"
+      },
+      {
+        "id": "c2",
+        "type": "frame",
+        "size": {
+          "w": "fill",
+          "h": 48
+        },
+        "fill": "#F59E0B"
+      },
+      {
+        "id": "c3",
+        "type": "frame",
+        "size": {
+          "w": "fill",
+          "h": 48
+        },
+        "fill": "#10B981"
+      },
+      {
+        "id": "c4",
+        "type": "frame",
+        "size": {
+          "w": "fill",
+          "h": 48
+        },
+        "fill": "#3B82F6"
+      }
+    ],
+    "fill": "#E5E7EB"
+  }
+}

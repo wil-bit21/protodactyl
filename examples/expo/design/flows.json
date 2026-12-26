@@ -1,0 +1,16 @@
+{
+  "schema": "protodactyl/1",
+  "start": "login",
+  "links": [
+    {
+      "from": "login/submit",
+      "on": "tap",
+      "action": "navigate",
+      "to": "home",
+      "transition": {
+        "type": "push",
+        "duration": 250
+      }
+    }
+  ]
+}

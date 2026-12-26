@@ -1,0 +1,55 @@
+{
+  "schema": "protodactyl.capture/1",
+  "source": "flutter-host",
+  "screen": "login",
+  "state": "default",
+  "device": "pixel-8",
+  "viewport": {
+    "width": 412,
+    "height": 915,
+    "density": 2.625
+  },
+  "image": "screen.png",
+  "systemUi": "excluded",
+  "elements": [
+    {
+      "id": "submit",
+      "nativeType": "FilledButton",
+      "role": "button",
+      "bounds": [
+        24,
+        819,
+        364,
+        48
+      ],
+      "text": null,
+      "style": {
+        "background": "#2563EB",
+        "radius": 12
+      },
+      "styleSource": "exact",
+      "children": [
+        {
+          "id": null,
+          "nativeType": "Text",
+          "role": "none",
+          "bounds": [
+            168,
+            831,
+            76,
+            24
+          ],
+          "text": "Sign in",
+          "style": {
+            "color": "#FFFFFF",
+            "fontSize": 16,
+            "fontWeight": 600,
+            "fontFamily": "Inter"
+          },
+          "styleSource": "exact",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

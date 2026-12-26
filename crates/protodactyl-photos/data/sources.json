@@ -1,0 +1,3078 @@
+[
+  {
+    "id": "food-01",
+    "category": "food",
+    "tags": [
+      "ramen",
+      "noodles",
+      "bowl",
+      "soup",
+      "dinner"
+    ],
+    "title": "Bowl of shio ramen",
+    "author": "Ocdp",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Shio_Ramen_001.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/Shio_Ramen_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Ocdp (10660 edits, registered 2007-04-10, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2026-01-27T02:37:18Z",
+    "retrieved": "2026-12-24",
+    "originalSha256": "4bea8da4a9ea16538e2d3a8aca645d32f422550ec7f4d84d7cb6738eb548cfb6",
+    "originalSize": [
+      4288,
+      2848
+    ],
+    "crop": [
+      246,
+      0,
+      3796,
+      2847
+    ],
+    "quality": 82,
+    "bundledSha256": "ada36f1229dde9da7ede6efc88b7d7945382f85aa29a76bd5fe4398ce20b4cb5",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": null,
+    "commons": {
+      "sha1": "355a68d3537f02f3acbe9c7fda7924c151c5d52c",
+      "uploaded": "2020-03-16T07:26:05Z",
+      "uploader": "Ocdp",
+      "uploaderEdits": 10660,
+      "uploaderRegistered": "2007-04-10",
+      "accountChecked": "2026-12-25",
+      "camera": "NIKON CORPORATION NIKON D5000"
+    },
+    "agency": null
+  },
+  {
+    "id": "food-02",
+    "category": "food",
+    "tags": [
+      "ramen",
+      "miso",
+      "noodles",
+      "egg",
+      "bowl"
+    ],
+    "title": "Miso ramen with corn and egg",
+    "author": "Andy Li",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Chicken_miso_butter_ramen_-_Goemon_Ramen_Bar.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Chicken_miso_butter_ramen_-_Goemon_Ramen_Bar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Onthewings (27202 edits, registered 2013-03-27, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2025-11-29T00:21:01Z",
+    "retrieved": "2026-12-24",
+    "originalSha256": "50e22421d3774e02a8fe0c15b74375caf4d26aa5013a272b7617c1089d4c7e39",
+    "originalSize": [
+      4032,
+      3024
+    ],
+    "crop": [
+      0,
+      0,
+      4032,
+      3024
+    ],
+    "quality": 82,
+    "bundledSha256": "9d28d5c091a1113deb40bad55639b828a059b4a99f789ed391a58ec403aaa03a",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": null,
+    "commons": {
+      "sha1": "c82651e8f59dba4da7c5655ec53201f158d77b2d",
+      "uploaded": "2023-04-21T21:52:50Z",
+      "uploader": "Onthewings",
+      "uploaderEdits": 27202,
+      "uploaderRegistered": "2013-03-27",
+      "accountChecked": "2026-12-25",
+      "camera": "samsung SM-G9650"
+    },
+    "agency": null
+  },
+  {
+    "id": "food-03",
+    "category": "food",
+    "tags": [
+      "tacos",
+      "tortilla",
+      "jalapeno",
+      "plate",
+      "cabbage"
+    ],
+    "title": "Tacos on a plate with jalapeno",
+    "author": "Syced",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Tacos_in_Shimoda_2.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/9/92/Tacos_in_Shimoda_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Syced (112188 edits, registered 2006-02-01, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2026-08-12T09:28:54Z",
+    "retrieved": "2026-12-24",
+    "originalSha256": "6f77238feeebdbf60042712199ac11e0f5412ffe545f07319c3ebeed73abb22b",
+    "originalSize": [
+      4032,
+      3024
+    ],
+    "crop": [
+      0,
+      0,
+      4032,
+      3024
+    ],
+    "quality": 82,
+    "bundledSha256": "d40785e12f0bf83c45ce5c0abf264ea27995b65c3a4191b6f0da4851fd654a9f",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": null,
+    "commons": {
+      "sha1": "a91e0d266440f63150b6392252fa4c70c76ea224",
+      "uploaded": "2022-08-13T08:13:09Z",
+      "uploader": "Syced",
+      "uploaderEdits": 112188,
+      "uploaderRegistered": "2006-02-01",
+      "accountChecked": "2026-12-25",
+      "camera": ""
+    },
+    "agency": null
+  },
+  {
+    "id": "food-04",
+    "category": "food",
+    "tags": [
+      "tacos",
+      "tortilla",
+      "tray",
+      "lunch",
+      "street"
+    ],
+    "title": "Tacos on a metal tray",
+    "author": "Kurt Kaiser",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Tacos_in_a_soft_tortilla_5.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Tacos_in_a_soft_tortilla_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Kurtkaiser (8829 edits, registered 2018-09-04, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2026-04-06T21:26:58Z",
+    "retrieved": "2026-12-24",
+    "originalSha256": "a690152c7dfd532f92626c1f737c50b7ce79cec7c1d07a122f49e1463629a2a6",
+    "originalSize": [
+      4048,
+      3036
+    ],
+    "crop": [
+      0,
+      0,
+      4048,
+      3036
+    ],
+    "quality": 82,
+    "bundledSha256": "b529cdad0b2fba8db5291639873e28d715ec00a66cfb3e75569aae580379c4d4",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": null,
+    "commons": {
+      "sha1": "68a57b911f1355b5b361c78a5d56df315d2693e2",
+      "uploaded": "2021-07-13T06:16:42Z",
+      "uploader": "Kurtkaiser",
+      "uploaderEdits": 8829,
+      "uploaderRegistered": "2018-09-04",
+      "accountChecked": "2026-12-25",
+      "camera": ""
+    },
+    "agency": null
+  },
+  {
+    "id": "food-05",
+    "category": "food",
+    "tags": [
+      "salad",
+      "halloumi",
+      "chickpeas",
+      "bowl",
+      "lunch"
+    ],
+    "title": "Halloumi and chickpea salad",
+    "author": "Andy Li",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Halloumi_&_Crispy_Chickpeas_Salad_-_No.16_2025-08-24.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Halloumi_%26_Crispy_Chickpeas_Salad_-_No.16_2025-08-24.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Onthewings (27202 edits, registered 2013-03-27, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2026-10-24T16:21:19Z",
+    "retrieved": "2026-12-24",
+    "originalSha256": "cbe9cdce22b400cf314fc2de5e1a03cc7f3ab7435cfc2fbb8968e47dcd255498",
+    "originalSize": [
+      8160,
+      6144
+    ],
+    "crop": [
+      0,
+      12,
+      8160,
+      6120
+    ],
+    "quality": 82,
+    "bundledSha256": "c0f9364e5fb70c6244f123d9229d9f08fee2ea33e80c4093ed484fb5344726c0",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": null,
+    "commons": {
+      "sha1": "341d4b7a2631a248e0d79c10b6104488a72c35d0",
+      "uploaded": "2025-08-24T20:20:39Z",
+      "uploader": "Onthewings",
+      "uploaderEdits": 27202,
+      "uploaderRegistered": "2013-03-27",
+      "accountChecked": "2026-12-25",
+      "camera": "Google Pixel 8 Pro"
+    },
+    "agency": null,
+    "remarks": [
+      "a pink-striped sleeve of a seated person shows at the left edge; no skin and no face"
+    ]
+  },
+  {
+    "id": "food-06",
+    "category": "food",
+    "tags": [
+      "salad",
+      "herbs",
+      "bowl",
+      "chilli",
+      "lunch"
+    ],
+    "title": "Herb salad in a bowl",
+    "author": "Andy Li",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Laotian_Salad_-_Namo_2025-10-28.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Laotian_Salad_-_Namo_2025-10-28.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Onthewings (27202 edits, registered 2013-03-27, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2026-10-11T08:26:21Z",
+    "retrieved": "2026-12-24",
+    "originalSha256": "87d8a27e6819fab4d76f75a4e2a962b3630af5a90fe9e38c4f7cb2b3206e5f2a",
+    "originalSize": [
+      8160,
+      6144
+    ],
+    "crop": [
+      0,
+      12,
+      8160,
+      6120
+    ],
+    "quality": 82,
+    "bundledSha256": "cee692673955d6ae610b4c4e79af05ad1c5d88115c31cd297f6a8e245bce9f86",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": null,
+    "commons": {
+      "sha1": "c7c0c498df2047616543ebc4afb08a8e069dabb0",
+      "uploaded": "2025-11-02T00:45:39Z",
+      "uploader": "Onthewings",
+      "uploaderEdits": 27202,
+      "uploaderRegistered": "2013-03-27",
+      "accountChecked": "2026-12-25",
+      "camera": "Google Pixel 8 Pro"
+    },
+    "agency": null
+  },
+  {
+    "id": "food-07",
+    "category": "food",
+    "tags": [
+      "croissant",
+      "pastry",
+      "bakery",
+      "plate",
+      "breakfast"
+    ],
+    "title": "Croissant on a plate",
+    "author": "Andy Li",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Croissant_-_GAIL's_2024-08-18.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Croissant_-_GAIL%27s_2024-08-18.jpg/1920px-Croissant_-_GAIL%27s_2024-08-18.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Onthewings (27202 edits, registered 2013-03-27, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2026-01-28T01:12:51Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "9b0ae8115c09b478483886fcc45527e3cb5ae62411b242ab13d25e63f1862f1b",
+    "originalSize": [
+      1920,
+      1440
+    ],
+    "crop": [
+      0,
+      0,
+      1920,
+      1440
+    ],
+    "quality": 82,
+    "bundledSha256": "9eb8b609820dbeee962e46992a398321369d2975cd33c5e14ead7aa522b3222e",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "e3101b8e32b0d3365c03705ba7e9e41cf2b036c5",
+      "uploaded": "2024-08-19T03:10:21Z",
+      "uploader": "Onthewings",
+      "uploaderEdits": 27202,
+      "uploaderRegistered": "2013-03-27",
+      "accountChecked": "2026-12-25",
+      "camera": "samsung SM-G9650"
+    },
+    "agency": null
+  },
+  {
+    "id": "food-08",
+    "category": "food",
+    "tags": [
+      "croissant",
+      "egg",
+      "mushrooms",
+      "brunch",
+      "plate"
+    ],
+    "title": "Croissant with egg and mushrooms",
+    "author": "Andy Li",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Croissant_with_egg_and_mushrooms_-_The_Mad_Hatter.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Croissant_with_egg_and_mushrooms_-_The_Mad_Hatter.jpg/1920px-Croissant_with_egg_and_mushrooms_-_The_Mad_Hatter.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Onthewings (27202 edits, registered 2013-03-27, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2026-01-28T01:14:19Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "0df56d3508179dbce4b3e5c16403b0f50580260f5b8c483211e61d8b6acb3893",
+    "originalSize": [
+      1920,
+      1440
+    ],
+    "crop": [
+      0,
+      0,
+      1920,
+      1440
+    ],
+    "quality": 82,
+    "bundledSha256": "b47b776b3d525f39d1b8cad0d14a1f6f155ab214f12355f0174b6033da05b1f1",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "44fa9747a3173cd84d845d667c353e5a6056bf5a",
+      "uploaded": "2023-04-15T13:53:29Z",
+      "uploader": "Onthewings",
+      "uploaderEdits": 27202,
+      "uploaderRegistered": "2013-03-27",
+      "accountChecked": "2026-12-25",
+      "camera": "samsung SM-G9650"
+    },
+    "agency": null
+  },
+  {
+    "id": "food-09",
+    "category": "food",
+    "tags": [
+      "cake",
+      "apple",
+      "cream",
+      "dessert",
+      "plate"
+    ],
+    "title": "Apple cake with ice cream",
+    "author": "W.carter",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Apple_cake_with_vanilla_ice_cream_2.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Apple_cake_with_vanilla_ice_cream_2.jpg/1920px-Apple_cake_with_vanilla_ice_cream_2.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:W.carter (189235 edits, registered 2013-09-28, not blocked, checked 2026-12-25); file versions: 6; page text checked 2026-12-25 at revision 2026-09-20T23:58:13Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "9d6d4985e2a1ebbd80ff9d806cb00691aecba21ec5f35141a8560bedf815f108",
+    "originalSize": [
+      1920,
+      1280
+    ],
+    "crop": [
+      107,
+      0,
+      1704,
+      1278
+    ],
+    "quality": 82,
+    "bundledSha256": "cca32f2b32f0f88c6196ba2a2afe1d6f3fc8fff3249f266e64a6e9ae1735bb15",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "574263abdb03d2359a9c40af51d7f986fb8c450f",
+      "uploaded": "2024-02-14T11:38:25Z",
+      "uploader": "W.carter",
+      "uploaderEdits": 189235,
+      "uploaderRegistered": "2013-09-28",
+      "accountChecked": "2026-12-25",
+      "camera": "Panasonic DMC-FZ1000"
+    },
+    "agency": null
+  },
+  {
+    "id": "food-10",
+    "category": "food",
+    "tags": [
+      "icecream",
+      "scoops",
+      "dessert",
+      "plate",
+      "chocolate",
+      "hazelnut"
+    ],
+    "title": "Two scoops of ice cream",
+    "author": "Mx. Granger",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Brave_Robot_ice_cream_4.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Brave_Robot_ice_cream_4.jpg/1920px-Brave_Robot_ice_cream_4.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Mx. Granger (27217 edits, registered 2013-01-20, not blocked, checked 2026-12-25); file versions: 2; page text checked 2026-12-25 at revision 2025-05-08T17:12:08Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "7ae0c66924f80d158059a45f1af9ab4de1c7ee62f69a2dca30242d9118c60268",
+    "originalSize": [
+      1920,
+      1278
+    ],
+    "crop": [
+      108,
+      0,
+      1700,
+      1275
+    ],
+    "quality": 82,
+    "bundledSha256": "bc4f05e4296566b0ee99461f83daa024a8cb510a33dd426962d75936fb2e4b4d",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "4deaa240f4aec75a614d75e140b098a0526cae44",
+      "uploaded": "2023-03-18T15:07:05Z",
+      "uploader": "Mx. Granger",
+      "uploaderEdits": 27217,
+      "uploaderRegistered": "2013-01-20",
+      "accountChecked": "2026-12-25",
+      "camera": "samsung SM-A326U"
+    },
+    "agency": null
+  },
+  {
+    "id": "food-11",
+    "category": "food",
+    "tags": [
+      "bread",
+      "baguette",
+      "basket",
+      "sliced",
+      "restaurant"
+    ],
+    "title": "Sliced bread in a metal basket",
+    "author": "Mx. Granger",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Bread_at_L'Express_1.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Bread_at_L%27Express_1.jpg/1920px-Bread_at_L%27Express_1.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Mx. Granger (27217 edits, registered 2013-01-20, not blocked, checked 2026-12-25); screen: camera EXIF Google Pixel 7a, original 4624x3472; page text checked 2026-12-25 at revision 2026-07-28T09:28:36Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "b03198e6ad0c6cd9958287b866cb4ebde7b33743f6021a5e77eca46246c741e2",
+    "originalSize": [
+      1920,
+      1442
+    ],
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "920f6224a10139131cfff445df63cba7fb00208f",
+      "uploaded": "2025-10-26T23:01:20Z",
+      "uploader": "Mx. Granger",
+      "uploaderEdits": 27217,
+      "uploaderRegistered": "2013-01-20",
+      "accountChecked": "2026-12-25",
+      "camera": "Google Pixel 7a"
+    },
+    "agency": null,
+    "crop": [
+      0,
+      1,
+      1920,
+      1440
+    ],
+    "quality": 82,
+    "bundledSha256": "623bb36c7b5626dea56606e3cdc16412e7144bfb47bc56ba4174bb34f7dbf7b9",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    }
+  },
+  {
+    "id": "food-12",
+    "category": "food",
+    "tags": [
+      "fruit",
+      "mango",
+      "pineapple",
+      "watermelon",
+      "market"
+    ],
+    "title": "Mangoes, pineapples and watermelons at a market stall",
+    "author": "Namwanje Sauyah",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Fresh_fruits_for_sale_at_a_local_stall_in_Uganda.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Fresh_fruits_for_sale_at_a_local_stall_in_Uganda.jpg/1920px-Fresh_fruits_for_sale_at_a_local_stall_in_Uganda.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Namwanje Sauyah (293 edits, registered 2023-03-14, not blocked, checked 2026-12-25); screen: camera EXIF NIKON CORPORATION NIKON D3100, original 3456x2304; page text checked 2026-12-25 at revision 2026-04-18T03:31:02Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "f6550df3759b12dad3e7a1aaba355ea58adc23f5587a63e0c340bbefdc04e8f0",
+    "originalSize": [
+      1920,
+      1280
+    ],
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "b2d2daca1090567f470272f913824285d5df4620",
+      "uploaded": "2026-03-04T11:51:11Z",
+      "uploader": "Namwanje Sauyah",
+      "uploaderEdits": 293,
+      "uploaderRegistered": "2023-03-14",
+      "accountChecked": "2026-12-25",
+      "camera": "NIKON CORPORATION NIKON D3100"
+    },
+    "agency": null,
+    "crop": [
+      108,
+      1,
+      1704,
+      1278
+    ],
+    "quality": 82,
+    "bundledSha256": "ce98941cb416bb3195e0132ddb5da8b2cde58771754d1f5a5c1a72307e6835a6",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    }
+  },
+  {
+    "id": "interior-01",
+    "category": "interior",
+    "tags": [
+      "apartment",
+      "kitchen",
+      "open",
+      "plan",
+      "wooden",
+      "floor"
+    ],
+    "title": "Open plan apartment with kitchen",
+    "author": "SmashingIt99",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Empty_apartment_in_Berlin_with_fitted_kitchen_and_chair_3.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Empty_apartment_in_Berlin_with_fitted_kitchen_and_chair_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:SmashingIt99 (6 edits, registered 2024-04-03, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2026-12-10T10:13:29Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "9c794f580fde49ebab2e27e62edc37e9880f8a67ec58e17ec846414fe6100999",
+    "originalSize": [
+      1280,
+      960
+    ],
+    "crop": [
+      0,
+      0,
+      1280,
+      960
+    ],
+    "quality": 82,
+    "bundledSha256": "60e463432f8c682d76e6f3b81bc9d8a54f264ac4b6d16f35b5a3acbf4832ca34",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": null,
+    "commons": {
+      "sha1": "b569050e396f4e2bd06afb8b272eabb8ede49a89",
+      "uploaded": "2024-04-03T13:02:20Z",
+      "uploader": "SmashingIt99",
+      "uploaderEdits": 6,
+      "uploaderRegistered": "2024-04-03",
+      "accountChecked": "2026-12-25",
+      "camera": "Apple iPhone 6s"
+    },
+    "agency": null
+  },
+  {
+    "id": "interior-02",
+    "category": "interior",
+    "tags": [
+      "apartment",
+      "empty",
+      "floor",
+      "plant",
+      "chair"
+    ],
+    "title": "Empty apartment with a plant",
+    "author": "SmashingIt99",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Empty_apartment_in_Berlin_with_fitted_kitchen,_chair_and_plant.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Empty_apartment_in_Berlin_with_fitted_kitchen%2C_chair_and_plant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{sf}} (self-published work, uploader is the named author); uploader User:SmashingIt99 (6 edits, registered 2024-04-03, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2026-05-10T08:32:39Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "1c98061add7fa5988e9556715905c78e04e459187d82c010d1e3ea6979b5efa5",
+    "originalSize": [
+      1280,
+      960
+    ],
+    "crop": [
+      0,
+      0,
+      1280,
+      960
+    ],
+    "quality": 82,
+    "bundledSha256": "fec3446a96d2b83cefd47f93305f1e1c00f53d748a807bf88158821e1e010b46",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": null,
+    "commons": {
+      "sha1": "595fcd8bd502770838549b3c2bef9206fb3622d4",
+      "uploaded": "2024-04-03T13:02:20Z",
+      "uploader": "SmashingIt99",
+      "uploaderEdits": 6,
+      "uploaderRegistered": "2024-04-03",
+      "accountChecked": "2026-12-25",
+      "camera": "Apple iPhone 6s"
+    },
+    "agency": null
+  },
+  {
+    "id": "interior-03",
+    "category": "interior",
+    "tags": [
+      "kitchen",
+      "apartment",
+      "oven",
+      "sink",
+      "cabinets"
+    ],
+    "title": "Compact apartment kitchen",
+    "author": "Kurt Kaiser",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Apartment_Kitchen_with_Sink_and_Oven.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Apartment_Kitchen_with_Sink_and_Oven.jpg/1920px-Apartment_Kitchen_with_Sink_and_Oven.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Kurtkaiser (8829 edits, registered 2018-09-04, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2025-07-12T04:45:26Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "f52565df235f1b424f1606664e5826752f5508b58a079730b0dbea7725731b25",
+    "originalSize": [
+      1920,
+      2560
+    ],
+    "crop": [
+      0,
+      560,
+      1920,
+      1440
+    ],
+    "quality": 82,
+    "bundledSha256": "54109aaf79b5541daabef735c2a8ae1db64847bc47c204f41d8b4682aeb00083",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "c291210cc68bce1ccfc84f07588f760ef868abde",
+      "uploaded": "2020-03-16T03:56:13Z",
+      "uploader": "Kurtkaiser",
+      "uploaderEdits": 8829,
+      "uploaderRegistered": "2018-09-04",
+      "accountChecked": "2026-12-25",
+      "camera": "ONEPLUS A6013"
+    },
+    "agency": null
+  },
+  {
+    "id": "interior-04",
+    "category": "interior",
+    "tags": [
+      "coworking",
+      "booth",
+      "desk",
+      "office",
+      "quiet"
+    ],
+    "title": "Coworking phone booths",
+    "author": "JustWritingHere",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Coworking_space_2026-09-27.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Coworking_space_2026-09-27.jpg/1920px-Coworking_space_2026-09-27.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:JustWritingHere (4 edits, registered 2026-09-27, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2026-11-08T16:27:02Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "40549c87b3ecedc5b35927eb511875e9ebca7bdaae5b7eabc6d7cc6530a325b9",
+    "originalSize": [
+      1920,
+      1440
+    ],
+    "crop": [
+      0,
+      0,
+      1920,
+      1440
+    ],
+    "quality": 82,
+    "bundledSha256": "d4632b827a7264e50a96f753c608ce1ced8be0e51bc0112bc536ad1353440b9b",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "f109ebcc6d612b4329865821b65533672129dacc",
+      "uploaded": "2026-09-27T10:40:16Z",
+      "uploader": "JustWritingHere",
+      "uploaderEdits": 4,
+      "uploaderRegistered": "2026-09-27",
+      "accountChecked": "2026-12-25",
+      "camera": "samsung Galaxy S24"
+    },
+    "agency": null,
+    "remarks": [
+      "a framed notice on the booth wall has text too small to read"
+    ]
+  },
+  {
+    "id": "interior-05",
+    "category": "interior",
+    "tags": [
+      "cafe",
+      "table",
+      "chairs",
+      "window",
+      "interior"
+    ],
+    "title": "Cafe table in a window bay",
+    "author": "Estormiz",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Observatory_Cafe_Oulu_20120527.JPG",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Observatory_Cafe_Oulu_20120527.JPG/1920px-Observatory_Cafe_Oulu_20120527.JPG",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Estormiz (246616 edits, registered unknown, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2026-05-31T00:41:30Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "b9b3867d61c4adac4074f78ece266f81c3f904e38b31882dc98c040173f9cb97",
+    "originalSize": [
+      1920,
+      2630
+    ],
+    "crop": [
+      0,
+      595,
+      1920,
+      1440
+    ],
+    "quality": 82,
+    "bundledSha256": "efa7add57131adfa5ab0c6ff1870a7aac6d956c7d382fb1afff05535e9eedac4",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "477714106223a01859cfc648ecb61536462c4abf",
+      "uploaded": "2013-04-18T15:24:45Z",
+      "uploader": "Estormiz",
+      "uploaderEdits": 246616,
+      "uploaderRegistered": "",
+      "accountChecked": "2026-12-25",
+      "camera": "Canon EOS 600D"
+    },
+    "agency": null
+  },
+  {
+    "id": "interior-06",
+    "category": "interior",
+    "tags": [
+      "restaurant",
+      "dining",
+      "table",
+      "chairs",
+      "wood"
+    ],
+    "title": "Laid table in a restaurant",
+    "author": "Benoît Prieur",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Table_dressée_au_Café-restaurant_À_la_source_(Journans)_en_soirée_en_avril_2023.JPG",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Table_dress%C3%A9e_au_Caf%C3%A9-restaurant_%C3%80_la_source_%28Journans%29_en_soir%C3%A9e_en_avril_2023.JPG/1920px-Table_dress%C3%A9e_au_Caf%C3%A9-restaurant_%C3%80_la_source_%28Journans%29_en_soir%C3%A9e_en_avril_2023.JPG",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Benoît Prieur (427873 edits, registered 2010-10-20, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2025-12-21T17:07:09Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "a89c12c516831886ea4ac7d27fac8b7c6bf94464c894b8367d4f06d87fad33d2",
+    "originalSize": [
+      1920,
+      2580
+    ],
+    "crop": [
+      0,
+      570,
+      1920,
+      1440
+    ],
+    "quality": 82,
+    "bundledSha256": "2b8c4fe35b6ef1b36f03a660dbd21751305ab912897cecf10c287ff65d4d9a91",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "5c05e771fde681ada4590e5b6b0bd1e1945656b8",
+      "uploaded": "2023-04-06T11:54:53Z",
+      "uploader": "Benoît Prieur",
+      "uploaderEdits": 427873,
+      "uploaderRegistered": "2010-10-20",
+      "accountChecked": "2026-12-25",
+      "camera": "Apple iPhone 13"
+    },
+    "agency": null,
+    "remarks": [
+      "wine bottle labels in the red cabinet are too small to read; no sign or menu is legible"
+    ]
+  },
+  {
+    "id": "interior-07",
+    "category": "interior",
+    "tags": [
+      "bedroom",
+      "beds",
+      "room",
+      "hostel",
+      "twin"
+    ],
+    "title": "Twin room with two single beds",
+    "author": "Profpcde",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Twin_room_in_a_German_youth_hostel_with_single_beds_and_wardrobe_A.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Twin_room_in_a_German_youth_hostel_with_single_beds_and_wardrobe_A.jpg/1920px-Twin_room_in_a_German_youth_hostel_with_single_beds_and_wardrobe_A.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Profpcde (217 edits, registered 2011-05-01, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2026-03-07T13:38:20Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "be7f04460aca06dc1ad35affb28366f6087cd6b2dc1433226d1311cfb2d26fce",
+    "originalSize": [
+      1920,
+      1440
+    ],
+    "crop": [
+      0,
+      0,
+      1920,
+      1440
+    ],
+    "quality": 82,
+    "bundledSha256": "41e94b5c35090b02e233b61c922ec8136b1f938670924a216c489b69abb30d7b",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "79fef889a9eb0d9db892f709ae3f7d576cd0a63f",
+      "uploaded": "2025-07-08T20:22:48Z",
+      "uploader": "Profpcde",
+      "uploaderEdits": 217,
+      "uploaderRegistered": "2011-05-01",
+      "accountChecked": "2026-12-25",
+      "camera": "Google Pixel 4a"
+    },
+    "agency": null,
+    "remarks": [
+      "a framed wall panel and the print on a tote bag are too small to read"
+    ]
+  },
+  {
+    "id": "interior-08",
+    "category": "interior",
+    "tags": [
+      "bathroom",
+      "washroom",
+      "sinks",
+      "mirror",
+      "basin"
+    ],
+    "title": "Washroom with three basins",
+    "author": "Raysonho @ Open Grid Scheduler / Grid Engine",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:YorkUniversityWashroom.JPG",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/YorkUniversityWashroom.JPG/1920px-YorkUniversityWashroom.JPG",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Raysonho (10357 edits, registered 2008-01-18, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2026-02-04T12:28:31Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "e52d38b2868bd0a21ca22d505225f5ff78cb51df86c52a3ebe22f56e79e3045d",
+    "originalSize": [
+      1920,
+      1272
+    ],
+    "crop": [
+      112,
+      0,
+      1696,
+      1272
+    ],
+    "quality": 82,
+    "bundledSha256": "d8d54a6dd31cc7c6149bdb109fcebca132ed71f1f5c57030abe8101b91af5086",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "6f5f19ab106710994bca014709c1bd99aba70306",
+      "uploaded": "2013-05-05T18:22:24Z",
+      "uploader": "Raysonho",
+      "uploaderEdits": 10357,
+      "uploaderRegistered": "2008-01-18",
+      "accountChecked": "2026-12-25",
+      "camera": "NIKON CORPORATION NIKON D5100"
+    },
+    "agency": null,
+    "remarks": [
+      "a small emblem and a few glyphs on each soap dispenser, and a round mark on the hand dryer in the mirror, are too small to read"
+    ]
+  },
+  {
+    "id": "nature-01",
+    "category": "nature",
+    "tags": [
+      "mountain",
+      "trail",
+      "hiking",
+      "valley",
+      "summer"
+    ],
+    "title": "Mountain trail above a lake",
+    "author": "DimiTalen",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Bierstadt_Lake_Trail,_Rocky_Mountain_National_Park,_2009.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Bierstadt_Lake_Trail%2C_Rocky_Mountain_National_Park%2C_2009.jpg/1920px-Bierstadt_Lake_Trail%2C_Rocky_Mountain_National_Park%2C_2009.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:DimiTalen (36903 edits, registered 2011-11-23, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2026-07-24T06:32:12Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "75a2ea64814f906ae41fb172abe17eedc58707919fe0fffd7117c9ae8e2a43f7",
+    "originalSize": [
+      1920,
+      1277
+    ],
+    "crop": [
+      110,
+      1,
+      1700,
+      1275
+    ],
+    "quality": 82,
+    "bundledSha256": "403520b96616248705c1ef407999f7003a018d16be42c8ae0c7e7505ab0f25b7",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "715eb222e4451717517d89f60d4c58786e3aea0f",
+      "uploaded": "2024-12-21T20:36:06Z",
+      "uploader": "DimiTalen",
+      "uploaderEdits": 36903,
+      "uploaderRegistered": "2011-11-23",
+      "accountChecked": "2026-12-25",
+      "camera": "NIKON CORPORATION NIKON D70s"
+    },
+    "agency": null,
+    "remarks": [
+      "two hikers on the trail at the upper right, each about 10 px tall, not recognisable"
+    ]
+  },
+  {
+    "id": "nature-02",
+    "category": "nature",
+    "tags": [
+      "lake",
+      "water",
+      "shore",
+      "blue",
+      "sky"
+    ],
+    "title": "Lake shore on a sunny day",
+    "author": "Bernini123",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Smith_Mountain_Lake_February_2025.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Smith_Mountain_Lake_February_2025.jpg/1920px-Smith_Mountain_Lake_February_2025.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Bernini123 (66 edits, registered 2020-01-12, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2026-09-20T23:25:25Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "6fbf79125cace4b22ad97562d1a88d031fb8426d043dc275e9390dde7056172d",
+    "originalSize": [
+      1920,
+      1440
+    ],
+    "crop": [
+      0,
+      0,
+      1920,
+      1440
+    ],
+    "quality": 82,
+    "bundledSha256": "975819239995b0a1c560792afe4568616fe4a9d56a417d131e411f9d49d464c4",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "e6c1082e3e22298a553b84786308ad9ff91a429a",
+      "uploaded": "2025-02-19T11:37:22Z",
+      "uploader": "Bernini123",
+      "uploaderEdits": 66,
+      "uploaderRegistered": "2020-01-12",
+      "accountChecked": "2026-12-25",
+      "camera": "samsung Galaxy A15 5G"
+    },
+    "agency": null
+  },
+  {
+    "id": "nature-03",
+    "category": "nature",
+    "tags": [
+      "lake",
+      "hills",
+      "dry",
+      "landscape",
+      "sky"
+    ],
+    "title": "Lake and hills in California",
+    "author": "Z3lvs",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Vail_Lake_and_Palomar_Mountain_as_seen_from_Oak_Mountain.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Vail_Lake_and_Palomar_Mountain_as_seen_from_Oak_Mountain.jpg/1920px-Vail_Lake_and_Palomar_Mountain_as_seen_from_Oak_Mountain.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Z3lvs (74970 edits, registered 2023-12-19, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2026-05-15T17:58:05Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "df5e1a402d510faeb021ddebea89b8b2e4cb5e851aa2785c7243b8f1e1c546cc",
+    "originalSize": [
+      1920,
+      1828
+    ],
+    "crop": [
+      0,
+      194,
+      1920,
+      1440
+    ],
+    "quality": 82,
+    "bundledSha256": "47cdc6b0bba3792e4a94bd580412d37fbbd8dbd449208d3f9eda825732810840",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "936b19d6b89154487b986ca3fcdc2fe54e5099b2",
+      "uploaded": "2025-01-23T08:59:33Z",
+      "uploader": "Z3lvs",
+      "uploaderEdits": 74970,
+      "uploaderRegistered": "2023-12-19",
+      "accountChecked": "2026-12-25",
+      "camera": ""
+    },
+    "agency": null
+  },
+  {
+    "id": "nature-04",
+    "category": "nature",
+    "tags": [
+      "waves",
+      "beach",
+      "sand",
+      "shore",
+      "sea"
+    ],
+    "title": "Waves rolling onto a beach",
+    "author": "Bharmitha Selvaraj",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Pulicat_beach_waves.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Pulicat_beach_waves.jpg/1920px-Pulicat_beach_waves.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Bharmitha Selvaraj (197 edits, registered 2023-12-28, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2024-12-10T02:33:45Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "8d13e5c7b24af79990a0efc9e5804f2d3517b8060b78cd4d803e5a918bbd6379",
+    "originalSize": [
+      1920,
+      1446
+    ],
+    "crop": [
+      0,
+      3,
+      1920,
+      1440
+    ],
+    "quality": 82,
+    "bundledSha256": "6e8b33ff0168409d88df85073a20e9170fab7e027b91c818de538bbf7c3b89e7",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "2bfe82019d65bd2275cc0f27cbe068b2d81d944f",
+      "uploaded": "2024-04-24T09:09:59Z",
+      "uploader": "Bharmitha Selvaraj",
+      "uploaderEdits": 197,
+      "uploaderRegistered": "2023-12-28",
+      "accountChecked": "2026-12-25",
+      "camera": "Xiaomi 22127PC95I"
+    },
+    "agency": null
+  },
+  {
+    "id": "nature-05",
+    "category": "nature",
+    "tags": [
+      "waterfall",
+      "autumn",
+      "woods",
+      "river",
+      "stream"
+    ],
+    "title": "Waterfall in autumn woods",
+    "author": "ThusSprokeMarlin",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Waterfall_at_Rouken_Glen,_Autumn.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Waterfall_at_Rouken_Glen%2C_Autumn.jpg/1920px-Waterfall_at_Rouken_Glen%2C_Autumn.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:ThusSprokeMarlin (4 edits, registered 2025-06-16, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2026-11-13T01:30:42Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "2f1609fdfe6f748ca08bd23cecdf79e921e40a1b4773149069b0ffe2d3e591c4",
+    "originalSize": [
+      1920,
+      1442
+    ],
+    "crop": [
+      0,
+      1,
+      1920,
+      1440
+    ],
+    "quality": 82,
+    "bundledSha256": "f097de744f0062e4ee89981fa2206ea16e59a9d94da05db8dc6c2fed82ff50e4",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "9247ae82d400ea4702a1345e527757ec5a712eaa",
+      "uploaded": "2026-07-07T06:21:33Z",
+      "uploader": "ThusSprokeMarlin",
+      "uploaderEdits": 4,
+      "uploaderRegistered": "2025-06-16",
+      "accountChecked": "2026-12-25",
+      "camera": "Panasonic DMC-G70"
+    },
+    "agency": null
+  },
+  {
+    "id": "nature-06",
+    "category": "nature",
+    "tags": [
+      "waterfall",
+      "forest",
+      "rocks",
+      "stream",
+      "cascade"
+    ],
+    "title": "Small waterfall in a forest",
+    "author": "Martin Eklund",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Waterfall_in_forest.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Waterfall_in_forest.jpg/1920px-Waterfall_in_forest.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Teadrinker (15 edits, registered 2019-11-12, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2026-12-04T18:15:55Z; the permission field carries the template {{PermissionTicket|id=2019111310019632}}, which records a permission ticket (number 2019111310019632) handled by Wikimedia's volunteer response team (VRT) and confirmed by it; the ticket text itself is private to the team",
+    "retrieved": "2026-12-25",
+    "originalSha256": "6c7ce82ffc6e4bd6d8374d175551ae1cad8d7b0b669730006cbd8ebf4f9bb498",
+    "originalSize": [
+      1920,
+      1240
+    ],
+    "crop": [
+      133,
+      0,
+      1652,
+      1239
+    ],
+    "quality": 82,
+    "bundledSha256": "136a56dcbab48875f12496cbbe3bd701e62673796225fcb18a7154b535e7ebc2",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "72199e59ea85cbbda75818b680253fca16799efe",
+      "uploaded": "2019-11-12T23:41:22Z",
+      "uploader": "Teadrinker",
+      "uploaderEdits": 15,
+      "uploaderRegistered": "2019-11-12",
+      "accountChecked": "2026-12-25",
+      "camera": "Canon EOS 7D"
+    },
+    "agency": null
+  },
+  {
+    "id": "nature-07",
+    "category": "nature",
+    "tags": [
+      "dunes",
+      "desert",
+      "red",
+      "sand",
+      "sky"
+    ],
+    "title": "Red dunes under a blue sky",
+    "author": "Vicartb",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Sossusvlei_Dunes_Namib.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Sossusvlei_Dunes_Namib.jpg/1920px-Sossusvlei_Dunes_Namib.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Vicartb (569 edits, registered 2024-04-12, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2025-12-24T11:15:26Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "cafcc3948e84b235d9b6049791c6e193e7bb5585200b31e04f374fdf9274f8b9",
+    "originalSize": [
+      1920,
+      1440
+    ],
+    "crop": [
+      0,
+      0,
+      1920,
+      1440
+    ],
+    "quality": 82,
+    "bundledSha256": "ae2bafbb7f742f62418c88c89f162bd2bdc55b74ff481d4f80378212f4675fe2",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "1d99148fc4d545941a31cb21d4a0ce97e3966628",
+      "uploaded": "2025-05-25T13:26:20Z",
+      "uploader": "Vicartb",
+      "uploaderEdits": 569,
+      "uploaderRegistered": "2024-04-12",
+      "accountChecked": "2026-12-25",
+      "camera": "SONY DSC-HX300"
+    },
+    "agency": null
+  },
+  {
+    "id": "nature-08",
+    "category": "nature",
+    "tags": [
+      "valley",
+      "green",
+      "hills",
+      "clouds",
+      "countryside"
+    ],
+    "title": "Green valley under cloudy sky",
+    "author": "Rose Abrams",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Aberfeldy_valley_01.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Aberfeldy_valley_01.jpg/1920px-Aberfeldy_valley_01.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Rose Abrams (45617 edits, registered 2014-08-26, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2026-12-08T01:21:40Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "2906d35aa70ee204fd700ab9bf66f196edda602c4a671a0ae21a80c13943ee7b",
+    "originalSize": [
+      1920,
+      1680
+    ],
+    "crop": [
+      0,
+      120,
+      1920,
+      1440
+    ],
+    "quality": 82,
+    "bundledSha256": "ba24bfcad13985d940bc8a068da5781371f5852eeb22c730b354c9d6b5e9041f",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "53c7f18d82f722a8da80fdd90a7be5a783e61a24",
+      "uploaded": "2025-09-30T11:41:12Z",
+      "uploader": "Rose Abrams",
+      "uploaderEdits": 45617,
+      "uploaderRegistered": "2014-08-26",
+      "accountChecked": "2026-12-25",
+      "camera": "GoPro HERO13 Black"
+    },
+    "agency": null
+  },
+  {
+    "id": "nature-09",
+    "category": "nature",
+    "tags": [
+      "forest",
+      "beech",
+      "trees",
+      "track",
+      "green"
+    ],
+    "title": "Beech forest track",
+    "author": "Gerda Arendt",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Kesselbach,_beech_forest.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Kesselbach%2C_beech_forest.jpg/1920px-Kesselbach%2C_beech_forest.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Gerda Arendt (14257 edits, registered 2009-08-10, not blocked, checked 2026-12-25); screen: camera EXIF samsung SM-S901B, original 4000x3000; page text checked 2026-12-25 at revision 2026-11-09T18:03:04Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "578fb93d3cac3863eccc61eea8c40bf6a4045c03eca0168f5b7130d69c634135",
+    "originalSize": [
+      1920,
+      1440
+    ],
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "6bb01580eca72e03d571991ec65506da39a852f5",
+      "uploaded": "2026-07-12T12:03:48Z",
+      "uploader": "Gerda Arendt",
+      "uploaderEdits": 14257,
+      "uploaderRegistered": "2009-08-10",
+      "accountChecked": "2026-12-25",
+      "camera": "samsung SM-S901B"
+    },
+    "agency": null,
+    "crop": [
+      0,
+      0,
+      1920,
+      1440
+    ],
+    "quality": 62,
+    "bundledSha256": "470cec50a5d0fb803d488a6a2299c407b769a24a6e98bd90eda513dde6cb85e1",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "remarks": [
+      "a person stands far down the track at the centre right, about 10 px tall, not recognisable"
+    ]
+  },
+  {
+    "id": "nature-10",
+    "category": "nature",
+    "tags": [
+      "flowers",
+      "tulips",
+      "garden",
+      "spring",
+      "blue",
+      "pink"
+    ],
+    "title": "Tulips among forget-me-nots",
+    "author": "Gerda Arendt",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Park_near_Lutheran_Salvator's_Church,_Sopot,_tulips_in_forget-me-nots.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Park_near_Lutheran_Salvator%27s_Church%2C_Sopot%2C_tulips_in_forget-me-nots.jpg/1920px-Park_near_Lutheran_Salvator%27s_Church%2C_Sopot%2C_tulips_in_forget-me-nots.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Gerda Arendt (14257 edits, registered 2009-08-10, not blocked, checked 2026-12-25); screen: camera EXIF motorola one vision, original 4000x3000; page text checked 2026-12-25 at revision 2026-04-06T17:54:59Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "d3134d4abde62c17b05f5b664fea204193defc1fb66d8b8f10e1bb6a1cac32a2",
+    "originalSize": [
+      1920,
+      1440
+    ],
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "605baf7949c605c23509440cb2d566122f33245f",
+      "uploaded": "2025-06-02T10:47:13Z",
+      "uploader": "Gerda Arendt",
+      "uploaderEdits": 14257,
+      "uploaderRegistered": "2009-08-10",
+      "accountChecked": "2026-12-25",
+      "camera": "motorola one vision"
+    },
+    "agency": null,
+    "crop": [
+      0,
+      0,
+      1920,
+      1440
+    ],
+    "quality": 78,
+    "bundledSha256": "18f0f9ea9c59aebecfc13ed6623e03fc9b616fecbdbe88483d22b2d7bf8560ce",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    }
+  },
+  {
+    "id": "people-01",
+    "category": "people",
+    "tags": [
+      "hands",
+      "coffee",
+      "cup",
+      "holding",
+      "red"
+    ],
+    "title": "Hands holding a cup of coffee",
+    "author": "Wilfredo Rodríguez (Wilfredor)",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Hands_holding_a_cup_of_coffee,_Quebec_City.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Hands_holding_a_cup_of_coffee%2C_Quebec_City.jpg/1920px-Hands_holding_a_cup_of_coffee%2C_Quebec_City.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Wilfredor (321611 edits, registered 2006-03-15, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2026-11-30T02:41:47Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "fcef3402eb1965ee565f0e40a7c80ee97444b69c86857ff434e73f1bb172d96b",
+    "originalSize": [
+      1920,
+      1280
+    ],
+    "crop": [
+      107,
+      0,
+      1704,
+      1278
+    ],
+    "quality": 82,
+    "bundledSha256": "1f1bbc2c088d371474423998be603c42b43033cd42af9647e8d4496e6b09e822",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "83daf203086bcd5d7ed26cbd4f866c445da9cb4c",
+      "uploaded": "2022-10-23T18:13:21Z",
+      "uploader": "Wilfredor",
+      "uploaderEdits": 321611,
+      "uploaderRegistered": "2006-03-15",
+      "accountChecked": "2026-12-25",
+      "camera": "NIKON CORPORATION NIKON Z 7_2"
+    },
+    "agency": null,
+    "remarks": [
+      "a partial white letter shows at the left edge of the red cup, too little to read as a word or brand",
+      "the hands are an older person's, with a ring and painted nails; no face"
+    ]
+  },
+  {
+    "id": "people-02",
+    "category": "people",
+    "tags": [
+      "hand",
+      "keyboard",
+      "typing",
+      "desk",
+      "work"
+    ],
+    "title": "Hand on a backlit keyboard",
+    "author": "Peter Placzek",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Computer_Keyboard_Simultaneous_Keys_Above.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Computer_Keyboard_Simultaneous_Keys_Above.jpg/1920px-Computer_Keyboard_Simultaneous_Keys_Above.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Peter Placzek (75 edits, registered 2015-11-22, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2025-09-28T15:38:23Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "fb58c186ae3bcaf75c8f41ee72b3f1747c97e12ba484ccd62ded01677cffe3dc",
+    "originalSize": [
+      1920,
+      1920
+    ],
+    "crop": [
+      0,
+      240,
+      1920,
+      1440
+    ],
+    "quality": 82,
+    "bundledSha256": "3d5c79ff0e637a0a47d5b5eda1214ca5dad881a57feff0a4fa416fd202b67eaf",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "d1aa11d021be63044bac9feea1d07a2a2311cbae",
+      "uploaded": "2024-07-31T01:44:16Z",
+      "uploader": "Peter Placzek",
+      "uploaderEdits": 75,
+      "uploaderRegistered": "2015-11-22",
+      "accountChecked": "2026-12-25",
+      "camera": "Google Pixel 7a"
+    },
+    "agency": null,
+    "remarks": [
+      "generic keycap legends (TAB, CAPS, PF1 to PF5, letters) are readable; no brand mark on the keys"
+    ]
+  },
+  {
+    "id": "people-03",
+    "category": "people",
+    "tags": [
+      "silhouette",
+      "sunset",
+      "hill",
+      "sport",
+      "evening"
+    ],
+    "title": "Silhouette of a disc golfer at sunset",
+    "author": "Schetm",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Disc_golf_silhouette_in_Washington,_MO.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Disc_golf_silhouette_in_Washington%2C_MO.jpg/1920px-Disc_golf_silhouette_in_Washington%2C_MO.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Schetm (637 edits, registered 2012-08-27, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2026-12-17T16:43:17Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "74dab7346eae98f03e88f730c2ccfb78ff5091fcecf72cde7708d17bacd095cc",
+    "originalSize": [
+      1920,
+      1440
+    ],
+    "crop": [
+      0,
+      0,
+      1920,
+      1440
+    ],
+    "quality": 82,
+    "bundledSha256": "3e3561506b30b7d9dc623a7b8aadad9ba16689d09c51c9b57286017cc5b07c36",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "edafdbcc10959eb35feadceef8c747a2a7659769",
+      "uploaded": "2023-03-12T00:49:56Z",
+      "uploader": "Schetm",
+      "uploaderEdits": 637,
+      "uploaderRegistered": "2012-08-27",
+      "accountChecked": "2026-12-25",
+      "camera": "HMD Global Nokia XR20"
+    },
+    "agency": null
+  },
+  {
+    "id": "people-04",
+    "category": "people",
+    "tags": [
+      "beach",
+      "sunset",
+      "sea",
+      "evening",
+      "figure"
+    ],
+    "title": "Lone figure on a beach at sunset",
+    "author": "Photos of Japan",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Chichibugahama_sunset_20.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Chichibugahama_sunset_20.jpg/1920px-Chichibugahama_sunset_20.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Photos of Japan (509 edits, registered 2020-11-29, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2026-12-13T15:04:03Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "21768327c977b1c1760215db87bf3ba77e8d4f0ee42088612237ccd601c30ce3",
+    "originalSize": [
+      1920,
+      2880
+    ],
+    "crop": [
+      0,
+      720,
+      1920,
+      1440
+    ],
+    "quality": 82,
+    "bundledSha256": "c47931c722cdb36ac984af4ce043f09c14d2b7de320f295414fd5bb7bce34560",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "e26f6f7163c0078149bf97d89415f32cbc9e81eb",
+      "uploaded": "2023-08-21T13:24:01Z",
+      "uploader": "Photos of Japan",
+      "uploaderEdits": 509,
+      "uploaderRegistered": "2020-11-29",
+      "accountChecked": "2026-12-25",
+      "camera": "NIKON CORPORATION NIKON D7500"
+    },
+    "agency": null
+  },
+  {
+    "id": "people-05",
+    "category": "people",
+    "tags": [
+      "hand",
+      "pumpkin",
+      "garden",
+      "harvest",
+      "autumn"
+    ],
+    "title": "Hand holding a pumpkin in a wheelbarrow",
+    "author": "Noémiezl",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Recolte_de_courage_à_Vernayaz_IMG_0925.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Recolte_de_courage_%C3%A0_Vernayaz_IMG_0925.jpg/1920px-Recolte_de_courage_%C3%A0_Vernayaz_IMG_0925.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Noémiezl (32 edits, registered 2026-11-09, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2026-11-21T07:52:21Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "61bb7a794e982d6be8fce788eac6cb1a2460c8ada7f028b040a9d508bc31507f",
+    "originalSize": [
+      1920,
+      2560
+    ],
+    "crop": [
+      0,
+      380,
+      1920,
+      1440
+    ],
+    "quality": 82,
+    "bundledSha256": "6b9582babd87cf2f4bf48a61bc1d264c914784271c66b51057531961de89163d",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "51d0b1982ad2d7e0e8fcb5940b71db765e5dac65",
+      "uploaded": "2026-11-16T09:12:34Z",
+      "uploader": "Noémiezl",
+      "uploaderEdits": 32,
+      "uploaderRegistered": "2026-11-09",
+      "accountChecked": "2026-12-25",
+      "camera": "Apple iPhone 16 Plus"
+    },
+    "agency": null,
+    "remarks": [
+      "the photographer's shadow, and a person's torso, arm and legs at the right edge, are in frame; no face"
+    ]
+  },
+  {
+    "id": "people-06",
+    "category": "people",
+    "tags": [
+      "hand",
+      "flowers",
+      "ring",
+      "garden",
+      "nature"
+    ],
+    "title": "Open hand holding fresh flowers",
+    "author": "Boopathi Raja123",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Hand_with_flowers.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Hand_with_flowers.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Boopathi Raja123 (138 edits, registered 2023-11-20, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2026-10-25T17:31:30Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "5fe42d46189a0b22ebd574df5184157447e4859bbd2c77313be39309570ce236",
+    "originalSize": [
+      1026,
+      982
+    ],
+    "crop": [
+      1,
+      107,
+      1024,
+      768
+    ],
+    "quality": 82,
+    "bundledSha256": "af4bace2126f3409a1d5113569fc89f77f132ee8f73ea47919f4c19c223c2602",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": null,
+    "commons": {
+      "sha1": "8deade60c9cdf09c73d42b6fc5c320df0957efae",
+      "uploaded": "2023-11-20T16:08:23Z",
+      "uploader": "Boopathi Raja123",
+      "uploaderEdits": 138,
+      "uploaderRegistered": "2023-11-20",
+      "accountChecked": "2026-12-25",
+      "camera": ""
+    },
+    "agency": null
+  },
+  {
+    "id": "place-01",
+    "category": "place",
+    "tags": [
+      "path",
+      "trees",
+      "city",
+      "street",
+      "shade"
+    ],
+    "title": "Tree-lined city path",
+    "author": "Omina006",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Street_city.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/0/01/Street_city.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Omina006 (113 edits, registered 2024-04-07, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2025-09-09T01:22:27Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "33e32880c36d3cd589bb620498ced8bf77d5796d32141a297624039d37355707",
+    "originalSize": [
+      960,
+      1280
+    ],
+    "crop": [
+      0,
+      280,
+      960,
+      720
+    ],
+    "quality": 78,
+    "bundledSha256": "d1ab74e8d6c8cc6a693d396209420004b6e16d6b478353a9a823835cdd5807e3",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": null,
+    "commons": {
+      "sha1": "3ab15d7f8b164cf2dc9da39f40779be0a84602f1",
+      "uploaded": "2024-05-04T07:38:51Z",
+      "uploader": "Omina006",
+      "uploaderEdits": 113,
+      "uploaderRegistered": "2024-04-07",
+      "accountChecked": "2026-12-25",
+      "camera": ""
+    },
+    "agency": null
+  },
+  {
+    "id": "place-02",
+    "category": "place",
+    "tags": [
+      "park",
+      "path",
+      "lawn",
+      "trees",
+      "summer"
+    ],
+    "title": "Park path across a lawn",
+    "author": "Tungilik",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Central_Park_path_in_North_Battleford.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Central_Park_path_in_North_Battleford.jpg/1920px-Central_Park_path_in_North_Battleford.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Tungilik (39 edits, registered 2013-11-12, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2025-11-21T19:30:46Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "c14da84f785f98929803dd911264a2cc58cd8639471cc816553ed490039eaa72",
+    "originalSize": [
+      1920,
+      1277
+    ],
+    "crop": [
+      109,
+      0,
+      1700,
+      1275
+    ],
+    "quality": 74,
+    "bundledSha256": "62bd6822adf1ec2fa30370a0e3bc5ab17f0fb2dca31f337354fe624cec428c62",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "2f1695727c5188fa24e565dcb27568047bf6c8a5",
+      "uploaded": "2015-09-21T22:44:22Z",
+      "uploader": "Tungilik",
+      "uploaderEdits": 39,
+      "uploaderRegistered": "2013-11-12",
+      "accountChecked": "2026-12-25",
+      "camera": "SONY SLT-A37"
+    },
+    "agency": null
+  },
+  {
+    "id": "place-03",
+    "category": "place",
+    "tags": [
+      "railway",
+      "platform",
+      "station",
+      "tracks",
+      "sky"
+    ],
+    "title": "Railway platform on a clear day",
+    "author": "Jaycie586",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Duddeston_railway_station_2026.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Duddeston_railway_station_2026.jpg/1920px-Duddeston_railway_station_2026.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Jaycie586 (18 edits, registered 2023-05-19, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2026-12-21T16:04:17Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "62f47073f4c2ea26cb97b041f380da16dbdb44cee58ae5ee6b7b140323fc0ae9",
+    "originalSize": [
+      1920,
+      1280
+    ],
+    "crop": [
+      107,
+      0,
+      1704,
+      1278
+    ],
+    "quality": 82,
+    "bundledSha256": "d8730bf27e2bcc78b4966df9173285fc99a4871c87d8981d97144f6f94a7dbc1",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "28e1bbb30dacfd3e2523ffa9b1934d479b1fe854",
+      "uploaded": "2026-08-23T10:49:13Z",
+      "uploader": "Jaycie586",
+      "uploaderEdits": 18,
+      "uploaderRegistered": "2023-05-19",
+      "accountChecked": "2026-12-25",
+      "camera": "Canon EOS 650D"
+    },
+    "agency": null,
+    "remarks": [
+      "the platform is at a named station, but no station sign is legible; a small blue sign is unreadable"
+    ]
+  },
+  {
+    "id": "place-04",
+    "category": "place",
+    "tags": [
+      "alley",
+      "stone",
+      "narrow",
+      "old",
+      "town"
+    ],
+    "title": "Narrow stone alley",
+    "author": "BurgererSF",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Warsaw_Old_Town_-_Alley.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Warsaw_Old_Town_-_Alley.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|Cc-zero}}; Source: {{own}} (own work); uploader User:BurgererSF (26443 edits, registered 2009-09-28, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2026-08-31T14:01:40Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "1342d0dcaf2fd2e86c789f33db51806fc524cb0c133de39d70b092603e658ac6",
+    "originalSize": [
+      1536,
+      2048
+    ],
+    "crop": [
+      0,
+      448,
+      1536,
+      1152
+    ],
+    "quality": 82,
+    "bundledSha256": "1e453233ee8c1674008f3da9bbd70930a60de0433007ab64f07f479dccb2992b",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": null,
+    "commons": {
+      "sha1": "7077750dbc98ac7ac1701ec4a5d4a4c77253d7f4",
+      "uploaded": "2013-03-20T23:11:36Z",
+      "uploader": "BurgererSF",
+      "uploaderEdits": 26443,
+      "uploaderRegistered": "2009-09-28",
+      "accountChecked": "2026-12-25",
+      "camera": ""
+    },
+    "agency": null,
+    "remarks": [
+      "a man in a blue jacket stands in profile at the far end of the alley, about 28 px tall, not recognisable"
+    ]
+  },
+  {
+    "id": "place-05",
+    "category": "place",
+    "tags": [
+      "city",
+      "skyline",
+      "buildings",
+      "urban",
+      "view"
+    ],
+    "title": "City skyline seen from a hill",
+    "author": "DisRaptor18",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Cebu_city_skyline_2025.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Cebu_city_skyline_2025.jpg/1920px-Cebu_city_skyline_2025.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:DisRaptor18 (2 edits, registered 2025-04-18, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2025-05-25T09:23:35Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "84a9522f923575d0308f599a9f33cd729278fb0f35255a49b4e4e229d3329f5e",
+    "originalSize": [
+      1920,
+      1440
+    ],
+    "crop": [
+      0,
+      0,
+      1920,
+      1440
+    ],
+    "quality": 82,
+    "bundledSha256": "0ee9d639ed3bd4432105f62d087f3156e762aa84c3faf2cb6a3b276412d63f45",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "1d21c9ccf30bb5eeb64ae69603cdb135fb6e93c2",
+      "uploaded": "2025-04-18T13:16:05Z",
+      "uploader": "DisRaptor18",
+      "uploaderEdits": 2,
+      "uploaderRegistered": "2025-04-18",
+      "accountChecked": "2026-12-25",
+      "camera": "samsung Galaxy A14 5G"
+    },
+    "agency": null,
+    "remarks": [
+      "a hotel tower with green domes stands at the lower left edge, no name legible; a cable-stayed bridge is faint on the horizon"
+    ]
+  },
+  {
+    "id": "place-06",
+    "category": "place",
+    "tags": [
+      "snow",
+      "winter",
+      "town",
+      "trees",
+      "view"
+    ],
+    "title": "Snow-covered town seen from above",
+    "author": "Wilfredo Rodríguez (Wilfredor)",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Snow-covered_Quebec_City_skyline_in_fog.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Snow-covered_Quebec_City_skyline_in_fog.jpg/1920px-Snow-covered_Quebec_City_skyline_in_fog.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Wilfredor (321611 edits, registered 2006-03-15, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2026-11-30T05:57:18Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "1584f4189004449151b5f95a8af329c455dcb79a9240c04fb2520773a0d9d46c",
+    "originalSize": [
+      1920,
+      1280
+    ],
+    "crop": [
+      108,
+      1,
+      1704,
+      1278
+    ],
+    "quality": 82,
+    "bundledSha256": "cc6b3babecc36436673249b5445c1cf95d934ccecaf595deaedfd9ce9ab64ac2",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "93779c5653cb4271d6e85e3f09c6a3e6716b0e89",
+      "uploaded": "2023-12-31T04:49:03Z",
+      "uploader": "Wilfredor",
+      "uploaderEdits": 321611,
+      "uploaderRegistered": "2006-03-15",
+      "accountChecked": "2026-12-25",
+      "camera": "NIKON CORPORATION NIKON Z 7_2"
+    },
+    "agency": null
+  },
+  {
+    "id": "place-07",
+    "category": "place",
+    "tags": [
+      "harbour",
+      "boats",
+      "sea",
+      "marina",
+      "coast"
+    ],
+    "title": "Moored boats in a tidal harbour",
+    "author": "Poliphilo",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Looking_out_across_Portsmouth_Harbour,_Porchester_01.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Looking_out_across_Portsmouth_Harbour%2C_Porchester_01.jpg/1920px-Looking_out_across_Portsmouth_Harbour%2C_Porchester_01.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Poliphilo (10917 edits, registered 2009-08-17, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2026-04-22T17:38:41Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "798a44967b58bae0025c7758f1a832a9156473e6b4570880cc9d034288ecaa57",
+    "originalSize": [
+      1920,
+      1440
+    ],
+    "crop": [
+      0,
+      0,
+      1920,
+      1440
+    ],
+    "quality": 82,
+    "bundledSha256": "ca3ec9e0bf2dbeaa30bf8612bff3ea39d74d87e88d27fab0b8fd326a54fe1268",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "a15801fe21002e58f2bbf51a6d7fe1c196a476e2",
+      "uploaded": "2025-10-01T10:47:08Z",
+      "uploader": "Poliphilo",
+      "uploaderEdits": 10917,
+      "uploaderRegistered": "2009-08-17",
+      "accountChecked": "2026-12-25",
+      "camera": "Canon PowerShot SX620 HS"
+    },
+    "agency": null
+  },
+  {
+    "id": "place-08",
+    "category": "place",
+    "tags": [
+      "town",
+      "hills",
+      "houses",
+      "village",
+      "hillside",
+      "red"
+    ],
+    "title": "Hillside town with red roofed houses",
+    "author": "Hamdigumus",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Tarakl%C4%B1_Eski_Evleri,_Sakarya_2014-10.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Tarakl%C4%B1_Eski_Evleri%2C_Sakarya_2014-10.jpg/1920px-Tarakl%C4%B1_Eski_Evleri%2C_Sakarya_2014-10.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Hamdigumus (1863 edits, registered 2020-06-22, not blocked, checked 2026-12-25); screen: camera EXIF Canon EOS 600D, original 5184x3456; page text checked 2026-12-25 at revision 2025-04-13T19:20:54Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "9e93677c90886ad346857b2c986bd0f22e607d0762f6cd6665fe287b9d06816e",
+    "originalSize": [
+      1920,
+      1280
+    ],
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "ea6d2d5c13c787c75a18691d4e0f80f64a6dff7b",
+      "uploaded": "2024-08-25T17:55:38Z",
+      "uploader": "Hamdigumus",
+      "uploaderEdits": 1863,
+      "uploaderRegistered": "2020-06-22",
+      "accountChecked": "2026-12-25",
+      "camera": "Canon EOS 600D"
+    },
+    "agency": null,
+    "crop": [
+      440,
+      490,
+      1040,
+      780
+    ],
+    "quality": 82,
+    "bundledSha256": "f796e81c91dafe5c276de2c60fd4400daae9bb90a4475332d1eab6a5ec1a4a33",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    }
+  },
+  {
+    "id": "place-09",
+    "category": "place",
+    "tags": [
+      "terrace",
+      "stone",
+      "trees",
+      "balustrade",
+      "old",
+      "town"
+    ],
+    "title": "Stone terrace with balustrade and trees",
+    "author": "Hamdigumus",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Eski_Mardin_9.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Eski_Mardin_9.jpg/1920px-Eski_Mardin_9.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Hamdigumus (1863 edits, registered 2020-06-22, not blocked, checked 2026-12-25); screen: camera EXIF Canon EOS 600D, original 5184x3456; page text checked 2026-12-25 at revision 2025-11-15T14:26:56Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "ed99f662eee2d67f467b4d35754f26b78f2a1dbd195b3b06b0c5738db86e5dbe",
+    "originalSize": [
+      1920,
+      1280
+    ],
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "83ee506a10e89961df59748f5123842a338c22d7",
+      "uploaded": "2024-08-21T16:47:52Z",
+      "uploader": "Hamdigumus",
+      "uploaderEdits": 1863,
+      "uploaderRegistered": "2020-06-22",
+      "accountChecked": "2026-12-25",
+      "camera": "Canon EOS 600D"
+    },
+    "agency": null,
+    "crop": [
+      322,
+      0,
+      1276,
+      957
+    ],
+    "quality": 74,
+    "bundledSha256": "aebbd5c76fee053803d7eb5f2fe857eca1dee6e4d2442993c42e47d327ad0421",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "remarks": [
+      "a figure in blue sits on a ledge at the right edge, about 6 px tall, not recognisable"
+    ]
+  },
+  {
+    "id": "place-10",
+    "category": "place",
+    "tags": [
+      "trees",
+      "avenue",
+      "meadow",
+      "path",
+      "grass",
+      "park"
+    ],
+    "title": "Avenue of trees across a meadow",
+    "author": "Klaus-Dieter Keller",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Person_in_100_m_Abstand.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Person_in_100_m_Abstand.jpg/1920px-Person_in_100_m_Abstand.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Kdkeller (2050 edits, registered , not blocked, checked 2026-12-25); screen: camera EXIF samsung SM-A105FN, original 4128x2322; page text checked 2026-12-25 at revision 2026-12-16T16:44:35Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "6213afd8ee6baf86a1743f952fb883f2fbf989307cc7cba5dbb928996f4529be",
+    "originalSize": [
+      1920,
+      1080
+    ],
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "112d97886540abeee17b98a750683c712549acaa",
+      "uploaded": "2021-07-18T13:58:50Z",
+      "uploader": "Kdkeller",
+      "uploaderEdits": 2050,
+      "uploaderRegistered": "",
+      "accountChecked": "2026-12-25",
+      "camera": "samsung SM-A105FN"
+    },
+    "agency": null,
+    "crop": [
+      100,
+      100,
+      1140,
+      855
+    ],
+    "quality": 66,
+    "bundledSha256": "ee7522e558d117c9edebfc369b61976dfff56f934b4f6697939a357291ab3aa3",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "remarks": [
+      "one person stands far down the path at the centre, about 8 px tall, not recognisable"
+    ]
+  },
+  {
+    "id": "product-01",
+    "category": "product",
+    "tags": [
+      "mug",
+      "ceramic",
+      "cat",
+      "cup",
+      "white"
+    ],
+    "title": "Cat shaped ceramic mug",
+    "author": "Tetzemann",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Katzenbecher.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Katzenbecher.jpg/1920px-Katzenbecher.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Tetzemann (18564 edits, registered 2017-05-22, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2023-06-08T14:28:20Z; the file's embedded EXIF Artist field reads \"Falko Tetzlaff\" while the page author and the uploading account are \"Tetzemann\" (a difference in form of the name, not a different person claimed; both recorded here)",
+    "retrieved": "2026-12-25",
+    "originalSha256": "e17ea5390d43a472c6063209f9c8b94d24e2ec0b1b1cd4b453bea01cf01eedff",
+    "originalSize": [
+      1920,
+      1441
+    ],
+    "crop": [
+      0,
+      1,
+      1920,
+      1440
+    ],
+    "quality": 82,
+    "bundledSha256": "3eb0b55ca10b8b69a8234287dfa2a9364d29a67c75337bd51d72761904129eb8",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "4835ad4a3cb579abc83102e4fbf205a2523a6a8b",
+      "uploaded": "2020-06-11T14:45:52Z",
+      "uploader": "Tetzemann",
+      "uploaderEdits": 18564,
+      "uploaderRegistered": "2017-05-22",
+      "accountChecked": "2026-12-25",
+      "camera": "Canon EOS 2000D"
+    },
+    "agency": null
+  },
+  {
+    "id": "product-02",
+    "category": "product",
+    "tags": [
+      "mug",
+      "red",
+      "coffee",
+      "ceramic",
+      "cup"
+    ],
+    "title": "Red ceramic mug of coffee",
+    "author": "Daderot",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Coffee_-_Massachusetts.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Coffee_-_Massachusetts.jpg/1920px-Coffee_-_Massachusetts.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Daderot (418489 edits, registered 2006-01-08, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2026-04-25T16:23:25Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "7e9ecb7ebafb4d48d984a59c5885f57d635729821e8b8b3668159b7e30eb3a6c",
+    "originalSize": [
+      1920,
+      1853
+    ],
+    "crop": [
+      1,
+      207,
+      1916,
+      1437
+    ],
+    "quality": 82,
+    "bundledSha256": "87f055de307c042da8a795e9fda3ea39996edf5a52e2b86745c2f9885bd7cbd1",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "3950eaa5fa424503e99310b0db9eaabd9890deff",
+      "uploaded": "2020-12-10T11:33:36Z",
+      "uploader": "Daderot",
+      "uploaderEdits": 418489,
+      "uploaderRegistered": "2006-01-08",
+      "accountChecked": "2026-12-25",
+      "camera": ""
+    },
+    "agency": null
+  },
+  {
+    "id": "product-03",
+    "category": "product",
+    "tags": [
+      "tea",
+      "teapot",
+      "cup",
+      "wooden",
+      "table"
+    ],
+    "title": "Green tea and a small teapot",
+    "author": "Washing Machine",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Gyokuro-with-kyusu.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Gyokuro-with-kyusu.jpg/1920px-Gyokuro-with-kyusu.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Washing Machine (67 edits, registered 2021-09-07, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2026-04-13T16:37:55Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "4303840be21c3939a720b81c51cba6e9cebc575bbc1945a4cdffc0daa0e3ecfc",
+    "originalSize": [
+      1920,
+      1440
+    ],
+    "crop": [
+      0,
+      0,
+      1920,
+      1440
+    ],
+    "quality": 82,
+    "bundledSha256": "8087d253efd54197a6e6608c449713e1bbb7d78d724917e609cb84f4e2bf2182",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "399a2b0d7a2b4fa3abf7db46291bc6cf3c72caf8",
+      "uploaded": "2022-07-05T22:26:10Z",
+      "uploader": "Washing Machine",
+      "uploaderEdits": 67,
+      "uploaderRegistered": "2021-09-07",
+      "accountChecked": "2026-12-25",
+      "camera": ""
+    },
+    "agency": null
+  },
+  {
+    "id": "product-04",
+    "category": "product",
+    "tags": [
+      "books",
+      "stack",
+      "antique",
+      "red",
+      "vintage"
+    ],
+    "title": "Stack of antique books",
+    "author": "Ch. Maderthoner",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Old_Books_05.JPG",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Old_Books_05.JPG/1920px-Old_Books_05.JPG",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Ch. Maderthoner (8 edits, registered 2015-01-20, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2024-12-30T15:58:45Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "d186d47ffb50e391a7b2eceac899a9d792f8b9b38de84857982cd70e78304fb1",
+    "originalSize": [
+      1920,
+      1859
+    ],
+    "crop": [
+      0,
+      209,
+      1916,
+      1437
+    ],
+    "quality": 82,
+    "bundledSha256": "6bd5ccdc51010bf4d33edf163fa455f452c565e78e785897edc3dda65409474f",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "22d9bd93f4c87df5717d51a7ef40ff648ea71e12",
+      "uploaded": "2015-01-23T09:22:53Z",
+      "uploader": "Ch. Maderthoner",
+      "uploaderEdits": 8,
+      "uploaderRegistered": "2015-01-20",
+      "accountChecked": "2026-12-25",
+      "camera": "OLYMPUS IMAGING CORP. E-510"
+    },
+    "agency": null
+  },
+  {
+    "id": "product-05",
+    "category": "product",
+    "tags": [
+      "perfume",
+      "flask",
+      "stopper",
+      "glass",
+      "amber"
+    ],
+    "title": "Perfume flask with stopper removed",
+    "author": "Retired electrician",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Perfume_flask_with_ground-in_stopper_plug,_13.5_cm_03.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Perfume_flask_with_ground-in_stopper_plug%2C_13.5_cm_03.jpg/1920px-Perfume_flask_with_ground-in_stopper_plug%2C_13.5_cm_03.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Retired electrician (423010 edits, registered 2011-04-18, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2026-12-18T13:41:53Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "083ca2de2d1ffaad2cd64d4e9d60a5c216a379e38fbcdc861bb2b0bee18c2f13",
+    "originalSize": [
+      1920,
+      1522
+    ],
+    "crop": [
+      0,
+      41,
+      1920,
+      1440
+    ],
+    "quality": 82,
+    "bundledSha256": "bbb51b58bf1368a8bc377d3163ef1528a1d20530f98ee53557978562d94793ae",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "fa576acc8bd34beba80598289297eb3bc1886f84",
+      "uploaded": "2026-11-12T01:02:24Z",
+      "uploader": "Retired electrician",
+      "uploaderEdits": 423010,
+      "uploaderRegistered": "2011-04-18",
+      "accountChecked": "2026-12-25",
+      "camera": "Canon EOS REBEL SL1"
+    },
+    "agency": null
+  },
+  {
+    "id": "product-06",
+    "category": "product",
+    "tags": [
+      "cutlery",
+      "bamboo",
+      "fork",
+      "spoon",
+      "plate"
+    ],
+    "title": "Bamboo cutlery on a plate",
+    "author": "Cupofjoy",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Fork,_knife_and_spoon_made_of_bamboo_on_a_plate.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Fork%2C_knife_and_spoon_made_of_bamboo_on_a_plate.jpg/1920px-Fork%2C_knife_and_spoon_made_of_bamboo_on_a_plate.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:Cupofjoy (15 edits, registered 2019-08-11, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2026-08-06T15:57:00Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "3e4a69528698893ba7bc8b5fbbb04c831b2fe257a428d66eaa618ac0683f48a9",
+    "originalSize": [
+      1920,
+      2560
+    ],
+    "crop": [
+      0,
+      790,
+      1920,
+      1440
+    ],
+    "quality": 82,
+    "bundledSha256": "a8ea296f13014449c20738fc638033c7e4bb408aee3c176d70acf4b25de6709d",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "0aff254e99f1e55a8ea6b63304e5938b6c3db48a",
+      "uploaded": "2019-08-11T12:25:16Z",
+      "uploader": "Cupofjoy",
+      "uploaderEdits": 15,
+      "uploaderRegistered": "2019-08-11",
+      "accountChecked": "2026-12-25",
+      "camera": "motorola Moto G (5)"
+    },
+    "agency": null
+  },
+  {
+    "id": "product-07",
+    "category": "product",
+    "tags": [
+      "plant",
+      "pot",
+      "ceramic",
+      "green",
+      "houseplant"
+    ],
+    "title": "Green plant in a grey ceramic pot",
+    "author": "W.carter",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Plectranthus_verticillatus_in_a_ceramic_pot.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Plectranthus_verticillatus_in_a_ceramic_pot.jpg/1920px-Plectranthus_verticillatus_in_a_ceramic_pot.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:W.carter (189235 edits, registered 2013-09-28, not blocked, checked 2026-12-25); file versions: 5; page text checked 2026-12-25 at revision 2026-08-16T12:10:53Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "5a0f97745c84c4c12c6fa588f8e315f8ac597b91b6f2b9561b78fa7687963e0c",
+    "originalSize": [
+      1920,
+      1440
+    ],
+    "crop": [
+      0,
+      0,
+      1920,
+      1440
+    ],
+    "quality": 82,
+    "bundledSha256": "01ce1ae7f8ae84855a403d4018c4cf9dbfc49c335352b8c8438e3ac209d0c504",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "740d1336b5ff90278d885a8d84ca1fd2e109e424",
+      "uploaded": "2017-11-06T09:43:15Z",
+      "uploader": "W.carter",
+      "uploaderEdits": 189235,
+      "uploaderRegistered": "2013-09-28",
+      "accountChecked": "2026-12-25",
+      "camera": "Panasonic DMC-FZ1000"
+    },
+    "agency": null
+  },
+  {
+    "id": "product-08",
+    "category": "product",
+    "tags": [
+      "plant",
+      "pot",
+      "snake",
+      "houseplant",
+      "green"
+    ],
+    "title": "Young snake plant in a pot",
+    "author": "999real",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Young_snake_plant_(Sansevieria)_in_pot.jpg",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Young_snake_plant_%28Sansevieria%29_in_pot.jpg/1920px-Young_snake_plant_%28Sansevieria%29_in_pot.jpg",
+    "licence": "CC0-1.0",
+    "licenceEvidence": "Commons file page, licence line: \"Creative Commons Zero, Public Domain Dedication\"; licence template {{self|cc-zero}}; Source: {{own}} (own work); uploader User:999real (1275434 edits, registered 2024-02-01, not blocked, checked 2026-12-25); file versions: 1; page text checked 2026-12-25 at revision 2026-09-13T17:25:53Z",
+    "retrieved": "2026-12-25",
+    "originalSha256": "34a41dfbeb26f0da6c011aae2ee91c8b3ab0338108e049e1116ed63c14cd3c4e",
+    "originalSize": [
+      1920,
+      2316
+    ],
+    "crop": [
+      0,
+      0,
+      1920,
+      1440
+    ],
+    "quality": 82,
+    "bundledSha256": "9043f4afb61613c070c35273e0d2bd4894c7b93867f044a54ec28531b76521a0",
+    "review": {
+      "checkedBy": "claude-sonnet-5-5 (task-1 fix round)",
+      "date": "2026-12-25",
+      "checks": [
+        "no-logos",
+        "no-text",
+        "no-flags",
+        "no-sensitive",
+        "no-faces",
+        "no-children",
+        "no-landmark",
+        "technical"
+      ]
+    },
+    "renditionWidth": 1920,
+    "commons": {
+      "sha1": "04cd3fb1d3e7d3d876454aca9cf7d12b82f81db9",
+      "uploaded": "2025-02-25T01:43:04Z",
+      "uploader": "999real",
+      "uploaderEdits": 1275434,
+      "uploaderRegistered": "2024-02-01",
+      "accountChecked": "2026-12-25",
+      "camera": ""
+    },
+    "agency": null
+  }
+]

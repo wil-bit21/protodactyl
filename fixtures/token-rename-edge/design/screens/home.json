@@ -1,0 +1,47 @@
+{
+  "schema": "protodactyl/1",
+  "id": "home",
+  "name": "Home",
+  "device": "pixel-8",
+  "root": {
+    "id": "root",
+    "type": "frame",
+    "layout": {
+      "mode": "column",
+      "gap": "{space.md}",
+      "padding": [
+        24,
+        24,
+        24,
+        24
+      ]
+    },
+    "size": {
+      "w": "fill",
+      "h": "fill"
+    },
+    "fill": "{color.surface}",
+    "children": [
+      {
+        "id": "greeting",
+        "type": "text",
+        "role": "heading",
+        "text": "Hi, Sam",
+        "style": "{type.headline}",
+        "fill": "{color.primary}"
+      }
+    ]
+  },
+  "states": {
+    "highlight": {
+      "overrides": [
+        {
+          "target": "greeting",
+          "set": {
+            "fill": "{color.primary}"
+          }
+        }
+      ]
+    }
+  }
+}

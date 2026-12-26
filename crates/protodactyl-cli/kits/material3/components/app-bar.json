@@ -1,0 +1,77 @@
+{
+  "base": {
+    "children": [
+      {
+        "id": "leading",
+        "layout": {
+          "align": "center",
+          "gap": "{space.md}",
+          "mode": "row"
+        },
+        "size": {
+          "h": "hug",
+          "w": "hug"
+        },
+        "type": "frame"
+      },
+      {
+        "fill": "{color.on-surface}",
+        "id": "title",
+        "maxLines": 1,
+        "overflow": "ellipsis",
+        "role": "heading",
+        "size": {
+          "h": "hug",
+          "w": "fill"
+        },
+        "style": "{type.title}",
+        "text": "{props.title}",
+        "type": "text"
+      },
+      {
+        "id": "trailing",
+        "layout": {
+          "align": "center",
+          "gap": "{space.md}",
+          "mode": "row"
+        },
+        "size": {
+          "h": "hug",
+          "w": "hug"
+        },
+        "type": "frame"
+      }
+    ],
+    "fill": "{color.surface}",
+    "id": "app-bar",
+    "layout": {
+      "align": "center",
+      "gap": "{space.md}",
+      "mode": "row",
+      "padding": [
+        0,
+        16,
+        0,
+        16
+      ]
+    },
+    "name": "App bar",
+    "size": {
+      "h": 64,
+      "w": "fill"
+    },
+    "type": "frame"
+  },
+  "id": "app-bar",
+  "props": {
+    "title": {
+      "default": "Title",
+      "type": "text"
+    }
+  },
+  "schema": "protodactyl/1",
+  "slots": [
+    "leading",
+    "trailing"
+  ]
+}

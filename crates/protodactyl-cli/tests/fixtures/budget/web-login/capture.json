@@ -1,0 +1,417 @@
+{
+  "schema": "protodactyl.capture/1",
+  "source": "web",
+  "adapter": {
+    "name": "protodactyl-web",
+    "version": "0.1.0"
+  },
+  "screen": "login",
+  "state": "default",
+  "device": "pixel-8",
+  "viewport": {
+    "width": 412,
+    "height": 915,
+    "density": 2.625
+  },
+  "image": "capture.png",
+  "systemUi": "excluded",
+  "elements": [
+    {
+      "id": "root",
+      "nativeType": "main",
+      "role": "none",
+      "bounds": [
+        0,
+        0,
+        412,
+        915
+      ],
+      "text": null,
+      "style": {
+        "background": "#FFFFFF",
+        "color": "#0F172A",
+        "fontSize": 16,
+        "radius": 0,
+        "opacity": 1,
+        "fontWeight": 400,
+        "fontFamily": "Inter",
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "gap": 16,
+        "shadow": false
+      },
+      "styleSource": "exact",
+      "children": [
+        {
+          "id": "title",
+          "nativeType": "h1",
+          "role": "heading",
+          "bounds": [
+            24,
+            24,
+            364,
+            32
+          ],
+          "text": "Welcome back",
+          "style": {
+            "color": "#0F172A",
+            "fontSize": 24,
+            "lineHeight": 32,
+            "radius": 0,
+            "opacity": 1,
+            "fontWeight": 700,
+            "fontFamily": "Inter",
+            "padding": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "shadow": false
+          },
+          "styleSource": "exact",
+          "children": []
+        },
+        {
+          "id": "email",
+          "nativeType": "div",
+          "role": "none",
+          "bounds": [
+            24,
+            72,
+            364,
+            112
+          ],
+          "text": null,
+          "style": {
+            "color": "#0F172A",
+            "fontSize": 16,
+            "radius": 0,
+            "opacity": 1,
+            "fontWeight": 400,
+            "fontFamily": "Inter",
+            "padding": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "gap": 8,
+            "shadow": false
+          },
+          "styleSource": "exact",
+          "children": [
+            {
+              "id": "email.label",
+              "nativeType": "label",
+              "role": "none",
+              "bounds": [
+                24,
+                72,
+                364,
+                24
+              ],
+              "text": "Email",
+              "style": {
+                "color": "#0F172A",
+                "fontSize": 16,
+                "lineHeight": 24,
+                "radius": 0,
+                "opacity": 1,
+                "fontWeight": 400,
+                "fontFamily": "Inter",
+                "padding": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "shadow": false
+              },
+              "styleSource": "exact",
+              "children": []
+            },
+            {
+              "id": "email.input",
+              "nativeType": "input",
+              "role": "textfield",
+              "bounds": [
+                24,
+                104,
+                364,
+                48
+              ],
+              "text": null,
+              "style": {
+                "color": "#0F172A",
+                "borderColor": "#0F172A",
+                "fontSize": 16,
+                "radius": 12,
+                "borderWidth": 1,
+                "opacity": 1,
+                "fontWeight": 400,
+                "fontFamily": "Inter",
+                "padding": [
+                  0,
+                  16,
+                  0,
+                  16
+                ],
+                "shadow": false
+              },
+              "styleSource": "exact",
+              "children": []
+            },
+            {
+              "id": "email.helper",
+              "nativeType": "p",
+              "role": "none",
+              "bounds": [
+                24,
+                160,
+                364,
+                24
+              ],
+              "text": null,
+              "style": {
+                "color": "#0F172A",
+                "fontSize": 16,
+                "lineHeight": 24,
+                "radius": 0,
+                "opacity": 1,
+                "fontWeight": 400,
+                "fontFamily": "Inter",
+                "padding": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "shadow": false
+              },
+              "styleSource": "exact",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "password",
+          "nativeType": "div",
+          "role": "none",
+          "bounds": [
+            24,
+            200,
+            364,
+            112
+          ],
+          "text": null,
+          "style": {
+            "color": "#0F172A",
+            "fontSize": 16,
+            "radius": 0,
+            "opacity": 1,
+            "fontWeight": 400,
+            "fontFamily": "Inter",
+            "padding": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "gap": 8,
+            "shadow": false
+          },
+          "styleSource": "exact",
+          "children": [
+            {
+              "id": "password.label",
+              "nativeType": "label",
+              "role": "none",
+              "bounds": [
+                24,
+                200,
+                364,
+                24
+              ],
+              "text": "Password",
+              "style": {
+                "color": "#0F172A",
+                "fontSize": 16,
+                "lineHeight": 24,
+                "radius": 0,
+                "opacity": 1,
+                "fontWeight": 400,
+                "fontFamily": "Inter",
+                "padding": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "shadow": false
+              },
+              "styleSource": "exact",
+              "children": []
+            },
+            {
+              "id": "password.input",
+              "nativeType": "input",
+              "role": "textfield",
+              "bounds": [
+                24,
+                232,
+                364,
+                48
+              ],
+              "text": null,
+              "style": {
+                "color": "#0F172A",
+                "borderColor": "#0F172A",
+                "fontSize": 16,
+                "radius": 12,
+                "borderWidth": 1,
+                "opacity": 1,
+                "fontWeight": 400,
+                "fontFamily": "Inter",
+                "padding": [
+                  0,
+                  16,
+                  0,
+                  16
+                ],
+                "shadow": false
+              },
+              "styleSource": "exact",
+              "children": []
+            },
+            {
+              "id": "password.helper",
+              "nativeType": "p",
+              "role": "none",
+              "bounds": [
+                24,
+                288,
+                364,
+                24
+              ],
+              "text": null,
+              "style": {
+                "color": "#0F172A",
+                "fontSize": 16,
+                "lineHeight": 24,
+                "radius": 0,
+                "opacity": 1,
+                "fontWeight": 400,
+                "fontFamily": "Inter",
+                "padding": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "shadow": false
+              },
+              "styleSource": "exact",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "spacer",
+          "nativeType": "div",
+          "role": "none",
+          "bounds": [
+            24,
+            328,
+            364,
+            499
+          ],
+          "text": null,
+          "style": {
+            "color": "#0F172A",
+            "fontSize": 16,
+            "radius": 0,
+            "opacity": 1,
+            "fontWeight": 400,
+            "fontFamily": "Inter",
+            "padding": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "shadow": false
+          },
+          "styleSource": "exact",
+          "children": []
+        },
+        {
+          "id": "submit",
+          "nativeType": "button",
+          "role": "button",
+          "bounds": [
+            24,
+            843,
+            364,
+            48
+          ],
+          "text": null,
+          "style": {
+            "background": "#2563EB",
+            "color": "#FFFFFF",
+            "fontSize": 13.3333,
+            "radius": 12,
+            "opacity": 1,
+            "fontWeight": 400,
+            "fontFamily": "Arial",
+            "padding": [
+              12,
+              20,
+              12,
+              20
+            ],
+            "gap": 8,
+            "shadow": false
+          },
+          "styleSource": "exact",
+          "children": [
+            {
+              "id": "submit.label",
+              "nativeType": "span",
+              "role": "none",
+              "bounds": [
+                179.796875,
+                855,
+                52.40625,
+                24
+              ],
+              "text": "Sign in",
+              "style": {
+                "color": "#FFFFFF",
+                "fontSize": 16,
+                "lineHeight": 24,
+                "radius": 0,
+                "opacity": 1,
+                "fontWeight": 600,
+                "fontFamily": "Inter",
+                "padding": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "shadow": false
+              },
+              "styleSource": "exact",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

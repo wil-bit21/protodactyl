@@ -1,0 +1,65 @@
+{
+  "schema": "protodactyl/1",
+  "id": "text-field",
+  "props": {
+    "helper": {
+      "type": "text",
+      "default": ""
+    },
+    "label": {
+      "type": "text",
+      "default": "Label"
+    }
+  },
+  "variants": {
+    "error": [
+      false,
+      true
+    ],
+    "obscured": [
+      false,
+      true
+    ]
+  },
+  "base": {
+    "id": "text-field",
+    "type": "frame",
+    "layout": {
+      "mode": "column",
+      "gap": "{space.sm}",
+      "align": "stretch"
+    },
+    "size": {
+      "w": "fill"
+    },
+    "children": [
+      {
+        "id": "label",
+        "type": "text",
+        "text": "{props.label}",
+        "style": "{type.body}",
+        "fill": "{color.on-surface}"
+      },
+      {
+        "id": "input",
+        "type": "frame",
+        "size": {
+          "w": "fill",
+          "h": 48
+        },
+        "stroke": {
+          "color": "{color.on-surface}",
+          "width": 1
+        },
+        "radius": "{radius.md}"
+      },
+      {
+        "id": "helper",
+        "type": "text",
+        "text": "{props.helper}",
+        "style": "{type.body}",
+        "fill": "{color.on-surface}"
+      }
+    ]
+  }
+}

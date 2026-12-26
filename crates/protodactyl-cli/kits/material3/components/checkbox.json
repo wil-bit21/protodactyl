@@ -1,0 +1,143 @@
+{
+  "base": {
+    "children": [
+      {
+        "children": [
+          {
+            "id": "mark",
+            "size": {
+              "h": 14,
+              "w": 14
+            },
+            "src": "M2 7.5 L6 11.5 L13 3",
+            "stroke": {
+              "color": "{color.on-primary}",
+              "width": 2
+            },
+            "type": "vector",
+            "visible": false
+          },
+          {
+            "fill": "{color.on-primary}",
+            "id": "dash",
+            "size": {
+              "h": 2,
+              "w": 10
+            },
+            "type": "rect",
+            "visible": false
+          }
+        ],
+        "id": "box",
+        "layout": {
+          "align": "center",
+          "justify": "center",
+          "mode": "row"
+        },
+        "radius": 2,
+        "size": {
+          "h": 18,
+          "w": 18
+        },
+        "stroke": {
+          "color": "{color.on-surface-variant}",
+          "width": 2
+        },
+        "type": "frame"
+      }
+    ],
+    "id": "checkbox",
+    "layout": {
+      "align": "center",
+      "justify": "center",
+      "mode": "row"
+    },
+    "name": "Checkbox",
+    "role": "checkbox",
+    "size": {
+      "h": 40,
+      "w": 40
+    },
+    "type": "frame"
+  },
+  "id": "checkbox",
+  "schema": "protodactyl/1",
+  "variantRules": [
+    {
+      "set": {
+        "fill": "{color.primary}",
+        "stroke": {
+          "color": "{color.primary}",
+          "width": 2
+        }
+      },
+      "target": "box",
+      "when": {
+        "checked": true
+      }
+    },
+    {
+      "set": {
+        "visible": true
+      },
+      "target": "mark",
+      "when": {
+        "checked": true
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.primary}",
+        "stroke": {
+          "color": "{color.primary}",
+          "width": 2
+        }
+      },
+      "target": "box",
+      "when": {
+        "indeterminate": true
+      }
+    },
+    {
+      "set": {
+        "visible": false
+      },
+      "target": "mark",
+      "when": {
+        "indeterminate": true
+      }
+    },
+    {
+      "set": {
+        "visible": true
+      },
+      "target": "dash",
+      "when": {
+        "indeterminate": true
+      }
+    },
+    {
+      "set": {
+        "opacity": 0.38
+      },
+      "target": "checkbox",
+      "when": {
+        "disabled": true
+      }
+    }
+  ],
+  "variants": {
+    "checked": [
+      false,
+      true
+    ],
+    "disabled": [
+      false,
+      true
+    ],
+    "indeterminate": [
+      false,
+      true
+    ]
+  }
+}

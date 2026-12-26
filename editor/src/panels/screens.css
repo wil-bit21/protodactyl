@@ -1,0 +1,160 @@
+.screens-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border);
+}
+
+.screens-actions .text-button:disabled {
+  color: var(--text-3);
+  cursor: default;
+}
+
+.screens-form {
+  display: flex;
+  gap: 4px;
+  padding: 0 12px 8px;
+}
+
+.screens-form input {
+  flex: 1;
+  min-width: 0;
+  height: var(--input);
+  padding: 0 8px;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 12px;
+}
+
+.screens-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  margin: 0;
+  padding: 6px 12px;
+  color: var(--error);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+}
+
+.screens-error-message {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.screens-error-hint {
+  flex-basis: 100%;
+}
+
+.screens-error .text-button {
+  flex-basis: auto;
+}
+
+.start-tag {
+  flex: none;
+  color: var(--accent);
+}
+
+.screen-props .screen-name {
+  color: var(--text-2);
+  margin-bottom: 4px;
+}
+
+.screen-props .screen-state-note {
+  margin: 4px 0 8px;
+}
+
+.screen-props .prop-row > .prop-error,
+.interaction .prop-row > .prop-error {
+  grid-column: 1 / -1;
+}
+
+.screen-props .device-facts {
+  grid-column: 2;
+  color: var(--text-2);
+  font-size: 11px;
+}
+
+.screen-props textarea,
+.interaction input[type="text"],
+.interaction input[type="number"] {
+  flex: 1;
+  min-width: 0;
+  height: var(--input);
+  padding: 0 8px;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 12px;
+}
+
+.screen-props textarea {
+  height: auto;
+  min-height: calc(var(--input) * 2);
+  padding: 6px 8px;
+  resize: vertical;
+  font-family: var(--font-mono);
+  line-height: 1.4;
+}
+
+.status-bar-modes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.status-bar-mode {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: var(--space);
+  align-items: center;
+}
+
+.status-bar-mode > span {
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.interaction-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.interaction-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space);
+  min-height: var(--row);
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.interaction-item .summary {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.interaction-form-actions {
+  display: flex;
+  gap: 4px;
+  padding-top: 4px;
+}
+
+.state-mark {
+  color: var(--accent);
+  font-size: 10px;
+  line-height: 1;
+  align-self: center;
+  margin-inline: 2px;
+}

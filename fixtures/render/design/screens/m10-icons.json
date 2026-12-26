@@ -1,0 +1,387 @@
+{
+  "schema": "protodactyl/1",
+  "id": "m10-icons",
+  "name": "M10 icons",
+  "device": "pixel-8",
+  "root": {
+    "id": "root",
+    "type": "frame",
+    "layout": {
+      "mode": "column",
+      "gap": 24,
+      "padding": [
+        24,
+        16,
+        24,
+        16
+      ]
+    },
+    "size": {
+      "w": "fill",
+      "h": "fill"
+    },
+    "fill": "{color.surface}",
+    "children": [
+      {
+        "id": "grid",
+        "type": "frame",
+        "layout": {
+          "mode": "wrap",
+          "gap": 12
+        },
+        "size": {
+          "w": "fill",
+          "h": "hug"
+        },
+        "children": [
+          {
+            "id": "i01",
+            "type": "icon",
+            "src": "wifi-off",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "#E8590C"
+          },
+          {
+            "id": "i02",
+            "type": "icon",
+            "src": "house",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "#1F2937"
+          },
+          {
+            "id": "i03",
+            "type": "icon",
+            "src": "search",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "#E8590C"
+          },
+          {
+            "id": "i04",
+            "type": "icon",
+            "src": "shopping-bag",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "#1F2937"
+          },
+          {
+            "id": "i05",
+            "type": "icon",
+            "src": "star",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "#E8590C"
+          },
+          {
+            "id": "i06",
+            "type": "icon",
+            "src": "heart",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "#1F2937"
+          },
+          {
+            "id": "i07",
+            "type": "icon",
+            "src": "bell",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "#E8590C"
+          },
+          {
+            "id": "i08",
+            "type": "icon",
+            "src": "user",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "#1F2937"
+          },
+          {
+            "id": "i09",
+            "type": "icon",
+            "src": "settings",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "#E8590C"
+          },
+          {
+            "id": "i10",
+            "type": "icon",
+            "src": "mail",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "#1F2937"
+          },
+          {
+            "id": "i11",
+            "type": "icon",
+            "src": "camera",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "#E8590C"
+          },
+          {
+            "id": "i12",
+            "type": "icon",
+            "src": "calendar",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "#1F2937"
+          },
+          {
+            "id": "i13",
+            "type": "icon",
+            "src": "clock",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "#E8590C"
+          },
+          {
+            "id": "i14",
+            "type": "icon",
+            "src": "map-pin",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "#1F2937"
+          },
+          {
+            "id": "i15",
+            "type": "icon",
+            "src": "phone",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "#E8590C"
+          },
+          {
+            "id": "i16",
+            "type": "icon",
+            "src": "trash",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "#1F2937"
+          },
+          {
+            "id": "i17",
+            "type": "icon",
+            "src": "plus",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "#E8590C"
+          },
+          {
+            "id": "i18",
+            "type": "icon",
+            "src": "check",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "#1F2937"
+          },
+          {
+            "id": "i19",
+            "type": "icon",
+            "src": "x",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "#E8590C"
+          },
+          {
+            "id": "i20",
+            "type": "icon",
+            "src": "menu",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "#1F2937"
+          },
+          {
+            "id": "i21",
+            "type": "icon",
+            "src": "chevron-right",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "#E8590C"
+          },
+          {
+            "id": "i22",
+            "type": "icon",
+            "src": "arrow-left",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "#1F2937"
+          },
+          {
+            "id": "i23",
+            "type": "icon",
+            "src": "lock",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "#E8590C"
+          },
+          {
+            "id": "i24",
+            "type": "icon",
+            "src": "share",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "#1F2937"
+          }
+        ]
+      },
+      {
+        "id": "extras",
+        "type": "frame",
+        "layout": {
+          "mode": "wrap",
+          "gap": 12,
+          "align": "center"
+        },
+        "size": {
+          "w": "fill",
+          "h": "hug"
+        },
+        "children": [
+          {
+            "id": "small",
+            "type": "icon",
+            "src": "search",
+            "size": {
+              "w": 16,
+              "h": 16
+            },
+            "fill": "#E8590C"
+          },
+          {
+            "id": "large",
+            "type": "icon",
+            "src": "search",
+            "size": {
+              "w": 32,
+              "h": 32
+            },
+            "fill": "#1F2937"
+          },
+          {
+            "id": "alias",
+            "type": "icon",
+            "src": "home",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "#E8590C"
+          },
+          {
+            "id": "prefixed",
+            "type": "icon",
+            "src": "lucide:bell",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "#1F2937"
+          },
+          {
+            "id": "plain",
+            "type": "icon",
+            "src": "star",
+            "size": {
+              "w": 24,
+              "h": 24
+            }
+          },
+          {
+            "id": "wide-box",
+            "type": "frame",
+            "size": {
+              "w": 40,
+              "h": 24
+            },
+            "fill": "#E5E7EB",
+            "children": [
+              {
+                "id": "wide",
+                "type": "icon",
+                "src": "search",
+                "size": {
+                  "w": "fill",
+                  "h": "fill"
+                },
+                "fill": "#E8590C"
+              }
+            ]
+          },
+          {
+            "id": "tall-box",
+            "type": "frame",
+            "size": {
+              "w": 24,
+              "h": 40
+            },
+            "fill": "#E5E7EB",
+            "children": [
+              {
+                "id": "tall",
+                "type": "icon",
+                "src": "search",
+                "size": {
+                  "w": "fill",
+                  "h": "fill"
+                },
+                "fill": "#1F2937"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

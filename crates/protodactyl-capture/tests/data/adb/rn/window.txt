@@ -1,0 +1,12 @@
+WINDOW MANAGER DISPLAY CONTENTS (dumpsys window displays)
+  Display: mDisplayId=0 stacks=1
+    init=1080x2400 420dpi cur=1080x2400 app=1080x2400
+  mCurrentFocus=Window{1a2b3c u0 com.example.rnapp/com.example.rnapp.MainActivity}
+  mFocusedApp=ActivityRecord{5d4c3b u0 com.example.rnapp/.MainActivity t12}
+    WindowInsetsStateController
+      InsetsState
+        mDisplayFrame=Rect(0, 0 - 1080, 2400)
+        InsetsSource type=ITYPE_NAVIGATION_BAR frame=[0,2337][1080,2400] visible=true
+        InsetsSource type=ITYPE_STATUS_BAR frame=[0,0][1080,63] visible=true
+        InsetsSource type=ITYPE_CAPTION_BAR frame=[0,0][1080,0] visible=false
+      Control map:

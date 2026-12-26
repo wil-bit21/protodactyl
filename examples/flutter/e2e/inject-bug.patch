@@ -1,0 +1,14 @@
+diff --git a/lib/login.dart b/lib/login.dart
+--- a/lib/login.dart
++++ b/lib/login.dart
+@@ -38,8 +38,8 @@ class LoginScreen extends StatelessWidget {
+                 MaterialPageRoute<void>(builder: (_) => const HomeScreen()),
+               ),
+               style: FilledButton.styleFrom(
+-                minimumSize: const Size.fromHeight(48),
+-                maximumSize: const Size.fromHeight(48),
++                minimumSize: const Size.fromHeight(44),
++                maximumSize: const Size.fromHeight(44),
+                 padding: const EdgeInsets.symmetric(horizontal: 20),
+                 backgroundColor: AppColors.light.primary,
+                 foregroundColor: AppColors.light.onPrimary,

@@ -1,0 +1,325 @@
+{
+  "schema": "protodactyl/1",
+  "id": "m11-photo-feed",
+  "name": "M11 photo feed",
+  "device": "iphone-15",
+  "root": {
+    "id": "root",
+    "type": "frame",
+    "layout": {
+      "mode": "column",
+      "gap": 12
+    },
+    "size": {
+      "w": "fill",
+      "h": "fill"
+    },
+    "fill": "{color.surface}",
+    "scroll": {
+      "axis": "y"
+    },
+    "children": [
+      {
+        "id": "hero",
+        "type": "image",
+        "src": "photo:place/street",
+        "size": {
+          "w": 393,
+          "h": 240
+        }
+      },
+      {
+        "id": "list",
+        "type": "frame",
+        "layout": {
+          "mode": "wrap",
+          "gap": 12,
+          "padding": [
+            0,
+            16,
+            16,
+            16
+          ]
+        },
+        "size": {
+          "w": "fill",
+          "h": "hug"
+        },
+        "children": [
+          {
+            "id": "item-ramen",
+            "type": "frame",
+            "layout": {
+              "mode": "column",
+              "gap": 6
+            },
+            "size": {
+              "w": 120,
+              "h": "hug"
+            },
+            "children": [
+              {
+                "id": "dish-ramen",
+                "type": "image",
+                "src": "photo:food/ramen",
+                "size": {
+                  "w": 120,
+                  "h": 90
+                },
+                "radius": 12
+              },
+              {
+                "id": "name-ramen",
+                "type": "text",
+                "text": "Ramen",
+                "style": {
+                  "fontSize": 15,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              }
+            ]
+          },
+          {
+            "id": "item-burger",
+            "type": "frame",
+            "layout": {
+              "mode": "column",
+              "gap": 6
+            },
+            "size": {
+              "w": 120,
+              "h": "hug"
+            },
+            "children": [
+              {
+                "id": "dish-burger",
+                "type": "image",
+                "src": "photo:food/burger",
+                "size": {
+                  "w": 120,
+                  "h": 90
+                },
+                "radius": 12
+              },
+              {
+                "id": "name-burger",
+                "type": "text",
+                "text": "Burger",
+                "style": {
+                  "fontSize": 15,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              }
+            ]
+          },
+          {
+            "id": "item-pizza",
+            "type": "frame",
+            "layout": {
+              "mode": "column",
+              "gap": 6
+            },
+            "size": {
+              "w": 120,
+              "h": "hug"
+            },
+            "children": [
+              {
+                "id": "dish-pizza",
+                "type": "image",
+                "src": "photo:food/pizza",
+                "size": {
+                  "w": 120,
+                  "h": 90
+                },
+                "radius": 12
+              },
+              {
+                "id": "name-pizza",
+                "type": "text",
+                "text": "Pizza",
+                "style": {
+                  "fontSize": 15,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              }
+            ]
+          },
+          {
+            "id": "item-salad",
+            "type": "frame",
+            "layout": {
+              "mode": "column",
+              "gap": 6
+            },
+            "size": {
+              "w": 120,
+              "h": "hug"
+            },
+            "children": [
+              {
+                "id": "dish-salad",
+                "type": "image",
+                "src": "photo:food/salad",
+                "size": {
+                  "w": 120,
+                  "h": 90
+                },
+                "radius": 12
+              },
+              {
+                "id": "name-salad",
+                "type": "text",
+                "text": "Salad",
+                "style": {
+                  "fontSize": 15,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              }
+            ]
+          },
+          {
+            "id": "item-sushi",
+            "type": "frame",
+            "layout": {
+              "mode": "column",
+              "gap": 6
+            },
+            "size": {
+              "w": 120,
+              "h": "hug"
+            },
+            "children": [
+              {
+                "id": "dish-sushi",
+                "type": "image",
+                "src": "photo:food/sushi",
+                "size": {
+                  "w": 120,
+                  "h": 90
+                },
+                "radius": 12
+              },
+              {
+                "id": "name-sushi",
+                "type": "text",
+                "text": "Sushi",
+                "style": {
+                  "fontSize": 15,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              }
+            ]
+          },
+          {
+            "id": "item-tacos",
+            "type": "frame",
+            "layout": {
+              "mode": "column",
+              "gap": 6
+            },
+            "size": {
+              "w": 120,
+              "h": "hug"
+            },
+            "children": [
+              {
+                "id": "dish-tacos",
+                "type": "image",
+                "src": "photo:food/tacos",
+                "size": {
+                  "w": 120,
+                  "h": 90
+                },
+                "radius": 12
+              },
+              {
+                "id": "name-tacos",
+                "type": "text",
+                "text": "Tacos",
+                "style": {
+                  "fontSize": 15,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              }
+            ]
+          },
+          {
+            "id": "item-curry",
+            "type": "frame",
+            "layout": {
+              "mode": "column",
+              "gap": 6
+            },
+            "size": {
+              "w": 120,
+              "h": "hug"
+            },
+            "children": [
+              {
+                "id": "dish-curry",
+                "type": "image",
+                "src": "photo:food/curry",
+                "size": {
+                  "w": 120,
+                  "h": 90
+                },
+                "radius": 12
+              },
+              {
+                "id": "name-curry",
+                "type": "text",
+                "text": "Curry",
+                "style": {
+                  "fontSize": 15,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              }
+            ]
+          },
+          {
+            "id": "item-pasta",
+            "type": "frame",
+            "layout": {
+              "mode": "column",
+              "gap": 6
+            },
+            "size": {
+              "w": 120,
+              "h": "hug"
+            },
+            "children": [
+              {
+                "id": "dish-pasta",
+                "type": "image",
+                "src": "photo:food/pasta",
+                "size": {
+                  "w": 120,
+                  "h": 90
+                },
+                "radius": 12
+              },
+              {
+                "id": "name-pasta",
+                "type": "text",
+                "text": "Pasta",
+                "style": {
+                  "fontSize": 15,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

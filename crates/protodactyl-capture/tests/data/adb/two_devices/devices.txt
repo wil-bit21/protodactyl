@@ -1,0 +1,4 @@
+List of devices attached
+R5CT123ABC             device usb:1-1 product:panther model:Pixel_7 device:panther transport_id:2
+R9ZZ999XYZ             device usb:1-2 product:oriole model:Pixel_6 device:oriole transport_id:3
+

@@ -1,0 +1,20 @@
+[package]
+name = "protodactyl-render"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+protodactyl-model = { path = "../protodactyl-model" }
+protodactyl-icons = { path = "../protodactyl-icons" }
+protodactyl-text = { path = "../protodactyl-text" }
+protodactyl-layout = { path = "../protodactyl-layout" }
+tiny-skia.workspace = true
+png.workspace = true
+resvg.workspace = true
+image.workspace = true
+svgtypes.workspace = true
+
+[dev-dependencies]
+protodactyl-photos = { path = "../protodactyl-photos", features = ["bytes"] }

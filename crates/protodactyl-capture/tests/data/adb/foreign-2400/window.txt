@@ -1,0 +1,13 @@
+WINDOW MANAGER DISPLAY CONTENTS (dumpsys window displays)
+  Display: mDisplayId=0 stacks=1
+    init=1080x2400 420dpi cur=1080x2400 app=1080x2400
+  mCurrentFocus=Window{1a2b3c u0 com.example.login/com.example.login.MainActivity}
+  mFocusedApp=ActivityRecord{5d4c3b u0 com.example.login/.MainActivity t12}
+WINDOW MANAGER WINDOWS (dumpsys window windows)
+  Window #0 Window{9f8e7d u0 StatusBar}:
+    mDisplayId=0 rootTaskId=1
+    Cur insets: overscan=[0,0][0,0] content=[0,0][0,0] visible=[0,0][0,0] stable=[0,0][0,0] outsets=[0,0][0,0]
+  Window #1 Window{1a2b3c u0 com.example.login/com.example.login.MainActivity}:
+    mDisplayId=0 rootTaskId=7
+    Cur insets: overscan=[0,0][0,0] content=[0,66][0,66] visible=[0,66][0,66] stable=[0,66][0,66] outsets=[0,0][0,0]
+    Lst insets: overscan=[0,0][0,0] content=[0,0][0,0] visible=[0,0][0,0] stable=[0,0][0,0] outsets=[0,0][0,0]

@@ -1,0 +1,197 @@
+{
+  "schema": "protodactyl.capture/1",
+  "source": "web",
+  "screen": "m10-scroll",
+  "state": "scrolled",
+  "device": "iphone-15",
+  "viewport": {
+    "width": 393,
+    "height": 852,
+    "density": 1
+  },
+  "systemUi": "excluded",
+  "elements": [
+    {
+      "id": "root",
+      "nativeType": "Box",
+      "role": "none",
+      "bounds": [
+        0,
+        0,
+        393,
+        852
+      ],
+      "text": null,
+      "styleSource": "none",
+      "children": []
+    },
+    {
+      "id": "header",
+      "nativeType": "Box",
+      "role": "none",
+      "bounds": [
+        0,
+        0,
+        393,
+        44
+      ],
+      "text": null,
+      "styleSource": "none",
+      "children": []
+    },
+    {
+      "id": "title",
+      "nativeType": "Text",
+      "role": "text",
+      "bounds": [
+        16,
+        8,
+        361,
+        28
+      ],
+      "text": "Popular near you",
+      "styleSource": "none",
+      "children": []
+    },
+    {
+      "id": "feed",
+      "nativeType": "Box",
+      "role": "none",
+      "bounds": [
+        0,
+        44,
+        393,
+        743
+      ],
+      "text": null,
+      "styleSource": "none",
+      "children": []
+    },
+    {
+      "id": "card-1",
+      "nativeType": "Box",
+      "role": "none",
+      "bounds": [
+        16,
+        -60,
+        361,
+        120
+      ],
+      "text": null,
+      "styleSource": "none",
+      "children": []
+    },
+    {
+      "id": "card-2",
+      "nativeType": "Box",
+      "role": "none",
+      "bounds": [
+        16,
+        72,
+        361,
+        120
+      ],
+      "text": null,
+      "styleSource": "none",
+      "children": []
+    },
+    {
+      "id": "card-3",
+      "nativeType": "Box",
+      "role": "none",
+      "bounds": [
+        16,
+        204,
+        361,
+        120
+      ],
+      "text": null,
+      "styleSource": "none",
+      "children": []
+    },
+    {
+      "id": "card-4",
+      "nativeType": "Box",
+      "role": "none",
+      "bounds": [
+        16,
+        336,
+        361,
+        120
+      ],
+      "text": null,
+      "styleSource": "none",
+      "children": []
+    },
+    {
+      "id": "card-5",
+      "nativeType": "Box",
+      "role": "none",
+      "bounds": [
+        16,
+        468,
+        361,
+        120
+      ],
+      "text": null,
+      "styleSource": "none",
+      "children": []
+    },
+    {
+      "id": "card-6",
+      "nativeType": "Box",
+      "role": "none",
+      "bounds": [
+        16,
+        600,
+        361,
+        120
+      ],
+      "text": null,
+      "styleSource": "none",
+      "children": []
+    },
+    {
+      "id": "card-7",
+      "nativeType": "Box",
+      "role": "none",
+      "bounds": [
+        16,
+        732,
+        361,
+        120
+      ],
+      "text": null,
+      "styleSource": "none",
+      "children": []
+    },
+    {
+      "id": "tabs",
+      "nativeType": "Box",
+      "role": "none",
+      "bounds": [
+        0,
+        787,
+        393,
+        65
+      ],
+      "text": null,
+      "styleSource": "none",
+      "children": []
+    },
+    {
+      "id": "tab-row",
+      "nativeType": "Box",
+      "role": "none",
+      "bounds": [
+        0,
+        795,
+        393,
+        49
+      ],
+      "text": null,
+      "styleSource": "none",
+      "children": []
+    }
+  ]
+}

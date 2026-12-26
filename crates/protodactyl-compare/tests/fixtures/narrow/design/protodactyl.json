@@ -1,0 +1,32 @@
+{
+  "schema": "protodactyl/1",
+  "name": "Acme Mobile",
+  "defaultDevice": "tiny",
+  "targets": [
+    "web"
+  ],
+  "fonts": [],
+  "idTagPrefix": "mock-",
+  "tolerances": {
+    "position": 2,
+    "size": 2,
+    "colorDeltaE": 3,
+    "fontSize": 0.5,
+    "pixelThreshold": 0.1
+  },
+  "devices": [
+    {
+      "id": "tiny",
+      "width": 20,
+      "height": 40,
+      "density": 2.625,
+      "platform": "android",
+      "safeArea": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

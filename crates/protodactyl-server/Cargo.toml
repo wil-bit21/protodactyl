@@ -1,0 +1,29 @@
+[package]
+name = "protodactyl-server"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+build = "build.rs"
+
+[dependencies]
+protodactyl-model = { path = "../protodactyl-model" }
+protodactyl-ops = { path = "../protodactyl-ops" }
+protodactyl-context = { path = "../protodactyl-context" }
+protodactyl-icons = { path = "../protodactyl-icons" }
+protodactyl-photos = { path = "../protodactyl-photos", features = ["bytes"] }
+axum = { version = "=0.8.4", default-features = false, features = ["http1", "tokio", "ws", "query", "json"] }
+notify = { version = "=8.0.0", default-features = false }
+rust-embed = "=8.7.2"
+subtle = "=2.6.1"
+getrandom = "=0.2.17"
+tokio = { workspace = true, features = ["rt-multi-thread", "signal", "fs", "time", "sync", "macros"] }
+serde.workspace = true
+serde_json.workspace = true
+flate2 = "=1.1.11"
+
+[dev-dependencies]
+tower = { version = "=0.5.3", features = ["util"] }
+tokio-tungstenite = "=0.26.1"
+futures-util = { version = "=0.3.34", default-features = false, features = ["std", "sink"] }
+tempfile.workspace = true

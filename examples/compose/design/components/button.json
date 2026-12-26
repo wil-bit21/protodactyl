@@ -1,0 +1,88 @@
+{
+  "schema": "protodactyl/1",
+  "id": "button",
+  "props": {
+    "icon": {
+      "type": "icon",
+      "default": null
+    },
+    "label": {
+      "type": "text",
+      "default": "Button"
+    }
+  },
+  "variants": {
+    "disabled": [
+      false,
+      true
+    ],
+    "kind": [
+      "primary",
+      "secondary",
+      "ghost"
+    ],
+    "loading": [
+      false,
+      true
+    ]
+  },
+  "base": {
+    "id": "button",
+    "type": "frame",
+    "role": "button",
+    "layout": {
+      "mode": "row",
+      "gap": "{space.sm}",
+      "padding": [
+        12,
+        20,
+        12,
+        20
+      ],
+      "align": "center",
+      "justify": "center"
+    },
+    "size": {
+      "w": "fill",
+      "h": 48
+    },
+    "fill": "{color.primary}",
+    "radius": "{radius.md}",
+    "children": [
+      {
+        "id": "label",
+        "type": "text",
+        "text": "{props.label}",
+        "style": "{type.label}",
+        "fill": "{color.on-primary}"
+      }
+    ]
+  },
+  "variantRules": [
+    {
+      "when": {
+        "kind": "secondary"
+      },
+      "target": "button",
+      "set": {
+        "fill": "{color.surface}",
+        "stroke": {
+          "color": "{color.primary}",
+          "width": 1
+        }
+      }
+    },
+    {
+      "when": {
+        "disabled": true
+      },
+      "target": "button",
+      "set": {
+        "fill": "{color.primary-disabled}"
+      }
+    }
+  ],
+  "slots": [
+    "leading"
+  ]
+}

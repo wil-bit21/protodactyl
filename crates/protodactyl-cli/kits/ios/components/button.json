@@ -1,0 +1,217 @@
+{
+  "base": {
+    "children": [
+      {
+        "fill": "{color.primary}",
+        "id": "icon",
+        "size": {
+          "h": 20,
+          "w": 20
+        },
+        "src": "{props.icon}",
+        "type": "icon"
+      },
+      {
+        "fill": "{color.primary}",
+        "id": "label",
+        "maxLines": 1,
+        "overflow": "ellipsis",
+        "style": "{type.headline}",
+        "text": "{props.label}",
+        "type": "text"
+      }
+    ],
+    "id": "button",
+    "layout": {
+      "align": "center",
+      "gap": 6,
+      "justify": "center",
+      "mode": "row",
+      "padding": [
+        0,
+        20,
+        0,
+        20
+      ]
+    },
+    "name": "Button",
+    "radius": "{radius.lg}",
+    "role": "button",
+    "size": {
+      "h": 50,
+      "w": "fill"
+    },
+    "type": "frame"
+  },
+  "id": "button",
+  "props": {
+    "icon": {
+      "default": null,
+      "type": "icon"
+    },
+    "label": {
+      "default": "Button",
+      "type": "text"
+    }
+  },
+  "schema": "protodactyl/1",
+  "variantRules": [
+    {
+      "set": {
+        "fill": "{color.primary}"
+      },
+      "target": "button",
+      "when": {
+        "kind": "filled"
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.on-primary}"
+      },
+      "target": "label",
+      "when": {
+        "kind": "filled"
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.on-primary}"
+      },
+      "target": "icon",
+      "when": {
+        "kind": "filled"
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.tint}"
+      },
+      "target": "button",
+      "when": {
+        "kind": "tinted"
+      }
+    },
+    {
+      "set": {
+        "style": "{type.body}"
+      },
+      "target": "label",
+      "when": {
+        "kind": "plain",
+        "size": "large"
+      }
+    },
+    {
+      "set": {
+        "layout": {
+          "align": "center",
+          "gap": 6,
+          "justify": "center",
+          "mode": "row",
+          "padding": [
+            0,
+            14,
+            0,
+            14
+          ]
+        },
+        "radius": "{radius.full}",
+        "size": {
+          "h": 34,
+          "w": "hug"
+        }
+      },
+      "target": "button",
+      "when": {
+        "size": "small"
+      }
+    },
+    {
+      "set": {
+        "style": "{type.subhead-semibold}"
+      },
+      "target": "label",
+      "when": {
+        "size": "small"
+      }
+    },
+    {
+      "set": {
+        "size": {
+          "h": 16,
+          "w": 16
+        }
+      },
+      "target": "icon",
+      "when": {
+        "size": "small"
+      }
+    },
+    {
+      "set": {
+        "opacity": 0.4
+      },
+      "target": "label",
+      "when": {
+        "disabled": true
+      }
+    },
+    {
+      "set": {
+        "opacity": 0.4
+      },
+      "target": "icon",
+      "when": {
+        "disabled": true
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.surface-container}"
+      },
+      "target": "button",
+      "when": {
+        "disabled": true,
+        "kind": "filled"
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.on-surface-variant}",
+        "opacity": 0.8
+      },
+      "target": "label",
+      "when": {
+        "disabled": true,
+        "kind": "filled"
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.on-surface-variant}",
+        "opacity": 0.8
+      },
+      "target": "icon",
+      "when": {
+        "disabled": true,
+        "kind": "filled"
+      }
+    }
+  ],
+  "variants": {
+    "disabled": [
+      false,
+      true
+    ],
+    "kind": [
+      "filled",
+      "tinted",
+      "plain"
+    ],
+    "size": [
+      "large",
+      "small"
+    ]
+  }
+}

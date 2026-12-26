@@ -1,0 +1,129 @@
+{
+  "schema": "protodactyl.capture/1",
+  "source": "web",
+  "screen": "login",
+  "state": "default",
+  "device": "pixel-8",
+  "viewport": {
+    "width": 412,
+    "height": 915,
+    "density": 2.625
+  },
+  "systemUi": "excluded",
+  "elements": [
+    {
+      "id": "mock-root",
+      "nativeType": "div",
+      "role": "none",
+      "bounds": [
+        0,
+        0,
+        412,
+        915
+      ],
+      "text": null,
+      "styleSource": "exact",
+      "children": [
+        {
+          "id": "mock-title",
+          "nativeType": "h1",
+          "role": "heading",
+          "bounds": [
+            24,
+            24,
+            172.58,
+            32
+          ],
+          "text": "Welcome back",
+          "styleSource": "exact",
+          "children": []
+        },
+        {
+          "id": "mock-subtitle",
+          "nativeType": "p",
+          "role": "none",
+          "bounds": [
+            24,
+            72,
+            140.45,
+            24
+          ],
+          "text": "Sign in to continue",
+          "styleSource": "exact",
+          "children": []
+        },
+        {
+          "id": "mock-submit",
+          "nativeType": "button",
+          "role": "button",
+          "bounds": [
+            24,
+            112,
+            364,
+            48
+          ],
+          "text": null,
+          "styleSource": "exact",
+          "children": [
+            {
+              "id": "mock-submit.label",
+              "nativeType": "div",
+              "role": "none",
+              "bounds": [
+                179.8,
+                124,
+                52.41,
+                24
+              ],
+              "text": "Sign in",
+              "styleSource": "exact",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "mock-badge",
+          "nativeType": "div",
+          "role": "none",
+          "bounds": [
+            24,
+            242,
+            60,
+            20
+          ],
+          "text": null,
+          "styleSource": "exact",
+          "children": []
+        },
+        {
+          "id": "mock-chip",
+          "nativeType": "div",
+          "role": "none",
+          "bounds": [
+            24,
+            278,
+            40,
+            20
+          ],
+          "text": null,
+          "styleSource": "exact",
+          "children": []
+        },
+        {
+          "id": "mock-pill",
+          "nativeType": "div",
+          "role": "none",
+          "bounds": [
+            24,
+            314,
+            40,
+            20
+          ],
+          "text": null,
+          "styleSource": "exact",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

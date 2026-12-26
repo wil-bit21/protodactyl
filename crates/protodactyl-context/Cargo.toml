@@ -1,0 +1,14 @@
+[package]
+name = "protodactyl-context"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+protodactyl-model = { path = "../protodactyl-model" }
+protodactyl-icons = { path = "../protodactyl-icons" }
+protodactyl-layout = { path = "../protodactyl-layout" }
+protodactyl-text = { path = "../protodactyl-text" }
+serde.workspace = true
+serde_json.workspace = true

@@ -1,0 +1,87 @@
+{
+  "schema": "protodactyl.capture/1",
+  "source": "web",
+  "screen": "login",
+  "state": "default",
+  "device": "pixel-8",
+  "viewport": {
+    "width": 412,
+    "height": 915,
+    "density": 2.625
+  },
+  "systemUi": "excluded",
+  "elements": [
+    {
+      "id": "root",
+      "nativeType": "div",
+      "role": "none",
+      "bounds": [
+        0,
+        0,
+        412,
+        915
+      ],
+      "text": null,
+      "styleSource": "exact",
+      "children": [
+        {
+          "id": "title",
+          "nativeType": "h1",
+          "role": "none",
+          "bounds": [
+            24,
+            24,
+            364,
+            32
+          ],
+          "text": "Welcome back",
+          "styleSource": "exact",
+          "children": []
+        },
+        {
+          "id": "map",
+          "nativeType": "div",
+          "role": "none",
+          "bounds": [
+            24,
+            72,
+            364,
+            200
+          ],
+          "text": null,
+          "styleSource": "exact",
+          "children": [
+            {
+              "id": "pin",
+              "nativeType": "span",
+              "role": "none",
+              "bounds": [
+                24,
+                72,
+                24,
+                200
+              ],
+              "text": "Pin",
+              "styleSource": "exact",
+              "children": []
+            },
+            {
+              "id": null,
+              "nativeType": "small",
+              "role": "none",
+              "bounds": [
+                30,
+                250,
+                150,
+                16
+              ],
+              "text": "OpenStreetMap contributors",
+              "styleSource": "exact",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

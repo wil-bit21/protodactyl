@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Inter", "Arial", sans-serif; }
+#root { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px; width: 412px; height: 915px; background: #FFFFFF; }
+#title { margin: 0; font-size: 24px; font-weight: 700; line-height: 32px; color: #0F172A; }
+#subtitle { margin: 0; font-size: 16px; line-height: 24px; color: #0F172A; max-width: 364px; }
+#card { width: 300px; height: 80px; background: #2563EB; }
+#hero { display: block; width: 160px; height: 80px; background: #E11D48; }
+#banner { width: 364px; height: 24px; background: #FACC15; }
+#submit { width: 364px; height: 48px; border: 0; border-radius: 12px; background: #2563EB; color: #FFFFFF; font-size: 16px; font-weight: 600; font-family: inherit; }
+</style>
+</head>
+<body>
+<div id="root" data-mock-id="root">
+<h1 id="title" data-mock-id="title">Welcome back</h1>
+<p id="subtitle" data-mock-id="subtitle">Sign in to continue and pick up where you left off</p>
+<div id="card" data-mock-id="card"></div>
+<img id="hero" data-mock-id="hero" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+<div id="banner" data-mock-id="banner"></div>
+<button id="submit" data-mock-id="submit">Sign in</button>
+</div>
+</body>
+</html>

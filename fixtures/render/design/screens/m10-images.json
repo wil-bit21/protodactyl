@@ -1,0 +1,309 @@
+{
+  "schema": "protodactyl/1",
+  "id": "m10-images",
+  "name": "M10 images",
+  "device": "iphone-15",
+  "root": {
+    "id": "root",
+    "type": "frame",
+    "layout": {
+      "mode": "column",
+      "gap": 16,
+      "padding": [
+        16,
+        16,
+        16,
+        16
+      ]
+    },
+    "size": {
+      "w": "fill",
+      "h": "fill"
+    },
+    "fill": "{color.surface}",
+    "children": [
+      {
+        "id": "cards",
+        "type": "frame",
+        "layout": {
+          "mode": "wrap",
+          "gap": 12
+        },
+        "size": {
+          "w": "fill",
+          "h": "hug"
+        },
+        "children": [
+          {
+            "id": "burger",
+            "type": "frame",
+            "size": {
+              "w": 160,
+              "h": 120
+            },
+            "radius": 16,
+            "fill": {
+              "type": "placeholder",
+              "seed": "burger",
+              "label": "Smash Burger"
+            }
+          },
+          {
+            "id": "pizza",
+            "type": "frame",
+            "size": {
+              "w": 160,
+              "h": 120
+            },
+            "radius": 16,
+            "fill": {
+              "type": "placeholder",
+              "seed": "pizza"
+            }
+          },
+          {
+            "id": "sushi",
+            "type": "frame",
+            "size": {
+              "w": 160,
+              "h": 120
+            },
+            "radius": 16,
+            "fill": {
+              "type": "placeholder",
+              "seed": "sushi",
+              "label": "Salmon Sushi"
+            }
+          },
+          {
+            "id": "salad",
+            "type": "frame",
+            "size": {
+              "w": 160,
+              "h": 120
+            },
+            "radius": 16,
+            "fill": {
+              "type": "placeholder",
+              "seed": "salad"
+            }
+          }
+        ]
+      },
+      {
+        "id": "people",
+        "type": "frame",
+        "layout": {
+          "mode": "row",
+          "gap": 16,
+          "align": "center"
+        },
+        "size": {
+          "w": "fill",
+          "h": "hug"
+        },
+        "children": [
+          {
+            "id": "sam",
+            "type": "frame",
+            "size": {
+              "w": 56,
+              "h": 56
+            },
+            "radius": 28,
+            "fill": {
+              "type": "placeholder",
+              "seed": "sam-lee",
+              "label": "Sam Lee",
+              "style": "avatar"
+            }
+          },
+          {
+            "id": "priya",
+            "type": "frame",
+            "size": {
+              "w": 56,
+              "h": 56
+            },
+            "radius": 28,
+            "fill": {
+              "type": "placeholder",
+              "seed": "priya",
+              "label": "Priya",
+              "style": "avatar"
+            }
+          },
+          {
+            "id": "tiny",
+            "type": "frame",
+            "size": {
+              "w": 64,
+              "h": 64
+            },
+            "radius": 12,
+            "fill": {
+              "type": "placeholder",
+              "seed": "combo",
+              "label": "Extra large smash burger combo"
+            }
+          },
+          {
+            "id": "thumb",
+            "type": "image",
+            "src": "placeholder:thumb",
+            "size": {
+              "w": 64,
+              "h": 64
+            },
+            "radius": 32
+          }
+        ]
+      },
+      {
+        "id": "hero",
+        "type": "image",
+        "src": "placeholder:hero",
+        "fit": "contain",
+        "size": {
+          "w": "fill",
+          "h": 96
+        },
+        "radius": 12
+      },
+      {
+        "id": "letterbox",
+        "type": "frame",
+        "size": {
+          "w": "fill",
+          "h": 80
+        },
+        "radius": 12,
+        "fill": "#E5E7EB",
+        "layout": {
+          "mode": "row",
+          "justify": "center",
+          "align": "center"
+        },
+        "children": [
+          {
+            "id": "photo",
+            "type": "image",
+            "src": "images/photo.png",
+            "fit": "contain",
+            "size": {
+              "w": 120,
+              "h": 80
+            }
+          }
+        ]
+      },
+      {
+        "id": "prices",
+        "type": "frame",
+        "layout": {
+          "mode": "row",
+          "gap": 12,
+          "align": "center"
+        },
+        "size": {
+          "w": "fill",
+          "h": "hug"
+        },
+        "children": [
+          {
+            "id": "was",
+            "type": "text",
+            "text": "$12.00",
+            "style": {
+              "fontSize": 16,
+              "fontWeight": 400
+            },
+            "fill": "{color.on-surface}",
+            "textDecoration": "line-through"
+          },
+          {
+            "id": "now",
+            "type": "text",
+            "text": "$9.00",
+            "style": {
+              "fontSize": 16,
+              "fontWeight": 600
+            },
+            "fill": "{color.on-surface}"
+          },
+          {
+            "id": "all",
+            "type": "text",
+            "text": "See all",
+            "style": {
+              "fontSize": 16,
+              "fontWeight": 500
+            },
+            "fill": "{color.primary}",
+            "textDecoration": "underline"
+          }
+        ]
+      },
+      {
+        "id": "wrapped",
+        "type": "text",
+        "text": "Limited time offer on every smash burger",
+        "style": {
+          "fontSize": 16,
+          "fontWeight": 400
+        },
+        "fill": "{color.on-surface}",
+        "textDecoration": "underline",
+        "size": {
+          "w": 180
+        }
+      },
+      {
+        "id": "centred",
+        "type": "text",
+        "text": "Limited time offer",
+        "style": {
+          "fontSize": 16,
+          "fontWeight": 400
+        },
+        "fill": "{color.on-surface}",
+        "textDecoration": "underline",
+        "align": "center",
+        "size": {
+          "w": 240
+        }
+      },
+      {
+        "id": "right",
+        "type": "text",
+        "text": "Was $14.00 today",
+        "style": {
+          "fontSize": 16,
+          "fontWeight": 400
+        },
+        "fill": "{color.on-surface}",
+        "textDecoration": "line-through",
+        "align": "right",
+        "size": {
+          "w": 240
+        }
+      },
+      {
+        "id": "cut",
+        "type": "text",
+        "text": "A very long caption that will be cut short",
+        "style": {
+          "fontSize": 16,
+          "fontWeight": 400
+        },
+        "fill": "{color.on-surface}",
+        "textDecoration": "underline",
+        "maxLines": 1,
+        "overflow": "ellipsis",
+        "size": {
+          "w": 200
+        }
+      }
+    ]
+  }
+}

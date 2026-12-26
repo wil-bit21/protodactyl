@@ -1,0 +1,95 @@
+{
+  "base": {
+    "children": [
+      {
+        "id": "content",
+        "layout": {
+          "align": "stretch",
+          "gap": "{space.sm}",
+          "mode": "column"
+        },
+        "size": {
+          "h": "hug",
+          "w": "fill"
+        },
+        "type": "frame"
+      }
+    ],
+    "id": "card",
+    "layout": {
+      "align": "stretch",
+      "mode": "column",
+      "padding": "{space.md}"
+    },
+    "name": "Card",
+    "radius": "{radius.md}",
+    "size": {
+      "h": "hug",
+      "w": "fill"
+    },
+    "type": "frame"
+  },
+  "id": "card",
+  "schema": "protodactyl/1",
+  "slots": [
+    "content"
+  ],
+  "variantRules": [
+    {
+      "set": {
+        "effects": [
+          {
+            "blur": 3,
+            "color": "#00000026",
+            "spread": 1,
+            "type": "drop-shadow",
+            "x": 0,
+            "y": 1
+          },
+          {
+            "blur": 2,
+            "color": "#0000004D",
+            "spread": 0,
+            "type": "drop-shadow",
+            "x": 0,
+            "y": 1
+          }
+        ],
+        "fill": "{color.surface-container}"
+      },
+      "target": "card",
+      "when": {
+        "kind": "elevated"
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.surface-container-highest}"
+      },
+      "target": "card",
+      "when": {
+        "kind": "filled"
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.surface}",
+        "stroke": {
+          "color": "{color.outline-variant}",
+          "width": 1
+        }
+      },
+      "target": "card",
+      "when": {
+        "kind": "outlined"
+      }
+    }
+  ],
+  "variants": {
+    "kind": [
+      "elevated",
+      "filled",
+      "outlined"
+    ]
+  }
+}

@@ -1,0 +1,287 @@
+{
+  "description": "Labelled text field with placeholder and helper text: a label above a 48 high outlined box on iOS, a 56 high Material 3 filled field with the label inside and a line at the bottom on Android",
+  "params": {
+    "label": {
+      "kind": "text",
+      "default": "Label",
+      "description": "label above the field"
+    },
+    "placeholder": {
+      "kind": "text",
+      "default": "Enter text",
+      "description": "grey text inside the empty field"
+    },
+    "platform": {
+      "kind": "choice",
+      "default": "adaptive",
+      "description": "adaptive draws the iOS form on iOS and web devices and the Material 3 form on Android devices, decided when rendering; ios or android fix one form",
+      "choices": [
+        "adaptive",
+        "ios",
+        "android"
+      ]
+    },
+    "helper": {
+      "kind": "text",
+      "default": "Helper text",
+      "description": "small line under the field"
+    }
+  },
+  "tokens": [
+    "color.on-surface-variant",
+    "color.outline-variant",
+    "color.surface",
+    "color.surface-container",
+    "radius.md",
+    "space.md",
+    "space.xs",
+    "type.body",
+    "type.caption"
+  ],
+  "template": {
+    "id": "text-field",
+    "type": "frame",
+    "name": "Text field",
+    "layout": {
+      "mode": "column",
+      "padding": [
+        0,
+        "{space.md}",
+        0,
+        "{space.md}"
+      ]
+    },
+    "size": {
+      "w": "fill",
+      "h": "hug"
+    },
+    "children": [
+      {
+        "id": "body",
+        "type": "frame",
+        "layout": {
+          "$switch": "platform",
+          "ios": {
+            "mode": "column",
+            "gap": "{space.xs}"
+          },
+          "android": {
+            "mode": "none"
+          }
+        },
+        "size": {
+          "w": "fill",
+          "h": {
+            "$switch": "platform",
+            "ios": "hug",
+            "android": 76
+          }
+        },
+        "children": [
+          {
+            "$switch": "platform",
+            "ios": [],
+            "android": [
+              {
+                "id": "container",
+                "type": "frame",
+                "position": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "w": "fill",
+                  "h": 56
+                },
+                "fill": "{color.surface-container}",
+                "radius": [
+                  4,
+                  4,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "id": "label",
+            "type": "text",
+            "text": "{param.label}",
+            "style": {
+              "$switch": "platform",
+              "ios": "{type.caption}",
+              "android": {
+                "fontFamily": "Inter",
+                "fontSize": 12,
+                "fontWeight": 400,
+                "lineHeight": 16
+              }
+            },
+            "fill": "{color.on-surface-variant}",
+            "position": {
+              "$switch": "platform",
+              "ios": null,
+              "android": {
+                "x": 16,
+                "y": 8
+              }
+            },
+            "constraints": {
+              "$switch": "platform",
+              "ios": null,
+              "android": {
+                "h": "left-right",
+                "v": "top"
+              }
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "maxLines": 1,
+            "overflow": "ellipsis"
+          },
+          {
+            "id": "field",
+            "type": "frame",
+            "role": "textfield",
+            "layout": {
+              "mode": "row",
+              "align": "center",
+              "padding": {
+                "$switch": "platform",
+                "ios": [
+                  0,
+                  "{space.md}",
+                  0,
+                  "{space.md}"
+                ],
+                "android": [
+                  24,
+                  16,
+                  8,
+                  16
+                ]
+              }
+            },
+            "position": {
+              "$switch": "platform",
+              "ios": null,
+              "android": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "size": {
+              "w": "fill",
+              "h": {
+                "$switch": "platform",
+                "ios": 48,
+                "android": 56
+              }
+            },
+            "fill": {
+              "$switch": "platform",
+              "ios": "{color.surface}",
+              "android": null
+            },
+            "radius": {
+              "$switch": "platform",
+              "ios": "{radius.md}",
+              "android": null
+            },
+            "stroke": {
+              "$switch": "platform",
+              "ios": {
+                "color": "{color.outline-variant}",
+                "width": 1
+              },
+              "android": null
+            },
+            "children": [
+              {
+                "id": "value",
+                "type": "text",
+                "text": "{param.placeholder}",
+                "style": {
+                  "$switch": "platform",
+                  "ios": "{type.body}",
+                  "android": {
+                    "fontFamily": "Inter",
+                    "fontSize": 16,
+                    "fontWeight": 400,
+                    "lineHeight": 24
+                  }
+                },
+                "fill": "{color.on-surface-variant}",
+                "size": {
+                  "w": "fill",
+                  "h": "hug"
+                },
+                "maxLines": 1,
+                "overflow": "ellipsis"
+              }
+            ]
+          },
+          {
+            "$switch": "platform",
+            "ios": [],
+            "android": [
+              {
+                "id": "indicator",
+                "type": "frame",
+                "position": {
+                  "x": 0,
+                  "y": 55
+                },
+                "size": {
+                  "w": "fill",
+                  "h": 1
+                },
+                "fill": "{color.on-surface-variant}"
+              }
+            ]
+          },
+          {
+            "id": "helper",
+            "type": "text",
+            "text": "{param.helper}",
+            "style": {
+              "$switch": "platform",
+              "ios": "{type.caption}",
+              "android": {
+                "fontFamily": "Inter",
+                "fontSize": 12,
+                "fontWeight": 400,
+                "lineHeight": 16
+              }
+            },
+            "fill": "{color.on-surface-variant}",
+            "position": {
+              "$switch": "platform",
+              "ios": null,
+              "android": {
+                "x": 16,
+                "y": 60
+              }
+            },
+            "constraints": {
+              "$switch": "platform",
+              "ios": null,
+              "android": {
+                "h": "left-right",
+                "v": "top"
+              }
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "maxLines": 1,
+            "overflow": "ellipsis"
+          }
+        ]
+      }
+    ]
+  }
+}

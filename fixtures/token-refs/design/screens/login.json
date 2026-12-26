@@ -1,0 +1,105 @@
+{
+  "schema": "protodactyl/1",
+  "id": "login",
+  "name": "Log in",
+  "device": "pixel-8",
+  "mode": "light",
+  "notes": "Shown on first launch and after logout.",
+  "root": {
+    "id": "root",
+    "type": "frame",
+    "layout": {
+      "mode": "column",
+      "gap": "{space.md}",
+      "padding": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "align": "stretch"
+    },
+    "size": {
+      "w": "fill",
+      "h": "fill"
+    },
+    "fill": "{color.surface}",
+    "children": [
+      {
+        "id": "title",
+        "type": "text",
+        "role": "heading",
+        "text": "Welcome back",
+        "style": "{type.headline}",
+        "fill": "{color.on-surface}"
+      },
+      {
+        "id": "email",
+        "type": "instance",
+        "component": "text-field",
+        "props": {
+          "label": "Email"
+        }
+      },
+      {
+        "id": "password",
+        "type": "instance",
+        "component": "text-field",
+        "variant": {
+          "obscured": true
+        },
+        "props": {
+          "label": "Password"
+        }
+      },
+      {
+        "id": "spacer",
+        "type": "frame",
+        "size": {
+          "w": "fill",
+          "h": "fill"
+        }
+      },
+      {
+        "id": "submit",
+        "type": "instance",
+        "component": "button",
+        "variant": {
+          "kind": "primary"
+        },
+        "props": {
+          "label": "Sign in"
+        }
+      }
+    ]
+  },
+  "states": {
+    "error": {
+      "overrides": [
+        {
+          "target": "email",
+          "set": {
+            "props.helper": "Enter a valid email",
+            "variant.error": true
+          }
+        }
+      ]
+    },
+    "loading": {
+      "overrides": [
+        {
+          "target": "submit",
+          "set": {
+            "variant.loading": true
+          }
+        }
+      ]
+    }
+  },
+  "annotations": [
+    {
+      "target": "submit",
+      "text": "Disabled until both fields are non-empty."
+    }
+  ]
+}

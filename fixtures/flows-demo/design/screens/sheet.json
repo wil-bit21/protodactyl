@@ -1,0 +1,68 @@
+{
+  "schema": "protodactyl/1",
+  "id": "sheet",
+  "name": "Sheet",
+  "device": "pixel-8",
+  "root": {
+    "id": "root",
+    "type": "frame",
+    "layout": {
+      "mode": "column",
+      "gap": "{space.md}",
+      "padding": [
+        24,
+        24,
+        24,
+        24
+      ]
+    },
+    "size": {
+      "w": "fill",
+      "h": "hug"
+    },
+    "fill": "{color.surface}",
+    "children": [
+      {
+        "id": "heading",
+        "type": "text",
+        "text": "Sheet",
+        "style": "{type.headline}",
+        "fill": "{color.on-surface}"
+      },
+      {
+        "id": "save",
+        "type": "instance",
+        "component": "button",
+        "variant": {
+          "kind": "secondary"
+        },
+        "props": {
+          "label": "Save"
+        }
+      },
+      {
+        "id": "close",
+        "type": "instance",
+        "component": "button",
+        "variant": {
+          "kind": "primary"
+        },
+        "props": {
+          "label": "Close"
+        }
+      }
+    ]
+  },
+  "states": {
+    "done": {
+      "overrides": [
+        {
+          "target": "heading",
+          "set": {
+            "text": "Saved"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "description": "Large title header. 28 bold on iOS, the title part of a Material 3 large app bar on Android. First in a screen it clears the status bar itself; below a status-pad, an app-bar or a fixed-height sibling as tall as the status bar it adds no inset. When the screen needs a back button, put it under an app-bar with title= left empty",
+  "params": {
+    "platform": {
+      "kind": "choice",
+      "default": "adaptive",
+      "description": "adaptive draws the iOS form on iOS and web devices and the Material 3 form on Android devices, decided when rendering; ios or android fix one form",
+      "choices": [
+        "adaptive",
+        "ios",
+        "android"
+      ]
+    },
+    "title": {
+      "kind": "text",
+      "default": "Title",
+      "description": "the large title, one line with an ellipsis"
+    }
+  },
+  "tokens": [
+    "color.on-surface",
+    "color.surface",
+    "space.md",
+    "space.sm",
+    "space.xs",
+    "type.title"
+  ],
+  "template": {
+    "id": "large-title",
+    "type": "frame",
+    "name": "Large title",
+    "layout": {
+      "mode": "column",
+      "padding": {
+        "$switch": "platform",
+        "ios": [
+          "{space.xs}",
+          "{space.md}",
+          "{space.sm}",
+          "{space.md}"
+        ],
+        "android": [
+          24,
+          16,
+          28,
+          16
+        ]
+      }
+    },
+    "size": {
+      "w": "fill",
+      "h": "hug"
+    },
+    "fill": "{color.surface}",
+    "safeArea": [
+      "top"
+    ],
+    "children": [
+      {
+        "id": "title",
+        "type": "text",
+        "text": "{param.title}",
+        "style": {
+          "$switch": "platform",
+          "ios": "{type.title}",
+          "android": {
+            "fontFamily": "Inter",
+            "fontSize": 28,
+            "fontWeight": 400,
+            "lineHeight": 36
+          }
+        },
+        "fill": "{color.on-surface}",
+        "size": {
+          "w": "fill",
+          "h": "hug"
+        },
+        "role": "heading",
+        "maxLines": 1,
+        "overflow": "ellipsis"
+      }
+    ]
+  }
+}

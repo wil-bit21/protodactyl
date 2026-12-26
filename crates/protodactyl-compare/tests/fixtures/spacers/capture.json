@@ -1,0 +1,101 @@
+{
+  "schema": "protodactyl.capture/1",
+  "source": "web",
+  "screen": "login",
+  "state": "default",
+  "device": "pixel-8",
+  "viewport": {
+    "width": 412,
+    "height": 915,
+    "density": 2.625
+  },
+  "systemUi": "excluded",
+  "elements": [
+    {
+      "id": "mock-root",
+      "nativeType": "div",
+      "role": "none",
+      "bounds": [
+        0,
+        0,
+        412,
+        915
+      ],
+      "text": null,
+      "styleSource": "exact",
+      "children": [
+        {
+          "id": "mock-title",
+          "nativeType": "div",
+          "role": "heading",
+          "bounds": [
+            24,
+            24,
+            364,
+            32
+          ],
+          "text": "Welcome back",
+          "styleSource": "exact",
+          "children": []
+        },
+        {
+          "id": "mock-spacer1",
+          "nativeType": "div",
+          "role": "none",
+          "bounds": [
+            24,
+            72,
+            364,
+            369.5
+          ],
+          "text": null,
+          "styleSource": "exact",
+          "children": []
+        },
+        {
+          "id": "mock-spacer2",
+          "nativeType": "div",
+          "role": "none",
+          "bounds": [
+            24,
+            457.5,
+            364,
+            369.5
+          ],
+          "text": null,
+          "styleSource": "exact",
+          "children": []
+        },
+        {
+          "id": "mock-submit",
+          "nativeType": "div",
+          "role": "button",
+          "bounds": [
+            24,
+            843,
+            364,
+            48
+          ],
+          "text": null,
+          "styleSource": "exact",
+          "children": [
+            {
+              "id": "mock-submit.label",
+              "nativeType": "div",
+              "role": "none",
+              "bounds": [
+                179.796875,
+                855,
+                52.40625,
+                24
+              ],
+              "text": "Sign in",
+              "styleSource": "exact",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

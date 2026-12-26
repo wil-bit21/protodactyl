@@ -1,0 +1,115 @@
+.platform-switch {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.platform-switch button {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-2);
+}
+
+.platform-switch button.active {
+  background: var(--bg-hover);
+  color: var(--accent);
+}
+
+.platform-badge {
+  flex: none;
+  padding: 0 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-2);
+  font-size: 11px;
+}
+
+.platform-hidden {
+  flex: none;
+  min-width: 0;
+  max-height: 40%;
+  overflow: auto;
+  border-top: 1px solid var(--border);
+}
+
+.platform-hidden button {
+  display: flex;
+  align-items: center;
+  gap: var(--space);
+  width: 100%;
+  height: auto;
+  min-height: var(--row);
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 12px;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.platform-hidden button:hover {
+  background: var(--bg-hover);
+}
+
+.platform-hidden .platform-inactive {
+  padding-left: 24px;
+}
+
+.platform-inactive > * {
+  opacity: 0.5;
+}
+
+.platform-inactive .kind {
+  margin-left: auto;
+  font-size: 11px;
+}
+
+.platform-form {
+  margin: 4px 0 0;
+  color: var(--text-2);
+  font-size: 11px;
+}
+
+.platform-add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.platform-add h4,
+.platform-add .prop-error {
+  flex: 1 0 100%;
+}
+
+.platform-add input {
+  flex: 1 1 0;
+  min-width: 0;
+  height: var(--row);
+  padding: 0 8px;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.platform-add .select {
+  flex: 0 0 84px;
+}
+
+.platform-add .select select {
+  width: 100%;
+}
+
+.platform-add button {
+  border-color: var(--border);
+}
+
+.platform-note {
+  color: var(--text-2);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}

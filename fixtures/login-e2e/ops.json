@@ -1,0 +1,356 @@
+[
+  {
+    "op": "component.add",
+    "component": {
+      "schema": "protodactyl/1",
+      "id": "button",
+      "props": {
+        "icon": {
+          "type": "icon",
+          "default": null
+        },
+        "label": {
+          "type": "text",
+          "default": "Button"
+        }
+      },
+      "variants": {
+        "disabled": [
+          false,
+          true
+        ],
+        "kind": [
+          "primary",
+          "secondary",
+          "ghost"
+        ],
+        "loading": [
+          false,
+          true
+        ]
+      },
+      "base": {
+        "id": "button",
+        "type": "frame",
+        "role": "button",
+        "layout": {
+          "mode": "row",
+          "gap": "{space.sm}",
+          "padding": [
+            12,
+            20,
+            12,
+            20
+          ],
+          "align": "center",
+          "justify": "center"
+        },
+        "size": {
+          "w": "fill",
+          "h": 48
+        },
+        "fill": "{color.primary}",
+        "radius": "{radius.md}",
+        "children": [
+          {
+            "id": "label",
+            "type": "text",
+            "text": "{props.label}",
+            "style": "{type.label}",
+            "fill": "{color.on-primary}"
+          }
+        ]
+      },
+      "variantRules": [
+        {
+          "when": {
+            "kind": "secondary"
+          },
+          "target": "button",
+          "set": {
+            "fill": "{color.surface}",
+            "stroke": {
+              "color": "{color.primary}",
+              "width": 1
+            }
+          }
+        },
+        {
+          "when": {
+            "disabled": true
+          },
+          "target": "button",
+          "set": {
+            "opacity": 0.4
+          }
+        }
+      ],
+      "slots": [
+        "leading"
+      ]
+    }
+  },
+  {
+    "op": "component.add",
+    "component": {
+      "schema": "protodactyl/1",
+      "id": "text-field",
+      "props": {
+        "helper": {
+          "type": "text",
+          "default": ""
+        },
+        "label": {
+          "type": "text",
+          "default": "Label"
+        }
+      },
+      "variants": {
+        "error": [
+          false,
+          true
+        ],
+        "obscured": [
+          false,
+          true
+        ]
+      },
+      "base": {
+        "id": "text-field",
+        "type": "frame",
+        "layout": {
+          "mode": "column",
+          "gap": "{space.sm}",
+          "align": "stretch"
+        },
+        "size": {
+          "w": "fill"
+        },
+        "children": [
+          {
+            "id": "label",
+            "type": "text",
+            "text": "{props.label}",
+            "style": "{type.body}",
+            "fill": "{color.on-surface}"
+          },
+          {
+            "id": "input",
+            "type": "frame",
+            "size": {
+              "w": "fill",
+              "h": 48
+            },
+            "stroke": {
+              "color": "{color.on-surface}",
+              "width": 1
+            },
+            "radius": "{radius.md}"
+          },
+          {
+            "id": "helper",
+            "type": "text",
+            "text": "{props.helper}",
+            "style": "{type.body}",
+            "fill": "{color.on-surface}"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "op": "screen.add",
+    "id": "login",
+    "name": "Log in"
+  },
+  {
+    "op": "screen.set",
+    "screen": "login",
+    "set": {
+      "mode": "light",
+      "notes": "Shown on first launch and after logout."
+    }
+  },
+  {
+    "op": "node.set",
+    "screen": "login",
+    "id": "root",
+    "set": {
+      "layout": {
+        "mode": "column",
+        "gap": "{space.md}",
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "align": "stretch"
+      },
+      "size": {
+        "w": "fill",
+        "h": "fill"
+      },
+      "fill": "{color.surface}"
+    }
+  },
+  {
+    "op": "node.add",
+    "screen": "login",
+    "parent": "root",
+    "node": {
+      "id": "title",
+      "type": "text",
+      "role": "heading",
+      "text": "Welcome back",
+      "style": "{type.headline}",
+      "fill": "{color.on-surface}"
+    }
+  },
+  {
+    "op": "node.add",
+    "screen": "login",
+    "parent": "root",
+    "node": {
+      "id": "email",
+      "type": "instance",
+      "component": "text-field",
+      "props": {
+        "label": "Email"
+      }
+    }
+  },
+  {
+    "op": "node.add",
+    "screen": "login",
+    "parent": "root",
+    "node": {
+      "id": "password",
+      "type": "instance",
+      "component": "text-field",
+      "variant": {
+        "obscured": true
+      },
+      "props": {
+        "label": "Password"
+      }
+    }
+  },
+  {
+    "op": "node.add",
+    "screen": "login",
+    "parent": "root",
+    "node": {
+      "id": "spacer",
+      "type": "frame",
+      "size": {
+        "w": "fill",
+        "h": "fill"
+      }
+    }
+  },
+  {
+    "op": "node.add",
+    "screen": "login",
+    "parent": "root",
+    "node": {
+      "id": "submit",
+      "type": "instance",
+      "component": "button",
+      "variant": {
+        "kind": "primary"
+      },
+      "props": {
+        "label": "Sign in"
+      }
+    }
+  },
+  {
+    "op": "state.add",
+    "screen": "login",
+    "state": "error",
+    "overrides": [
+      {
+        "target": "email",
+        "set": {
+          "props.helper": "Enter a valid email",
+          "variant.error": true
+        }
+      }
+    ]
+  },
+  {
+    "op": "state.add",
+    "screen": "login",
+    "state": "loading",
+    "overrides": [
+      {
+        "target": "submit",
+        "set": {
+          "variant.loading": true
+        }
+      }
+    ]
+  },
+  {
+    "op": "annotation.add",
+    "screen": "login",
+    "target": "submit",
+    "text": "Disabled until both fields are non-empty."
+  },
+  {
+    "op": "screen.add",
+    "id": "home",
+    "name": "Home"
+  },
+  {
+    "op": "node.set",
+    "screen": "home",
+    "id": "root",
+    "set": {
+      "layout": {
+        "mode": "column",
+        "gap": "{space.md}",
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ]
+      },
+      "size": {
+        "w": "fill",
+        "h": "fill"
+      },
+      "fill": "{color.surface}"
+    }
+  },
+  {
+    "op": "node.add",
+    "screen": "home",
+    "parent": "root",
+    "node": {
+      "id": "greeting",
+      "type": "text",
+      "role": "heading",
+      "text": "Hi, Sam",
+      "style": "{type.headline}",
+      "fill": "{color.on-surface}"
+    }
+  },
+  {
+    "op": "flow.link",
+    "from": "login/submit",
+    "on": "tap",
+    "action": "navigate",
+    "to": "home",
+    "transition": {
+      "type": "push",
+      "duration": 250
+    }
+  },
+  {
+    "op": "flow.start",
+    "screen": "login"
+  }
+]

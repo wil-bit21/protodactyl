@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "protodactyl-example-expo",
+    "slug": "protodactyl-example-expo",
+    "version": "0.1.0",
+    "scheme": "protodactylexample",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "plugins": ["expo-router"],
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    }
+  }
+}

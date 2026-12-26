@@ -1,0 +1,11 @@
+diff --git a/app/src/main/kotlin/dev/protodactyl/example/LoginScreen.kt b/app/src/main/kotlin/dev/protodactyl/example/LoginScreen.kt
+--- a/app/src/main/kotlin/dev/protodactyl/example/LoginScreen.kt
++++ b/app/src/main/kotlin/dev/protodactyl/example/LoginScreen.kt
+@@ -74,6 +74,7 @@ fun LoginScreen(emailError: String? = null, loading: Boolean = false, onSignIn:
+                 enabled = !loading,
+                 shape = RoundedCornerShape(AppRadius.md),
+                 colors = ButtonDefaults.buttonColors(
++                    containerColor = androidx.compose.ui.graphics.Color.Red,
+                     disabledContainerColor = AppColors.light.primaryDisabled,
+                     disabledContentColor = AppColors.light.onPrimary,
+                 ),

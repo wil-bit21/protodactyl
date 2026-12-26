@@ -1,0 +1,32 @@
+{
+  "schema": "protodactyl/1",
+  "name": "Acme Mobile",
+  "defaultDevice": "pixel-8",
+  "targets": [
+    "web"
+  ],
+  "fonts": [],
+  "idTagPrefix": "mock-",
+  "tolerances": {
+    "position": 2,
+    "size": 2,
+    "colorDeltaE": 3,
+    "fontSize": 0.5,
+    "pixelThreshold": 0.1
+  },
+  "devices": [
+    {
+      "id": "acme-tablet",
+      "width": 800,
+      "height": 1280,
+      "density": 2,
+      "platform": "android",
+      "safeArea": [
+        24,
+        0,
+        48,
+        0
+      ]
+    }
+  ]
+}

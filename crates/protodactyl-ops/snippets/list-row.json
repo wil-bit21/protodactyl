@@ -1,0 +1,282 @@
+{
+  "description": "List row with a leading icon, title and subtitle: on iOS the icon sits in a tinted circle, with a chevron and an inset hairline, at least 56 high; on Android a Material 3 list item with a plain icon, 72 high, or 56 without a subtitle. A row inserted without a subtitle keeps a hidden subtitle node: to add one later set its text and visible=true",
+  "params": {
+    "title": {
+      "kind": "text",
+      "default": "List item",
+      "description": "main text, one line with an ellipsis"
+    },
+    "subtitle": {
+      "kind": "text",
+      "default": "Supporting text",
+      "description": "secondary text, one line with an ellipsis"
+    },
+    "leading": {
+      "kind": "icon",
+      "default": "user",
+      "description": "icon at the start; ignored when avatar is set"
+    },
+    "avatar": {
+      "kind": "text",
+      "default": "",
+      "description": "placeholder avatar seed such as sam-lee; when set, the circle shows a placeholder avatar picture instead of the leading icon"
+    },
+    "platform": {
+      "kind": "choice",
+      "default": "adaptive",
+      "description": "adaptive draws the iOS form on iOS and web devices and the Material 3 form on Android devices, decided when rendering; ios or android fix one form",
+      "choices": [
+        "adaptive",
+        "ios",
+        "android"
+      ]
+    }
+  },
+  "tokens": [
+    "color.on-surface",
+    "color.on-surface-variant",
+    "color.outline-variant",
+    "color.surface",
+    "color.surface-container",
+    "radius.full",
+    "space.md",
+    "space.sm",
+    "type.body",
+    "type.caption"
+  ],
+  "template": {
+    "id": "list-row",
+    "type": "frame",
+    "name": "List row",
+    "role": "listitem",
+    "layout": {
+      "mode": "column"
+    },
+    "size": {
+      "w": "fill",
+      "h": "hug"
+    },
+    "fill": "{color.surface}",
+    "children": [
+      {
+        "id": "content",
+        "type": "frame",
+        "layout": {
+          "mode": "row",
+          "align": "center",
+          "gap": {
+            "$switch": "platform",
+            "ios": "{space.md}",
+            "android": 16
+          },
+          "padding": {
+            "$switch": "platform",
+            "ios": [
+              "{space.sm}",
+              "{space.md}",
+              "{space.sm}",
+              "{space.md}"
+            ],
+            "android": [
+              0,
+              16,
+              0,
+              16
+            ]
+          }
+        },
+        "size": {
+          "w": "fill",
+          "h": "hug",
+          "minH": 56
+        },
+        "children": [
+          {
+            "id": "leading",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "align": "center",
+              "justify": "center"
+            },
+            "size": {
+              "$switch": "platform",
+              "ios": {
+                "w": 40,
+                "h": 40
+              },
+              "android": {
+                "$if": "avatar",
+                "then": {
+                  "w": 40,
+                  "h": 40
+                },
+                "else": {
+                  "w": 24,
+                  "h": 24
+                }
+              }
+            },
+            "radius": "{radius.full}",
+            "fill": {
+              "$if": "avatar",
+              "then": {
+                "type": "placeholder",
+                "seed": "{param.avatar}",
+                "style": "avatar"
+              },
+              "else": {
+                "$switch": "platform",
+                "ios": "{color.surface-container}",
+                "android": null
+              }
+            },
+            "children": {
+              "$if": "avatar",
+              "then": [],
+              "else": [
+                {
+                  "id": "leading-icon",
+                  "type": "icon",
+                  "src": "{param.leading}",
+                  "size": {
+                    "w": 24,
+                    "h": 24
+                  },
+                  "fill": "{color.on-surface-variant}"
+                }
+              ]
+            }
+          },
+          {
+            "id": "text",
+            "type": "frame",
+            "layout": {
+              "mode": "column",
+              "gap": {
+                "$switch": "platform",
+                "ios": 2,
+                "android": 0
+              },
+              "padding": {
+                "$switch": "platform",
+                "ios": null,
+                "android": [
+                  14,
+                  0,
+                  14,
+                  0
+                ]
+              }
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "children": [
+              {
+                "id": "title",
+                "type": "text",
+                "text": "{param.title}",
+                "style": {
+                  "$switch": "platform",
+                  "ios": "{type.body}",
+                  "android": {
+                    "fontFamily": "Inter",
+                    "fontSize": 16,
+                    "fontWeight": 400,
+                    "lineHeight": 24
+                  }
+                },
+                "fill": "{color.on-surface}",
+                "size": {
+                  "w": "fill",
+                  "h": "hug"
+                },
+                "maxLines": 1,
+                "overflow": "ellipsis"
+              },
+              {
+                "id": "subtitle",
+                "type": "text",
+                "visible": {
+                  "$if": "subtitle",
+                  "then": null,
+                  "else": false
+                },
+                "text": "{param.subtitle}",
+                "style": {
+                  "$switch": "platform",
+                  "ios": "{type.caption}",
+                  "android": {
+                    "fontFamily": "Inter",
+                    "fontSize": 14,
+                    "fontWeight": 400,
+                    "lineHeight": 20
+                  }
+                },
+                "fill": "{color.on-surface-variant}",
+                "size": {
+                  "w": "fill",
+                  "h": "hug"
+                },
+                "maxLines": 1,
+                "overflow": "ellipsis"
+              }
+            ]
+          },
+          {
+            "$switch": "platform",
+            "ios": [
+              {
+                "id": "chevron",
+                "type": "icon",
+                "src": "chevron-right",
+                "size": {
+                  "w": 20,
+                  "h": 20
+                },
+                "fill": "{color.on-surface-variant}"
+              }
+            ],
+            "android": []
+          }
+        ]
+      },
+      {
+        "$switch": "platform",
+        "ios": [
+          {
+            "id": "separator",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "padding": [
+                0,
+                0,
+                0,
+                72
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "children": [
+              {
+                "id": "rule",
+                "type": "frame",
+                "size": {
+                  "w": "fill",
+                  "h": 1
+                },
+                "fill": "{color.outline-variant}"
+              }
+            ]
+          }
+        ],
+        "android": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "schema": "protodactyl.capture/1",
+  "source": "web",
+  "screen": "m10-scroll",
+  "state": "default",
+  "device": "iphone-15",
+  "viewport": {
+    "width": 393,
+    "height": 852,
+    "density": 1
+  },
+  "systemUi": "excluded",
+  "elements": [
+    {
+      "id": "header",
+      "nativeType": "Box",
+      "role": "none",
+      "bounds": [
+        0,
+        0,
+        393,
+        44
+      ],
+      "text": null,
+      "styleSource": "none",
+      "children": []
+    },
+    {
+      "id": "title",
+      "nativeType": "Text",
+      "role": "text",
+      "bounds": [
+        16,
+        8,
+        361,
+        28
+      ],
+      "text": "Popular near you",
+      "styleSource": "none",
+      "children": []
+    },
+    {
+      "id": "feed",
+      "nativeType": "Box",
+      "role": "none",
+      "bounds": [
+        0,
+        44,
+        393,
+        743
+      ],
+      "text": null,
+      "styleSource": "none",
+      "children": []
+    },
+    {
+      "id": "card-1",
+      "nativeType": "Box",
+      "role": "none",
+      "bounds": [
+        16,
+        60,
+        361,
+        120
+      ],
+      "text": null,
+      "styleSource": "none",
+      "children": []
+    },
+    {
+      "id": "card-2",
+      "nativeType": "Box",
+      "role": "none",
+      "bounds": [
+        16,
+        192,
+        361,
+        120
+      ],
+      "text": null,
+      "styleSource": "none",
+      "children": []
+    },
+    {
+      "id": "card-3",
+      "nativeType": "Box",
+      "role": "none",
+      "bounds": [
+        16,
+        324,
+        361,
+        120
+      ],
+      "text": null,
+      "styleSource": "none",
+      "children": []
+    },
+    {
+      "id": "card-4",
+      "nativeType": "Box",
+      "role": "none",
+      "bounds": [
+        16,
+        456,
+        361,
+        120
+      ],
+      "text": null,
+      "styleSource": "none",
+      "children": []
+    },
+    {
+      "id": "card-5",
+      "nativeType": "Box",
+      "role": "none",
+      "bounds": [
+        16,
+        588,
+        361,
+        120
+      ],
+      "text": null,
+      "styleSource": "none",
+      "children": []
+    },
+    {
+      "id": "card-6",
+      "nativeType": "Box",
+      "role": "none",
+      "bounds": [
+        16,
+        720,
+        361,
+        120
+      ],
+      "text": null,
+      "styleSource": "none",
+      "children": []
+    }
+  ]
+}

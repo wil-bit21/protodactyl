@@ -1,0 +1,32 @@
+name: protodactyl_flutter
+description: Protodactyl adapter for Flutter. Captures a screen inside flutter test and writes capture.json.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.14.3
+  flutter: 3.50.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_test:
+    sdk: flutter
+
+dev_dependencies:
+  material_ui: 1.13.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - test/data/images/
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: test/data/fonts/Inter-Regular.ttf
+        - asset: test/data/fonts/Inter-Medium.ttf
+          weight: 500
+        - asset: test/data/fonts/Inter-SemiBold.ttf
+          weight: 600
+        - asset: test/data/fonts/Inter-Bold.ttf
+          weight: 700

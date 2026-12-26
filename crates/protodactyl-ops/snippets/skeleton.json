@@ -1,0 +1,84 @@
+{
+  "description": "Loading placeholder: a grey block and grey text lines, the last line shorter",
+  "params": {
+    "lines": {
+      "kind": "number",
+      "default": 3,
+      "min": 1,
+      "max": 8,
+      "description": "how many grey text lines, 1 to 8"
+    }
+  },
+  "tokens": [
+    "color.surface",
+    "color.surface-container",
+    "radius.md",
+    "radius.sm",
+    "space.md",
+    "space.sm"
+  ],
+  "template": {
+    "id": "skeleton",
+    "type": "frame",
+    "name": "Skeleton",
+    "layout": {
+      "mode": "column",
+      "gap": "{space.md}",
+      "padding": [
+        "{space.md}",
+        "{space.md}",
+        "{space.md}",
+        "{space.md}"
+      ]
+    },
+    "size": {
+      "w": "fill",
+      "h": "hug"
+    },
+    "fill": "{color.surface}",
+    "children": [
+      {
+        "id": "block",
+        "type": "frame",
+        "size": {
+          "w": "fill",
+          "h": 160
+        },
+        "radius": "{radius.md}",
+        "fill": "{color.surface-container}"
+      },
+      {
+        "id": "lines",
+        "type": "frame",
+        "layout": {
+          "mode": "column",
+          "gap": "{space.sm}"
+        },
+        "size": {
+          "w": "fill",
+          "h": "hug"
+        },
+        "children": [
+          {
+            "$repeat": "lines",
+            "node": {
+              "id": "line-{item.index}",
+              "type": "frame",
+              "size": {
+                "w": "fill",
+                "h": 14
+              },
+              "radius": "{radius.sm}",
+              "fill": "{color.surface-container}"
+            },
+            "last": {
+              "line-{item.index}": {
+                "size.w": 180
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

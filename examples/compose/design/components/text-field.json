@@ -1,0 +1,145 @@
+{
+  "schema": "protodactyl/1",
+  "id": "text-field",
+  "props": {
+    "helper": {
+      "type": "text",
+      "default": ""
+    },
+    "label": {
+      "type": "text",
+      "default": "Label"
+    }
+  },
+  "variants": {
+    "error": [
+      false,
+      true
+    ]
+  },
+  "base": {
+    "id": "text-field",
+    "type": "frame",
+    "role": "textfield",
+    "layout": {
+      "mode": "column",
+      "padding": [
+        0,
+        0,
+        0,
+        16
+      ],
+      "align": "start"
+    },
+    "size": {
+      "w": "fill",
+      "h": 64
+    },
+    "children": [
+      {
+        "id": "box",
+        "type": "frame",
+        "size": {
+          "w": "fill",
+          "h": 56
+        },
+        "position": {
+          "x": 0,
+          "y": 8,
+          "absolute": true
+        },
+        "constraints": {
+          "h": "left-right",
+          "v": "top"
+        },
+        "stroke": {
+          "color": "{color.outline}",
+          "width": 1
+        },
+        "radius": "{radius.md}",
+        "compare": {
+          "ignore": true
+        }
+      },
+      {
+        "id": "label",
+        "type": "text",
+        "text": "{props.label}",
+        "style": {
+          "fontFamily": "Inter",
+          "fontSize": 16,
+          "fontWeight": 400,
+          "lineHeight": 24,
+          "letterSpacing": 0.5
+        },
+        "position": {
+          "x": 16,
+          "y": 24,
+          "absolute": true
+        },
+        "fill": "{color.on-surface-variant}"
+      },
+      {
+        "id": "helper",
+        "type": "text",
+        "visible": false,
+        "text": "{props.helper}",
+        "style": {
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": 400,
+          "lineHeight": 16,
+          "letterSpacing": 0.4
+        },
+        "fill": "{color.error}"
+      }
+    ]
+  },
+  "variantRules": [
+    {
+      "when": {
+        "error": true
+      },
+      "target": "text-field",
+      "set": {
+        "layout.padding": [
+          68,
+          0,
+          0,
+          16
+        ],
+        "size.h": 84
+      }
+    },
+    {
+      "when": {
+        "error": true
+      },
+      "target": "box",
+      "set": {
+        "stroke": {
+          "color": "{color.error}",
+          "width": 1
+        }
+      }
+    },
+    {
+      "when": {
+        "error": true
+      },
+      "target": "label",
+      "set": {
+        "fill": "{color.error}"
+      }
+    },
+    {
+      "when": {
+        "error": true
+      },
+      "target": "helper",
+      "set": {
+        "visible": true
+      }
+    }
+  ]
+}

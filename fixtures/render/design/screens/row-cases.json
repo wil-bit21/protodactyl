@@ -1,0 +1,64 @@
+{
+  "schema": "protodactyl/1",
+  "id": "row-cases",
+  "name": "Row cases",
+  "device": "pixel-8",
+  "root": {
+    "id": "root",
+    "type": "frame",
+    "layout": {
+      "mode": "column",
+      "align": "stretch"
+    },
+    "size": {
+      "w": "fill",
+      "h": "fill"
+    },
+    "children": [
+      {
+        "id": "row",
+        "type": "frame",
+        "layout": {
+          "mode": "row",
+          "gap": 8,
+          "justify": "center"
+        },
+        "size": {
+          "w": "fill",
+          "h": "hug"
+        },
+        "children": [
+          {
+            "id": "a",
+            "type": "frame",
+            "size": {
+              "w": 40,
+              "h": 40
+            },
+            "fill": "#EF4444"
+          },
+          {
+            "id": "b",
+            "type": "frame",
+            "size": {
+              "w": 40,
+              "h": 40
+            },
+            "fill": "#F59E0B"
+          }
+        ],
+        "fill": "#E5E7EB"
+      },
+      {
+        "id": "hidden",
+        "type": "frame",
+        "visible": false,
+        "size": {
+          "w": 100,
+          "h": 100
+        }
+      }
+    ],
+    "fill": "#E5E7EB"
+  }
+}

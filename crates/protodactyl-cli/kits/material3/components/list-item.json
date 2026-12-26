@@ -1,0 +1,130 @@
+{
+  "base": {
+    "children": [
+      {
+        "id": "leading",
+        "layout": {
+          "align": "center",
+          "gap": "{space.md}",
+          "mode": "row"
+        },
+        "size": {
+          "h": "hug",
+          "w": "hug"
+        },
+        "type": "frame"
+      },
+      {
+        "children": [
+          {
+            "fill": "{color.on-surface}",
+            "id": "headline",
+            "maxLines": 1,
+            "overflow": "ellipsis",
+            "style": "{type.body}",
+            "text": "{props.headline}",
+            "type": "text"
+          },
+          {
+            "fill": "{color.on-surface-variant}",
+            "id": "supporting",
+            "maxLines": 1,
+            "overflow": "ellipsis",
+            "style": "{type.caption}",
+            "text": "{props.supporting}",
+            "type": "text"
+          }
+        ],
+        "id": "text",
+        "layout": {
+          "align": "start",
+          "justify": "center",
+          "mode": "column"
+        },
+        "size": {
+          "h": "hug",
+          "w": "fill"
+        },
+        "type": "frame"
+      },
+      {
+        "id": "trailing",
+        "layout": {
+          "align": "center",
+          "gap": "{space.md}",
+          "mode": "row"
+        },
+        "size": {
+          "h": "hug",
+          "w": "hug"
+        },
+        "type": "frame"
+      }
+    ],
+    "fill": "{color.surface}",
+    "id": "list-item",
+    "layout": {
+      "align": "center",
+      "gap": "{space.md}",
+      "mode": "row",
+      "padding": [
+        0,
+        16,
+        0,
+        16
+      ]
+    },
+    "name": "List item",
+    "role": "listitem",
+    "size": {
+      "h": 56,
+      "w": "fill"
+    },
+    "type": "frame"
+  },
+  "id": "list-item",
+  "props": {
+    "headline": {
+      "default": "Headline",
+      "type": "text"
+    },
+    "supporting": {
+      "default": "Supporting text",
+      "type": "text"
+    }
+  },
+  "schema": "protodactyl/1",
+  "slots": [
+    "leading",
+    "trailing"
+  ],
+  "variantRules": [
+    {
+      "set": {
+        "visible": false
+      },
+      "target": "supporting",
+      "when": {
+        "lines": 1
+      }
+    },
+    {
+      "set": {
+        "size": {
+          "h": 72,
+          "w": "fill"
+        }
+      },
+      "target": "list-item",
+      "when": {
+        "lines": 2
+      }
+    }
+  ],
+  "variants": {
+    "lines": [
+      1,
+      2
+    ]
+  }
+}

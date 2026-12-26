@@ -1,0 +1,669 @@
+{
+  "description": "Static on-screen keyboard pinned to the bottom edge: suggestion strip and four rows of keys; 291 high on iOS and 280 on Android, including the bottom inset",
+  "params": {
+    "platform": {
+      "kind": "choice",
+      "default": "adaptive",
+      "description": "adaptive draws the iOS form on iOS and web devices and the Material 3 form on Android devices, decided when rendering; ios or android fix one form",
+      "choices": [
+        "adaptive",
+        "ios",
+        "android"
+      ]
+    }
+  },
+  "tokens": [
+    "color.on-surface",
+    "color.outline-variant",
+    "color.surface",
+    "color.surface-container",
+    "space.sm",
+    "type.body"
+  ],
+  "template": {
+    "id": "keyboard",
+    "type": "frame",
+    "name": "Keyboard",
+    "layout": {
+      "mode": "column"
+    },
+    "size": {
+      "w": "fill",
+      "h": {
+        "$switch": "platform",
+        "ios": 291,
+        "android": 280
+      }
+    },
+    "position": {
+      "x": 0,
+      "y": 0,
+      "absolute": true
+    },
+    "constraints": {
+      "h": "left-right",
+      "v": "bottom"
+    },
+    "fill": "{color.surface-container}",
+    "safeArea": [
+      "bottom"
+    ],
+    "children": [
+      {
+        "id": "suggestions",
+        "type": "frame",
+        "layout": {
+          "mode": "row",
+          "align": "center"
+        },
+        "size": {
+          "w": "fill",
+          "h": {
+            "$switch": "platform",
+            "ios": 44,
+            "android": 40
+          }
+        },
+        "children": [
+          {
+            "$repeat": [
+              "I",
+              "The",
+              "I'm"
+            ],
+            "node": {
+              "id": "suggestion-{item.index}",
+              "type": "frame",
+              "layout": {
+                "mode": "row",
+                "align": "center",
+                "justify": "center"
+              },
+              "size": {
+                "w": "fill",
+                "h": "fill"
+              },
+              "children": [
+                {
+                  "id": "suggestion-{item.index}-label",
+                  "type": "text",
+                  "text": "{item.value}",
+                  "style": "{type.body}",
+                  "fill": "{color.on-surface}",
+                  "size": {
+                    "w": "hug",
+                    "h": "hug"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "keys",
+        "type": "frame",
+        "layout": {
+          "mode": "column",
+          "gap": 10,
+          "padding": [
+            "{space.sm}",
+            3,
+            0,
+            3
+          ]
+        },
+        "size": {
+          "w": "fill",
+          "h": "fill"
+        },
+        "children": [
+          {
+            "id": "row-1",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 6,
+              "padding": 0
+            },
+            "size": {
+              "w": "fill",
+              "h": "fill"
+            },
+            "children": [
+              {
+                "$repeat": [
+                  "q",
+                  "w",
+                  "e",
+                  "r",
+                  "t",
+                  "y",
+                  "u",
+                  "i",
+                  "o",
+                  "p"
+                ],
+                "node": {
+                  "id": "key-{item.value}",
+                  "type": "frame",
+                  "role": "button",
+                  "layout": {
+                    "mode": "row",
+                    "align": "center",
+                    "justify": "center"
+                  },
+                  "size": {
+                    "w": "fill",
+                    "h": "fill"
+                  },
+                  "radius": 5,
+                  "fill": "{color.surface}",
+                  "children": [
+                    {
+                      "id": "key-{item.value}-label",
+                      "type": "text",
+                      "text": "{item.value}",
+                      "style": {
+                        "fontFamily": "Inter",
+                        "fontSize": 22,
+                        "fontWeight": 400,
+                        "lineHeight": 28
+                      },
+                      "fill": "{color.on-surface}",
+                      "size": {
+                        "w": "hug",
+                        "h": "hug"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "row-2",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 6,
+              "padding": [
+                0,
+                18,
+                0,
+                18
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "fill"
+            },
+            "children": [
+              {
+                "$repeat": [
+                  "a",
+                  "s",
+                  "d",
+                  "f",
+                  "g",
+                  "h",
+                  "j",
+                  "k",
+                  "l"
+                ],
+                "node": {
+                  "id": "key-{item.value}",
+                  "type": "frame",
+                  "role": "button",
+                  "layout": {
+                    "mode": "row",
+                    "align": "center",
+                    "justify": "center"
+                  },
+                  "size": {
+                    "w": "fill",
+                    "h": "fill"
+                  },
+                  "radius": 5,
+                  "fill": "{color.surface}",
+                  "children": [
+                    {
+                      "id": "key-{item.value}-label",
+                      "type": "text",
+                      "text": "{item.value}",
+                      "style": {
+                        "fontFamily": "Inter",
+                        "fontSize": 22,
+                        "fontWeight": 400,
+                        "lineHeight": 28
+                      },
+                      "fill": "{color.on-surface}",
+                      "size": {
+                        "w": "hug",
+                        "h": "hug"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "row-3",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 6,
+              "padding": 0
+            },
+            "size": {
+              "w": "fill",
+              "h": "fill"
+            },
+            "children": [
+              {
+                "id": "shift",
+                "type": "frame",
+                "role": "button",
+                "layout": {
+                  "mode": "row",
+                  "align": "center",
+                  "justify": "center"
+                },
+                "size": {
+                  "w": 44,
+                  "h": "fill"
+                },
+                "radius": 5,
+                "fill": "{color.outline-variant}",
+                "children": [
+                  {
+                    "id": "shift-icon",
+                    "type": "icon",
+                    "src": "arrow-big-up",
+                    "size": {
+                      "w": 22,
+                      "h": 22
+                    },
+                    "fill": "{color.on-surface}"
+                  }
+                ]
+              },
+              {
+                "$repeat": [
+                  "z",
+                  "x",
+                  "c",
+                  "v",
+                  "b",
+                  "n",
+                  "m"
+                ],
+                "node": {
+                  "id": "key-{item.value}",
+                  "type": "frame",
+                  "role": "button",
+                  "layout": {
+                    "mode": "row",
+                    "align": "center",
+                    "justify": "center"
+                  },
+                  "size": {
+                    "w": "fill",
+                    "h": "fill"
+                  },
+                  "radius": 5,
+                  "fill": "{color.surface}",
+                  "children": [
+                    {
+                      "id": "key-{item.value}-label",
+                      "type": "text",
+                      "text": "{item.value}",
+                      "style": {
+                        "fontFamily": "Inter",
+                        "fontSize": 22,
+                        "fontWeight": 400,
+                        "lineHeight": 28
+                      },
+                      "fill": "{color.on-surface}",
+                      "size": {
+                        "w": "hug",
+                        "h": "hug"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "delete",
+                "type": "frame",
+                "role": "button",
+                "layout": {
+                  "mode": "row",
+                  "align": "center",
+                  "justify": "center"
+                },
+                "size": {
+                  "w": 44,
+                  "h": "fill"
+                },
+                "radius": 5,
+                "fill": "{color.outline-variant}",
+                "children": [
+                  {
+                    "id": "delete-icon",
+                    "type": "icon",
+                    "src": "delete",
+                    "size": {
+                      "w": 22,
+                      "h": 22
+                    },
+                    "fill": "{color.on-surface}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "row-4",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 6,
+              "padding": 0
+            },
+            "size": {
+              "w": "fill",
+              "h": "fill"
+            },
+            "children": [
+              {
+                "$switch": "platform",
+                "ios": [
+                  {
+                    "id": "numbers",
+                    "type": "frame",
+                    "role": "button",
+                    "layout": {
+                      "mode": "row",
+                      "align": "center",
+                      "justify": "center"
+                    },
+                    "size": {
+                      "w": 88,
+                      "h": "fill"
+                    },
+                    "radius": 5,
+                    "fill": "{color.outline-variant}",
+                    "children": [
+                      {
+                        "id": "numbers-label",
+                        "type": "text",
+                        "text": "123",
+                        "style": {
+                          "fontFamily": "Inter",
+                          "fontSize": 16,
+                          "fontWeight": 400,
+                          "lineHeight": 20
+                        },
+                        "fill": "{color.on-surface}",
+                        "size": {
+                          "w": "hug",
+                          "h": "hug"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "emoji",
+                    "type": "frame",
+                    "role": "button",
+                    "layout": {
+                      "mode": "row",
+                      "align": "center",
+                      "justify": "center"
+                    },
+                    "size": {
+                      "w": 44,
+                      "h": "fill"
+                    },
+                    "radius": 5,
+                    "fill": "{color.outline-variant}",
+                    "children": [
+                      {
+                        "id": "emoji-icon",
+                        "type": "icon",
+                        "src": "smile",
+                        "size": {
+                          "w": 22,
+                          "h": 22
+                        },
+                        "fill": "{color.on-surface}"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "space",
+                    "type": "frame",
+                    "role": "button",
+                    "layout": {
+                      "mode": "row",
+                      "align": "center",
+                      "justify": "center"
+                    },
+                    "size": {
+                      "w": "fill",
+                      "h": "fill"
+                    },
+                    "radius": 5,
+                    "fill": "{color.surface}",
+                    "children": [
+                      {
+                        "id": "space-label",
+                        "type": "text",
+                        "text": "space",
+                        "style": {
+                          "fontFamily": "Inter",
+                          "fontSize": 16,
+                          "fontWeight": 400,
+                          "lineHeight": 20
+                        },
+                        "fill": "{color.on-surface}",
+                        "size": {
+                          "w": "hug",
+                          "h": "hug"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "return",
+                    "type": "frame",
+                    "role": "button",
+                    "layout": {
+                      "mode": "row",
+                      "align": "center",
+                      "justify": "center"
+                    },
+                    "size": {
+                      "w": 100,
+                      "h": "fill"
+                    },
+                    "radius": 5,
+                    "fill": "{color.outline-variant}",
+                    "children": [
+                      {
+                        "id": "return-label",
+                        "type": "text",
+                        "text": "return",
+                        "style": {
+                          "fontFamily": "Inter",
+                          "fontSize": 16,
+                          "fontWeight": 400,
+                          "lineHeight": 20
+                        },
+                        "fill": "{color.on-surface}",
+                        "size": {
+                          "w": "hug",
+                          "h": "hug"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "android": [
+                  {
+                    "id": "numbers",
+                    "type": "frame",
+                    "role": "button",
+                    "layout": {
+                      "mode": "row",
+                      "align": "center",
+                      "justify": "center"
+                    },
+                    "size": {
+                      "w": 56,
+                      "h": "fill"
+                    },
+                    "radius": 5,
+                    "fill": "{color.outline-variant}",
+                    "children": [
+                      {
+                        "id": "numbers-label",
+                        "type": "text",
+                        "text": "?123",
+                        "style": {
+                          "fontFamily": "Inter",
+                          "fontSize": 16,
+                          "fontWeight": 400,
+                          "lineHeight": 20
+                        },
+                        "fill": "{color.on-surface}",
+                        "size": {
+                          "w": "hug",
+                          "h": "hug"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "comma",
+                    "type": "frame",
+                    "role": "button",
+                    "layout": {
+                      "mode": "row",
+                      "align": "center",
+                      "justify": "center"
+                    },
+                    "size": {
+                      "w": 44,
+                      "h": "fill"
+                    },
+                    "radius": 5,
+                    "fill": "{color.outline-variant}",
+                    "children": [
+                      {
+                        "id": "comma-label",
+                        "type": "text",
+                        "text": ",",
+                        "style": {
+                          "fontFamily": "Inter",
+                          "fontSize": 16,
+                          "fontWeight": 400,
+                          "lineHeight": 20
+                        },
+                        "fill": "{color.on-surface}",
+                        "size": {
+                          "w": "hug",
+                          "h": "hug"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "space",
+                    "type": "frame",
+                    "role": "button",
+                    "layout": {
+                      "mode": "row",
+                      "align": "center",
+                      "justify": "center"
+                    },
+                    "size": {
+                      "w": "fill",
+                      "h": "fill"
+                    },
+                    "radius": 5,
+                    "fill": "{color.surface}"
+                  },
+                  {
+                    "id": "period",
+                    "type": "frame",
+                    "role": "button",
+                    "layout": {
+                      "mode": "row",
+                      "align": "center",
+                      "justify": "center"
+                    },
+                    "size": {
+                      "w": 44,
+                      "h": "fill"
+                    },
+                    "radius": 5,
+                    "fill": "{color.outline-variant}",
+                    "children": [
+                      {
+                        "id": "period-label",
+                        "type": "text",
+                        "text": ".",
+                        "style": {
+                          "fontFamily": "Inter",
+                          "fontSize": 16,
+                          "fontWeight": 400,
+                          "lineHeight": 20
+                        },
+                        "fill": "{color.on-surface}",
+                        "size": {
+                          "w": "hug",
+                          "h": "hug"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "enter",
+                    "type": "frame",
+                    "role": "button",
+                    "layout": {
+                      "mode": "row",
+                      "align": "center",
+                      "justify": "center"
+                    },
+                    "size": {
+                      "w": 56,
+                      "h": "fill"
+                    },
+                    "radius": 5,
+                    "fill": "{color.outline-variant}",
+                    "children": [
+                      {
+                        "id": "enter-icon",
+                        "type": "icon",
+                        "src": "corner-down-left",
+                        "size": {
+                          "w": 22,
+                          "h": 22
+                        },
+                        "fill": "{color.on-surface}"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

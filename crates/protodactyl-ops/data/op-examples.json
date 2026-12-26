@@ -1,0 +1,536 @@
+{
+ "screen.add": {
+  "op": "screen.add",
+  "id": "settings",
+  "name": "Settings",
+  "device": "pixel-8"
+ },
+ "screen.rm": {
+  "op": "screen.rm",
+  "id": "home",
+  "cascade": true
+ },
+ "screen.rename": {
+  "op": "screen.rename",
+  "id": "home",
+  "to": "dashboard"
+ },
+ "screen.set": {
+  "op": "screen.set",
+  "screen": "login",
+  "set": {
+   "name": "Sign in"
+  }
+ },
+ "state.add": {
+  "op": "state.add",
+  "screen": "login",
+  "state": "empty"
+ },
+ "state.set": {
+  "op": "state.set",
+  "screen": "login",
+  "state": "error",
+  "overrides": [
+   {
+    "target": "email",
+    "set": {
+     "props.helper": "That email looks wrong"
+    }
+   }
+  ]
+ },
+ "state.rm": {
+  "op": "state.rm",
+  "screen": "login",
+  "state": "loading"
+ },
+ "state.override": {
+  "op": "state.override",
+  "screen": "login",
+  "state": "loading",
+  "override": {
+   "op": "add",
+   "target": "root",
+   "index": 1,
+   "node": {
+    "id": "skeleton",
+    "type": "rect",
+    "size": {
+     "w": "fill",
+     "h": 120
+    },
+    "radius": 12,
+    "fill": "{color.surface}"
+   }
+  }
+ },
+ "node.add": {
+  "op": "node.add",
+  "screen": "login",
+  "parent": "root",
+  "node": {
+   "id": "forgot",
+   "type": "text",
+   "text": "Forgot password?",
+   "style": "{type.body}",
+   "fill": "{color.primary}"
+  },
+  "index": 4
+ },
+ "snippet.insert": {
+  "op": "snippet.insert",
+  "screen": "login",
+  "parent": "root",
+  "snippet": "tab-bar",
+  "id": "tabs",
+  "index": 3,
+  "params": {
+   "items": [
+    {
+     "icon": "house",
+     "label": "Home"
+    },
+    {
+     "icon": "search",
+     "label": "Search"
+    }
+   ],
+   "selected": 1
+  }
+ },
+ "node.set": {
+  "op": "node.set",
+  "screen": "login",
+  "id": "title",
+  "set": {
+   "text": "Hello again",
+   "style": "{type.headline}"
+  }
+ },
+ "node.unset": {
+  "op": "node.unset",
+  "screen": "login",
+  "id": "title",
+  "keys": [
+   "role"
+  ]
+ },
+ "node.mv": {
+  "op": "node.mv",
+  "screen": "login",
+  "id": "title",
+  "parent": "root",
+  "index": 1
+ },
+ "node.rm": {
+  "op": "node.rm",
+  "screen": "login",
+  "id": "spacer"
+ },
+ "node.dup": {
+  "op": "node.dup",
+  "screen": "login",
+  "id": "email",
+  "newId": "email-copy"
+ },
+ "annotation.add": {
+  "op": "annotation.add",
+  "screen": "login",
+  "target": "title",
+  "text": "Matches the brand headline."
+ },
+ "annotation.rm": {
+  "op": "annotation.rm",
+  "screen": "login",
+  "target": "submit"
+ },
+ "token.set": {
+  "op": "token.set",
+  "path": "color.accent",
+  "value": "#F97316",
+  "type": "color"
+ },
+ "token.rm": {
+  "op": "token.rm",
+  "path": "space.lg"
+ },
+ "token.rename": {
+  "op": "token.rename",
+  "from": "space.lg",
+  "to": "space.xl"
+ },
+ "component.add": {
+  "op": "component.add",
+  "component": {
+   "schema": "protodactyl/1",
+   "id": "badge",
+   "props": {
+    "label": {
+     "type": "text",
+     "default": "New"
+    }
+   },
+   "base": {
+    "id": "badge",
+    "type": "frame",
+    "layout": {
+     "mode": "row",
+     "padding": [
+      4,
+      8,
+      4,
+      8
+     ],
+     "align": "center"
+    },
+    "fill": "{color.primary}",
+    "radius": "{radius.md}",
+    "children": [
+     {
+      "id": "label",
+      "type": "text",
+      "text": "{props.label}",
+      "style": "{type.body}",
+      "fill": "{color.on-primary}"
+     }
+    ]
+   }
+  }
+ },
+ "component.set": {
+  "op": "component.set",
+  "id": "button",
+  "set": {
+   "base.radius": 8
+  }
+ },
+ "component.rm": {
+  "op": "component.rm",
+  "id": "text-field"
+ },
+ "flow.link": {
+  "op": "flow.link",
+  "from": "login/title",
+  "on": "tap",
+  "action": "navigate",
+  "to": "home",
+  "transition": {
+   "type": "push",
+   "duration": 250
+  }
+ },
+ "flow.unlink": {
+  "op": "flow.unlink",
+  "from": "login/submit",
+  "on": "tap"
+ },
+ "flow.start": {
+  "op": "flow.start",
+  "screen": "home"
+ },
+ "manifest.set": {
+  "op": "manifest.set",
+  "set": {
+   "name": "Acme Mobile (draft)"
+  }
+ },
+ "device.add": {
+  "op": "device.add",
+  "device": {
+   "id": "kiosk",
+   "width": 800,
+   "height": 1280,
+   "density": 1,
+   "platform": "web"
+  }
+ },
+ "screen.put": {
+  "op": "screen.put",
+  "screen": {
+   "schema": "protodactyl/1",
+   "id": "promo",
+   "name": "Promo",
+   "device": "pixel-8",
+   "root": {
+    "id": "root",
+    "type": "frame",
+    "layout": {
+     "mode": "column",
+     "gap": "{space.md}",
+     "padding": [
+      24,
+      24,
+      24,
+      24
+     ]
+    },
+    "size": {
+     "w": "fill",
+     "h": "fill"
+    },
+    "fill": "{color.surface}",
+    "children": [
+     {
+      "id": "headline",
+      "type": "text",
+      "text": "Get 20% off your first order",
+      "style": "{type.headline}",
+      "fill": "{color.on-surface}"
+     },
+     {
+      "id": "claim",
+      "type": "instance",
+      "component": "button",
+      "variant": {
+       "kind": "primary"
+      },
+      "props": {
+       "label": "Claim offer"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "component.put": {
+  "op": "component.put",
+  "component": {
+   "schema": "protodactyl/1",
+   "id": "button",
+   "props": {
+    "icon": {
+     "type": "icon",
+     "default": null
+    },
+    "label": {
+     "type": "text",
+     "default": "Button"
+    }
+   },
+   "variants": {
+    "disabled": [
+     false,
+     true
+    ],
+    "kind": [
+     "primary",
+     "secondary",
+     "ghost"
+    ],
+    "loading": [
+     false,
+     true
+    ]
+   },
+   "base": {
+    "id": "button",
+    "type": "frame",
+    "role": "button",
+    "layout": {
+     "mode": "row",
+     "gap": "{space.sm}",
+     "padding": [
+      12,
+      20,
+      12,
+      20
+     ],
+     "align": "center",
+     "justify": "center"
+    },
+    "size": {
+     "w": "fill",
+     "h": 48
+    },
+    "fill": "{color.primary}",
+    "radius": 999,
+    "children": [
+     {
+      "id": "label",
+      "type": "text",
+      "text": "{props.label}",
+      "style": "{type.label}",
+      "fill": "{color.on-primary}"
+     }
+    ]
+   },
+   "variantRules": [
+    {
+     "when": {
+      "kind": "secondary"
+     },
+     "target": "button",
+     "set": {
+      "fill": "{color.surface}",
+      "stroke": {
+       "color": "{color.primary}",
+       "width": 1
+      }
+     }
+    },
+    {
+     "when": {
+      "disabled": true
+     },
+     "target": "button",
+     "set": {
+      "opacity": 0.4
+     }
+    }
+   ],
+   "slots": [
+    "leading"
+   ]
+  }
+ },
+ "tokens.put": {
+  "op": "tokens.put",
+  "tokens": {
+   "$modes": [
+    "light",
+    "dark"
+   ],
+   "color": {
+    "on-primary": {
+     "$type": "color",
+     "$value": {
+      "dark": "#0B1220",
+      "light": "#FFFFFF"
+     }
+    },
+    "on-surface": {
+     "$type": "color",
+     "$value": {
+      "dark": "#E2E8F0",
+      "light": "#0F172A"
+     }
+    },
+    "primary": {
+     "$type": "color",
+     "$value": {
+      "dark": "#60A5FA",
+      "light": "#2563EB"
+     }
+    },
+    "surface": {
+     "$type": "color",
+     "$value": {
+      "dark": "#0B1220",
+      "light": "#FFFFFF"
+     }
+    },
+    "accent": {
+     "$type": "color",
+     "$value": {
+      "dark": "#FB923C",
+      "light": "#F97316"
+     }
+    }
+   },
+   "radius": {
+    "md": {
+     "$type": "dimension",
+     "$value": 12
+    }
+   },
+   "space": {
+    "lg": {
+     "$type": "dimension",
+     "$value": 24
+    },
+    "md": {
+     "$type": "dimension",
+     "$value": 16
+    },
+    "sm": {
+     "$type": "dimension",
+     "$value": 8
+    }
+   },
+   "type": {
+    "body": {
+     "$type": "typography",
+     "$value": {
+      "fontFamily": "Inter",
+      "fontSize": 16,
+      "fontWeight": 400,
+      "lineHeight": 24
+     }
+    },
+    "headline": {
+     "$type": "typography",
+     "$value": {
+      "fontFamily": "Inter",
+      "fontSize": 24,
+      "fontWeight": 700,
+      "lineHeight": 32
+     }
+    },
+    "label": {
+     "$type": "typography",
+     "$value": {
+      "fontFamily": "Inter",
+      "fontSize": 16,
+      "fontWeight": 600,
+      "lineHeight": 24
+     }
+    }
+   }
+  }
+ },
+ "flows.put": {
+  "op": "flows.put",
+  "flows": {
+   "schema": "protodactyl/1",
+   "start": "home",
+   "links": [
+    {
+     "from": "login/submit",
+     "on": "tap",
+     "action": "navigate",
+     "to": "home",
+     "transition": {
+      "type": "push",
+      "duration": 250
+     }
+    }
+   ]
+  }
+ },
+ "manifest.put": {
+  "op": "manifest.put",
+  "manifest": {
+   "schema": "protodactyl/1",
+   "name": "Acme Mobile (draft)",
+   "defaultDevice": "pixel-8",
+   "targets": [
+    "flutter"
+   ],
+   "fonts": [],
+   "idTagPrefix": "",
+   "tolerances": {
+    "position": 2,
+    "size": 2,
+    "colorDeltaE": 3,
+    "fontSize": 0.5,
+    "pixelThreshold": 0.1
+   },
+   "devices": [
+    {
+     "id": "acme-tablet",
+     "width": 800,
+     "height": 1280,
+     "density": 2,
+     "platform": "android",
+     "safeArea": [
+      24,
+      0,
+      48,
+      0
+     ]
+    }
+   ]
+  }
+ }
+}

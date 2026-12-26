@@ -1,0 +1,205 @@
+{
+  "base": {
+    "children": [
+      {
+        "children": [
+          {
+            "fill": "{color.on-surface}",
+            "id": "seg-1-label",
+            "maxLines": 1,
+            "overflow": "ellipsis",
+            "style": "{type.footnote}",
+            "text": "{props.label-1}",
+            "type": "text"
+          }
+        ],
+        "id": "seg-1",
+        "layout": {
+          "align": "center",
+          "justify": "center",
+          "mode": "row"
+        },
+        "radius": 7,
+        "role": "tab",
+        "size": {
+          "h": 28,
+          "w": "fill"
+        },
+        "type": "frame"
+      },
+      {
+        "children": [
+          {
+            "fill": "{color.on-surface}",
+            "id": "seg-2-label",
+            "maxLines": 1,
+            "overflow": "ellipsis",
+            "style": "{type.footnote}",
+            "text": "{props.label-2}",
+            "type": "text"
+          }
+        ],
+        "id": "seg-2",
+        "layout": {
+          "align": "center",
+          "justify": "center",
+          "mode": "row"
+        },
+        "radius": 7,
+        "role": "tab",
+        "size": {
+          "h": 28,
+          "w": "fill"
+        },
+        "type": "frame"
+      },
+      {
+        "children": [
+          {
+            "fill": "{color.on-surface}",
+            "id": "seg-3-label",
+            "maxLines": 1,
+            "overflow": "ellipsis",
+            "style": "{type.footnote}",
+            "text": "{props.label-3}",
+            "type": "text"
+          }
+        ],
+        "id": "seg-3",
+        "layout": {
+          "align": "center",
+          "justify": "center",
+          "mode": "row"
+        },
+        "radius": 7,
+        "role": "tab",
+        "size": {
+          "h": 28,
+          "w": "fill"
+        },
+        "type": "frame"
+      }
+    ],
+    "fill": "{color.fill}",
+    "id": "segmented",
+    "layout": {
+      "align": "center",
+      "gap": 0,
+      "mode": "row",
+      "padding": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "name": "Segmented control",
+    "radius": 9,
+    "size": {
+      "h": 32,
+      "w": "fill"
+    },
+    "type": "frame"
+  },
+  "id": "segmented",
+  "props": {
+    "label-1": {
+      "default": "Segment 1",
+      "type": "text"
+    },
+    "label-2": {
+      "default": "Segment 2",
+      "type": "text"
+    },
+    "label-3": {
+      "default": "Segment 3",
+      "type": "text"
+    }
+  },
+  "schema": "protodactyl/1",
+  "variantRules": [
+    {
+      "set": {
+        "visible": false
+      },
+      "target": "seg-3",
+      "when": {
+        "count": 2
+      }
+    },
+    {
+      "set": {
+        "effects": [
+          "{elevation.knob}"
+        ],
+        "fill": "{color.segment-selected}"
+      },
+      "target": "seg-1",
+      "when": {
+        "selected": 1
+      }
+    },
+    {
+      "set": {
+        "style": "{type.footnote-semibold}"
+      },
+      "target": "seg-1-label",
+      "when": {
+        "selected": 1
+      }
+    },
+    {
+      "set": {
+        "effects": [
+          "{elevation.knob}"
+        ],
+        "fill": "{color.segment-selected}"
+      },
+      "target": "seg-2",
+      "when": {
+        "selected": 2
+      }
+    },
+    {
+      "set": {
+        "style": "{type.footnote-semibold}"
+      },
+      "target": "seg-2-label",
+      "when": {
+        "selected": 2
+      }
+    },
+    {
+      "set": {
+        "effects": [
+          "{elevation.knob}"
+        ],
+        "fill": "{color.segment-selected}"
+      },
+      "target": "seg-3",
+      "when": {
+        "selected": 3
+      }
+    },
+    {
+      "set": {
+        "style": "{type.footnote-semibold}"
+      },
+      "target": "seg-3-label",
+      "when": {
+        "selected": 3
+      }
+    }
+  ],
+  "variants": {
+    "count": [
+      3,
+      2
+    ],
+    "selected": [
+      1,
+      2,
+      3
+    ]
+  }
+}

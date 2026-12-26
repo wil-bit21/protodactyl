@@ -1,0 +1,51 @@
+{
+  "schema": "protodactyl/1",
+  "start": "login",
+  "links": [
+    {
+      "from": "login/submit",
+      "on": "tap",
+      "action": "navigate",
+      "to": "home",
+      "transition": {
+        "type": "push",
+        "duration": 250
+      }
+    },
+    {
+      "from": "home/menu",
+      "on": "tap",
+      "action": "overlay",
+      "to": "sheet",
+      "position": "bottom"
+    },
+    {
+      "from": "home/help",
+      "on": "tap",
+      "action": "open-url",
+      "url": "https://example.com/help"
+    },
+    {
+      "from": "home/toggle",
+      "on": "tap",
+      "action": "set-state",
+      "state": "busy"
+    },
+    {
+      "from": "home/back",
+      "on": "tap",
+      "action": "back"
+    },
+    {
+      "from": "sheet/close",
+      "on": "tap",
+      "action": "close-overlay"
+    },
+    {
+      "from": "sheet/save",
+      "on": "tap",
+      "action": "set-state",
+      "state": "done"
+    }
+  ]
+}

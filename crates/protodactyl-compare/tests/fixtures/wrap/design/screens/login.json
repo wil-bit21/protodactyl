@@ -1,0 +1,226 @@
+{
+  "schema": "protodactyl/1",
+  "id": "login",
+  "name": "Log in",
+  "device": "pixel-8",
+  "mode": "light",
+  "root": {
+    "id": "root",
+    "type": "frame",
+    "layout": {
+      "mode": "column",
+      "gap": 16,
+      "padding": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "align": "start"
+    },
+    "size": {
+      "w": "fill",
+      "h": "fill"
+    },
+    "fill": "{color.surface}",
+    "children": [
+      {
+        "id": "title",
+        "type": "text",
+        "text": "Welcome back",
+        "style": "{type.headline}",
+        "fill": "{color.on-surface}",
+        "role": "heading"
+      },
+      {
+        "id": "subtitle",
+        "type": "text",
+        "text": "Sign in to continue",
+        "style": "{type.body}",
+        "fill": "{color.on-surface}"
+      },
+      {
+        "id": "submit",
+        "type": "instance",
+        "component": "button",
+        "variant": {
+          "kind": "primary"
+        },
+        "props": {
+          "label": "Sign in"
+        }
+      },
+      {
+        "id": "card",
+        "type": "frame",
+        "size": {
+          "w": 100,
+          "h": 50
+        },
+        "fill": "{color.surface}"
+      },
+      {
+        "id": "badge",
+        "type": "frame",
+        "size": {
+          "w": 60,
+          "h": 20
+        },
+        "fill": "{color.surface}",
+        "compare": {
+          "position": 10
+        }
+      },
+      {
+        "id": "chip",
+        "type": "frame",
+        "size": {
+          "w": 40,
+          "h": 20
+        },
+        "fill": "{color.surface}",
+        "compare": {
+          "size": 6
+        }
+      },
+      {
+        "id": "pill",
+        "type": "frame",
+        "size": {
+          "w": 40,
+          "h": 20
+        },
+        "fill": "{color.surface}",
+        "compare": {
+          "size": 2
+        }
+      },
+      {
+        "id": "box",
+        "type": "frame",
+        "layout": {
+          "mode": "column",
+          "gap": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": "start"
+        },
+        "size": {
+          "w": 100,
+          "h": 20
+        },
+        "children": [
+          {
+            "id": "inner",
+            "type": "frame",
+            "size": {
+              "w": 100,
+              "h": 20
+            },
+            "fill": "{color.surface}"
+          }
+        ]
+      },
+      {
+        "id": "wrap",
+        "type": "frame",
+        "layout": {
+          "mode": "column",
+          "gap": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": "start"
+        },
+        "size": {
+          "w": 364,
+          "h": 32
+        },
+        "children": [
+          {
+            "id": "wtitle",
+            "type": "text",
+            "text": "Welcome back",
+            "style": "{type.headline}",
+            "fill": "{color.on-surface}",
+            "role": "heading"
+          }
+        ]
+      },
+      {
+        "id": "outer",
+        "type": "frame",
+        "layout": {
+          "mode": "column",
+          "gap": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": "start"
+        },
+        "size": {
+          "w": 364,
+          "h": 32
+        },
+        "children": [
+          {
+            "id": "middle",
+            "type": "frame",
+            "layout": {
+              "mode": "column",
+              "gap": 0,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": "start"
+            },
+            "size": {
+              "w": 364,
+              "h": 32
+            },
+            "children": [
+              {
+                "id": "leaf",
+                "type": "text",
+                "text": "Welcome back",
+                "style": "{type.headline}",
+                "fill": "{color.on-surface}",
+                "role": "heading"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pad",
+        "type": "frame",
+        "size": {
+          "w": 100,
+          "h": 20
+        },
+        "fill": "{color.surface}"
+      },
+      {
+        "id": "after",
+        "type": "text",
+        "text": "Welcome back",
+        "style": "{type.headline}",
+        "fill": "{color.on-surface}",
+        "role": "heading"
+      }
+    ]
+  }
+}

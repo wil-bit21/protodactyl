@@ -1,0 +1,29 @@
+{
+  "schema": "protodactyl.capture/1",
+  "source": "web",
+  "screen": "login",
+  "state": "default",
+  "device": "pixel-8",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "density": 2.625
+  },
+  "systemUi": "excluded",
+  "elements": [
+    {
+      "id": "mock-root",
+      "nativeType": "div",
+      "role": "none",
+      "bounds": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "text": null,
+      "styleSource": "exact",
+      "children": []
+    }
+  ]
+}

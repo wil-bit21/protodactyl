@@ -1,0 +1,824 @@
+{
+ "device": "pixel-8",
+ "height": 915,
+ "insets": [
+  24,
+  0,
+  24,
+  0
+ ],
+ "mode": "light",
+ "root": {
+  "box": [
+   0,
+   0,
+   412,
+   915
+  ],
+  "children": [
+   {
+    "box": [
+     16,
+     24,
+     380,
+     96
+    ],
+    "children": [
+     {
+      "box": [
+       16,
+       24,
+       24,
+       24
+      ],
+      "children": [],
+      "id": "i01",
+      "resolved": {
+       "fill": {
+        "color": "#E8590C"
+       }
+      },
+      "size": {
+       "h": 24,
+       "w": 24
+      },
+      "src": "wifi-off",
+      "tokens": {},
+      "type": "icon"
+     },
+     {
+      "box": [
+       52,
+       24,
+       24,
+       24
+      ],
+      "children": [],
+      "id": "i02",
+      "resolved": {
+       "fill": {
+        "color": "#1F2937"
+       }
+      },
+      "size": {
+       "h": 24,
+       "w": 24
+      },
+      "src": "house",
+      "tokens": {},
+      "type": "icon"
+     },
+     {
+      "box": [
+       88,
+       24,
+       24,
+       24
+      ],
+      "children": [],
+      "id": "i03",
+      "resolved": {
+       "fill": {
+        "color": "#E8590C"
+       }
+      },
+      "size": {
+       "h": 24,
+       "w": 24
+      },
+      "src": "search",
+      "tokens": {},
+      "type": "icon"
+     },
+     {
+      "box": [
+       124,
+       24,
+       24,
+       24
+      ],
+      "children": [],
+      "id": "i04",
+      "resolved": {
+       "fill": {
+        "color": "#1F2937"
+       }
+      },
+      "size": {
+       "h": 24,
+       "w": 24
+      },
+      "src": "shopping-bag",
+      "tokens": {},
+      "type": "icon"
+     },
+     {
+      "box": [
+       160,
+       24,
+       24,
+       24
+      ],
+      "children": [],
+      "id": "i05",
+      "resolved": {
+       "fill": {
+        "color": "#E8590C"
+       }
+      },
+      "size": {
+       "h": 24,
+       "w": 24
+      },
+      "src": "star",
+      "tokens": {},
+      "type": "icon"
+     },
+     {
+      "box": [
+       196,
+       24,
+       24,
+       24
+      ],
+      "children": [],
+      "id": "i06",
+      "resolved": {
+       "fill": {
+        "color": "#1F2937"
+       }
+      },
+      "size": {
+       "h": 24,
+       "w": 24
+      },
+      "src": "heart",
+      "tokens": {},
+      "type": "icon"
+     },
+     {
+      "box": [
+       232,
+       24,
+       24,
+       24
+      ],
+      "children": [],
+      "id": "i07",
+      "resolved": {
+       "fill": {
+        "color": "#E8590C"
+       }
+      },
+      "size": {
+       "h": 24,
+       "w": 24
+      },
+      "src": "bell",
+      "tokens": {},
+      "type": "icon"
+     },
+     {
+      "box": [
+       268,
+       24,
+       24,
+       24
+      ],
+      "children": [],
+      "id": "i08",
+      "resolved": {
+       "fill": {
+        "color": "#1F2937"
+       }
+      },
+      "size": {
+       "h": 24,
+       "w": 24
+      },
+      "src": "user",
+      "tokens": {},
+      "type": "icon"
+     },
+     {
+      "box": [
+       304,
+       24,
+       24,
+       24
+      ],
+      "children": [],
+      "id": "i09",
+      "resolved": {
+       "fill": {
+        "color": "#E8590C"
+       }
+      },
+      "size": {
+       "h": 24,
+       "w": 24
+      },
+      "src": "settings",
+      "tokens": {},
+      "type": "icon"
+     },
+     {
+      "box": [
+       340,
+       24,
+       24,
+       24
+      ],
+      "children": [],
+      "id": "i10",
+      "resolved": {
+       "fill": {
+        "color": "#1F2937"
+       }
+      },
+      "size": {
+       "h": 24,
+       "w": 24
+      },
+      "src": "mail",
+      "tokens": {},
+      "type": "icon"
+     },
+     {
+      "box": [
+       16,
+       60,
+       24,
+       24
+      ],
+      "children": [],
+      "id": "i11",
+      "resolved": {
+       "fill": {
+        "color": "#E8590C"
+       }
+      },
+      "size": {
+       "h": 24,
+       "w": 24
+      },
+      "src": "camera",
+      "tokens": {},
+      "type": "icon"
+     },
+     {
+      "box": [
+       52,
+       60,
+       24,
+       24
+      ],
+      "children": [],
+      "id": "i12",
+      "resolved": {
+       "fill": {
+        "color": "#1F2937"
+       }
+      },
+      "size": {
+       "h": 24,
+       "w": 24
+      },
+      "src": "calendar",
+      "tokens": {},
+      "type": "icon"
+     },
+     {
+      "box": [
+       88,
+       60,
+       24,
+       24
+      ],
+      "children": [],
+      "id": "i13",
+      "resolved": {
+       "fill": {
+        "color": "#E8590C"
+       }
+      },
+      "size": {
+       "h": 24,
+       "w": 24
+      },
+      "src": "clock",
+      "tokens": {},
+      "type": "icon"
+     },
+     {
+      "box": [
+       124,
+       60,
+       24,
+       24
+      ],
+      "children": [],
+      "id": "i14",
+      "resolved": {
+       "fill": {
+        "color": "#1F2937"
+       }
+      },
+      "size": {
+       "h": 24,
+       "w": 24
+      },
+      "src": "map-pin",
+      "tokens": {},
+      "type": "icon"
+     },
+     {
+      "box": [
+       160,
+       60,
+       24,
+       24
+      ],
+      "children": [],
+      "id": "i15",
+      "resolved": {
+       "fill": {
+        "color": "#E8590C"
+       }
+      },
+      "size": {
+       "h": 24,
+       "w": 24
+      },
+      "src": "phone",
+      "tokens": {},
+      "type": "icon"
+     },
+     {
+      "box": [
+       196,
+       60,
+       24,
+       24
+      ],
+      "children": [],
+      "id": "i16",
+      "resolved": {
+       "fill": {
+        "color": "#1F2937"
+       }
+      },
+      "size": {
+       "h": 24,
+       "w": 24
+      },
+      "src": "trash",
+      "tokens": {},
+      "type": "icon"
+     },
+     {
+      "box": [
+       232,
+       60,
+       24,
+       24
+      ],
+      "children": [],
+      "id": "i17",
+      "resolved": {
+       "fill": {
+        "color": "#E8590C"
+       }
+      },
+      "size": {
+       "h": 24,
+       "w": 24
+      },
+      "src": "plus",
+      "tokens": {},
+      "type": "icon"
+     },
+     {
+      "box": [
+       268,
+       60,
+       24,
+       24
+      ],
+      "children": [],
+      "id": "i18",
+      "resolved": {
+       "fill": {
+        "color": "#1F2937"
+       }
+      },
+      "size": {
+       "h": 24,
+       "w": 24
+      },
+      "src": "check",
+      "tokens": {},
+      "type": "icon"
+     },
+     {
+      "box": [
+       304,
+       60,
+       24,
+       24
+      ],
+      "children": [],
+      "id": "i19",
+      "resolved": {
+       "fill": {
+        "color": "#E8590C"
+       }
+      },
+      "size": {
+       "h": 24,
+       "w": 24
+      },
+      "src": "x",
+      "tokens": {},
+      "type": "icon"
+     },
+     {
+      "box": [
+       340,
+       60,
+       24,
+       24
+      ],
+      "children": [],
+      "id": "i20",
+      "resolved": {
+       "fill": {
+        "color": "#1F2937"
+       }
+      },
+      "size": {
+       "h": 24,
+       "w": 24
+      },
+      "src": "menu",
+      "tokens": {},
+      "type": "icon"
+     },
+     {
+      "box": [
+       16,
+       96,
+       24,
+       24
+      ],
+      "children": [],
+      "id": "i21",
+      "resolved": {
+       "fill": {
+        "color": "#E8590C"
+       }
+      },
+      "size": {
+       "h": 24,
+       "w": 24
+      },
+      "src": "chevron-right",
+      "tokens": {},
+      "type": "icon"
+     },
+     {
+      "box": [
+       52,
+       96,
+       24,
+       24
+      ],
+      "children": [],
+      "id": "i22",
+      "resolved": {
+       "fill": {
+        "color": "#1F2937"
+       }
+      },
+      "size": {
+       "h": 24,
+       "w": 24
+      },
+      "src": "arrow-left",
+      "tokens": {},
+      "type": "icon"
+     },
+     {
+      "box": [
+       88,
+       96,
+       24,
+       24
+      ],
+      "children": [],
+      "id": "i23",
+      "resolved": {
+       "fill": {
+        "color": "#E8590C"
+       }
+      },
+      "size": {
+       "h": 24,
+       "w": 24
+      },
+      "src": "lock",
+      "tokens": {},
+      "type": "icon"
+     },
+     {
+      "box": [
+       124,
+       96,
+       24,
+       24
+      ],
+      "children": [],
+      "id": "i24",
+      "resolved": {
+       "fill": {
+        "color": "#1F2937"
+       }
+      },
+      "size": {
+       "h": 24,
+       "w": 24
+      },
+      "src": "share",
+      "tokens": {},
+      "type": "icon"
+     }
+    ],
+    "id": "grid",
+    "resolved": {
+     "layout": {
+      "gap": 12,
+      "mode": "wrap"
+     }
+    },
+    "size": {
+     "h": "hug",
+     "w": "fill"
+    },
+    "tokens": {},
+    "type": "frame"
+   },
+   {
+    "box": [
+     16,
+     144,
+     380,
+     40
+    ],
+    "children": [
+     {
+      "box": [
+       16,
+       156,
+       16,
+       16
+      ],
+      "children": [],
+      "id": "small",
+      "resolved": {
+       "fill": {
+        "color": "#E8590C"
+       }
+      },
+      "size": {
+       "h": 16,
+       "w": 16
+      },
+      "src": "search",
+      "tokens": {},
+      "type": "icon"
+     },
+     {
+      "box": [
+       44,
+       148,
+       32,
+       32
+      ],
+      "children": [],
+      "id": "large",
+      "resolved": {
+       "fill": {
+        "color": "#1F2937"
+       }
+      },
+      "size": {
+       "h": 32,
+       "w": 32
+      },
+      "src": "search",
+      "tokens": {},
+      "type": "icon"
+     },
+     {
+      "box": [
+       88,
+       152,
+       24,
+       24
+      ],
+      "children": [],
+      "id": "alias",
+      "resolved": {
+       "fill": {
+        "color": "#E8590C"
+       }
+      },
+      "size": {
+       "h": 24,
+       "w": 24
+      },
+      "src": "home",
+      "tokens": {},
+      "type": "icon"
+     },
+     {
+      "box": [
+       124,
+       152,
+       24,
+       24
+      ],
+      "children": [],
+      "id": "prefixed",
+      "resolved": {
+       "fill": {
+        "color": "#1F2937"
+       }
+      },
+      "size": {
+       "h": 24,
+       "w": 24
+      },
+      "src": "lucide:bell",
+      "tokens": {},
+      "type": "icon"
+     },
+     {
+      "box": [
+       160,
+       152,
+       24,
+       24
+      ],
+      "children": [],
+      "id": "plain",
+      "resolved": {},
+      "size": {
+       "h": 24,
+       "w": 24
+      },
+      "src": "star",
+      "tokens": {},
+      "type": "icon"
+     },
+     {
+      "box": [
+       196,
+       152,
+       40,
+       24
+      ],
+      "children": [
+       {
+        "box": [
+         196,
+         152,
+         40,
+         24
+        ],
+        "children": [],
+        "id": "wide",
+        "resolved": {
+         "fill": {
+          "color": "#E8590C"
+         }
+        },
+        "size": {
+         "h": "fill",
+         "w": "fill"
+        },
+        "src": "search",
+        "tokens": {},
+        "type": "icon"
+       }
+      ],
+      "id": "wide-box",
+      "resolved": {
+       "fill": {
+        "color": "#E5E7EB"
+       }
+      },
+      "size": {
+       "h": 24,
+       "w": 40
+      },
+      "tokens": {},
+      "type": "frame"
+     },
+     {
+      "box": [
+       248,
+       144,
+       24,
+       40
+      ],
+      "children": [
+       {
+        "box": [
+         248,
+         144,
+         24,
+         40
+        ],
+        "children": [],
+        "id": "tall",
+        "resolved": {
+         "fill": {
+          "color": "#1F2937"
+         }
+        },
+        "size": {
+         "h": "fill",
+         "w": "fill"
+        },
+        "src": "search",
+        "tokens": {},
+        "type": "icon"
+       }
+      ],
+      "id": "tall-box",
+      "resolved": {
+       "fill": {
+        "color": "#E5E7EB"
+       }
+      },
+      "size": {
+       "h": 40,
+       "w": 24
+      },
+      "tokens": {},
+      "type": "frame"
+     }
+    ],
+    "id": "extras",
+    "resolved": {
+     "layout": {
+      "align": "center",
+      "gap": 12,
+      "mode": "wrap"
+     }
+    },
+    "size": {
+     "h": "hug",
+     "w": "fill"
+    },
+    "tokens": {},
+    "type": "frame"
+   }
+  ],
+  "id": "root",
+  "insets": [
+   24,
+   0,
+   24,
+   0
+  ],
+  "resolved": {
+   "fill": {
+    "color": "#FFFFFF"
+   },
+   "layout": {
+    "gap": 24,
+    "mode": "column",
+    "padding": [
+     24,
+     16,
+     24,
+     16
+    ]
+   }
+  },
+  "size": {
+   "h": "fill",
+   "w": "fill"
+  },
+  "tokens": {
+   "fill": "color.surface"
+  },
+  "type": "frame"
+ },
+ "screen": "m10-icons",
+ "state": null,
+ "statusBar": "auto",
+ "width": 412
+}

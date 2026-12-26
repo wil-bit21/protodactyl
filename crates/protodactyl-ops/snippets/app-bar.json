@@ -1,0 +1,180 @@
+{
+  "description": "Top app bar: back button, title and one action, below the status bar (it takes the top inset itself, and adds none after a status-pad); 56 high on iOS, a 64 high Material 3 top app bar on Android",
+  "params": {
+    "title": {
+      "kind": "text",
+      "default": "Title",
+      "description": "bar title, one line with an ellipsis"
+    },
+    "leading": {
+      "kind": "icon",
+      "default": "auto",
+      "description": "icon at the start, for example x or menu; auto gives chevron-left on iOS and web and arrow-left on Android, any other icon is used on both"
+    },
+    "action": {
+      "kind": "icon",
+      "default": "auto",
+      "description": "icon at the end, for example search or share; auto gives ellipsis on iOS and web and ellipsis-vertical on Android, any other icon is used on both"
+    },
+    "platform": {
+      "kind": "choice",
+      "default": "adaptive",
+      "description": "adaptive draws the iOS form on iOS and web devices and the Material 3 form on Android devices, decided when rendering; ios or android fix one form",
+      "choices": [
+        "adaptive",
+        "ios",
+        "android"
+      ]
+    }
+  },
+  "tokens": [
+    "color.on-surface",
+    "color.on-surface-variant",
+    "color.surface",
+    "type.label"
+  ],
+  "template": {
+    "id": "app-bar",
+    "type": "frame",
+    "name": "App bar",
+    "layout": {
+      "mode": "column"
+    },
+    "size": {
+      "w": "fill",
+      "h": "hug"
+    },
+    "fill": "{color.surface}",
+    "safeArea": [
+      "top"
+    ],
+    "children": [
+      {
+        "id": "bar",
+        "type": "frame",
+        "layout": {
+          "mode": "row",
+          "align": "center",
+          "padding": {
+            "$switch": "platform",
+            "ios": [
+              0,
+              6,
+              0,
+              6
+            ],
+            "android": [
+              0,
+              4,
+              0,
+              4
+            ]
+          }
+        },
+        "size": {
+          "w": "fill",
+          "h": {
+            "$switch": "platform",
+            "ios": 56,
+            "android": 64
+          }
+        },
+        "children": [
+          {
+            "id": "leading",
+            "type": "frame",
+            "role": "button",
+            "layout": {
+              "mode": "row",
+              "align": "center",
+              "justify": "center"
+            },
+            "size": {
+              "$switch": "platform",
+              "ios": {
+                "w": 44,
+                "h": 44
+              },
+              "android": {
+                "w": 48,
+                "h": 48
+              }
+            },
+            "children": [
+              {
+                "id": "leading-icon",
+                "type": "icon",
+                "src": "{param.leading}",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "{color.on-surface}"
+              }
+            ]
+          },
+          {
+            "id": "title",
+            "type": "text",
+            "text": "{param.title}",
+            "style": {
+              "$switch": "platform",
+              "ios": "{type.label}",
+              "android": {
+                "fontFamily": "Inter",
+                "fontSize": 22,
+                "fontWeight": 400,
+                "lineHeight": 28
+              }
+            },
+            "fill": "{color.on-surface}",
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "role": "heading",
+            "maxLines": 1,
+            "overflow": "ellipsis"
+          },
+          {
+            "id": "action",
+            "type": "frame",
+            "role": "button",
+            "layout": {
+              "mode": "row",
+              "align": "center",
+              "justify": "center"
+            },
+            "size": {
+              "$switch": "platform",
+              "ios": {
+                "w": 44,
+                "h": 44
+              },
+              "android": {
+                "w": 48,
+                "h": 48
+              }
+            },
+            "children": [
+              {
+                "id": "action-icon",
+                "type": "icon",
+                "src": "{param.action}",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": {
+                  "$switch": "platform",
+                  "ios": "{color.on-surface}",
+                  "android": "{color.on-surface-variant}"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

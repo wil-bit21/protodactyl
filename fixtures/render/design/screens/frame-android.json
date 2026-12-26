@@ -1,0 +1,999 @@
+{
+  "schema": "protodactyl/1",
+  "id": "frame-android",
+  "name": "Frame Android",
+  "device": "pixel-8",
+  "statusBar": {
+    "light": "dark-content",
+    "dark": "light-content"
+  },
+  "root": {
+    "id": "root",
+    "type": "frame",
+    "layout": {
+      "mode": "column",
+      "gap": 0
+    },
+    "size": {
+      "w": "fill",
+      "h": "fill"
+    },
+    "fill": "{color.surface}",
+    "children": [
+      {
+        "id": "app-bar",
+        "type": "frame",
+        "layout": {
+          "mode": "row",
+          "gap": 16,
+          "padding": [
+            12,
+            16,
+            12,
+            16
+          ],
+          "align": "center",
+          "justify": "space-between"
+        },
+        "children": [
+          {
+            "id": "menu",
+            "type": "icon",
+            "src": "menu",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "{color.on-surface}"
+          },
+          {
+            "id": "title",
+            "type": "text",
+            "text": "Inbox",
+            "style": {
+              "fontSize": 22,
+              "fontWeight": 500,
+              "lineHeight": 28
+            },
+            "fill": "{color.on-surface}"
+          },
+          {
+            "id": "account",
+            "type": "icon",
+            "src": "circle-user",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "{color.on-surface}"
+          }
+        ],
+        "size": {
+          "w": "fill"
+        },
+        "safeArea": [
+          "top"
+        ],
+        "fill": "#F1F5F9"
+      },
+      {
+        "id": "list",
+        "type": "frame",
+        "layout": {
+          "mode": "column",
+          "gap": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": "start"
+        },
+        "children": [
+          {
+            "id": "m1",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 14,
+              "padding": [
+                12,
+                16,
+                12,
+                16
+              ],
+              "align": "start"
+            },
+            "children": [
+              {
+                "id": "m1-avatar",
+                "type": "frame",
+                "size": {
+                  "w": 40,
+                  "h": 40
+                },
+                "radius": 20.0,
+                "fill": {
+                  "type": "placeholder",
+                  "seed": "priya-shah",
+                  "label": "Priya Shah",
+                  "style": "avatar"
+                }
+              },
+              {
+                "id": "m1-text",
+                "type": "frame",
+                "layout": {
+                  "mode": "column",
+                  "gap": 1,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": "start"
+                },
+                "children": [
+                  {
+                    "id": "m1-top",
+                    "type": "frame",
+                    "layout": {
+                      "mode": "row",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": "center",
+                      "justify": "space-between"
+                    },
+                    "children": [
+                      {
+                        "id": "m1-who",
+                        "type": "text",
+                        "text": "Priya Shah",
+                        "style": {
+                          "fontSize": 16,
+                          "fontWeight": 700,
+                          "lineHeight": 22
+                        },
+                        "fill": "{color.on-surface}"
+                      },
+                      {
+                        "id": "m1-when",
+                        "type": "text",
+                        "text": "9:12 AM",
+                        "style": {
+                          "fontSize": 12,
+                          "fontWeight": 500,
+                          "lineHeight": 16
+                        },
+                        "fill": "{color.primary}"
+                      }
+                    ],
+                    "size": {
+                      "w": "fill"
+                    }
+                  },
+                  {
+                    "id": "m1-subject",
+                    "type": "text",
+                    "text": "Dinner on Friday?",
+                    "style": {
+                      "fontSize": 14,
+                      "fontWeight": 700,
+                      "lineHeight": 20
+                    },
+                    "fill": "{color.on-surface}"
+                  },
+                  {
+                    "id": "m1-preview",
+                    "type": "text",
+                    "text": "I booked a table for four at the new place downtown",
+                    "style": {
+                      "fontSize": 14,
+                      "fontWeight": 400,
+                      "lineHeight": 20
+                    },
+                    "fill": "#64748B",
+                    "maxLines": 1,
+                    "overflow": "ellipsis",
+                    "size": {
+                      "w": "fill"
+                    }
+                  }
+                ],
+                "size": {
+                  "w": "fill"
+                }
+              }
+            ],
+            "size": {
+              "w": "fill"
+            }
+          },
+          {
+            "id": "m2",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 14,
+              "padding": [
+                12,
+                16,
+                12,
+                16
+              ],
+              "align": "start"
+            },
+            "children": [
+              {
+                "id": "m2-avatar",
+                "type": "frame",
+                "size": {
+                  "w": 40,
+                  "h": 40
+                },
+                "radius": 20.0,
+                "fill": {
+                  "type": "placeholder",
+                  "seed": "ledger-co",
+                  "label": "Ledger",
+                  "style": "avatar"
+                }
+              },
+              {
+                "id": "m2-text",
+                "type": "frame",
+                "layout": {
+                  "mode": "column",
+                  "gap": 1,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": "start"
+                },
+                "children": [
+                  {
+                    "id": "m2-top",
+                    "type": "frame",
+                    "layout": {
+                      "mode": "row",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": "center",
+                      "justify": "space-between"
+                    },
+                    "children": [
+                      {
+                        "id": "m2-who",
+                        "type": "text",
+                        "text": "Ledger",
+                        "style": {
+                          "fontSize": 16,
+                          "fontWeight": 700,
+                          "lineHeight": 22
+                        },
+                        "fill": "{color.on-surface}"
+                      },
+                      {
+                        "id": "m2-when",
+                        "type": "text",
+                        "text": "8:40 AM",
+                        "style": {
+                          "fontSize": 12,
+                          "fontWeight": 500,
+                          "lineHeight": 16
+                        },
+                        "fill": "{color.primary}"
+                      }
+                    ],
+                    "size": {
+                      "w": "fill"
+                    }
+                  },
+                  {
+                    "id": "m2-subject",
+                    "type": "text",
+                    "text": "Your receipt from Ledger",
+                    "style": {
+                      "fontSize": 14,
+                      "fontWeight": 700,
+                      "lineHeight": 20
+                    },
+                    "fill": "{color.on-surface}"
+                  },
+                  {
+                    "id": "m2-preview",
+                    "type": "text",
+                    "text": "Thanks for your order. Your total was $24.50",
+                    "style": {
+                      "fontSize": 14,
+                      "fontWeight": 400,
+                      "lineHeight": 20
+                    },
+                    "fill": "#64748B",
+                    "maxLines": 1,
+                    "overflow": "ellipsis",
+                    "size": {
+                      "w": "fill"
+                    }
+                  }
+                ],
+                "size": {
+                  "w": "fill"
+                }
+              }
+            ],
+            "size": {
+              "w": "fill"
+            }
+          },
+          {
+            "id": "m3",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 14,
+              "padding": [
+                12,
+                16,
+                12,
+                16
+              ],
+              "align": "start"
+            },
+            "children": [
+              {
+                "id": "m3-avatar",
+                "type": "frame",
+                "size": {
+                  "w": 40,
+                  "h": 40
+                },
+                "radius": 20.0,
+                "fill": {
+                  "type": "placeholder",
+                  "seed": "tom-reyes",
+                  "label": "Tom Reyes",
+                  "style": "avatar"
+                }
+              },
+              {
+                "id": "m3-text",
+                "type": "frame",
+                "layout": {
+                  "mode": "column",
+                  "gap": 1,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": "start"
+                },
+                "children": [
+                  {
+                    "id": "m3-top",
+                    "type": "frame",
+                    "layout": {
+                      "mode": "row",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": "center",
+                      "justify": "space-between"
+                    },
+                    "children": [
+                      {
+                        "id": "m3-who",
+                        "type": "text",
+                        "text": "Tom Reyes",
+                        "style": {
+                          "fontSize": 16,
+                          "fontWeight": 500,
+                          "lineHeight": 22
+                        },
+                        "fill": "{color.on-surface}"
+                      },
+                      {
+                        "id": "m3-when",
+                        "type": "text",
+                        "text": "Yesterday",
+                        "style": {
+                          "fontSize": 12,
+                          "fontWeight": 500,
+                          "lineHeight": 16
+                        },
+                        "fill": "#64748B"
+                      }
+                    ],
+                    "size": {
+                      "w": "fill"
+                    }
+                  },
+                  {
+                    "id": "m3-subject",
+                    "type": "text",
+                    "text": "Re: Roadmap review",
+                    "style": {
+                      "fontSize": 14,
+                      "fontWeight": 500,
+                      "lineHeight": 20
+                    },
+                    "fill": "{color.on-surface}"
+                  },
+                  {
+                    "id": "m3-preview",
+                    "type": "text",
+                    "text": "Sounds good, I will update the slides tonight",
+                    "style": {
+                      "fontSize": 14,
+                      "fontWeight": 400,
+                      "lineHeight": 20
+                    },
+                    "fill": "#64748B",
+                    "maxLines": 1,
+                    "overflow": "ellipsis",
+                    "size": {
+                      "w": "fill"
+                    }
+                  }
+                ],
+                "size": {
+                  "w": "fill"
+                }
+              }
+            ],
+            "size": {
+              "w": "fill"
+            }
+          },
+          {
+            "id": "m4",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 14,
+              "padding": [
+                12,
+                16,
+                12,
+                16
+              ],
+              "align": "start"
+            },
+            "children": [
+              {
+                "id": "m4-avatar",
+                "type": "frame",
+                "size": {
+                  "w": 40,
+                  "h": 40
+                },
+                "radius": 20.0,
+                "fill": {
+                  "type": "placeholder",
+                  "seed": "northwind",
+                  "label": "Northwind",
+                  "style": "avatar"
+                }
+              },
+              {
+                "id": "m4-text",
+                "type": "frame",
+                "layout": {
+                  "mode": "column",
+                  "gap": 1,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": "start"
+                },
+                "children": [
+                  {
+                    "id": "m4-top",
+                    "type": "frame",
+                    "layout": {
+                      "mode": "row",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": "center",
+                      "justify": "space-between"
+                    },
+                    "children": [
+                      {
+                        "id": "m4-who",
+                        "type": "text",
+                        "text": "Northwind",
+                        "style": {
+                          "fontSize": 16,
+                          "fontWeight": 500,
+                          "lineHeight": 22
+                        },
+                        "fill": "{color.on-surface}"
+                      },
+                      {
+                        "id": "m4-when",
+                        "type": "text",
+                        "text": "Yesterday",
+                        "style": {
+                          "fontSize": 12,
+                          "fontWeight": 500,
+                          "lineHeight": 16
+                        },
+                        "fill": "#64748B"
+                      }
+                    ],
+                    "size": {
+                      "w": "fill"
+                    }
+                  },
+                  {
+                    "id": "m4-subject",
+                    "type": "text",
+                    "text": "Your trip to Lisbon",
+                    "style": {
+                      "fontSize": 14,
+                      "fontWeight": 500,
+                      "lineHeight": 20
+                    },
+                    "fill": "{color.on-surface}"
+                  },
+                  {
+                    "id": "m4-preview",
+                    "type": "text",
+                    "text": "Check in opens 24 hours before departure",
+                    "style": {
+                      "fontSize": 14,
+                      "fontWeight": 400,
+                      "lineHeight": 20
+                    },
+                    "fill": "#64748B",
+                    "maxLines": 1,
+                    "overflow": "ellipsis",
+                    "size": {
+                      "w": "fill"
+                    }
+                  }
+                ],
+                "size": {
+                  "w": "fill"
+                }
+              }
+            ],
+            "size": {
+              "w": "fill"
+            }
+          },
+          {
+            "id": "m5",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 14,
+              "padding": [
+                12,
+                16,
+                12,
+                16
+              ],
+              "align": "start"
+            },
+            "children": [
+              {
+                "id": "m5-avatar",
+                "type": "frame",
+                "size": {
+                  "w": 40,
+                  "h": 40
+                },
+                "radius": 20.0,
+                "fill": {
+                  "type": "placeholder",
+                  "seed": "mina-park",
+                  "label": "Mina Park",
+                  "style": "avatar"
+                }
+              },
+              {
+                "id": "m5-text",
+                "type": "frame",
+                "layout": {
+                  "mode": "column",
+                  "gap": 1,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": "start"
+                },
+                "children": [
+                  {
+                    "id": "m5-top",
+                    "type": "frame",
+                    "layout": {
+                      "mode": "row",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": "center",
+                      "justify": "space-between"
+                    },
+                    "children": [
+                      {
+                        "id": "m5-who",
+                        "type": "text",
+                        "text": "Mina Park",
+                        "style": {
+                          "fontSize": 16,
+                          "fontWeight": 500,
+                          "lineHeight": 22
+                        },
+                        "fill": "{color.on-surface}"
+                      },
+                      {
+                        "id": "m5-when",
+                        "type": "text",
+                        "text": "Mon",
+                        "style": {
+                          "fontSize": 12,
+                          "fontWeight": 500,
+                          "lineHeight": 16
+                        },
+                        "fill": "#64748B"
+                      }
+                    ],
+                    "size": {
+                      "w": "fill"
+                    }
+                  },
+                  {
+                    "id": "m5-subject",
+                    "type": "text",
+                    "text": "Photos from the weekend",
+                    "style": {
+                      "fontSize": 14,
+                      "fontWeight": 500,
+                      "lineHeight": 20
+                    },
+                    "fill": "{color.on-surface}"
+                  },
+                  {
+                    "id": "m5-preview",
+                    "type": "text",
+                    "text": "Here are the ones I liked most, let me know",
+                    "style": {
+                      "fontSize": 14,
+                      "fontWeight": 400,
+                      "lineHeight": 20
+                    },
+                    "fill": "#64748B",
+                    "maxLines": 1,
+                    "overflow": "ellipsis",
+                    "size": {
+                      "w": "fill"
+                    }
+                  }
+                ],
+                "size": {
+                  "w": "fill"
+                }
+              }
+            ],
+            "size": {
+              "w": "fill"
+            }
+          },
+          {
+            "id": "m6",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 14,
+              "padding": [
+                12,
+                16,
+                12,
+                16
+              ],
+              "align": "start"
+            },
+            "children": [
+              {
+                "id": "m6-avatar",
+                "type": "frame",
+                "size": {
+                  "w": 40,
+                  "h": 40
+                },
+                "radius": 20.0,
+                "fill": {
+                  "type": "placeholder",
+                  "seed": "docs-team",
+                  "label": "Docs Team",
+                  "style": "avatar"
+                }
+              },
+              {
+                "id": "m6-text",
+                "type": "frame",
+                "layout": {
+                  "mode": "column",
+                  "gap": 1,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": "start"
+                },
+                "children": [
+                  {
+                    "id": "m6-top",
+                    "type": "frame",
+                    "layout": {
+                      "mode": "row",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": "center",
+                      "justify": "space-between"
+                    },
+                    "children": [
+                      {
+                        "id": "m6-who",
+                        "type": "text",
+                        "text": "Docs Team",
+                        "style": {
+                          "fontSize": 16,
+                          "fontWeight": 500,
+                          "lineHeight": 22
+                        },
+                        "fill": "{color.on-surface}"
+                      },
+                      {
+                        "id": "m6-when",
+                        "type": "text",
+                        "text": "Sun",
+                        "style": {
+                          "fontSize": 12,
+                          "fontWeight": 500,
+                          "lineHeight": 16
+                        },
+                        "fill": "#64748B"
+                      }
+                    ],
+                    "size": {
+                      "w": "fill"
+                    }
+                  },
+                  {
+                    "id": "m6-subject",
+                    "type": "text",
+                    "text": "Weekly digest",
+                    "style": {
+                      "fontSize": 14,
+                      "fontWeight": 500,
+                      "lineHeight": 20
+                    },
+                    "fill": "{color.on-surface}"
+                  },
+                  {
+                    "id": "m6-preview",
+                    "type": "text",
+                    "text": "Five documents were shared with you this week",
+                    "style": {
+                      "fontSize": 14,
+                      "fontWeight": 400,
+                      "lineHeight": 20
+                    },
+                    "fill": "#64748B",
+                    "maxLines": 1,
+                    "overflow": "ellipsis",
+                    "size": {
+                      "w": "fill"
+                    }
+                  }
+                ],
+                "size": {
+                  "w": "fill"
+                }
+              }
+            ],
+            "size": {
+              "w": "fill"
+            }
+          }
+        ],
+        "size": {
+          "w": "fill",
+          "h": "fill"
+        }
+      },
+      {
+        "id": "bottom-nav",
+        "type": "frame",
+        "layout": {
+          "mode": "row",
+          "gap": 0,
+          "padding": [
+            12,
+            8,
+            12,
+            8
+          ],
+          "align": "start"
+        },
+        "children": [
+          {
+            "id": "nav-mail",
+            "type": "frame",
+            "layout": {
+              "mode": "column",
+              "gap": 4,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": "center"
+            },
+            "children": [
+              {
+                "id": "nav-mail-icon",
+                "type": "icon",
+                "src": "mail",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "{color.primary}"
+              },
+              {
+                "id": "nav-mail-label",
+                "type": "text",
+                "text": "Mail",
+                "style": {
+                  "fontSize": 11,
+                  "fontWeight": 600,
+                  "lineHeight": 14
+                },
+                "fill": "{color.primary}"
+              }
+            ],
+            "size": {
+              "w": "fill"
+            }
+          },
+          {
+            "id": "nav-chat",
+            "type": "frame",
+            "layout": {
+              "mode": "column",
+              "gap": 4,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": "center"
+            },
+            "children": [
+              {
+                "id": "nav-chat-icon",
+                "type": "icon",
+                "src": "message-circle",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "nav-chat-label",
+                "type": "text",
+                "text": "Chat",
+                "style": {
+                  "fontSize": 11,
+                  "fontWeight": 500,
+                  "lineHeight": 14
+                },
+                "fill": "#64748B"
+              }
+            ],
+            "size": {
+              "w": "fill"
+            }
+          },
+          {
+            "id": "nav-meet",
+            "type": "frame",
+            "layout": {
+              "mode": "column",
+              "gap": 4,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": "center"
+            },
+            "children": [
+              {
+                "id": "nav-meet-icon",
+                "type": "icon",
+                "src": "video",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "nav-meet-label",
+                "type": "text",
+                "text": "Meet",
+                "style": {
+                  "fontSize": 11,
+                  "fontWeight": 500,
+                  "lineHeight": 14
+                },
+                "fill": "#64748B"
+              }
+            ],
+            "size": {
+              "w": "fill"
+            }
+          }
+        ],
+        "size": {
+          "w": "fill"
+        },
+        "safeArea": [
+          "bottom"
+        ],
+        "fill": "#F1F5F9"
+      }
+    ]
+  }
+}

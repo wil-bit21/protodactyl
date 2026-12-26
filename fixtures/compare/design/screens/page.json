@@ -1,0 +1,20 @@
+{
+  "schema": "protodactyl/1",
+  "id": "page",
+  "name": "Page",
+  "device": "pixel-8",
+  "mode": "light",
+  "root": {
+    "id": "root",
+    "type": "frame",
+    "layout": { "mode": "column", "gap": 0, "padding": [24, 24, 24, 24], "align": "start" },
+    "size": { "w": "fill", "h": "fill" },
+    "fill": "{color.surface}",
+    "children": [
+      { "id": "title", "type": "text", "text": "Welcome back", "style": "{type.headline}", "fill": "{color.on-surface}", "role": "heading" },
+      { "id": "gap", "type": "frame", "size": { "w": 1, "h": 16 } },
+      { "id": "submit", "type": "frame", "size": { "w": 364, "h": 48 }, "fill": "{color.primary}" },
+      { "id": "scrim", "type": "frame", "size": { "w": "fill", "h": 8 } }
+    ]
+  }
+}

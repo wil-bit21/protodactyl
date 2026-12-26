@@ -1,0 +1,17 @@
+{
+  "schema": "protodactyl/1",
+  "name": "Trattoria",
+  "defaultDevice": "iphone-15",
+  "targets": [
+    "flutter"
+  ],
+  "fonts": [],
+  "idTagPrefix": "",
+  "tolerances": {
+    "position": 2,
+    "size": 2,
+    "colorDeltaE": 3,
+    "fontSize": 0.5,
+    "pixelThreshold": 0.1
+  }
+}

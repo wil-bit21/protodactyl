@@ -1,0 +1,358 @@
+{
+  "$defs": {
+    "AdapterInfo": {
+      "properties": {
+        "frameworkVersion": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "type": "object"
+    },
+    "CaptureSource": {
+      "enum": [
+        "flutter-host",
+        "compose-host",
+        "rn-web",
+        "rn-structural",
+        "web",
+        "device",
+        "emulator"
+      ],
+      "type": "string"
+    },
+    "CapturedStyle": {
+      "properties": {
+        "background": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Color"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "borderColor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Color"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "borderWidth": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "color": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Color"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fontFamily": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fontSize": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "fontWeight": {
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "gap": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "lineHeight": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "opacity": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "padding": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "radius": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "shadow": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Color": {
+      "description": "Hex color such as #2563EB",
+      "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+      "type": "string"
+    },
+    "DeviceSettings": {
+      "properties": {
+        "clippedElements": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "fontScale": {
+          "format": "double",
+          "type": "number"
+        },
+        "nightMode": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "fontScale",
+        "nightMode"
+      ],
+      "type": "object"
+    },
+    "Element": {
+      "properties": {
+        "bounds": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "children": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Element"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nativeType": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "style": {
+          "$ref": "#/$defs/CapturedStyle",
+          "default": {}
+        },
+        "styleSource": {
+          "$ref": "#/$defs/StyleSource"
+        },
+        "text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "window": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "nativeType",
+        "role",
+        "text",
+        "styleSource"
+      ],
+      "type": "object"
+    },
+    "StyleSource": {
+      "enum": [
+        "exact",
+        "sampled",
+        "none"
+      ],
+      "type": "string"
+    },
+    "SystemUi": {
+      "enum": [
+        "excluded",
+        "cropped",
+        "included"
+      ],
+      "type": "string"
+    },
+    "Viewport": {
+      "properties": {
+        "density": {
+          "format": "double",
+          "type": "number"
+        },
+        "height": {
+          "format": "double",
+          "type": "number"
+        },
+        "safeArea": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "width": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "density"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "adapter": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AdapterInfo"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "device": {
+      "type": "string"
+    },
+    "deviceInfo": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DeviceSettings"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "elements": {
+      "items": {
+        "$ref": "#/$defs/Element"
+      },
+      "type": "array"
+    },
+    "image": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "schema": {
+      "type": "string"
+    },
+    "screen": {
+      "type": "string"
+    },
+    "source": {
+      "$ref": "#/$defs/CaptureSource"
+    },
+    "state": {
+      "type": "string"
+    },
+    "systemUi": {
+      "$ref": "#/$defs/SystemUi"
+    },
+    "viewport": {
+      "$ref": "#/$defs/Viewport"
+    }
+  },
+  "required": [
+    "schema",
+    "source",
+    "screen",
+    "state",
+    "device",
+    "viewport",
+    "systemUi",
+    "elements"
+  ],
+  "title": "Capture",
+  "type": "object"
+}

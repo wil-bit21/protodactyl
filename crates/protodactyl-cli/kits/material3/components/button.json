@@ -1,0 +1,223 @@
+{
+  "base": {
+    "children": [
+      {
+        "id": "icon",
+        "size": {
+          "h": 18,
+          "w": 18
+        },
+        "src": "{props.icon}",
+        "type": "icon"
+      },
+      {
+        "id": "label",
+        "style": "{type.label}",
+        "text": "{props.label}",
+        "type": "text"
+      }
+    ],
+    "id": "button",
+    "layout": {
+      "align": "center",
+      "gap": "{space.sm}",
+      "justify": "center",
+      "mode": "row",
+      "padding": [
+        0,
+        24,
+        0,
+        24
+      ]
+    },
+    "name": "Button",
+    "radius": "{radius.full}",
+    "role": "button",
+    "size": {
+      "h": 40,
+      "w": "hug"
+    },
+    "type": "frame"
+  },
+  "id": "button",
+  "props": {
+    "icon": {
+      "default": null,
+      "type": "icon"
+    },
+    "label": {
+      "default": "Button",
+      "type": "text"
+    }
+  },
+  "schema": "protodactyl/1",
+  "variantRules": [
+    {
+      "set": {
+        "fill": "{color.primary}"
+      },
+      "target": "button",
+      "when": {
+        "kind": "filled"
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.on-primary}"
+      },
+      "target": "label",
+      "when": {
+        "kind": "filled"
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.on-primary}"
+      },
+      "target": "icon",
+      "when": {
+        "kind": "filled"
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.secondary-container}"
+      },
+      "target": "button",
+      "when": {
+        "kind": "tonal"
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.on-secondary-container}"
+      },
+      "target": "label",
+      "when": {
+        "kind": "tonal"
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.on-secondary-container}"
+      },
+      "target": "icon",
+      "when": {
+        "kind": "tonal"
+      }
+    },
+    {
+      "set": {
+        "stroke": {
+          "color": "{color.outline}",
+          "width": 1
+        }
+      },
+      "target": "button",
+      "when": {
+        "kind": "outlined"
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.primary}"
+      },
+      "target": "label",
+      "when": {
+        "kind": "outlined"
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.primary}"
+      },
+      "target": "icon",
+      "when": {
+        "kind": "outlined"
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.primary}"
+      },
+      "target": "label",
+      "when": {
+        "kind": "text"
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.primary}"
+      },
+      "target": "icon",
+      "when": {
+        "kind": "text"
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.on-surface}",
+        "opacity": 0.38
+      },
+      "target": "label",
+      "when": {
+        "disabled": true
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.on-surface}",
+        "opacity": 0.38
+      },
+      "target": "icon",
+      "when": {
+        "disabled": true
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.surface-container-highest}"
+      },
+      "target": "button",
+      "when": {
+        "disabled": true,
+        "kind": "filled"
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.surface-container-highest}"
+      },
+      "target": "button",
+      "when": {
+        "disabled": true,
+        "kind": "tonal"
+      }
+    },
+    {
+      "set": {
+        "stroke": {
+          "color": "{color.outline-variant}",
+          "width": 1
+        }
+      },
+      "target": "button",
+      "when": {
+        "disabled": true,
+        "kind": "outlined"
+      }
+    }
+  ],
+  "variants": {
+    "disabled": [
+      false,
+      true
+    ],
+    "kind": [
+      "filled",
+      "tonal",
+      "outlined",
+      "text"
+    ]
+  }
+}

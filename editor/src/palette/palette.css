@@ -1,0 +1,267 @@
+.palette-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 12vh;
+  background: var(--scrim);
+}
+
+.palette {
+  display: flex;
+  flex-direction: column;
+  width: 560px;
+  max-width: calc(100vw - 32px);
+  max-height: 70vh;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--popover-shadow);
+  overflow: hidden;
+}
+
+.palette-input {
+  flex: none;
+  height: calc(var(--input) + var(--space));
+  padding: 0 12px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  font-size: 14px;
+}
+
+.palette-input:focus-visible {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+
+.palette-input::placeholder {
+  color: var(--text-2);
+}
+
+.palette-notice {
+  padding: 4px 12px;
+  color: var(--warn);
+  font-size: 12px;
+}
+
+.palette-list {
+  overflow: auto;
+  padding: 4px 0;
+  min-height: 0;
+}
+
+.palette-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space);
+  min-height: var(--row);
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+.palette-item.selected {
+  background: var(--bg-hover);
+}
+
+.palette-title {
+  flex: none;
+  max-width: 55%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.palette-title.mono {
+  font-size: 12px;
+}
+
+.palette-detail {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.palette-shortcut,
+.palette-tag {
+  margin-left: auto;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.palette-detail + .palette-tag,
+.palette-shortcut + .palette-tag {
+  margin-left: 0;
+}
+
+.palette-empty {
+  padding: 8px 12px;
+  color: var(--text-2);
+}
+
+.palette-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space);
+  padding: 0 12px 12px;
+  overflow: auto;
+  min-height: 0;
+}
+
+.palette-form-head {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space);
+  height: calc(var(--input) + var(--space));
+  margin: 0 -12px;
+  padding: 0 12px;
+  background: var(--bg-raised);
+  border-bottom: 1px solid var(--border);
+}
+
+.palette-form-name {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.palette-form-about {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.palette-note {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.palette-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space);
+}
+
+.palette-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.palette-field.check {
+  flex-direction: column;
+}
+
+.palette-label,
+.palette-check {
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.palette-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space);
+}
+
+.palette-required {
+  color: var(--text-2);
+}
+
+.palette-field input[type="text"],
+.palette-field textarea,
+.palette-field select {
+  width: 100%;
+  min-width: 0;
+  height: var(--input);
+  padding: 0 8px;
+  background: var(--bg-app);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 12px;
+}
+
+.palette-field textarea {
+  height: auto;
+  min-height: var(--input);
+  padding: 6px 8px;
+  resize: vertical;
+  font-family: var(--font-mono);
+  line-height: 1.4;
+}
+
+.palette-field input::placeholder,
+.palette-field textarea::placeholder {
+  color: var(--text-3);
+}
+
+.palette-field [aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.palette-help {
+  color: var(--text-2);
+  font-size: 11px;
+}
+
+.palette-error {
+  color: var(--error);
+  font-size: 12px;
+}
+
+.palette-hint {
+  color: var(--text-2);
+}
+
+.palette-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space);
+  padding: 6px 8px;
+  background: var(--bg-app);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.palette-line code {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  user-select: all;
+}
+
+.palette-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space);
+}
+
+.palette-actions .primary {
+  background: var(--accent);
+  color: var(--bg-app);
+}
+
+.palette-actions .primary:hover:not(:disabled) {
+  background: var(--accent);
+  filter: brightness(1.1);
+}
+
+.palette-keys {
+  color: var(--text-2);
+  font-size: 11px;
+}

@@ -1,0 +1,22 @@
+[package]
+name = "protodactyl-render-wasm"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+protodactyl-model = { path = "../protodactyl-model" }
+protodactyl-text = { path = "../protodactyl-text" }
+protodactyl-layout = { path = "../protodactyl-layout" }
+protodactyl-render = { path = "../protodactyl-render" }
+protodactyl-ops = { path = "../protodactyl-ops" }
+serde_json.workspace = true
+wasm-bindgen = "=0.2.130"
+js-sys = "=0.3.107"
+
+[dev-dependencies]
+wasm-bindgen-test = "=0.3.80"

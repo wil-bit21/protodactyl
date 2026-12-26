@@ -1,0 +1,425 @@
+{
+  "schema": "protodactyl/1",
+  "id": "effects-cases",
+  "name": "Effects and assets",
+  "device": "pixel-8",
+  "root": {
+    "id": "root",
+    "type": "frame",
+    "layout": {
+      "mode": "none"
+    },
+    "size": {
+      "w": "fill",
+      "h": "fill"
+    },
+    "children": [
+      {
+        "id": "raised",
+        "type": "frame",
+        "size": {
+          "w": 80,
+          "h": 32
+        },
+        "position": {
+          "x": 16,
+          "y": 16,
+          "absolute": true
+        },
+        "radius": 4,
+        "fill": "{color.surface}",
+        "effects": [
+          {
+            "type": "drop-shadow",
+            "x": 0,
+            "y": 3,
+            "blur": 4,
+            "spread": 0,
+            "color": "#00000080"
+          }
+        ]
+      },
+      {
+        "id": "inner",
+        "type": "frame",
+        "size": {
+          "w": 48,
+          "h": 32
+        },
+        "position": {
+          "x": 112,
+          "y": 16,
+          "absolute": true
+        },
+        "fill": "{color.surface}",
+        "effects": [
+          {
+            "type": "inner-shadow",
+            "x": 0,
+            "y": 2,
+            "blur": 4,
+            "spread": 0,
+            "color": "#000000FF"
+          }
+        ]
+      },
+      {
+        "id": "inner-spread",
+        "type": "frame",
+        "size": {
+          "w": 48,
+          "h": 32
+        },
+        "position": {
+          "x": 166,
+          "y": 16,
+          "absolute": true
+        },
+        "fill": "{color.surface}",
+        "effects": [
+          {
+            "type": "inner-shadow",
+            "x": 0,
+            "y": 2,
+            "blur": 4,
+            "spread": 8,
+            "color": "#000000FF"
+          }
+        ]
+      },
+      {
+        "id": "star",
+        "type": "icon",
+        "src": "icons/star.svg",
+        "size": {
+          "w": 24,
+          "h": 24
+        },
+        "position": {
+          "x": 16,
+          "y": 64,
+          "absolute": true
+        },
+        "fill": "{color.primary}"
+      },
+      {
+        "id": "photo",
+        "type": "image",
+        "src": "images/photo.png",
+        "size": {
+          "w": 32,
+          "h": 32
+        },
+        "position": {
+          "x": 48,
+          "y": 64,
+          "absolute": true
+        }
+      },
+      {
+        "id": "paint-cover",
+        "type": "frame",
+        "size": {
+          "w": 48,
+          "h": 24
+        },
+        "position": {
+          "x": 88,
+          "y": 64,
+          "absolute": true
+        },
+        "fill": {
+          "type": "image",
+          "src": "images/photo.png",
+          "fit": "cover"
+        }
+      },
+      {
+        "id": "paint-contain",
+        "type": "frame",
+        "size": {
+          "w": 48,
+          "h": 24
+        },
+        "position": {
+          "x": 144,
+          "y": 64,
+          "absolute": true
+        },
+        "fill": {
+          "type": "image",
+          "src": "images/photo.png",
+          "fit": "contain"
+        }
+      },
+      {
+        "id": "paint-fill",
+        "type": "frame",
+        "size": {
+          "w": 48,
+          "h": 24
+        },
+        "position": {
+          "x": 200,
+          "y": 64,
+          "absolute": true
+        },
+        "fill": {
+          "type": "image",
+          "src": "images/photo.png",
+          "fit": "fill"
+        }
+      },
+      {
+        "id": "vector",
+        "type": "vector",
+        "src": "M 0 0 L 100 0 L 0 100 Z",
+        "size": {
+          "w": 24,
+          "h": 24
+        },
+        "position": {
+          "x": 260,
+          "y": 64,
+          "absolute": true
+        },
+        "fill": "#16A34A"
+      },
+      {
+        "id": "vector-stroke",
+        "type": "vector",
+        "src": "M 0 0 L 100 0 L 100 100 L 0 100 Z",
+        "size": {
+          "w": 48,
+          "h": 48
+        },
+        "position": {
+          "x": 16,
+          "y": 160,
+          "absolute": true
+        },
+        "stroke": {
+          "color": "#EF4444",
+          "width": 8,
+          "align": "center",
+          "dash": [
+            8,
+            8
+          ]
+        }
+      },
+      {
+        "id": "vector-default-fill",
+        "type": "vector",
+        "src": "M 0 0 L 100 0 L 0 100 Z",
+        "size": {
+          "w": 24,
+          "h": 24
+        },
+        "position": {
+          "x": 76,
+          "y": 160,
+          "absolute": true
+        }
+      },
+      {
+        "id": "vector-line-stroke",
+        "type": "vector",
+        "src": "M 0 12 L 100 12",
+        "size": {
+          "w": 48,
+          "h": 24
+        },
+        "position": {
+          "x": 112,
+          "y": 160,
+          "absolute": true
+        },
+        "stroke": {
+          "color": "#7C3AED",
+          "width": 4,
+          "align": "center"
+        }
+      },
+      {
+        "id": "vector-stroke-inside",
+        "type": "vector",
+        "src": "M 0 0 L 100 0 L 100 100 L 0 100 Z",
+        "size": {
+          "w": 48,
+          "h": 48
+        },
+        "position": {
+          "x": 184,
+          "y": 160,
+          "absolute": true
+        },
+        "stroke": {
+          "color": "#EF4444",
+          "width": 8,
+          "align": "inside"
+        }
+      },
+      {
+        "id": "vector-stroke-outside",
+        "type": "vector",
+        "src": "M 0 0 L 100 0 L 100 100 L 0 100 Z",
+        "size": {
+          "w": 48,
+          "h": 48
+        },
+        "position": {
+          "x": 240,
+          "y": 160,
+          "absolute": true
+        },
+        "stroke": {
+          "color": "#EF4444",
+          "width": 8,
+          "align": "outside"
+        }
+      },
+      {
+        "id": "vector-linear",
+        "type": "vector",
+        "src": "M 25 25 L 75 25 L 75 75 L 25 75 Z",
+        "size": {
+          "w": 24,
+          "h": 24
+        },
+        "position": {
+          "x": 288,
+          "y": 64,
+          "absolute": true
+        },
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "at": 0,
+              "color": "#FF0000"
+            },
+            {
+              "at": 1,
+              "color": "#0000FF"
+            }
+          ]
+        }
+      },
+      {
+        "id": "vector-radial",
+        "type": "vector",
+        "src": "M 25 25 L 75 25 L 75 75 L 25 75 Z",
+        "size": {
+          "w": 24,
+          "h": 24
+        },
+        "position": {
+          "x": 316,
+          "y": 64,
+          "absolute": true
+        },
+        "fill": {
+          "type": "radial",
+          "stops": [
+            {
+              "at": 0,
+              "color": "#F1F5F9"
+            },
+            {
+              "at": 1,
+              "color": "#000000"
+            }
+          ]
+        }
+      },
+      {
+        "id": "vector-image",
+        "type": "vector",
+        "src": "M 25 25 L 75 25 L 75 75 L 25 75 Z",
+        "size": {
+          "w": 24,
+          "h": 24
+        },
+        "position": {
+          "x": 344,
+          "y": 64,
+          "absolute": true
+        },
+        "fill": {
+          "type": "image",
+          "src": "images/photo.png",
+          "fit": "cover"
+        }
+      },
+      {
+        "id": "layer-blur",
+        "type": "frame",
+        "size": {
+          "w": 32,
+          "h": 32
+        },
+        "position": {
+          "x": 16,
+          "y": 112,
+          "absolute": true
+        },
+        "fill": "#FF0000",
+        "effects": [
+          {
+            "type": "layer-blur",
+            "radius": 4
+          }
+        ]
+      },
+      {
+        "id": "backdrop-red",
+        "type": "frame",
+        "size": {
+          "w": 16,
+          "h": 32
+        },
+        "position": {
+          "x": 64,
+          "y": 112,
+          "absolute": true
+        },
+        "fill": "#FF0000"
+      },
+      {
+        "id": "backdrop-blue",
+        "type": "frame",
+        "size": {
+          "w": 16,
+          "h": 32
+        },
+        "position": {
+          "x": 80,
+          "y": 112,
+          "absolute": true
+        },
+        "fill": "#0000FF"
+      },
+      {
+        "id": "background-blur",
+        "type": "frame",
+        "size": {
+          "w": 32,
+          "h": 32
+        },
+        "position": {
+          "x": 64,
+          "y": 112,
+          "absolute": true
+        },
+        "effects": [
+          {
+            "type": "background-blur",
+            "radius": 4
+          }
+        ]
+      }
+    ]
+  }
+}

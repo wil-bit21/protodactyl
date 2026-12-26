@@ -1,0 +1,87 @@
+{
+  "schema": "protodactyl.capture/1",
+  "source": "web",
+  "screen": "login",
+  "state": "default",
+  "device": "pixel-8",
+  "viewport": {
+    "width": 412,
+    "height": 915,
+    "density": 2.625
+  },
+  "systemUi": "excluded",
+  "elements": [
+    {
+      "id": null,
+      "nativeType": "div",
+      "role": "none",
+      "bounds": [
+        0,
+        0,
+        412,
+        915
+      ],
+      "text": null,
+      "styleSource": "exact",
+      "children": [
+        {
+          "id": null,
+          "nativeType": "h1",
+          "role": "heading",
+          "bounds": [
+            24.5,
+            24.5,
+            363,
+            32
+          ],
+          "text": " Welcome  back ",
+          "styleSource": "exact",
+          "children": []
+        },
+        {
+          "id": null,
+          "nativeType": "p",
+          "role": "none",
+          "bounds": [
+            24,
+            72,
+            364,
+            24
+          ],
+          "text": "Sign in to continue",
+          "styleSource": "exact",
+          "children": []
+        },
+        {
+          "id": null,
+          "nativeType": "button",
+          "role": "button",
+          "bounds": [
+            24,
+            112,
+            364,
+            48
+          ],
+          "text": null,
+          "styleSource": "exact",
+          "children": [
+            {
+              "id": null,
+              "nativeType": "span",
+              "role": "none",
+              "bounds": [
+                180,
+                124,
+                52,
+                24
+              ],
+              "text": "Sign in",
+              "styleSource": "exact",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

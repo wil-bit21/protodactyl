@@ -1,0 +1,2564 @@
+[
+  {
+    "about": "Attach a note to a node; it appears in context and render output",
+    "args": [
+      {
+        "help": "node as screen/node, e.g. home/card-burger",
+        "kind": "positional",
+        "name": "node",
+        "required": true
+      },
+      {
+        "help": "the note, e.g. \"Disabled until the form is valid\"",
+        "kind": "positional",
+        "name": "text",
+        "required": true
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "annotation add",
+    "usage": "protodactyl annotation add [OPTIONS] <NODE> <TEXT>",
+    "writes": true
+  },
+  {
+    "about": "Remove the note from a node",
+    "args": [
+      {
+        "help": "node as screen/node, e.g. home/card-burger",
+        "kind": "positional",
+        "name": "node",
+        "required": true
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "annotation rm",
+    "usage": "protodactyl annotation rm [OPTIONS] <NODE>",
+    "writes": true
+  },
+  {
+    "about": "Apply a JSON array of ops from a file (or - for stdin) as one all-or-nothing write",
+    "args": [
+      {
+        "help": "path of a JSON file holding an array of ops, or - for stdin; see protodactyl schema ops",
+        "kind": "positional",
+        "name": "source",
+        "required": true
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "apply",
+    "usage": "protodactyl apply [OPTIONS] <FILE>",
+    "writes": true
+  },
+  {
+    "about": "Run the Compose test of a screen and save its capture, or take it from an Android phone or emulator with --source",
+    "args": [
+      {
+        "help": "screen id, e.g. home",
+        "kind": "positional",
+        "name": "screen",
+        "required": true
+      },
+      {
+        "help": "Gradle module of the app, e.g. app; default is detected",
+        "kind": "flag",
+        "name": "module",
+        "required": false
+      },
+      {
+        "help": "token mode to capture in, e.g. dark; default the first mode",
+        "kind": "flag",
+        "name": "mode",
+        "required": false
+      },
+      {
+        "help": "take the capture from an Android phone (device) or emulator (emulator) through adb instead of running the app's test; needs a deep link in capture.device.links or --as-is",
+        "kind": "flag",
+        "name": "source",
+        "required": false,
+        "values": [
+          "device",
+          "emulator"
+        ]
+      },
+      {
+        "help": "with --source: serial of the phone or emulator when several are connected, as listed by adb devices",
+        "kind": "flag",
+        "name": "serial",
+        "required": false
+      },
+      {
+        "help": "with --source: capture whatever is on the screen now and do not open the deep link; use it when you navigated to the screen yourself",
+        "kind": "flag",
+        "name": "as-is",
+        "required": false
+      },
+      {
+        "help": "device profile id to capture and compare against, e.g. pixel-8; with --source use the profile made by device add --from-adb; default is the screen's device",
+        "kind": "flag",
+        "name": "device",
+        "required": false
+      }
+    ],
+    "name": "capture compose",
+    "usage": "protodactyl capture compose [OPTIONS] <SCREEN>",
+    "writes": false
+  },
+  {
+    "about": "Run the Flutter golden test of a screen and save its capture, or take it from an Android phone or emulator with --source",
+    "args": [
+      {
+        "help": "screen id, e.g. home",
+        "kind": "positional",
+        "name": "screen",
+        "required": true
+      },
+      {
+        "help": "token mode to capture in, e.g. dark; default the first mode",
+        "kind": "flag",
+        "name": "mode",
+        "required": false
+      },
+      {
+        "help": "take the capture from an Android phone (device) or emulator (emulator) through adb instead of running the app's test; needs a deep link in capture.device.links or --as-is",
+        "kind": "flag",
+        "name": "source",
+        "required": false,
+        "values": [
+          "device",
+          "emulator"
+        ]
+      },
+      {
+        "help": "with --source: serial of the phone or emulator when several are connected, as listed by adb devices",
+        "kind": "flag",
+        "name": "serial",
+        "required": false
+      },
+      {
+        "help": "with --source: capture whatever is on the screen now and do not open the deep link; use it when you navigated to the screen yourself",
+        "kind": "flag",
+        "name": "as-is",
+        "required": false
+      },
+      {
+        "help": "device profile id to capture and compare against, e.g. pixel-8; with --source use the profile made by device add --from-adb; default is the screen's device",
+        "kind": "flag",
+        "name": "device",
+        "required": false
+      }
+    ],
+    "name": "capture flutter",
+    "usage": "protodactyl capture flutter [OPTIONS] <SCREEN>",
+    "writes": false
+  },
+  {
+    "about": "Capture a React Native screen from a harness, a route or the running app, or from an Android phone or emulator with --source",
+    "args": [
+      {
+        "help": "screen id, e.g. home",
+        "kind": "positional",
+        "name": "screen",
+        "required": true
+      },
+      {
+        "help": "Expo Router route of the screen, e.g. /home",
+        "kind": "flag",
+        "name": "route",
+        "required": false
+      },
+      {
+        "help": "use the generated harness file from scaffold rn",
+        "kind": "flag",
+        "name": "harness",
+        "required": false
+      },
+      {
+        "help": "address of the running web build, e.g. http://localhost:8081",
+        "kind": "flag",
+        "name": "url",
+        "required": false
+      },
+      {
+        "help": "read the element tree only, without a screenshot; boxes are not available",
+        "kind": "flag",
+        "name": "structural",
+        "required": false
+      },
+      {
+        "help": "token mode to capture in, e.g. dark; default the first mode",
+        "kind": "flag",
+        "name": "mode",
+        "required": false
+      },
+      {
+        "help": "take the capture from an Android phone (device) or emulator (emulator) through adb instead of running the app's test; needs a deep link in capture.device.links or --as-is",
+        "kind": "flag",
+        "name": "source",
+        "required": false,
+        "values": [
+          "device",
+          "emulator"
+        ]
+      },
+      {
+        "help": "with --source: serial of the phone or emulator when several are connected, as listed by adb devices",
+        "kind": "flag",
+        "name": "serial",
+        "required": false
+      },
+      {
+        "help": "with --source: capture whatever is on the screen now and do not open the deep link; use it when you navigated to the screen yourself",
+        "kind": "flag",
+        "name": "as-is",
+        "required": false
+      },
+      {
+        "help": "device profile id to capture and compare against, e.g. pixel-8; with --source use the profile made by device add --from-adb; default is the screen's device",
+        "kind": "flag",
+        "name": "device",
+        "required": false
+      }
+    ],
+    "name": "capture rn",
+    "usage": "protodactyl capture rn [OPTIONS] <SCREEN>",
+    "writes": false
+  },
+  {
+    "about": "Open a web page in a browser and save a capture of a screen",
+    "args": [
+      {
+        "help": "screen id, e.g. home",
+        "kind": "positional",
+        "name": "screen",
+        "required": true
+      },
+      {
+        "help": "page address; default is the one recorded by scaffold web",
+        "kind": "flag",
+        "name": "url",
+        "required": false
+      },
+      {
+        "help": "token mode to capture in, e.g. dark; default the first mode",
+        "kind": "flag",
+        "name": "mode",
+        "required": false
+      }
+    ],
+    "name": "capture web",
+    "usage": "protodactyl capture web [OPTIONS] <SCREEN>",
+    "writes": false
+  },
+  {
+    "about": "Compare a capture of your built app with the mockup and report the differences",
+    "args": [
+      {
+        "help": "screen id, optionally with a state as screen@state, e.g. home or home@loading",
+        "kind": "positional",
+        "name": "screen",
+        "required": false
+      },
+      {
+        "help": "compare every screen",
+        "kind": "flag",
+        "name": "all",
+        "required": false
+      },
+      {
+        "help": "framework of the app: flutter, compose, rn or web; default is the project's first target",
+        "kind": "flag",
+        "name": "target",
+        "required": false
+      },
+      {
+        "help": "folder of an existing capture to compare instead of capturing now",
+        "kind": "flag",
+        "name": "capture",
+        "required": false
+      },
+      {
+        "help": "report format: md, json or html; default md",
+        "kind": "flag",
+        "name": "format",
+        "required": false,
+        "values": [
+          "md",
+          "json",
+          "html"
+        ]
+      },
+      {
+        "help": "treat every difference as a failure, not only the serious ones",
+        "kind": "flag",
+        "name": "strict",
+        "required": false
+      },
+      {
+        "help": "token mode to compare in, e.g. dark; default the first mode",
+        "kind": "flag",
+        "name": "mode",
+        "required": false
+      },
+      {
+        "help": "web or React Native page address to capture, e.g. http://localhost:3000/home",
+        "kind": "flag",
+        "name": "url",
+        "required": false
+      },
+      {
+        "help": "React Native route to capture, e.g. /home",
+        "kind": "flag",
+        "name": "route",
+        "required": false
+      },
+      {
+        "help": "capture React Native through the generated harness",
+        "kind": "flag",
+        "name": "harness",
+        "required": false
+      },
+      {
+        "help": "compare the React Native element tree only, without pixels",
+        "kind": "flag",
+        "name": "structural",
+        "required": false
+      },
+      {
+        "help": "Gradle module of the Compose app, e.g. app; default is detected",
+        "kind": "flag",
+        "name": "module",
+        "required": false
+      },
+      {
+        "help": "take the capture from an Android phone (device) or emulator (emulator) through adb instead of running the app's test; needs a deep link in capture.device.links or --as-is",
+        "kind": "flag",
+        "name": "source",
+        "required": false,
+        "values": [
+          "device",
+          "emulator"
+        ]
+      },
+      {
+        "help": "with --source: serial of the phone or emulator when several are connected, as listed by adb devices",
+        "kind": "flag",
+        "name": "serial",
+        "required": false
+      },
+      {
+        "help": "with --source: capture whatever is on the screen now and do not open the deep link; use it when you navigated to the screen yourself",
+        "kind": "flag",
+        "name": "as-is",
+        "required": false
+      },
+      {
+        "help": "device profile id to capture and compare against, e.g. pixel-8; with --source use the profile made by device add --from-adb; default is the screen's device",
+        "kind": "flag",
+        "name": "device",
+        "required": false
+      }
+    ],
+    "name": "compare",
+    "usage": "protodactyl compare [OPTIONS] [SCREEN]",
+    "writes": false
+  },
+  {
+    "about": "Add a new component from a JSON file; use component put to replace one",
+    "args": [
+      {
+        "help": "path of a component JSON file, or - for stdin",
+        "kind": "positional",
+        "name": "source",
+        "required": true
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "component add",
+    "usage": "protodactyl component add [OPTIONS] <FILE>",
+    "writes": true
+  },
+  {
+    "about": "List components with their props and variants",
+    "args": [],
+    "name": "component list",
+    "usage": "protodactyl component list [OPTIONS]",
+    "writes": false
+  },
+  {
+    "about": "Create a component from a whole component JSON file, or replace it",
+    "args": [
+      {
+        "help": "path of a component JSON file, or - for stdin",
+        "kind": "positional",
+        "name": "source",
+        "required": true
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "component put",
+    "usage": "protodactyl component put [OPTIONS] <FILE>",
+    "writes": true
+  },
+  {
+    "about": "Remove a component; refused while an instance still uses it",
+    "args": [
+      {
+        "help": "component id, e.g. button",
+        "kind": "positional",
+        "name": "id",
+        "required": true
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "component rm",
+    "usage": "protodactyl component rm [OPTIONS] <ID>",
+    "writes": true
+  },
+  {
+    "about": "Change fields of a component by dotted path, e.g. base.radius, or of one node inside it by node id with --node",
+    "args": [
+      {
+        "help": "component id, e.g. button",
+        "kind": "positional",
+        "name": "id",
+        "required": true
+      },
+      {
+        "help": "address a node inside the component by its node id, so the pairs are fields of that node: --node rc-heart fill=\"{color.primary}\" (the id is in `protodactyl component show <id>`; the root of base has the component's own id); without it the pairs are dotted paths from the component such as base.children.0.children.3.fill",
+        "kind": "flag",
+        "name": "node",
+        "required": false
+      },
+      {
+        "help": "field=value pairs, e.g. base.radius=12 (or radius=12 with --node); a value that is valid JSON is read as JSON",
+        "kind": "positional",
+        "name": "pairs",
+        "required": true
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "component set",
+    "usage": "protodactyl component set [OPTIONS] <ID> <K=V>...",
+    "writes": true
+  },
+  {
+    "about": "Print a component's JSON file with its rev",
+    "args": [
+      {
+        "help": "component id, e.g. button",
+        "kind": "positional",
+        "name": "id",
+        "required": true
+      }
+    ],
+    "name": "component show",
+    "usage": "protodactyl component show [OPTIONS] <ID>",
+    "writes": false
+  },
+  {
+    "about": "Set fields of protodactyl.json by dotted path, e.g. name or tolerances.position",
+    "args": [
+      {
+        "help": "field=value pairs, e.g. name=Acme defaultDevice=iphone-15 tolerances.position=2",
+        "kind": "positional",
+        "name": "pairs",
+        "required": true
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "config set",
+    "usage": "protodactyl config set [OPTIONS] <K=V>...",
+    "writes": true
+  },
+  {
+    "about": "Print what an engineer needs to build a screen: tree, boxes, tokens, assets and test ids",
+    "args": [
+      {
+        "help": "screen id, optionally with a state as screen@state, e.g. home or home@loading",
+        "kind": "positional",
+        "name": "screen",
+        "required": false
+      },
+      {
+        "help": "print the context of every screen",
+        "kind": "flag",
+        "name": "all",
+        "required": false
+      },
+      {
+        "help": "print the context of one component instead of a screen, e.g. button",
+        "kind": "flag",
+        "name": "component",
+        "required": false
+      },
+      {
+        "help": "framework to write code names for: flutter, compose, rn or web; default is the project's first target",
+        "kind": "flag",
+        "name": "target",
+        "required": false
+      },
+      {
+        "help": "output format: md or json; default md",
+        "kind": "flag",
+        "name": "format",
+        "required": false,
+        "values": [
+          "md",
+          "json"
+        ]
+      },
+      {
+        "help": "token mode to resolve, e.g. dark; default is the screen's mode or the first mode",
+        "kind": "flag",
+        "name": "mode",
+        "required": false
+      }
+    ],
+    "name": "context",
+    "usage": "protodactyl context [OPTIONS] [SCREEN]",
+    "writes": false
+  },
+  {
+    "about": "Add a custom device profile from a JSON file, or from the Android phone or emulator connected through adb",
+    "args": [
+      {
+        "help": "path of a device JSON file with id, width, height, density, platform and safeArea; give this or --from-adb",
+        "kind": "positional",
+        "name": "source",
+        "required": false
+      },
+      {
+        "help": "read the profile from the connected Android phone or emulator: size, density, bars and cutout; the id defaults to the model name, e.g. pixel-7a; use it later as --device <id> on capture and compare",
+        "kind": "flag",
+        "name": "from-adb",
+        "required": false
+      },
+      {
+        "help": "id for the new profile when using --from-adb, e.g. my-pixel; default is the phone's model name; use it when that id already exists",
+        "kind": "flag",
+        "name": "id",
+        "required": false
+      },
+      {
+        "help": "serial of the phone to read when several are connected, as listed by adb devices",
+        "kind": "flag",
+        "name": "serial",
+        "required": false
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "device add",
+    "usage": "protodactyl device add [OPTIONS] <FILE|--from-adb>",
+    "writes": true
+  },
+  {
+    "about": "List the built-in and custom device profiles",
+    "args": [],
+    "name": "device list",
+    "usage": "protodactyl device list [OPTIONS]",
+    "writes": false
+  },
+  {
+    "about": "Link a node to what happens when the user acts on it, e.g. a tap goes to another screen",
+    "args": [
+      {
+        "help": "the source node as screen/node, e.g. home/card-burger",
+        "kind": "positional",
+        "name": "from",
+        "required": true
+      },
+      {
+        "help": "what the user does: tap, long-press, swipe-left, swipe-right or after-delay",
+        "kind": "flag",
+        "name": "on",
+        "required": true,
+        "values": [
+          "tap",
+          "long-press",
+          "swipe-left",
+          "swipe-right",
+          "after-delay"
+        ]
+      },
+      {
+        "help": "what happens: navigate, back, overlay, close-overlay, open-url or set-state",
+        "kind": "flag",
+        "name": "action",
+        "required": true,
+        "values": [
+          "navigate",
+          "back",
+          "overlay",
+          "close-overlay",
+          "open-url",
+          "set-state"
+        ]
+      },
+      {
+        "help": "target screen id for navigate and overlay, e.g. detail",
+        "kind": "flag",
+        "name": "to",
+        "required": false
+      },
+      {
+        "help": "address to open for open-url, e.g. https://example.com",
+        "kind": "flag",
+        "name": "url",
+        "required": false
+      },
+      {
+        "help": "state name to show for set-state, e.g. loading",
+        "kind": "flag",
+        "name": "state",
+        "required": false
+      },
+      {
+        "help": "animation as type:milliseconds; type is instant, push, slide or dissolve, e.g. push:250",
+        "kind": "flag",
+        "name": "transition",
+        "required": false
+      },
+      {
+        "help": "where an overlay sits: center, top or bottom; default center",
+        "kind": "flag",
+        "name": "position",
+        "required": false,
+        "values": [
+          "center",
+          "top",
+          "bottom"
+        ]
+      },
+      {
+        "help": "milliseconds to wait before the action, for --on after-delay only, e.g. 1500; default 1000 in the prototype",
+        "kind": "flag",
+        "name": "delay",
+        "required": false
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "flow link",
+    "usage": "protodactyl flow link [OPTIONS] --on <ON> --action <ACTION> <FROM>",
+    "writes": true
+  },
+  {
+    "about": "Print the flow: the start screen and every link",
+    "args": [],
+    "name": "flow list",
+    "usage": "protodactyl flow list [OPTIONS]",
+    "writes": false
+  },
+  {
+    "about": "Choose the screen the flow starts on",
+    "args": [
+      {
+        "help": "screen id the app opens on, e.g. home",
+        "kind": "positional",
+        "name": "screen",
+        "required": true
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "flow start",
+    "usage": "protodactyl flow start [OPTIONS] <SCREEN>",
+    "writes": true
+  },
+  {
+    "about": "Remove the link on a node for one trigger",
+    "args": [
+      {
+        "help": "the source node as screen/node, e.g. home/card-burger",
+        "kind": "positional",
+        "name": "from",
+        "required": true
+      },
+      {
+        "help": "trigger of the link to remove: tap, long-press, swipe-left, swipe-right or after-delay",
+        "kind": "flag",
+        "name": "on",
+        "required": true,
+        "values": [
+          "tap",
+          "long-press",
+          "swipe-left",
+          "swipe-right",
+          "after-delay"
+        ]
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "flow unlink",
+    "usage": "protodactyl flow unlink [OPTIONS] --on <ON> <FROM>",
+    "writes": true
+  },
+  {
+    "about": "Print the agent guide. With no flags it prints the Start here page, which lists every topic; --topic <name> prints one chapter and --topic all prints everything",
+    "args": [
+      {
+        "help": "append that framework's tagging, theme export, capture and compare setup: flutter, compose, rn or web; works with or without --topic; default is target-agnostic",
+        "kind": "flag",
+        "name": "target",
+        "required": false
+      },
+      {
+        "help": "print one chapter or section: authoring, layout, visuals, editing, import, compare, serve or errors; all prints everything (about 80 KB); default is the Start here page only",
+        "kind": "flag",
+        "name": "topic",
+        "required": false,
+        "values": [
+          "all",
+          "authoring",
+          "layout",
+          "visuals",
+          "editing",
+          "import",
+          "compare",
+          "serve",
+          "errors"
+        ]
+      }
+    ],
+    "name": "guide",
+    "usage": "protodactyl guide [OPTIONS]",
+    "writes": false
+  },
+  {
+    "about": "List what can be undone and redone, newest first",
+    "args": [
+      {
+        "help": "Most entries to list per stack",
+        "kind": "flag",
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "name": "history",
+    "usage": "protodactyl history [OPTIONS]",
+    "writes": false
+  },
+  {
+    "about": "Print the licence texts that ship with the bundled icons",
+    "args": [],
+    "name": "icon license",
+    "usage": "protodactyl icon license [OPTIONS]",
+    "writes": false
+  },
+  {
+    "about": "Print every bundled icon name, one per line",
+    "args": [],
+    "name": "icon list",
+    "usage": "protodactyl icon list [OPTIONS]",
+    "writes": false
+  },
+  {
+    "about": "Find icons by name, tag, alias or common word, best match first",
+    "args": [
+      {
+        "help": "words to look for, for example: shopping cart",
+        "kind": "positional",
+        "name": "query",
+        "required": true
+      },
+      {
+        "help": "most results to print",
+        "kind": "flag",
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "name": "icon search",
+    "usage": "protodactyl icon search [OPTIONS] <WORD>...",
+    "writes": false
+  },
+  {
+    "about": "Print an icon as SVG, or write it with --out, to use the same icon in app code",
+    "args": [
+      {
+        "help": "icon name, lucide:<name> or an alias",
+        "kind": "positional",
+        "name": "name",
+        "required": true
+      },
+      {
+        "help": "write the SVG to this file",
+        "kind": "flag",
+        "name": "out",
+        "required": false
+      }
+    ],
+    "name": "icon show",
+    "usage": "protodactyl icon show [OPTIONS] <NAME>",
+    "writes": false
+  },
+  {
+    "about": "Import a Jetpack Compose screen from its test",
+    "args": [
+      {
+        "help": "new screen id, e.g. home",
+        "kind": "positional",
+        "name": "screen",
+        "required": true
+      },
+      {
+        "help": "folder of an existing capture to import instead of capturing now",
+        "kind": "flag",
+        "name": "capture",
+        "required": false
+      },
+      {
+        "help": "app state the capture shows, e.g. loading; the capture must have been taken in it",
+        "kind": "flag",
+        "name": "state",
+        "required": false
+      },
+      {
+        "help": "device id to import for, e.g. pixel-8; default is the project's default device",
+        "kind": "flag",
+        "name": "device",
+        "required": false
+      },
+      {
+        "help": "how to map colors and sizes: infer new tokens, match existing ones, or none",
+        "kind": "flag",
+        "name": "tokens",
+        "required": false,
+        "values": [
+          "infer",
+          "match",
+          "none"
+        ]
+      },
+      {
+        "help": "token mode the capture was taken in, e.g. light; default the first mode",
+        "kind": "flag",
+        "name": "mode",
+        "required": false
+      },
+      {
+        "help": "replace the screen when it already exists",
+        "kind": "flag",
+        "name": "replace",
+        "required": false
+      },
+      {
+        "help": "with --replace, also remove flow links and notes that point at the old screen",
+        "kind": "flag",
+        "name": "cascade",
+        "required": false
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      },
+      {
+        "help": "Gradle module of the app, e.g. app; default is detected",
+        "kind": "flag",
+        "name": "module",
+        "required": false
+      }
+    ],
+    "name": "import compose",
+    "usage": "protodactyl import compose [OPTIONS] <SCREEN>",
+    "writes": true
+  },
+  {
+    "about": "Import a Flutter screen from its golden test",
+    "args": [
+      {
+        "help": "new screen id, e.g. home",
+        "kind": "positional",
+        "name": "screen",
+        "required": true
+      },
+      {
+        "help": "folder of an existing capture to import instead of capturing now",
+        "kind": "flag",
+        "name": "capture",
+        "required": false
+      },
+      {
+        "help": "app state the capture shows, e.g. loading; the capture must have been taken in it",
+        "kind": "flag",
+        "name": "state",
+        "required": false
+      },
+      {
+        "help": "device id to import for, e.g. pixel-8; default is the project's default device",
+        "kind": "flag",
+        "name": "device",
+        "required": false
+      },
+      {
+        "help": "how to map colors and sizes: infer new tokens, match existing ones, or none",
+        "kind": "flag",
+        "name": "tokens",
+        "required": false,
+        "values": [
+          "infer",
+          "match",
+          "none"
+        ]
+      },
+      {
+        "help": "token mode the capture was taken in, e.g. light; default the first mode",
+        "kind": "flag",
+        "name": "mode",
+        "required": false
+      },
+      {
+        "help": "replace the screen when it already exists",
+        "kind": "flag",
+        "name": "replace",
+        "required": false
+      },
+      {
+        "help": "with --replace, also remove flow links and notes that point at the old screen",
+        "kind": "flag",
+        "name": "cascade",
+        "required": false
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "import flutter",
+    "usage": "protodactyl import flutter [OPTIONS] <SCREEN>",
+    "writes": true
+  },
+  {
+    "about": "Import a React Native screen, or every route with --all",
+    "args": [
+      {
+        "help": "new screen id, e.g. home",
+        "kind": "positional",
+        "name": "screen",
+        "required": false
+      },
+      {
+        "help": "import every route of the app",
+        "kind": "flag",
+        "name": "all",
+        "required": false
+      },
+      {
+        "help": "folder of an existing capture to import instead of capturing now",
+        "kind": "flag",
+        "name": "capture",
+        "required": false
+      },
+      {
+        "help": "app state the capture shows, e.g. loading; the capture must have been taken in it",
+        "kind": "flag",
+        "name": "state",
+        "required": false
+      },
+      {
+        "help": "device id to import for, e.g. pixel-8; default is the project's default device",
+        "kind": "flag",
+        "name": "device",
+        "required": false
+      },
+      {
+        "help": "how to map colors and sizes: infer new tokens, match existing ones, or none",
+        "kind": "flag",
+        "name": "tokens",
+        "required": false,
+        "values": [
+          "infer",
+          "match",
+          "none"
+        ]
+      },
+      {
+        "help": "token mode the capture was taken in, e.g. light; default the first mode",
+        "kind": "flag",
+        "name": "mode",
+        "required": false
+      },
+      {
+        "help": "replace the screen when it already exists",
+        "kind": "flag",
+        "name": "replace",
+        "required": false
+      },
+      {
+        "help": "with --replace, also remove flow links and notes that point at the old screen",
+        "kind": "flag",
+        "name": "cascade",
+        "required": false
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      },
+      {
+        "help": "Expo Router route to capture and import, e.g. /home",
+        "kind": "flag",
+        "name": "route",
+        "required": false
+      },
+      {
+        "help": "address of the running web build, e.g. http://localhost:8081",
+        "kind": "flag",
+        "name": "url",
+        "required": false
+      }
+    ],
+    "name": "import rn",
+    "usage": "protodactyl import rn [OPTIONS] [SCREEN]",
+    "writes": true
+  },
+  {
+    "about": "Import a web page as a screen",
+    "args": [
+      {
+        "help": "new screen id, e.g. home",
+        "kind": "positional",
+        "name": "screen",
+        "required": true
+      },
+      {
+        "help": "folder of an existing capture to import instead of capturing now",
+        "kind": "flag",
+        "name": "capture",
+        "required": false
+      },
+      {
+        "help": "app state the capture shows, e.g. loading; the capture must have been taken in it",
+        "kind": "flag",
+        "name": "state",
+        "required": false
+      },
+      {
+        "help": "device id to import for, e.g. pixel-8; default is the project's default device",
+        "kind": "flag",
+        "name": "device",
+        "required": false
+      },
+      {
+        "help": "how to map colors and sizes: infer new tokens, match existing ones, or none",
+        "kind": "flag",
+        "name": "tokens",
+        "required": false,
+        "values": [
+          "infer",
+          "match",
+          "none"
+        ]
+      },
+      {
+        "help": "token mode the capture was taken in, e.g. light; default the first mode",
+        "kind": "flag",
+        "name": "mode",
+        "required": false
+      },
+      {
+        "help": "replace the screen when it already exists",
+        "kind": "flag",
+        "name": "replace",
+        "required": false
+      },
+      {
+        "help": "with --replace, also remove flow links and notes that point at the old screen",
+        "kind": "flag",
+        "name": "cascade",
+        "required": false
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      },
+      {
+        "help": "page address to capture and import, e.g. http://localhost:3000/home",
+        "kind": "flag",
+        "name": "url",
+        "required": false
+      }
+    ],
+    "name": "import web",
+    "usage": "protodactyl import web [OPTIONS] <SCREEN>",
+    "writes": true
+  },
+  {
+    "about": "Create design/ in the current folder (or --project DIR) with a starter token set; --kit adds components",
+    "args": [
+      {
+        "help": "default device id for new screens, e.g. pixel-8 or iphone-15; run protodactyl device list",
+        "kind": "flag",
+        "name": "device",
+        "required": false
+      },
+      {
+        "help": "comma-separated app frameworks to build for: flutter, compose, rn, web; e.g. flutter,web",
+        "kind": "flag",
+        "name": "target",
+        "required": false
+      },
+      {
+        "help": "project name written to protodactyl.json; default is the folder name",
+        "kind": "flag",
+        "name": "name",
+        "required": false
+      },
+      {
+        "help": "start from a kit: components plus tokens (ios: iOS look, material3: Material 3 look); run protodactyl kit list",
+        "kind": "flag",
+        "name": "kit",
+        "required": false,
+        "values": [
+          "material3",
+          "ios"
+        ]
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "init",
+    "usage": "protodactyl init [OPTIONS]",
+    "writes": true
+  },
+  {
+    "about": "Print a screen's resolved layout: the tree with the box of every node",
+    "args": [
+      {
+        "help": "screen id, optionally with a state as screen@state, e.g. home or home@loading",
+        "kind": "positional",
+        "name": "screen",
+        "required": true
+      },
+      {
+        "help": "print only this node and its children, by node id, e.g. card-burger",
+        "kind": "flag",
+        "name": "node",
+        "required": false
+      },
+      {
+        "help": "output format: tree or json; default tree",
+        "kind": "flag",
+        "name": "format",
+        "required": false,
+        "values": [
+          "tree",
+          "json"
+        ]
+      },
+      {
+        "help": "token mode to resolve, e.g. dark; default is the screen's mode or the first mode",
+        "kind": "flag",
+        "name": "mode",
+        "required": false
+      },
+      {
+        "help": "device id to lay out on, e.g. iphone-15; default is the screen's device",
+        "kind": "flag",
+        "name": "device",
+        "required": false
+      }
+    ],
+    "name": "inspect",
+    "usage": "protodactyl inspect [OPTIONS] <SCREEN>",
+    "writes": false
+  },
+  {
+    "about": "List the kits with a one-line description each; use one with protodactyl init --kit <name>",
+    "args": [],
+    "name": "kit list",
+    "usage": "protodactyl kit list [OPTIONS]",
+    "writes": false
+  },
+  {
+    "about": "Upgrade design/ files written by an older protodactyl to the current layout rules and report what moved",
+    "args": [
+      {
+        "help": "report what would change and write nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      }
+    ],
+    "name": "migrate",
+    "usage": "protodactyl migrate [OPTIONS]",
+    "writes": true
+  },
+  {
+    "about": "Add one node under a parent; for a whole subtree use apply, screen put or snippet insert",
+    "args": [
+      {
+        "help": "screen id, e.g. home",
+        "kind": "positional",
+        "name": "screen",
+        "required": true
+      },
+      {
+        "help": "id of the node that will contain the new one, e.g. root; it must be a frame or group",
+        "kind": "flag",
+        "name": "parent",
+        "required": true
+      },
+      {
+        "help": "node type: frame, text, rect, ellipse, line, vector, image, icon, instance or group",
+        "kind": "flag",
+        "name": "type",
+        "required": true
+      },
+      {
+        "help": "new node id, unique on the screen, e.g. card-burger",
+        "kind": "flag",
+        "name": "id",
+        "required": true
+      },
+      {
+        "help": "position among the parent's children, 0 is first; default last",
+        "kind": "flag",
+        "name": "index",
+        "required": false
+      },
+      {
+        "help": "initial field, e.g. text=Hello or src=search; repeat for more; see protodactyl schema node",
+        "kind": "flag",
+        "name": "set",
+        "required": false
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "node add",
+    "usage": "protodactyl node add [OPTIONS] --parent <PARENT> --type <KIND> --id <ID> <SCREEN>",
+    "writes": true
+  },
+  {
+    "about": "Duplicate a node and its children under a new id, next to the original",
+    "args": [
+      {
+        "help": "node as screen/node, e.g. home/card-burger",
+        "kind": "positional",
+        "name": "node",
+        "required": true
+      },
+      {
+        "help": "id of the copy, e.g. card-burger-2",
+        "kind": "positional",
+        "name": "new_id",
+        "required": true
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "node dup",
+    "usage": "protodactyl node dup [OPTIONS] <NODE> <NEW_ID>",
+    "writes": true
+  },
+  {
+    "about": "Move a node under another parent on the same screen",
+    "args": [
+      {
+        "help": "node as screen/node, e.g. home/card-burger",
+        "kind": "positional",
+        "name": "node",
+        "required": true
+      },
+      {
+        "help": "new parent node id, e.g. root or home/root; it must be a frame or group",
+        "kind": "flag",
+        "name": "parent",
+        "required": true
+      },
+      {
+        "help": "position among the new parent's children, 0 is first; default last",
+        "kind": "flag",
+        "name": "index",
+        "required": false
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "node mv",
+    "usage": "protodactyl node mv [OPTIONS] --parent <PARENT> <NODE>",
+    "writes": true
+  },
+  {
+    "about": "Remove a node; --cascade removes its children too",
+    "args": [
+      {
+        "help": "node as screen/node, e.g. home/card-burger",
+        "kind": "positional",
+        "name": "node",
+        "required": true
+      },
+      {
+        "help": "also remove the node's children; without it a node with children is refused",
+        "kind": "flag",
+        "name": "cascade",
+        "required": false
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "node rm",
+    "usage": "protodactyl node rm [OPTIONS] <NODE>",
+    "writes": true
+  },
+  {
+    "about": "Change fields of a node by dotted path",
+    "args": [
+      {
+        "help": "node as screen/node, e.g. home/card-burger",
+        "kind": "positional",
+        "name": "node",
+        "required": true
+      },
+      {
+        "help": "field=value pairs, e.g. text=Hello layout.gap=8 fill={color.primary}; a value that is valid JSON is read as JSON",
+        "kind": "positional",
+        "name": "pairs",
+        "required": true
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "node set",
+    "usage": "protodactyl node set [OPTIONS] <NODE> <K=V>...",
+    "writes": true
+  },
+  {
+    "about": "Remove fields from a node so they fall back to their defaults",
+    "args": [
+      {
+        "help": "node as screen/node, e.g. home/card-burger",
+        "kind": "positional",
+        "name": "node",
+        "required": true
+      },
+      {
+        "help": "field paths to remove, e.g. fill radius layout.gap",
+        "kind": "positional",
+        "name": "keys",
+        "required": true
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "node unset",
+    "usage": "protodactyl node unset [OPTIONS] <NODE> <KEY>...",
+    "writes": true
+  },
+  {
+    "about": "Redo what undo took back",
+    "args": [
+      {
+        "help": "How many history entries to step over",
+        "kind": "flag",
+        "name": "steps",
+        "required": false
+      },
+      {
+        "help": "Print the diff without writing anything",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      }
+    ],
+    "name": "redo",
+    "usage": "protodactyl redo [OPTIONS]",
+    "writes": true
+  },
+  {
+    "about": "Draw a screen (or every screen) as a PNG or SVG image",
+    "args": [
+      {
+        "help": "screen id, optionally with a state as screen@state, e.g. home or home@loading",
+        "kind": "positional",
+        "name": "screen",
+        "required": false
+      },
+      {
+        "help": "render every screen and every state; files go to design/.protodactyl/renders or --out-dir",
+        "kind": "flag",
+        "name": "all",
+        "required": false
+      },
+      {
+        "help": "write the image here; default design/.protodactyl/renders/<screen>.png",
+        "kind": "flag",
+        "name": "out",
+        "required": false
+      },
+      {
+        "help": "folder for the images of --all; default design/.protodactyl/renders",
+        "kind": "flag",
+        "name": "out-dir",
+        "required": false
+      },
+      {
+        "help": "image format: png or svg; default png, or the extension of --out",
+        "kind": "flag",
+        "name": "format",
+        "required": false,
+        "values": [
+          "png",
+          "svg"
+        ]
+      },
+      {
+        "help": "pixels per design unit, e.g. 2; default is the device density (2 or 3 on phones, so the PNG is large); --scale 1 gives a small PNG, enough for a quick look",
+        "kind": "flag",
+        "name": "scale",
+        "required": false
+      },
+      {
+        "help": "draw the device frame and system UI (status bar, home indicator) around the screen; default is the screen content only",
+        "kind": "flag",
+        "name": "frame",
+        "required": false
+      },
+      {
+        "help": "with --frame, draw the frame without the status bar and navigation bar; has no effect without --frame",
+        "kind": "flag",
+        "name": "no-system-ui",
+        "required": false
+      },
+      {
+        "help": "token mode to render, e.g. dark; default is the screen's mode or the first mode",
+        "kind": "flag",
+        "name": "mode",
+        "required": false
+      },
+      {
+        "help": "device id to render on, e.g. iphone-15; default is the screen's device",
+        "kind": "flag",
+        "name": "device",
+        "required": false
+      },
+      {
+        "help": "node id to outline in the image, e.g. card-burger; default none",
+        "kind": "flag",
+        "name": "highlight",
+        "required": false
+      }
+    ],
+    "name": "render",
+    "usage": "protodactyl render [OPTIONS] [SCREEN]",
+    "writes": false
+  },
+  {
+    "about": "Open the HTML compare report of a folder in the browser",
+    "args": [
+      {
+        "help": "report folder to open; default is the latest report of this project",
+        "kind": "positional",
+        "name": "folder",
+        "required": false
+      },
+      {
+        "help": "print the address and do not open a browser",
+        "kind": "flag",
+        "name": "no-open",
+        "required": false
+      }
+    ],
+    "name": "report open",
+    "usage": "protodactyl report open [OPTIONS] [FOLDER]",
+    "writes": false
+  },
+  {
+    "about": "Write a Jetpack Compose test that renders a screen",
+    "args": [
+      {
+        "help": "screen id, e.g. home",
+        "kind": "positional",
+        "name": "screen",
+        "required": true
+      },
+      {
+        "help": "Gradle module of the app, e.g. app; default is detected",
+        "kind": "flag",
+        "name": "module",
+        "required": false
+      },
+      {
+        "help": "package of the generated test, e.g. com.acme.app; default is detected",
+        "kind": "flag",
+        "name": "package",
+        "required": false
+      },
+      {
+        "help": "overwrite a file that already exists",
+        "kind": "flag",
+        "name": "force",
+        "required": false
+      },
+      {
+        "help": "also edit the Gradle files so the adapter is a test dependency",
+        "kind": "flag",
+        "name": "wire",
+        "required": false
+      },
+      {
+        "help": "path to the protodactyl Compose adapter project to depend on",
+        "kind": "flag",
+        "name": "adapter-path",
+        "required": false
+      },
+      {
+        "help": "depend on the adapter published to the local Maven repository",
+        "kind": "flag",
+        "name": "maven-local",
+        "required": false
+      }
+    ],
+    "name": "scaffold compose",
+    "usage": "protodactyl scaffold compose [OPTIONS] <SCREEN>",
+    "writes": false
+  },
+  {
+    "about": "Write a Flutter golden test that renders a screen",
+    "args": [
+      {
+        "help": "screen id, e.g. home",
+        "kind": "positional",
+        "name": "screen",
+        "required": true
+      },
+      {
+        "help": "path to the protodactyl Flutter adapter package to depend on",
+        "kind": "flag",
+        "name": "adapter-path",
+        "required": false
+      },
+      {
+        "help": "overwrite a file that already exists",
+        "kind": "flag",
+        "name": "force",
+        "required": false
+      }
+    ],
+    "name": "scaffold flutter",
+    "usage": "protodactyl scaffold flutter [OPTIONS] <SCREEN>",
+    "writes": false
+  },
+  {
+    "about": "Write a React Native test harness file that renders a screen",
+    "args": [
+      {
+        "help": "screen id, e.g. home",
+        "kind": "positional",
+        "name": "screen",
+        "required": true
+      },
+      {
+        "help": "import of the component that implements the screen, e.g. ../src/Home",
+        "kind": "flag",
+        "name": "component",
+        "required": false
+      },
+      {
+        "help": "overwrite a file that already exists",
+        "kind": "flag",
+        "name": "force",
+        "required": false
+      }
+    ],
+    "name": "scaffold rn",
+    "usage": "protodactyl scaffold rn [OPTIONS] <SCREEN>",
+    "writes": false
+  },
+  {
+    "about": "Record the page address of a screen so capture and compare can open it",
+    "args": [
+      {
+        "help": "screen id, e.g. home",
+        "kind": "positional",
+        "name": "screen",
+        "required": true
+      },
+      {
+        "help": "address of the page, e.g. http://localhost:3000/home",
+        "kind": "flag",
+        "name": "url",
+        "required": true
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "scaffold web",
+    "usage": "protodactyl scaffold web [OPTIONS] --url <URL> <SCREEN>",
+    "writes": true
+  },
+  {
+    "about": "Print the JSON Schema of a file kind (screen, tokens, ...) or of one node (schema node); schema ops lists every op with a one-line summary (--full for the whole JSON Schema) and schema op <name> shows one op in full",
+    "args": [
+      {
+        "help": "what to print the schema of: manifest, tokens, screen, component, flows, capture, node, ops, or op <name>",
+        "kind": "positional",
+        "name": "kind",
+        "required": false
+      },
+      {
+        "help": "op name, used with `schema op`, e.g. node.add",
+        "kind": "positional",
+        "name": "name",
+        "required": false
+      },
+      {
+        "help": "with `schema ops`: print the complete JSON Schema of every op (about 69 KB) instead of the one-line list",
+        "kind": "flag",
+        "name": "full",
+        "required": false
+      }
+    ],
+    "name": "schema",
+    "usage": "protodactyl schema [OPTIONS] [KIND] [NAME]",
+    "writes": false
+  },
+  {
+    "about": "Create an empty screen, or a copy of another with --from; use screen put to replace one",
+    "args": [
+      {
+        "help": "new screen id, lowercase kebab-case, e.g. checkout",
+        "kind": "positional",
+        "name": "id",
+        "required": true
+      },
+      {
+        "help": "device id for the screen, e.g. pixel-8; default is the project's default device",
+        "kind": "flag",
+        "name": "device",
+        "required": false
+      },
+      {
+        "help": "display name, e.g. \"Check out\"; default none",
+        "kind": "flag",
+        "name": "name",
+        "required": false
+      },
+      {
+        "help": "copy this existing screen id instead of starting empty",
+        "kind": "flag",
+        "name": "from",
+        "required": false
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "screen add",
+    "usage": "protodactyl screen add [OPTIONS] <ID>",
+    "writes": true
+  },
+  {
+    "about": "List screens with their name, device and states",
+    "args": [],
+    "name": "screen list",
+    "usage": "protodactyl screen list [OPTIONS]",
+    "writes": false
+  },
+  {
+    "about": "Create a screen from a whole screen JSON file, or replace it",
+    "args": [
+      {
+        "help": "path of a screen JSON file, or - for stdin",
+        "kind": "positional",
+        "name": "source",
+        "required": true
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "screen put",
+    "usage": "protodactyl screen put [OPTIONS] <FILE>",
+    "writes": true
+  },
+  {
+    "about": "Rename a screen id and rewrite every reference to it",
+    "args": [
+      {
+        "help": "current screen id, e.g. checkout",
+        "kind": "positional",
+        "name": "id",
+        "required": true
+      },
+      {
+        "help": "new screen id, lowercase kebab-case, e.g. payment",
+        "kind": "positional",
+        "name": "to",
+        "required": true
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "screen rename",
+    "usage": "protodactyl screen rename [OPTIONS] <ID> <TO>",
+    "writes": true
+  },
+  {
+    "about": "Remove a screen; --cascade also drops flow links and notes that point at it",
+    "args": [
+      {
+        "help": "screen id to remove, e.g. checkout",
+        "kind": "positional",
+        "name": "id",
+        "required": true
+      },
+      {
+        "help": "also remove flow links and annotations that reference the screen",
+        "kind": "flag",
+        "name": "cascade",
+        "required": false
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "screen rm",
+    "usage": "protodactyl screen rm [OPTIONS] <ID>",
+    "writes": true
+  },
+  {
+    "about": "Set screen fields: name, device, mode, notes, statusBar (auto, light-content or dark-content, or a map per mode)",
+    "args": [
+      {
+        "help": "screen id, e.g. home",
+        "kind": "positional",
+        "name": "id",
+        "required": true
+      },
+      {
+        "help": "field=value pairs, e.g. name=Home statusBar=light-content mode=dark; a value that is valid JSON is read as JSON",
+        "kind": "positional",
+        "name": "pairs",
+        "required": true
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "screen set",
+    "usage": "protodactyl screen set [OPTIONS] <ID> <K=V>...",
+    "writes": true
+  },
+  {
+    "about": "Print a screen's JSON file with its rev",
+    "args": [
+      {
+        "help": "screen id, e.g. home",
+        "kind": "positional",
+        "name": "screen",
+        "required": true
+      }
+    ],
+    "name": "screen show",
+    "usage": "protodactyl screen show [OPTIONS] <SCREEN>",
+    "writes": false
+  },
+  {
+    "about": "Serve the visual editor for this project on localhost",
+    "args": [
+      {
+        "help": "port to listen on, e.g. 4000; default is a free port chosen by the system",
+        "kind": "flag",
+        "name": "port",
+        "required": false
+      },
+      {
+        "help": "open the editor in the default browser; this is the default",
+        "kind": "flag",
+        "name": "open",
+        "required": false
+      },
+      {
+        "help": "print the address and do not open a browser",
+        "kind": "flag",
+        "name": "no-open",
+        "required": false
+      }
+    ],
+    "name": "serve",
+    "usage": "protodactyl serve [OPTIONS]",
+    "writes": false
+  },
+  {
+    "about": "Insert a snippet as one node tree under a parent, adding any design tokens it needs",
+    "args": [
+      {
+        "help": "screen id to insert into",
+        "kind": "positional",
+        "name": "screen",
+        "required": true
+      },
+      {
+        "help": "snippet name, for example tab-bar; run snippet list for all names",
+        "kind": "positional",
+        "name": "name",
+        "required": true
+      },
+      {
+        "help": "id of the node to insert under, for example root; a container that is not a text, icon or image",
+        "kind": "flag",
+        "name": "parent",
+        "required": true
+      },
+      {
+        "help": "id for the snippet's root node, default the snippet name; every other id in it is prefixed with this id",
+        "kind": "flag",
+        "name": "id",
+        "required": false
+      },
+      {
+        "help": "position among the parent's children, default last",
+        "kind": "flag",
+        "name": "index",
+        "required": false
+      },
+      {
+        "help": "set a snippet param, for example title=Home or items='[{\"icon\":\"house\",\"label\":\"Home\"}]'; a value that is valid JSON is read as JSON",
+        "kind": "flag",
+        "name": "set",
+        "required": false
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "snippet insert",
+    "usage": "protodactyl snippet insert [OPTIONS] --parent <PARENT> <SCREEN> <NAME>",
+    "writes": true
+  },
+  {
+    "about": "List every snippet with its description and param names",
+    "args": [],
+    "name": "snippet list",
+    "usage": "protodactyl snippet list [OPTIONS]",
+    "writes": false
+  },
+  {
+    "about": "Show a snippet's params, the tokens it uses and the node tree it inserts with default params",
+    "args": [
+      {
+        "help": "snippet name, for example tab-bar; run snippet list for all names",
+        "kind": "positional",
+        "name": "name",
+        "required": true
+      }
+    ],
+    "name": "snippet show",
+    "usage": "protodactyl snippet show [OPTIONS] <NAME>",
+    "writes": false
+  },
+  {
+    "about": "Add an empty named state to a screen",
+    "args": [
+      {
+        "help": "screen id, e.g. home",
+        "kind": "positional",
+        "name": "screen",
+        "required": true
+      },
+      {
+        "help": "new state name, lowercase kebab-case, e.g. loading",
+        "kind": "positional",
+        "name": "state",
+        "required": true
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "state add",
+    "usage": "protodactyl state add [OPTIONS] <SCREEN> <STATE>",
+    "writes": true
+  },
+  {
+    "about": "Add a node that only this state shows; creates the state when it is missing",
+    "args": [
+      {
+        "help": "screen id, e.g. home",
+        "kind": "positional",
+        "name": "screen",
+        "required": true
+      },
+      {
+        "help": "state name, e.g. loading",
+        "kind": "positional",
+        "name": "state",
+        "required": true
+      },
+      {
+        "help": "id of the node that will contain the new one, for example root",
+        "kind": "flag",
+        "name": "parent",
+        "required": true
+      },
+      {
+        "help": "position among the parent's children, 0 is first; without it the node is appended",
+        "kind": "flag",
+        "name": "index",
+        "required": false
+      },
+      {
+        "help": "the node as JSON, or @path to read it from a file; run `protodactyl schema node` for its fields",
+        "kind": "positional",
+        "name": "node",
+        "required": true
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "state add-node",
+    "usage": "protodactyl state add-node [OPTIONS] --parent <PARENT> <SCREEN> <STATE> <NODE_JSON>",
+    "writes": true
+  },
+  {
+    "about": "In a state, change fields of an existing node; creates the state when it is missing",
+    "args": [
+      {
+        "help": "screen id, e.g. home",
+        "kind": "positional",
+        "name": "screen",
+        "required": true
+      },
+      {
+        "help": "state name, e.g. error",
+        "kind": "positional",
+        "name": "state",
+        "required": true
+      },
+      {
+        "help": "id of the node to change in this state, e.g. email",
+        "kind": "positional",
+        "name": "node",
+        "required": true
+      },
+      {
+        "help": "field=value pairs, e.g. text=Failed fill={color.error}; dotted paths reach inside objects",
+        "kind": "positional",
+        "name": "pairs",
+        "required": true
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "state override",
+    "usage": "protodactyl state override [OPTIONS] <SCREEN> <STATE> <NODE> <K=V>...",
+    "writes": true
+  },
+  {
+    "about": "Remove a node and its children in this state only; creates the state when it is missing",
+    "args": [
+      {
+        "help": "screen id, e.g. home",
+        "kind": "positional",
+        "name": "screen",
+        "required": true
+      },
+      {
+        "help": "state name, e.g. loading",
+        "kind": "positional",
+        "name": "state",
+        "required": true
+      },
+      {
+        "help": "id of the node to remove",
+        "kind": "positional",
+        "name": "node",
+        "required": true
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "state remove-node",
+    "usage": "protodactyl state remove-node [OPTIONS] <SCREEN> <STATE> <NODE>",
+    "writes": true
+  },
+  {
+    "about": "Replace a node with another in this state only, keeping its position; creates the state when it is missing",
+    "args": [
+      {
+        "help": "screen id, e.g. home",
+        "kind": "positional",
+        "name": "screen",
+        "required": true
+      },
+      {
+        "help": "state name, e.g. loading",
+        "kind": "positional",
+        "name": "state",
+        "required": true
+      },
+      {
+        "help": "id of the node to replace",
+        "kind": "positional",
+        "name": "node",
+        "required": true
+      },
+      {
+        "help": "the replacement node as JSON, or @path to read it from a file; it may have a new id",
+        "kind": "positional",
+        "name": "with",
+        "required": true
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "state replace-node",
+    "usage": "protodactyl state replace-node [OPTIONS] <SCREEN> <STATE> <NODE> <NODE_JSON>",
+    "writes": true
+  },
+  {
+    "about": "Remove a state; --cascade also drops flow links that use it",
+    "args": [
+      {
+        "help": "screen id, e.g. home",
+        "kind": "positional",
+        "name": "screen",
+        "required": true
+      },
+      {
+        "help": "state name to remove, e.g. loading",
+        "kind": "positional",
+        "name": "state",
+        "required": true
+      },
+      {
+        "help": "also remove flow links that point at the state",
+        "kind": "flag",
+        "name": "cascade",
+        "required": false
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "state rm",
+    "usage": "protodactyl state rm [OPTIONS] <SCREEN> <STATE>",
+    "writes": true
+  },
+  {
+    "about": "Write the tokens as theme code for an app framework",
+    "args": [
+      {
+        "help": "framework: flutter, compose, rn or web; default is the project's first target",
+        "kind": "flag",
+        "name": "target",
+        "required": false
+      },
+      {
+        "help": "file to write, in your app's source tree and not in design/, e.g. lib/theme.dart",
+        "kind": "flag",
+        "name": "out",
+        "required": true
+      },
+      {
+        "help": "print the file instead of writing it",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      }
+    ],
+    "name": "token export",
+    "usage": "protodactyl token export [OPTIONS] --out <FILE>",
+    "writes": false
+  },
+  {
+    "about": "List tokens with their stored and resolved values",
+    "args": [
+      {
+        "help": "resolve values in this mode, e.g. dark; default the first mode",
+        "kind": "flag",
+        "name": "mode",
+        "required": false
+      }
+    ],
+    "name": "token list",
+    "usage": "protodactyl token list [OPTIONS]",
+    "writes": false
+  },
+  {
+    "about": "Rename a token and rewrite every reference to it",
+    "args": [
+      {
+        "help": "current token path, e.g. color.primary",
+        "kind": "positional",
+        "name": "from",
+        "required": true
+      },
+      {
+        "help": "new token path, e.g. color.brand",
+        "kind": "positional",
+        "name": "to",
+        "required": true
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "token rename",
+    "usage": "protodactyl token rename [OPTIONS] <FROM> <TO>",
+    "writes": true
+  },
+  {
+    "about": "Remove a token; refused while something still uses it",
+    "args": [
+      {
+        "help": "token path, e.g. color.primary",
+        "kind": "positional",
+        "name": "path",
+        "required": true
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "token rm",
+    "usage": "protodactyl token rm [OPTIONS] <PATH>",
+    "writes": true
+  },
+  {
+    "about": "Create or change a token; a JSON object keyed by the project's modes sets every mode at once",
+    "args": [
+      {
+        "help": "token path, e.g. color.primary or space.md",
+        "kind": "positional",
+        "name": "path",
+        "required": true
+      },
+      {
+        "help": "the value, e.g. #2563EB or 16; for every mode at once give {\"light\":\"#fff\",\"dark\":\"#000\"} with exactly the project's modes",
+        "kind": "positional",
+        "name": "value",
+        "required": true
+      },
+      {
+        "help": "set the value for this mode only, e.g. dark; default is every mode (or the single value)",
+        "kind": "flag",
+        "name": "mode",
+        "required": false
+      },
+      {
+        "help": "token type: color, dimension, number, typography, fontFamily, fontWeight, duration or shadow; needed for a new token whose type cannot be guessed",
+        "kind": "flag",
+        "name": "type",
+        "required": false
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "token set",
+    "usage": "protodactyl token set [OPTIONS] <PATH> <VALUE>",
+    "writes": true
+  },
+  {
+    "about": "Undo the most recent recorded write (CLI or editor)",
+    "args": [
+      {
+        "help": "How many history entries to step over",
+        "kind": "flag",
+        "name": "steps",
+        "required": false
+      },
+      {
+        "help": "Print the diff without writing anything",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      }
+    ],
+    "name": "undo",
+    "usage": "protodactyl undo [OPTIONS]",
+    "writes": true
+  },
+  {
+    "about": "Check every file in design/ and print errors and warnings with hints",
+    "args": [],
+    "name": "validate",
+    "usage": "protodactyl validate [OPTIONS]",
+    "writes": false
+  }
+]

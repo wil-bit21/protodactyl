@@ -1,0 +1,101 @@
+{
+  "schema": "protodactyl.capture/1",
+  "source": "flutter-host",
+  "adapter": {
+    "name": "protodactyl_flutter",
+    "version": "0.1.0",
+    "frameworkVersion": "3.50.3"
+  },
+  "screen": "login",
+  "state": "default",
+  "device": "pixel-8",
+  "viewport": {
+    "width": 412,
+    "height": 915,
+    "density": 2.625
+  },
+  "image": "screen.png",
+  "systemUi": "excluded",
+  "elements": [
+    {
+      "id": null,
+      "nativeType": "Material",
+      "role": "none",
+      "bounds": [
+        0,
+        0,
+        412,
+        915
+      ],
+      "text": null,
+      "style": {
+        "background": "#FEF7FF"
+      },
+      "styleSource": "exact",
+      "children": [
+        {
+          "id": "title",
+          "nativeType": "Text",
+          "role": "none",
+          "bounds": [
+            0,
+            0,
+            169.75,
+            30
+          ],
+          "text": "Sign in",
+          "style": {
+            "color": "#111827",
+            "fontSize": 24,
+            "fontWeight": 700,
+            "fontFamily": "Roboto",
+            "lineHeight": 30
+          },
+          "styleSource": "exact",
+          "children": []
+        },
+        {
+          "id": "card",
+          "nativeType": "Container",
+          "role": "none",
+          "bounds": [
+            0,
+            30,
+            300,
+            80
+          ],
+          "text": null,
+          "style": {
+            "background": "#2563EB80",
+            "radius": 12
+          },
+          "styleSource": "exact",
+          "children": []
+        },
+        {
+          "id": "submit",
+          "nativeType": "FilledButton",
+          "role": "button",
+          "bounds": [
+            0,
+            110,
+            200,
+            48
+          ],
+          "text": "Submit",
+          "style": {
+            "color": "#FFFFFF",
+            "fontSize": 14,
+            "lineHeight": 20.02,
+            "fontWeight": 500,
+            "fontFamily": "Roboto",
+            "background": "#2563EB",
+            "radius": 12
+          },
+          "styleSource": "exact",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

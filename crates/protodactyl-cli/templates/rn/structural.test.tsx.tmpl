@@ -1,0 +1,36 @@
+import { render } from "@testing-library/react-native";
+import { captureStructure } from "@protodactyl/react-native/structural";
+import screen from "./{{screen}}.screen";
+
+const state = process.env.PROTODACTYL_STATE ?? "default";
+const device = process.env.PROTODACTYL_DEVICE ?? "{{device}}";
+const out =
+  process.env.PROTODACTYL_OUT ?? "protodactyl/captures/{{screen}}." + state + ".json";
+
+function readViewport() {
+  const match = /^(\d+(?:\.\d+)?)x(\d+(?:\.\d+)?)@(\d+(?:\.\d+)?)$/.exec(
+    process.env.PROTODACTYL_VIEWPORT ?? "",
+  );
+  if (!match) return undefined;
+  return {
+    width: Number(match[1]),
+    height: Number(match[2]),
+    density: Number(match[3]),
+  };
+}
+
+test("{{screen}} structural capture", async () => {
+  const props = screen.states[state];
+  if (props === undefined) {
+    throw new Error(`unknown protodactyl state "${state}"`);
+  }
+  const Component = screen.component;
+  const result = await render(<Component {...props} />);
+  captureStructure(result, {
+    screen: process.env.PROTODACTYL_SCREEN ?? "{{screen}}",
+    state,
+    device,
+    out,
+    viewport: readViewport(),
+  });
+});

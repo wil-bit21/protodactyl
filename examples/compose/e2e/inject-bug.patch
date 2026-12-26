@@ -1,0 +1,13 @@
+diff --git a/app/src/main/kotlin/dev/protodactyl/example/LoginScreen.kt b/app/src/main/kotlin/dev/protodactyl/example/LoginScreen.kt
+index 9d895c3..2407572 100644
+--- a/app/src/main/kotlin/dev/protodactyl/example/LoginScreen.kt
++++ b/app/src/main/kotlin/dev/protodactyl/example/LoginScreen.kt
+@@ -69,7 +69,7 @@ fun LoginScreen(emailError: String? = null, loading: Boolean = false, onSignIn:
+                 onClick = onSignIn,
+                 modifier = Modifier
+                     .fillMaxWidth()
+-                    .height(48.dp)
++                    .height(44.dp)
+                     .testTag("submit"),
+                 enabled = !loading,
+                 shape = RoundedCornerShape(AppRadius.md),

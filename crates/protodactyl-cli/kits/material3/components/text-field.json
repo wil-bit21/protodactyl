@@ -1,0 +1,214 @@
+{
+  "base": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "fill": "{color.on-surface-variant}",
+                "id": "label",
+                "style": "{type.caption}",
+                "text": "{props.label}",
+                "type": "text"
+              },
+              {
+                "fill": "{color.on-surface}",
+                "id": "value",
+                "style": "{type.body}",
+                "text": "{props.value}",
+                "type": "text"
+              }
+            ],
+            "id": "content",
+            "layout": {
+              "align": "start",
+              "justify": "center",
+              "mode": "column",
+              "padding": [
+                0,
+                16,
+                0,
+                16
+              ]
+            },
+            "size": {
+              "h": "fill",
+              "w": "fill"
+            },
+            "type": "frame"
+          },
+          {
+            "fill": "{color.on-surface-variant}",
+            "id": "indicator",
+            "size": {
+              "h": 1,
+              "w": "fill"
+            },
+            "type": "rect"
+          }
+        ],
+        "clip": true,
+        "id": "container",
+        "layout": {
+          "align": "stretch",
+          "justify": "space-between",
+          "mode": "column"
+        },
+        "size": {
+          "h": 56,
+          "w": "fill"
+        },
+        "type": "frame"
+      },
+      {
+        "children": [
+          {
+            "fill": "{color.on-surface-variant}",
+            "id": "helper",
+            "style": "{type.caption}",
+            "text": "{props.helper}",
+            "type": "text"
+          }
+        ],
+        "id": "helper-row",
+        "layout": {
+          "mode": "row",
+          "padding": [
+            0,
+            16,
+            0,
+            16
+          ]
+        },
+        "size": {
+          "h": "hug",
+          "w": "fill"
+        },
+        "type": "frame"
+      }
+    ],
+    "id": "text-field",
+    "layout": {
+      "align": "stretch",
+      "gap": "{space.xs}",
+      "mode": "column"
+    },
+    "name": "Text field",
+    "role": "textfield",
+    "size": {
+      "h": "hug",
+      "w": "fill"
+    },
+    "type": "frame"
+  },
+  "id": "text-field",
+  "props": {
+    "helper": {
+      "default": null,
+      "type": "text"
+    },
+    "label": {
+      "default": "Label",
+      "type": "text"
+    },
+    "value": {
+      "default": null,
+      "type": "text"
+    }
+  },
+  "schema": "protodactyl/1",
+  "variantRules": [
+    {
+      "set": {
+        "fill": "{color.surface-container-highest}",
+        "radius": [
+          4,
+          4,
+          0,
+          0
+        ]
+      },
+      "target": "container",
+      "when": {
+        "kind": "filled"
+      }
+    },
+    {
+      "set": {
+        "radius": 4,
+        "stroke": {
+          "color": "{color.outline}",
+          "width": 1
+        }
+      },
+      "target": "container",
+      "when": {
+        "kind": "outlined"
+      }
+    },
+    {
+      "set": {
+        "visible": false
+      },
+      "target": "indicator",
+      "when": {
+        "kind": "outlined"
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.error}"
+      },
+      "target": "label",
+      "when": {
+        "error": true
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.error}"
+      },
+      "target": "helper",
+      "when": {
+        "error": true
+      }
+    },
+    {
+      "set": {
+        "fill": "{color.error}",
+        "size": {
+          "h": 2,
+          "w": "fill"
+        }
+      },
+      "target": "indicator",
+      "when": {
+        "error": true
+      }
+    },
+    {
+      "set": {
+        "stroke": {
+          "color": "{color.error}",
+          "width": 2
+        }
+      },
+      "target": "container",
+      "when": {
+        "error": true,
+        "kind": "outlined"
+      }
+    }
+  ],
+  "variants": {
+    "error": [
+      false,
+      true
+    ],
+    "kind": [
+      "filled",
+      "outlined"
+    ]
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "description": "Search field: rounded pill with a search icon and placeholder text, 36 high on iOS and 56 high (Material 3) on Android",
+  "params": {
+    "placeholder": {
+      "kind": "text",
+      "default": "Search",
+      "description": "grey text inside the field"
+    },
+    "platform": {
+      "kind": "choice",
+      "default": "adaptive",
+      "description": "adaptive draws the iOS form on iOS and web devices and the Material 3 form on Android devices, decided when rendering; ios or android fix one form",
+      "choices": [
+        "adaptive",
+        "ios",
+        "android"
+      ]
+    }
+  },
+  "tokens": [
+    "color.on-surface",
+    "color.on-surface-variant",
+    "color.surface-container",
+    "radius.full",
+    "space.md",
+    "space.sm",
+    "type.body"
+  ],
+  "template": {
+    "id": "search-bar",
+    "type": "frame",
+    "name": "Search bar",
+    "layout": {
+      "mode": "column",
+      "padding": [
+        0,
+        "{space.md}",
+        0,
+        "{space.md}"
+      ]
+    },
+    "size": {
+      "w": "fill",
+      "h": "hug"
+    },
+    "children": [
+      {
+        "id": "pill",
+        "type": "frame",
+        "role": "textfield",
+        "layout": {
+          "mode": "row",
+          "align": "center",
+          "gap": {
+            "$switch": "platform",
+            "ios": "{space.sm}",
+            "android": 12
+          },
+          "padding": {
+            "$switch": "platform",
+            "ios": [
+              0,
+              12,
+              0,
+              12
+            ],
+            "android": [
+              0,
+              16,
+              0,
+              16
+            ]
+          }
+        },
+        "size": {
+          "w": "fill",
+          "h": {
+            "$switch": "platform",
+            "ios": 36,
+            "android": 56
+          }
+        },
+        "fill": "{color.surface-container}",
+        "radius": {
+          "$switch": "platform",
+          "ios": "{radius.full}",
+          "android": 28
+        },
+        "children": [
+          {
+            "id": "icon",
+            "type": "icon",
+            "src": "search",
+            "size": {
+              "$switch": "platform",
+              "ios": {
+                "w": 20,
+                "h": 20
+              },
+              "android": {
+                "w": 24,
+                "h": 24
+              }
+            },
+            "fill": {
+              "$switch": "platform",
+              "ios": "{color.on-surface-variant}",
+              "android": "{color.on-surface}"
+            }
+          },
+          {
+            "id": "placeholder",
+            "type": "text",
+            "text": "{param.placeholder}",
+            "style": {
+              "$switch": "platform",
+              "ios": "{type.body}",
+              "android": {
+                "fontFamily": "Inter",
+                "fontSize": 16,
+                "fontWeight": 400,
+                "lineHeight": 24
+              }
+            },
+            "fill": "{color.on-surface-variant}",
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "maxLines": 1,
+            "overflow": "ellipsis"
+          }
+        ]
+      }
+    ]
+  }
+}

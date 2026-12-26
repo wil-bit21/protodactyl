@@ -1,0 +1,110 @@
+{
+  "schema": "protodactyl.capture/1",
+  "source": "web",
+  "adapter": {
+    "name": "protodactyl-web",
+    "version": "0.1.0"
+  },
+  "screen": "login",
+  "state": "default",
+  "device": "pixel-8",
+  "viewport": {
+    "width": 412,
+    "height": 915,
+    "density": 2.625
+  },
+  "image": "capture.png",
+  "systemUi": "excluded",
+  "elements": [
+    {
+      "id": "root",
+      "nativeType": "div",
+      "role": "none",
+      "bounds": [
+        0,
+        0,
+        412,
+        915
+      ],
+      "text": null,
+      "style": {},
+      "styleSource": "exact",
+      "children": []
+    },
+    {
+      "id": "title",
+      "nativeType": "div",
+      "role": "none",
+      "bounds": [
+        24,
+        24,
+        172.578125,
+        32
+      ],
+      "text": "Welcome back",
+      "style": {},
+      "styleSource": "exact",
+      "children": []
+    },
+    {
+      "id": "subtitle",
+      "nativeType": "div",
+      "role": "none",
+      "bounds": [
+        24,
+        72,
+        345.046875,
+        48
+      ],
+      "text": "Sign in to continue and pick up where you left off",
+      "style": {},
+      "styleSource": "exact",
+      "children": []
+    },
+    {
+      "id": "card",
+      "nativeType": "div",
+      "role": "none",
+      "bounds": [
+        24,
+        136,
+        300,
+        80
+      ],
+      "text": null,
+      "style": {},
+      "styleSource": "exact",
+      "children": []
+    },
+    {
+      "id": "block",
+      "nativeType": "div",
+      "role": "none",
+      "bounds": [
+        24,
+        232,
+        40,
+        40
+      ],
+      "text": null,
+      "style": {},
+      "styleSource": "exact",
+      "children": []
+    },
+    {
+      "id": "dot",
+      "nativeType": "div",
+      "role": "none",
+      "bounds": [
+        24,
+        288,
+        2,
+        2
+      ],
+      "text": null,
+      "style": {},
+      "styleSource": "exact",
+      "children": []
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "schema": "protodactyl/1",
+  "id": "absolute-cases",
+  "name": "Absolute cases",
+  "device": "pixel-8",
+  "root": {
+    "id": "root",
+    "type": "frame",
+    "layout": {
+      "mode": "column",
+      "padding": 24,
+      "align": "stretch"
+    },
+    "size": {
+      "w": "fill",
+      "h": "fill"
+    },
+    "children": [
+      {
+        "id": "stage",
+        "type": "frame",
+        "layout": {
+          "mode": "none"
+        },
+        "size": {
+          "w": "fill",
+          "h": 240
+        },
+        "children": [
+          {
+            "id": "badge",
+            "type": "frame",
+            "size": {
+              "w": 48,
+              "h": 24
+            },
+            "position": {
+              "x": 8,
+              "y": 8,
+              "absolute": true
+            },
+            "constraints": {
+              "h": "right",
+              "v": "top"
+            },
+            "fill": "#EF4444"
+          },
+          {
+            "id": "bar",
+            "type": "frame",
+            "size": {
+              "w": 10,
+              "h": 8
+            },
+            "position": {
+              "x": 16,
+              "y": 48,
+              "absolute": true
+            },
+            "constraints": {
+              "h": "left-right",
+              "v": "top"
+            },
+            "fill": "#F59E0B"
+          },
+          {
+            "id": "half",
+            "type": "frame",
+            "size": {
+              "w": 50,
+              "h": 32
+            },
+            "position": {
+              "x": 0,
+              "y": 72,
+              "absolute": true
+            },
+            "constraints": {
+              "h": "scale",
+              "v": "top"
+            },
+            "fill": "#10B981"
+          },
+          {
+            "id": "centered",
+            "type": "frame",
+            "size": {
+              "w": 60,
+              "h": 20
+            },
+            "position": {
+              "x": 10,
+              "y": -5,
+              "absolute": true
+            },
+            "constraints": {
+              "h": "center",
+              "v": "center"
+            },
+            "fill": "#3B82F6"
+          },
+          {
+            "id": "bottom-bar",
+            "type": "frame",
+            "size": {
+              "w": 24,
+              "h": 8
+            },
+            "position": {
+              "x": 24,
+              "y": 12,
+              "absolute": true
+            },
+            "constraints": {
+              "h": "left",
+              "v": "bottom"
+            },
+            "fill": "#8B5CF6"
+          },
+          {
+            "id": "vertical-half",
+            "type": "frame",
+            "size": {
+              "w": 24,
+              "h": 50
+            },
+            "position": {
+              "x": 200,
+              "y": 10,
+              "absolute": true
+            },
+            "constraints": {
+              "h": "left",
+              "v": "scale"
+            },
+            "fill": "#EC4899"
+          },
+          {
+            "id": "stretched-height",
+            "type": "frame",
+            "size": {
+              "w": 8,
+              "h": 10
+            },
+            "position": {
+              "x": 280,
+              "y": 16,
+              "absolute": true
+            },
+            "constraints": {
+              "h": "left",
+              "v": "top-bottom"
+            },
+            "fill": "#EF4444"
+          },
+          {
+            "id": "text-parent",
+            "type": "frame",
+            "layout": {
+              "mode": "column",
+              "align": "stretch"
+            },
+            "size": {
+              "w": 144,
+              "h": 72
+            },
+            "position": {
+              "x": 16,
+              "y": 112,
+              "absolute": true
+            },
+            "constraints": {
+              "h": "left",
+              "v": "top"
+            },
+            "children": [
+              {
+                "id": "long-text",
+                "type": "text",
+                "text": "This text wraps inside its constrained parent.",
+                "style": "{type.body}",
+                "size": {
+                  "w": "hug",
+                  "h": "hug"
+                }
+              }
+            ],
+            "fill": "#F3F4F6"
+          }
+        ],
+        "fill": "#F3F4F6"
+      },
+      {
+        "id": "root-overlay",
+        "type": "frame",
+        "size": {
+          "w": 20,
+          "h": 20
+        },
+        "position": {
+          "x": 8,
+          "y": 8,
+          "absolute": true
+        },
+        "constraints": {
+          "h": "right",
+          "v": "bottom"
+        },
+        "fill": "#F59E0B"
+      }
+    ],
+    "fill": "#E5E7EB"
+  }
+}

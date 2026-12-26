@@ -1,0 +1,407 @@
+{
+ "device": "iphone-15",
+ "height": 852,
+ "insets": [
+  59,
+  0,
+  34,
+  0
+ ],
+ "mode": "light",
+ "root": {
+  "box": [
+   0,
+   0,
+   393,
+   852
+  ],
+  "children": [
+   {
+    "box": [
+     0,
+     0,
+     393,
+     103
+    ],
+    "children": [
+     {
+      "box": [
+       16,
+       67,
+       361,
+       28
+      ],
+      "children": [],
+      "id": "title",
+      "resolved": {
+       "textStyle": {
+        "fontSize": 22,
+        "fontWeight": 700,
+        "lineHeight": 28
+       }
+      },
+      "size": {
+       "h": "hug",
+       "w": "fill"
+      },
+      "text": "Popular near you",
+      "tokens": {},
+      "type": "text"
+     }
+    ],
+    "id": "header",
+    "resolved": {
+     "layout": {
+      "mode": "column",
+      "padding": [
+       8,
+       16,
+       8,
+       16
+      ]
+     }
+    },
+    "safeArea": [
+     "top"
+    ],
+    "size": {
+     "h": "hug",
+     "w": "fill"
+    },
+    "tokens": {},
+    "type": "frame"
+   },
+   {
+    "box": [
+     0,
+     103,
+     393,
+     650
+    ],
+    "children": [
+     {
+      "box": [
+       16,
+       -1,
+       361,
+       120
+      ],
+      "children": [],
+      "id": "card-1",
+      "resolved": {
+       "fill": {
+        "color": "#F4D7C1"
+       },
+       "radius": [
+        16,
+        16,
+        16,
+        16
+       ]
+      },
+      "size": {
+       "h": 120,
+       "w": "fill"
+      },
+      "tokens": {},
+      "type": "frame"
+     },
+     {
+      "box": [
+       16,
+       131,
+       361,
+       120
+      ],
+      "children": [],
+      "id": "card-2",
+      "resolved": {
+       "fill": {
+        "color": "#D9E7F5"
+       },
+       "radius": [
+        16,
+        16,
+        16,
+        16
+       ]
+      },
+      "size": {
+       "h": 120,
+       "w": "fill"
+      },
+      "tokens": {},
+      "type": "frame"
+     },
+     {
+      "box": [
+       16,
+       263,
+       361,
+       120
+      ],
+      "children": [],
+      "id": "card-3",
+      "resolved": {
+       "fill": {
+        "color": "#F4D7C1"
+       },
+       "radius": [
+        16,
+        16,
+        16,
+        16
+       ]
+      },
+      "size": {
+       "h": 120,
+       "w": "fill"
+      },
+      "tokens": {},
+      "type": "frame"
+     },
+     {
+      "box": [
+       16,
+       395,
+       361,
+       120
+      ],
+      "children": [],
+      "id": "card-4",
+      "resolved": {
+       "fill": {
+        "color": "#D9E7F5"
+       },
+       "radius": [
+        16,
+        16,
+        16,
+        16
+       ]
+      },
+      "size": {
+       "h": 120,
+       "w": "fill"
+      },
+      "tokens": {},
+      "type": "frame"
+     },
+     {
+      "box": [
+       16,
+       527,
+       361,
+       120
+      ],
+      "children": [],
+      "id": "card-5",
+      "resolved": {
+       "fill": {
+        "color": "#F4D7C1"
+       },
+       "radius": [
+        16,
+        16,
+        16,
+        16
+       ]
+      },
+      "size": {
+       "h": 120,
+       "w": "fill"
+      },
+      "tokens": {},
+      "type": "frame"
+     },
+     {
+      "box": [
+       16,
+       659,
+       361,
+       120
+      ],
+      "children": [],
+      "id": "card-6",
+      "resolved": {
+       "fill": {
+        "color": "#D9E7F5"
+       },
+       "radius": [
+        16,
+        16,
+        16,
+        16
+       ]
+      },
+      "size": {
+       "h": 120,
+       "w": "fill"
+      },
+      "tokens": {},
+      "type": "frame"
+     },
+     {
+      "box": [
+       16,
+       791,
+       361,
+       120
+      ],
+      "children": [],
+      "id": "card-7",
+      "offscreen": true,
+      "resolved": {
+       "fill": {
+        "color": "#F4D7C1"
+       },
+       "radius": [
+        16,
+        16,
+        16,
+        16
+       ]
+      },
+      "size": {
+       "h": 120,
+       "w": "fill"
+      },
+      "tokens": {},
+      "type": "frame"
+     },
+     {
+      "box": [
+       16,
+       923,
+       361,
+       120
+      ],
+      "children": [],
+      "id": "card-8",
+      "offscreen": true,
+      "resolved": {
+       "fill": {
+        "color": "#D9E7F5"
+       },
+       "radius": [
+        16,
+        16,
+        16,
+        16
+       ]
+      },
+      "size": {
+       "h": 120,
+       "w": "fill"
+      },
+      "tokens": {},
+      "type": "frame"
+     }
+    ],
+    "id": "feed",
+    "resolved": {
+     "layout": {
+      "gap": 12,
+      "mode": "column",
+      "padding": [
+       16,
+       16,
+       16,
+       16
+      ]
+     }
+    },
+    "scroll": {
+     "axis": "y",
+     "contentH": 1076,
+     "contentW": 393,
+     "x": 0,
+     "y": 120
+    },
+    "size": {
+     "h": "fill",
+     "w": "fill"
+    },
+    "tokens": {},
+    "type": "frame"
+   },
+   {
+    "box": [
+     0,
+     753,
+     393,
+     99
+    ],
+    "children": [
+     {
+      "box": [
+       0,
+       761,
+       393,
+       49
+      ],
+      "children": [],
+      "id": "tab-row",
+      "resolved": {
+       "fill": {
+        "color": "#B9C9E6"
+       }
+      },
+      "size": {
+       "h": 49,
+       "w": "fill"
+      },
+      "tokens": {},
+      "type": "frame"
+     }
+    ],
+    "id": "tabs",
+    "resolved": {
+     "fill": {
+      "color": "#E5E5EA"
+     },
+     "layout": {
+      "mode": "row",
+      "padding": [
+       8,
+       0,
+       8,
+       0
+      ]
+     }
+    },
+    "safeArea": [
+     "bottom"
+    ],
+    "size": {
+     "h": "hug",
+     "w": "fill"
+    },
+    "tokens": {},
+    "type": "frame"
+   }
+  ],
+  "id": "root",
+  "insets": [
+   59,
+   0,
+   34,
+   0
+  ],
+  "resolved": {
+   "layout": {
+    "mode": "column"
+   }
+  },
+  "size": {
+   "h": "fill",
+   "w": "fill"
+  },
+  "tokens": {},
+  "type": "frame"
+ },
+ "screen": "m10-scroll",
+ "state": "scrolled",
+ "statusBar": "auto",
+ "width": 393
+}

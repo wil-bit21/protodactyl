@@ -1,0 +1,111 @@
+{
+  "schema": "protodactyl.capture/1",
+  "source": "web",
+  "screen": "login",
+  "state": "default",
+  "device": "pixel-8",
+  "viewport": {
+    "width": 412,
+    "height": 915,
+    "density": 2.625
+  },
+  "systemUi": "excluded",
+  "elements": [
+    {
+      "id": "mock-root",
+      "nativeType": "div",
+      "role": "none",
+      "bounds": [
+        0,
+        0,
+        412,
+        915
+      ],
+      "text": null,
+      "styleSource": "exact",
+      "children": [
+        {
+          "id": "mock-title",
+          "nativeType": "h1",
+          "role": "heading",
+          "bounds": [
+            24,
+            24,
+            364,
+            32
+          ],
+          "text": "Welcome back",
+          "styleSource": "exact",
+          "children": []
+        },
+        {
+          "id": "mock-subtitle",
+          "nativeType": "p",
+          "role": "none",
+          "bounds": [
+            24,
+            72,
+            364,
+            24
+          ],
+          "text": "Sign in to continue",
+          "styleSource": "exact",
+          "children": []
+        },
+        {
+          "id": "mock-submit",
+          "nativeType": "button",
+          "role": "button",
+          "bounds": [
+            24,
+            112,
+            364,
+            48
+          ],
+          "text": null,
+          "styleSource": "exact",
+          "children": [
+            {
+              "id": "mock-submit.label",
+              "nativeType": "span",
+              "role": "none",
+              "bounds": [
+                179.8,
+                124,
+                52.4,
+                24
+              ],
+              "text": "Sign in",
+              "styleSource": "exact",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "mock-hidden",
+          "nativeType": "p",
+          "role": "none",
+          "bounds": [
+            24,
+            200,
+            100,
+            20
+          ],
+          "text": "Hidden",
+          "styleSource": "exact",
+          "children": [],
+          "visible": false
+        },
+        {
+          "id": "mock-boundless",
+          "nativeType": "div",
+          "role": "none",
+          "bounds": null,
+          "text": null,
+          "styleSource": "exact",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "protodactyl/1",
+  "id": "solid",
+  "name": "Solid",
+  "device": "pixel-8",
+  "mode": "light",
+  "root": {
+    "id": "root",
+    "type": "frame",
+    "layout": { "mode": "column", "gap": 16, "padding": [24, 24, 24, 24], "align": "start" },
+    "size": { "w": "fill", "h": "fill" },
+    "fill": "{color.surface}",
+    "children": [
+      { "id": "header", "type": "frame", "size": { "w": 364, "h": 56 }, "fill": "{color.primary}" },
+      { "id": "button", "type": "frame", "size": { "w": 364, "h": 48 }, "fill": "{color.on-surface}" },
+      { "id": "card", "type": "frame", "size": { "w": 200, "h": 120 }, "fill": "{color.primary}" }
+    ]
+  }
+}

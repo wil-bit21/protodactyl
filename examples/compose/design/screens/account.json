@@ -1,0 +1,156 @@
+{
+  "schema": "protodactyl/1",
+  "id": "account",
+  "name": "Account",
+  "device": "pixel-8",
+  "mode": "light",
+  "notes": "A typical Material 3 screen: top app bar, outlined text field with label and error, image, list item, filled button and Inter text.",
+  "root": {
+    "id": "root",
+    "type": "frame",
+    "layout": {
+      "mode": "column",
+      "align": "stretch"
+    },
+    "size": {
+      "w": "fill",
+      "h": "fill"
+    },
+    "fill": "{color.surface}",
+    "children": [
+      {
+        "id": "appbar",
+        "type": "frame",
+        "layout": {
+          "mode": "row",
+          "padding": [
+            0,
+            16,
+            0,
+            16
+          ],
+          "align": "center"
+        },
+        "size": {
+          "w": "fill",
+          "h": 64
+        },
+        "fill": "{color.surface}",
+        "children": [
+          {
+            "id": "appbar-title",
+            "type": "text",
+            "role": "heading",
+            "text": "Account",
+            "style": {
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": 600,
+              "lineHeight": 24
+            },
+            "fill": "{color.on-surface}"
+          }
+        ]
+      },
+      {
+        "id": "body",
+        "type": "frame",
+        "layout": {
+          "mode": "column",
+          "gap": "{space.md}",
+          "padding": "{space.lg}",
+          "align": "start"
+        },
+        "size": {
+          "w": "fill",
+          "h": "fill"
+        },
+        "fill": "{color.surface}",
+        "children": [
+          {
+            "id": "avatar",
+            "type": "image",
+            "role": "image",
+            "src": "images/avatar.png",
+            "size": {
+              "w": 64,
+              "h": 64
+            }
+          },
+          {
+            "id": "email",
+            "type": "instance",
+            "component": "text-field",
+            "variant": {
+              "error": true
+            },
+            "props": {
+              "helper": "Enter a valid email",
+              "label": "Email"
+            }
+          },
+          {
+            "id": "plan",
+            "type": "frame",
+            "layout": {
+              "mode": "column",
+              "padding": [
+                12,
+                0,
+                0,
+                16
+              ],
+              "align": "start"
+            },
+            "size": {
+              "w": "fill",
+              "h": 72
+            },
+            "children": [
+              {
+                "id": "plan-title",
+                "type": "text",
+                "text": "Pro plan",
+                "style": "{type.body}",
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "plan-subtitle",
+                "type": "text",
+                "text": "Renews on 1 January",
+                "style": "{type.body}",
+                "fill": "{color.on-surface}"
+              }
+            ]
+          },
+          {
+            "id": "footnote",
+            "type": "text",
+            "text": "Typeset in Inter",
+            "style": "{type.body}",
+            "fill": "{color.on-surface}"
+          },
+          {
+            "id": "spacer",
+            "type": "frame",
+            "size": {
+              "w": "fill",
+              "h": "fill"
+            }
+          },
+          {
+            "id": "save",
+            "type": "instance",
+            "component": "button",
+            "variant": {
+              "kind": "primary"
+            },
+            "props": {
+              "label": "Save changes"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

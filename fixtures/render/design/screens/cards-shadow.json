@@ -1,0 +1,518 @@
+{
+  "schema": "protodactyl/1",
+  "id": "cards-shadow",
+  "name": "Shadow cards",
+  "device": "pixel-8",
+  "root": {
+    "id": "root",
+    "type": "frame",
+    "layout": {
+      "mode": "column",
+      "gap": 12,
+      "padding": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "align": "stretch"
+    },
+    "size": {
+      "w": "fill",
+      "h": "fill"
+    },
+    "fill": "{color.surface}",
+    "children": [
+      {
+        "id": "card0",
+        "type": "frame",
+        "layout": {
+          "mode": "row",
+          "gap": 12,
+          "padding": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "align": "center"
+        },
+        "size": {
+          "w": "fill",
+          "h": 64
+        },
+        "radius": 12,
+        "fill": "#F1F5F9",
+        "effects": [
+          {
+            "type": "drop-shadow",
+            "x": 0,
+            "y": 4,
+            "blur": 12,
+            "spread": 0,
+            "color": "#00000040"
+          }
+        ],
+        "children": [
+          {
+            "id": "card0-icon",
+            "type": "icon",
+            "src": "icons/star.svg",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "{color.primary}"
+          },
+          {
+            "id": "card0-title",
+            "type": "text",
+            "text": "Card 0",
+            "fill": "{color.on-surface}"
+          }
+        ]
+      },
+      {
+        "id": "card1",
+        "type": "frame",
+        "layout": {
+          "mode": "row",
+          "gap": 12,
+          "padding": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "align": "center"
+        },
+        "size": {
+          "w": "fill",
+          "h": 64
+        },
+        "radius": 12,
+        "fill": "#F1F5F9",
+        "effects": [
+          {
+            "type": "drop-shadow",
+            "x": 0,
+            "y": 4,
+            "blur": 12,
+            "spread": 0,
+            "color": "#00000040"
+          }
+        ],
+        "children": [
+          {
+            "id": "card1-icon",
+            "type": "icon",
+            "src": "icons/star.svg",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "{color.primary}"
+          },
+          {
+            "id": "card1-title",
+            "type": "text",
+            "text": "Card 1",
+            "fill": "{color.on-surface}"
+          }
+        ]
+      },
+      {
+        "id": "card2",
+        "type": "frame",
+        "layout": {
+          "mode": "row",
+          "gap": 12,
+          "padding": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "align": "center"
+        },
+        "size": {
+          "w": "fill",
+          "h": 64
+        },
+        "radius": 12,
+        "fill": "#F1F5F9",
+        "effects": [
+          {
+            "type": "drop-shadow",
+            "x": 0,
+            "y": 4,
+            "blur": 12,
+            "spread": 0,
+            "color": "#00000040"
+          }
+        ],
+        "children": [
+          {
+            "id": "card2-icon",
+            "type": "icon",
+            "src": "icons/star.svg",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "{color.primary}"
+          },
+          {
+            "id": "card2-title",
+            "type": "text",
+            "text": "Card 2",
+            "fill": "{color.on-surface}"
+          }
+        ]
+      },
+      {
+        "id": "card3",
+        "type": "frame",
+        "layout": {
+          "mode": "row",
+          "gap": 12,
+          "padding": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "align": "center"
+        },
+        "size": {
+          "w": "fill",
+          "h": 64
+        },
+        "radius": 12,
+        "fill": "#F1F5F9",
+        "effects": [
+          {
+            "type": "drop-shadow",
+            "x": 0,
+            "y": 4,
+            "blur": 12,
+            "spread": 0,
+            "color": "#00000040"
+          }
+        ],
+        "children": [
+          {
+            "id": "card3-icon",
+            "type": "icon",
+            "src": "icons/star.svg",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "{color.primary}"
+          },
+          {
+            "id": "card3-title",
+            "type": "text",
+            "text": "Card 3",
+            "fill": "{color.on-surface}"
+          }
+        ]
+      },
+      {
+        "id": "card4",
+        "type": "frame",
+        "layout": {
+          "mode": "row",
+          "gap": 12,
+          "padding": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "align": "center"
+        },
+        "size": {
+          "w": "fill",
+          "h": 64
+        },
+        "radius": 12,
+        "fill": "#F1F5F9",
+        "effects": [
+          {
+            "type": "drop-shadow",
+            "x": 0,
+            "y": 4,
+            "blur": 12,
+            "spread": 0,
+            "color": "#00000040"
+          }
+        ],
+        "children": [
+          {
+            "id": "card4-icon",
+            "type": "icon",
+            "src": "icons/star.svg",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "{color.primary}"
+          },
+          {
+            "id": "card4-title",
+            "type": "text",
+            "text": "Card 4",
+            "fill": "{color.on-surface}"
+          }
+        ]
+      },
+      {
+        "id": "card5",
+        "type": "frame",
+        "layout": {
+          "mode": "row",
+          "gap": 12,
+          "padding": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "align": "center"
+        },
+        "size": {
+          "w": "fill",
+          "h": 64
+        },
+        "radius": 12,
+        "fill": "#F1F5F9",
+        "effects": [
+          {
+            "type": "drop-shadow",
+            "x": 0,
+            "y": 4,
+            "blur": 12,
+            "spread": 0,
+            "color": "#00000040"
+          }
+        ],
+        "children": [
+          {
+            "id": "card5-icon",
+            "type": "icon",
+            "src": "icons/star.svg",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "{color.primary}"
+          },
+          {
+            "id": "card5-title",
+            "type": "text",
+            "text": "Card 5",
+            "fill": "{color.on-surface}"
+          }
+        ]
+      },
+      {
+        "id": "card6",
+        "type": "frame",
+        "layout": {
+          "mode": "row",
+          "gap": 12,
+          "padding": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "align": "center"
+        },
+        "size": {
+          "w": "fill",
+          "h": 64
+        },
+        "radius": 12,
+        "fill": "#F1F5F9",
+        "effects": [
+          {
+            "type": "drop-shadow",
+            "x": 0,
+            "y": 4,
+            "blur": 12,
+            "spread": 0,
+            "color": "#00000040"
+          }
+        ],
+        "children": [
+          {
+            "id": "card6-icon",
+            "type": "icon",
+            "src": "icons/star.svg",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "{color.primary}"
+          },
+          {
+            "id": "card6-title",
+            "type": "text",
+            "text": "Card 6",
+            "fill": "{color.on-surface}"
+          }
+        ]
+      },
+      {
+        "id": "card7",
+        "type": "frame",
+        "layout": {
+          "mode": "row",
+          "gap": 12,
+          "padding": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "align": "center"
+        },
+        "size": {
+          "w": "fill",
+          "h": 64
+        },
+        "radius": 12,
+        "fill": "#F1F5F9",
+        "effects": [
+          {
+            "type": "drop-shadow",
+            "x": 0,
+            "y": 4,
+            "blur": 12,
+            "spread": 0,
+            "color": "#00000040"
+          }
+        ],
+        "children": [
+          {
+            "id": "card7-icon",
+            "type": "icon",
+            "src": "icons/star.svg",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "{color.primary}"
+          },
+          {
+            "id": "card7-title",
+            "type": "text",
+            "text": "Card 7",
+            "fill": "{color.on-surface}"
+          }
+        ]
+      },
+      {
+        "id": "card8",
+        "type": "frame",
+        "layout": {
+          "mode": "row",
+          "gap": 12,
+          "padding": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "align": "center"
+        },
+        "size": {
+          "w": "fill",
+          "h": 64
+        },
+        "radius": 12,
+        "fill": "#F1F5F9",
+        "effects": [
+          {
+            "type": "drop-shadow",
+            "x": 0,
+            "y": 4,
+            "blur": 12,
+            "spread": 0,
+            "color": "#00000040"
+          }
+        ],
+        "children": [
+          {
+            "id": "card8-icon",
+            "type": "icon",
+            "src": "icons/star.svg",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "{color.primary}"
+          },
+          {
+            "id": "card8-title",
+            "type": "text",
+            "text": "Card 8",
+            "fill": "{color.on-surface}"
+          }
+        ]
+      },
+      {
+        "id": "card9",
+        "type": "frame",
+        "layout": {
+          "mode": "row",
+          "gap": 12,
+          "padding": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "align": "center"
+        },
+        "size": {
+          "w": "fill",
+          "h": 64
+        },
+        "radius": 12,
+        "fill": "#F1F5F9",
+        "effects": [
+          {
+            "type": "drop-shadow",
+            "x": 0,
+            "y": 4,
+            "blur": 12,
+            "spread": 0,
+            "color": "#00000040"
+          }
+        ],
+        "children": [
+          {
+            "id": "card9-icon",
+            "type": "icon",
+            "src": "icons/star.svg",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "{color.primary}"
+          },
+          {
+            "id": "card9-title",
+            "type": "text",
+            "text": "Card 9",
+            "fill": "{color.on-surface}"
+          }
+        ]
+      }
+    ]
+  }
+}

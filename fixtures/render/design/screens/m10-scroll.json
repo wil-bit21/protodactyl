@@ -1,0 +1,205 @@
+{
+  "schema": "protodactyl/1",
+  "id": "m10-scroll",
+  "name": "M10 scroll",
+  "device": "iphone-15",
+  "root": {
+    "id": "root",
+    "type": "frame",
+    "layout": {
+      "mode": "column",
+      "gap": 0
+    },
+    "size": {
+      "w": "fill",
+      "h": "fill"
+    },
+    "children": [
+      {
+        "id": "header",
+        "type": "frame",
+        "layout": {
+          "mode": "column",
+          "padding": [
+            8,
+            16,
+            8,
+            16
+          ]
+        },
+        "safeArea": [
+          "top"
+        ],
+        "size": {
+          "w": "fill"
+        },
+        "children": [
+          {
+            "id": "title",
+            "type": "text",
+            "text": "Popular near you",
+            "style": {
+              "fontSize": 22,
+              "lineHeight": 28,
+              "fontWeight": 700
+            },
+            "size": {
+              "w": "fill"
+            }
+          }
+        ]
+      },
+      {
+        "id": "feed",
+        "type": "frame",
+        "layout": {
+          "mode": "column",
+          "gap": 12,
+          "padding": 16
+        },
+        "scroll": {
+          "axis": "y"
+        },
+        "size": {
+          "w": "fill",
+          "h": "fill"
+        },
+        "children": [
+          {
+            "id": "card-1",
+            "type": "frame",
+            "size": {
+              "w": "fill",
+              "h": 120
+            },
+            "radius": 16,
+            "fill": "#F4D7C1"
+          },
+          {
+            "id": "card-2",
+            "type": "frame",
+            "size": {
+              "w": "fill",
+              "h": 120
+            },
+            "radius": 16,
+            "fill": "#D9E7F5"
+          },
+          {
+            "id": "card-3",
+            "type": "frame",
+            "size": {
+              "w": "fill",
+              "h": 120
+            },
+            "radius": 16,
+            "fill": "#F4D7C1"
+          },
+          {
+            "id": "card-4",
+            "type": "frame",
+            "size": {
+              "w": "fill",
+              "h": 120
+            },
+            "radius": 16,
+            "fill": "#D9E7F5"
+          },
+          {
+            "id": "card-5",
+            "type": "frame",
+            "size": {
+              "w": "fill",
+              "h": 120
+            },
+            "radius": 16,
+            "fill": "#F4D7C1"
+          },
+          {
+            "id": "card-6",
+            "type": "frame",
+            "size": {
+              "w": "fill",
+              "h": 120
+            },
+            "radius": 16,
+            "fill": "#D9E7F5"
+          },
+          {
+            "id": "card-7",
+            "type": "frame",
+            "size": {
+              "w": "fill",
+              "h": 120
+            },
+            "radius": 16,
+            "fill": "#F4D7C1"
+          },
+          {
+            "id": "card-8",
+            "type": "frame",
+            "size": {
+              "w": "fill",
+              "h": 120
+            },
+            "radius": 16,
+            "fill": "#D9E7F5"
+          }
+        ]
+      },
+      {
+        "id": "tabs",
+        "type": "frame",
+        "layout": {
+          "mode": "row",
+          "padding": [
+            8,
+            0,
+            8,
+            0
+          ]
+        },
+        "safeArea": [
+          "bottom"
+        ],
+        "size": {
+          "w": "fill"
+        },
+        "children": [
+          {
+            "id": "tab-row",
+            "type": "frame",
+            "size": {
+              "w": "fill",
+              "h": 49
+            },
+            "fill": "#B9C9E6"
+          }
+        ],
+        "fill": "#E5E5EA"
+      }
+    ]
+  },
+  "states": {
+    "scrolled": {
+      "overrides": [
+        {
+          "target": "feed",
+          "set": {
+            "scroll.y": 120
+          }
+        }
+      ]
+    },
+    "end": {
+      "overrides": [
+        {
+          "target": "feed",
+          "set": {
+            "scroll.y": 5000
+          }
+        }
+      ]
+    }
+  }
+}

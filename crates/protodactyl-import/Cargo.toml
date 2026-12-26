@@ -1,0 +1,17 @@
+[package]
+name = "protodactyl-import"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+protodactyl-model = { path = "../protodactyl-model" }
+protodactyl-compare = { path = "../protodactyl-compare" }
+protodactyl-render = { path = "../protodactyl-render" }
+serde_json.workspace = true
+protodactyl-ops = { path = "../protodactyl-ops" }
+serde.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

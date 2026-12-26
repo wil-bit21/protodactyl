@@ -1,0 +1,55 @@
+{
+  "recorded": false,
+  "calls": [
+    {
+      "args": [
+        "shell",
+        "wm",
+        "size"
+      ],
+      "out": "wm_size.txt"
+    },
+    {
+      "args": [
+        "shell",
+        "wm",
+        "density"
+      ],
+      "out": "wm_density.txt"
+    },
+    {
+      "args": [
+        "shell",
+        "dumpsys",
+        "window"
+      ],
+      "out": "window.txt"
+    },
+    {
+      "args": [
+        "shell",
+        "uiautomator",
+        "dump",
+        "/sdcard/protodactyl-dump.xml"
+      ],
+      "text": "UI hierchary dumped to: /sdcard/protodactyl-dump.xml"
+    },
+    {
+      "args": [
+        "exec-out",
+        "cat",
+        "/sdcard/protodactyl-dump.xml"
+      ],
+      "out": "dump.xml"
+    },
+    {
+      "args": [
+        "shell",
+        "rm",
+        "-f",
+        "/sdcard/protodactyl-dump.xml"
+      ],
+      "text": ""
+    }
+  ]
+}

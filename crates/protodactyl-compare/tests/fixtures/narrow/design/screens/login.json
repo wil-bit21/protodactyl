@@ -1,0 +1,55 @@
+{
+  "schema": "protodactyl/1",
+  "id": "login",
+  "name": "Log in",
+  "device": "tiny",
+  "mode": "light",
+  "root": {
+    "id": "root",
+    "type": "frame",
+    "layout": {
+      "mode": "column",
+      "gap": 16,
+      "padding": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "align": "stretch"
+    },
+    "size": {
+      "w": "fill",
+      "h": "fill"
+    },
+    "fill": "{color.surface}",
+    "children": [
+      {
+        "id": "title",
+        "type": "text",
+        "text": "Welcome back",
+        "style": "{type.headline}",
+        "fill": "{color.on-surface}",
+        "role": "heading"
+      },
+      {
+        "id": "subtitle",
+        "type": "text",
+        "text": "Sign in to continue",
+        "style": "{type.body}",
+        "fill": "{color.on-surface}"
+      },
+      {
+        "id": "submit",
+        "type": "instance",
+        "component": "button",
+        "variant": {
+          "kind": "primary"
+        },
+        "props": {
+          "label": "Sign in"
+        }
+      }
+    ]
+  }
+}

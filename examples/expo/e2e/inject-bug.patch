@@ -1,0 +1,11 @@
+--- a/app/index.tsx
++++ b/app/index.tsx
+@@ -89,7 +89,7 @@
+     alignItems: "center",
+     justifyContent: "center",
+     gap: spacing.sm,
+-    height: 48,
++    height: 44,
+     paddingVertical: 12,
+     paddingHorizontal: 20,
+     borderRadius: radius.md,

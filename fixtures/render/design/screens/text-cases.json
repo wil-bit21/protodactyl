@@ -1,0 +1,57 @@
+{
+  "schema": "protodactyl/1",
+  "id": "text-cases",
+  "name": "Text cases",
+  "device": "pixel-8",
+  "root": {
+    "id": "root",
+    "type": "frame",
+    "layout": {
+      "mode": "column",
+      "gap": 8,
+      "align": "start"
+    },
+    "size": {
+      "w": "fill",
+      "h": "fill"
+    },
+    "children": [
+      {
+        "id": "hug-text",
+        "type": "text",
+        "text": "Sign in",
+        "style": "{type.label}"
+      },
+      {
+        "id": "narrow-column",
+        "type": "frame",
+        "layout": {
+          "mode": "column",
+          "align": "stretch"
+        },
+        "size": {
+          "w": 96,
+          "h": "hug"
+        },
+        "children": [
+          {
+            "id": "wrapped-text",
+            "type": "text",
+            "text": "Shown on first launch and after logout.",
+            "style": "{type.body}",
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            }
+          }
+        ]
+      },
+      {
+        "id": "rounding-case",
+        "type": "text",
+        "text": "Welcome, Protodactyl",
+        "style": "{type.headline}"
+      }
+    ]
+  }
+}

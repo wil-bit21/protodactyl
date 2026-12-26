@@ -1,0 +1,18 @@
+{
+  "recorded": true,
+  "calls": [
+    {"args": ["devices", "-l"], "out": "devices.txt"},
+    {"args": ["shell", "wm", "size"], "out": "wm_size.txt"},
+    {"args": ["shell", "wm", "density"], "out": "wm_density.txt"},
+    {"args": ["shell", "getprop", "ro.build.version.release"], "text": "17\r\n"},
+    {"args": ["shell", "getprop", "ro.build.version.sdk"], "text": "37\r\n"},
+    {"args": ["shell", "getprop", "ro.product.model"], "text": "sdk_gphone16k_x86_64\r\n"},
+    {"args": ["shell", "settings", "get", "system", "font_scale"], "text": "1.0\r\n"},
+    {"args": ["shell", "cmd", "uimode", "night"], "text": "Night mode: no\r\n"},
+    {"args": ["shell", "dumpsys", "window"], "out": "window.txt"},
+    {"args": ["shell", "uiautomator", "dump", "/sdcard/protodactyl-dump.xml"], "text": "UI hierchary dumped to: /sdcard/protodactyl-dump.xml\r\n"},
+    {"args": ["exec-out", "cat", "/sdcard/protodactyl-dump.xml"], "out": "dump.xml"},
+    {"args": ["shell", "rm", "-f", "/sdcard/protodactyl-dump.xml"], "text": ""},
+    {"args": ["exec-out", "screencap", "-p"], "out": "screen.png"}
+  ]
+}

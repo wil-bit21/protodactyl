@@ -1,0 +1,23 @@
+{
+  "description": "Empty strip as tall as the device's status bar and cutout; put it first in a screen whose top is not an app-bar or large-title, which take the inset themselves",
+  "params": {},
+  "tokens": [
+    "color.surface"
+  ],
+  "template": {
+    "id": "status-pad",
+    "type": "frame",
+    "name": "Status pad",
+    "layout": {
+      "mode": "column"
+    },
+    "size": {
+      "w": "fill",
+      "h": "hug"
+    },
+    "fill": "{color.surface}",
+    "safeArea": [
+      "top"
+    ]
+  }
+}

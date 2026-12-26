@@ -1,0 +1,43 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.89"
+license = "MIT"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+sha2 = "0.10"
+tempfile = "3"
+schemars = "1"
+serde_path_to_error = "0.1"
+strsim = "0.11"
+similar = "2"
+clap = { version = "4", features = ["derive"] }
+assert_cmd = "2"
+predicates = "3"
+cosmic-text = { version = "0.19", default-features = false, features = ["std", "swash"] }
+fontdb = { version = "0.23", default-features = false }
+swash = { version = "0.2", default-features = false }
+taffy = { version = "0.16.1", default-features = false, features = ["std", "taffy_tree", "flexbox", "grid"] }
+tiny-skia = { version = "0.11", default-features = false, features = ["std", "simd"] }
+png = "0.17"
+resvg = { version = "=0.44.0", default-features = false }
+image = { version = "=0.25.5", default-features = false, features = ["png", "jpeg", "webp"] }
+svgtypes = "=0.15.3"
+pathfinding = "4"
+chromiumoxide = { version = "=0.7.0", default-features = false, features = ["tokio-runtime"] }
+tokio = { version = "1.47", default-features = false, features = ["rt", "time", "net", "io-util", "sync", "macros", "process"] }
+futures = { version = "0.3", default-features = false, features = ["std"] }
+time = { version = "0.3", default-features = false, features = ["parsing", "std"] }
+roxmltree = "0.20"
+
+[profile.release]
+opt-level = 3
+strip = "symbols"
+lto = "fat"
+codegen-units = 1

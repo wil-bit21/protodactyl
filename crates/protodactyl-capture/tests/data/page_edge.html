@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; background: #FFFFFF; font-family: "Arial", sans-serif; }
+.box { height: 20px; }
+#oklch { background: oklch(0.6 0.2 250); }
+#p3 { background: color(display-p3 1 0 0); color: lab(50% 40 59); }
+#named { background: rebeccapurple; }
+#clear { background: transparent; }
+#zero { height: 0; }
+#rich { margin: 0; font-size: 20px; }
+#hidden-wrapper { display: none; }
+</style>
+</head>
+<body>
+<div class="box" id="oklch" data-mock-id="oklch-box"></div>
+<div class="box" id="p3" data-mock-id="p3-box"></div>
+<div class="box" id="named" data-mock-id="named-box"></div>
+<div class="box" id="clear" data-mock-id="clear-box"></div>
+<h1 id="rich" data-mock-id="rich">Welcome <em>back</em> <span>friend</span></h1>
+<div id="zero" data-mock-id="zero-wrapper"><p style="margin:0;height:20px" data-mock-id="inside">hi</p></div>
+<div id="hidden-wrapper" data-mock-id="hidden-wrapper"><p data-mock-id="inner">x</p></div>
+<img id="plain-img" width="20" height="20" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+<svg id="plain-svg" width="16" height="16"><rect width="16" height="16"></rect></svg>
+<canvas id="plain-canvas" width="10" height="10"></canvas>
+<img id="hidden-img" width="20" height="20" alt="" style="display:none" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+</body>
+</html>

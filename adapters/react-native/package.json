@@ -1,0 +1,72 @@
+{
+  "name": "@protodactyl/react-native",
+  "version": "0.1.0",
+  "description": "Protodactyl adapter for React Native and Expo: per-state harness routes and structural capture",
+  "license": "MIT",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./structural": {
+      "types": "./dist/structural.d.ts",
+      "default": "./dist/structural.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "structural": [
+        "dist/structural.d.ts"
+      ]
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "jest",
+    "prepare": "npm run build"
+  },
+  "peerDependencies": {
+    "@testing-library/react-native": ">=14.1.1",
+    "react": ">=19",
+    "react-native": ">=0.78",
+    "test-renderer": "^1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@testing-library/react-native": {
+      "optional": true
+    },
+    "test-renderer": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@react-native/normalize-colors": "0.88.2"
+  },
+  "devDependencies": {
+    "@testing-library/react-native": "14.1.1",
+    "@types/jest": "30.0.0",
+    "@types/node": "~22.13.0",
+    "@types/react": "~19.3.0",
+    "ajv": "^8.17.1",
+    "expo": "58.1.2",
+    "jest": "~30.5.2",
+    "jest-expo": "~58.0.16",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-web": "~0.21.4",
+    "test-renderer": "1.3.3",
+    "typescript": "~6.0.3"
+  }
+}

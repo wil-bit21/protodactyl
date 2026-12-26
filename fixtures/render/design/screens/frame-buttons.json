@@ -1,0 +1,594 @@
+{
+  "schema": "protodactyl/1",
+  "id": "frame-buttons",
+  "name": "Frame buttons",
+  "device": "small-android",
+  "root": {
+    "id": "root",
+    "type": "frame",
+    "layout": {
+      "mode": "column",
+      "gap": 0
+    },
+    "size": {
+      "w": "fill",
+      "h": "fill"
+    },
+    "fill": "{color.surface}",
+    "children": [
+      {
+        "id": "app-bar",
+        "type": "frame",
+        "layout": {
+          "mode": "row",
+          "gap": 24,
+          "padding": [
+            14,
+            16,
+            14,
+            16
+          ],
+          "align": "center"
+        },
+        "children": [
+          {
+            "id": "back",
+            "type": "icon",
+            "src": "arrow-left",
+            "size": {
+              "w": 24,
+              "h": 24
+            },
+            "fill": "{color.on-surface}"
+          },
+          {
+            "id": "title",
+            "type": "text",
+            "text": "Settings",
+            "style": {
+              "fontSize": 20,
+              "fontWeight": 500,
+              "lineHeight": 28
+            },
+            "fill": "{color.on-surface}"
+          }
+        ],
+        "size": {
+          "w": "fill"
+        },
+        "safeArea": [
+          "top"
+        ],
+        "fill": "#F1F5F9"
+      },
+      {
+        "id": "list",
+        "type": "frame",
+        "layout": {
+          "mode": "column",
+          "gap": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "align": "start"
+        },
+        "children": [
+          {
+            "id": "wifi",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 16,
+              "padding": [
+                12,
+                16,
+                12,
+                16
+              ],
+              "align": "center"
+            },
+            "children": [
+              {
+                "id": "wifi-icon",
+                "type": "icon",
+                "src": "wifi",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "{color.primary}"
+              },
+              {
+                "id": "wifi-text",
+                "type": "frame",
+                "layout": {
+                  "mode": "column",
+                  "gap": 1,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": "start"
+                },
+                "children": [
+                  {
+                    "id": "wifi-title",
+                    "type": "text",
+                    "text": "Network and internet",
+                    "style": {
+                      "fontSize": 16,
+                      "fontWeight": 500,
+                      "lineHeight": 22
+                    },
+                    "fill": "{color.on-surface}"
+                  },
+                  {
+                    "id": "wifi-sub",
+                    "type": "text",
+                    "text": "Wi-Fi, mobile data",
+                    "style": {
+                      "fontSize": 13,
+                      "fontWeight": 400,
+                      "lineHeight": 18
+                    },
+                    "fill": "#64748B"
+                  }
+                ],
+                "size": {
+                  "w": "fill"
+                }
+              }
+            ],
+            "size": {
+              "w": "fill"
+            }
+          },
+          {
+            "id": "bt",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 16,
+              "padding": [
+                12,
+                16,
+                12,
+                16
+              ],
+              "align": "center"
+            },
+            "children": [
+              {
+                "id": "bt-icon",
+                "type": "icon",
+                "src": "bluetooth",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "{color.primary}"
+              },
+              {
+                "id": "bt-text",
+                "type": "frame",
+                "layout": {
+                  "mode": "column",
+                  "gap": 1,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": "start"
+                },
+                "children": [
+                  {
+                    "id": "bt-title",
+                    "type": "text",
+                    "text": "Connected devices",
+                    "style": {
+                      "fontSize": 16,
+                      "fontWeight": 500,
+                      "lineHeight": 22
+                    },
+                    "fill": "{color.on-surface}"
+                  },
+                  {
+                    "id": "bt-sub",
+                    "type": "text",
+                    "text": "Bluetooth, pairing",
+                    "style": {
+                      "fontSize": 13,
+                      "fontWeight": 400,
+                      "lineHeight": 18
+                    },
+                    "fill": "#64748B"
+                  }
+                ],
+                "size": {
+                  "w": "fill"
+                }
+              }
+            ],
+            "size": {
+              "w": "fill"
+            }
+          },
+          {
+            "id": "display",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 16,
+              "padding": [
+                12,
+                16,
+                12,
+                16
+              ],
+              "align": "center"
+            },
+            "children": [
+              {
+                "id": "display-icon",
+                "type": "icon",
+                "src": "sun",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "{color.primary}"
+              },
+              {
+                "id": "display-text",
+                "type": "frame",
+                "layout": {
+                  "mode": "column",
+                  "gap": 1,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": "start"
+                },
+                "children": [
+                  {
+                    "id": "display-title",
+                    "type": "text",
+                    "text": "Display",
+                    "style": {
+                      "fontSize": 16,
+                      "fontWeight": 500,
+                      "lineHeight": 22
+                    },
+                    "fill": "{color.on-surface}"
+                  },
+                  {
+                    "id": "display-sub",
+                    "type": "text",
+                    "text": "Dark theme, font size",
+                    "style": {
+                      "fontSize": 13,
+                      "fontWeight": 400,
+                      "lineHeight": 18
+                    },
+                    "fill": "#64748B"
+                  }
+                ],
+                "size": {
+                  "w": "fill"
+                }
+              }
+            ],
+            "size": {
+              "w": "fill"
+            }
+          },
+          {
+            "id": "sound",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 16,
+              "padding": [
+                12,
+                16,
+                12,
+                16
+              ],
+              "align": "center"
+            },
+            "children": [
+              {
+                "id": "sound-icon",
+                "type": "icon",
+                "src": "volume-2",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "{color.primary}"
+              },
+              {
+                "id": "sound-text",
+                "type": "frame",
+                "layout": {
+                  "mode": "column",
+                  "gap": 1,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": "start"
+                },
+                "children": [
+                  {
+                    "id": "sound-title",
+                    "type": "text",
+                    "text": "Sound and vibration",
+                    "style": {
+                      "fontSize": 16,
+                      "fontWeight": 500,
+                      "lineHeight": 22
+                    },
+                    "fill": "{color.on-surface}"
+                  },
+                  {
+                    "id": "sound-sub",
+                    "type": "text",
+                    "text": "Volume, ringtone",
+                    "style": {
+                      "fontSize": 13,
+                      "fontWeight": 400,
+                      "lineHeight": 18
+                    },
+                    "fill": "#64748B"
+                  }
+                ],
+                "size": {
+                  "w": "fill"
+                }
+              }
+            ],
+            "size": {
+              "w": "fill"
+            }
+          },
+          {
+            "id": "notif",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 16,
+              "padding": [
+                12,
+                16,
+                12,
+                16
+              ],
+              "align": "center"
+            },
+            "children": [
+              {
+                "id": "notif-icon",
+                "type": "icon",
+                "src": "bell",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "{color.primary}"
+              },
+              {
+                "id": "notif-text",
+                "type": "frame",
+                "layout": {
+                  "mode": "column",
+                  "gap": 1,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": "start"
+                },
+                "children": [
+                  {
+                    "id": "notif-title",
+                    "type": "text",
+                    "text": "Notifications",
+                    "style": {
+                      "fontSize": 16,
+                      "fontWeight": 500,
+                      "lineHeight": 22
+                    },
+                    "fill": "{color.on-surface}"
+                  },
+                  {
+                    "id": "notif-sub",
+                    "type": "text",
+                    "text": "App notifications, do not disturb",
+                    "style": {
+                      "fontSize": 13,
+                      "fontWeight": 400,
+                      "lineHeight": 18
+                    },
+                    "fill": "#64748B"
+                  }
+                ],
+                "size": {
+                  "w": "fill"
+                }
+              }
+            ],
+            "size": {
+              "w": "fill"
+            }
+          },
+          {
+            "id": "privacy",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 16,
+              "padding": [
+                12,
+                16,
+                12,
+                16
+              ],
+              "align": "center"
+            },
+            "children": [
+              {
+                "id": "privacy-icon",
+                "type": "icon",
+                "src": "lock",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "{color.primary}"
+              },
+              {
+                "id": "privacy-text",
+                "type": "frame",
+                "layout": {
+                  "mode": "column",
+                  "gap": 1,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": "start"
+                },
+                "children": [
+                  {
+                    "id": "privacy-title",
+                    "type": "text",
+                    "text": "Privacy",
+                    "style": {
+                      "fontSize": 16,
+                      "fontWeight": 500,
+                      "lineHeight": 22
+                    },
+                    "fill": "{color.on-surface}"
+                  },
+                  {
+                    "id": "privacy-sub",
+                    "type": "text",
+                    "text": "Permissions, activity controls",
+                    "style": {
+                      "fontSize": 13,
+                      "fontWeight": 400,
+                      "lineHeight": 18
+                    },
+                    "fill": "#64748B"
+                  }
+                ],
+                "size": {
+                  "w": "fill"
+                }
+              }
+            ],
+            "size": {
+              "w": "fill"
+            }
+          },
+          {
+            "id": "battery",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 16,
+              "padding": [
+                12,
+                16,
+                12,
+                16
+              ],
+              "align": "center"
+            },
+            "children": [
+              {
+                "id": "battery-icon",
+                "type": "icon",
+                "src": "battery-full",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "{color.primary}"
+              },
+              {
+                "id": "battery-text",
+                "type": "frame",
+                "layout": {
+                  "mode": "column",
+                  "gap": 1,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": "start"
+                },
+                "children": [
+                  {
+                    "id": "battery-title",
+                    "type": "text",
+                    "text": "Battery",
+                    "style": {
+                      "fontSize": 16,
+                      "fontWeight": 500,
+                      "lineHeight": 22
+                    },
+                    "fill": "{color.on-surface}"
+                  },
+                  {
+                    "id": "battery-sub",
+                    "type": "text",
+                    "text": "86% charged",
+                    "style": {
+                      "fontSize": 13,
+                      "fontWeight": 400,
+                      "lineHeight": 18
+                    },
+                    "fill": "#64748B"
+                  }
+                ],
+                "size": {
+                  "w": "fill"
+                }
+              }
+            ],
+            "size": {
+              "w": "fill"
+            }
+          }
+        ],
+        "size": {
+          "w": "fill",
+          "h": "fill"
+        },
+        "safeArea": [
+          "bottom"
+        ]
+      }
+    ]
+  }
+}

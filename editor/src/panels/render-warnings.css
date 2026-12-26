@@ -1,0 +1,50 @@
+.render-warnings {
+  position: absolute;
+  top: 48px;
+  left: 8px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  max-width: min(360px, calc(100% - 16px));
+  max-height: 30%;
+  overflow: auto;
+  background: var(--bg-raised);
+  border: 1px solid var(--warn);
+  border-radius: var(--radius-lg);
+  font-size: 12px;
+}
+
+.render-warning {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 8px;
+  overflow-wrap: anywhere;
+}
+
+.render-warning {
+  border-top: 1px solid var(--border);
+}
+
+.render-warnings-toggle {
+  flex: none;
+  color: var(--warn);
+  text-align: left;
+}
+
+.render-warnings-toggle::before {
+  content: "▸ ";
+}
+
+.render-warnings-toggle[aria-expanded="true"]::before {
+  content: "▾ ";
+}
+
+.render-warning-message {
+  color: var(--warn);
+}
+
+.render-warning-hint {
+  color: var(--text-2);
+}

@@ -1,0 +1,605 @@
+{
+  "schema": "protodactyl/1",
+  "id": "frame-ios",
+  "name": "Frame iOS",
+  "device": "iphone-15",
+  "statusBar": "light-content",
+  "root": {
+    "id": "root",
+    "type": "frame",
+    "layout": {
+      "mode": "column",
+      "gap": 0
+    },
+    "size": {
+      "w": "fill",
+      "h": "fill"
+    },
+    "fill": "{color.surface}",
+    "children": [
+      {
+        "id": "header",
+        "type": "frame",
+        "layout": {
+          "mode": "column",
+          "gap": 14,
+          "padding": [
+            10,
+            20,
+            18,
+            20
+          ],
+          "align": "start"
+        },
+        "children": [
+          {
+            "id": "greeting-row",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": "center"
+            },
+            "children": [
+              {
+                "id": "greeting",
+                "type": "frame",
+                "layout": {
+                  "mode": "column",
+                  "gap": 2,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": "start"
+                },
+                "children": [
+                  {
+                    "id": "hello",
+                    "type": "text",
+                    "text": "Good morning",
+                    "style": {
+                      "fontSize": 14,
+                      "fontWeight": 500,
+                      "lineHeight": 20
+                    },
+                    "fill": "#CBD5E1"
+                  },
+                  {
+                    "id": "name",
+                    "type": "text",
+                    "text": "Ana Costa",
+                    "style": "{type.headline}",
+                    "fill": "#F8FAFC"
+                  }
+                ],
+                "size": {
+                  "w": "fill"
+                }
+              },
+              {
+                "id": "me",
+                "type": "frame",
+                "size": {
+                  "w": 44,
+                  "h": 44
+                },
+                "radius": 22.0,
+                "fill": {
+                  "type": "placeholder",
+                  "seed": "ana-costa",
+                  "label": "Ana Costa",
+                  "style": "avatar"
+                }
+              }
+            ],
+            "size": {
+              "w": "fill"
+            }
+          },
+          {
+            "id": "search",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 8,
+              "padding": [
+                0,
+                14,
+                0,
+                14
+              ],
+              "align": "center"
+            },
+            "children": [
+              {
+                "id": "search-icon",
+                "type": "icon",
+                "src": "search",
+                "size": {
+                  "w": 20,
+                  "h": 20
+                },
+                "fill": "#94A3B8"
+              },
+              {
+                "id": "search-hint",
+                "type": "text",
+                "text": "Search recipes and chefs",
+                "style": {
+                  "fontSize": 15,
+                  "fontWeight": 400,
+                  "lineHeight": 22
+                },
+                "fill": "#94A3B8"
+              }
+            ],
+            "size": {
+              "w": "fill",
+              "h": 44
+            },
+            "radius": 12,
+            "fill": "#334155"
+          }
+        ],
+        "size": {
+          "w": "fill"
+        },
+        "safeArea": [
+          "top"
+        ],
+        "fill": "#1E293B"
+      },
+      {
+        "id": "feed",
+        "type": "frame",
+        "layout": {
+          "mode": "column",
+          "gap": 14,
+          "padding": [
+            20,
+            20,
+            0,
+            20
+          ],
+          "align": "start"
+        },
+        "children": [
+          {
+            "id": "feed-title",
+            "type": "text",
+            "text": "Popular near you",
+            "style": "{type.label}",
+            "fill": "{color.on-surface}"
+          },
+          {
+            "id": "card-1",
+            "type": "frame",
+            "layout": {
+              "mode": "column",
+              "gap": 10,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": "start"
+            },
+            "children": [
+              {
+                "id": "card-1-photo",
+                "type": "frame",
+                "size": {
+                  "w": "fill",
+                  "h": 150
+                },
+                "radius": 16,
+                "fill": {
+                  "type": "placeholder",
+                  "seed": "smash-burger",
+                  "label": "Smash Burger"
+                }
+              },
+              {
+                "id": "card-1-meta",
+                "type": "frame",
+                "layout": {
+                  "mode": "row",
+                  "gap": 6,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": "center"
+                },
+                "children": [
+                  {
+                    "id": "card-1-text",
+                    "type": "frame",
+                    "layout": {
+                      "mode": "column",
+                      "gap": 2,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": "start"
+                    },
+                    "children": [
+                      {
+                        "id": "card-1-name",
+                        "type": "text",
+                        "text": "Smash Burger",
+                        "style": "{type.label}",
+                        "fill": "{color.on-surface}"
+                      },
+                      {
+                        "id": "card-1-sub",
+                        "type": "text",
+                        "text": "Grill House  \u00b7  25 min",
+                        "style": {
+                          "fontSize": 13,
+                          "fontWeight": 400,
+                          "lineHeight": 18
+                        },
+                        "fill": "#64748B"
+                      }
+                    ],
+                    "size": {
+                      "w": "fill"
+                    }
+                  },
+                  {
+                    "id": "card-1-star",
+                    "type": "icon",
+                    "src": "star",
+                    "size": {
+                      "w": 18,
+                      "h": 18
+                    },
+                    "fill": "#F59E0B"
+                  },
+                  {
+                    "id": "card-1-rating",
+                    "type": "text",
+                    "text": "4.8",
+                    "style": {
+                      "fontSize": 14,
+                      "fontWeight": 600,
+                      "lineHeight": 20
+                    },
+                    "fill": "{color.on-surface}"
+                  }
+                ],
+                "size": {
+                  "w": "fill"
+                }
+              }
+            ],
+            "size": {
+              "w": "fill"
+            }
+          },
+          {
+            "id": "card-2",
+            "type": "frame",
+            "layout": {
+              "mode": "column",
+              "gap": 10,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": "start"
+            },
+            "children": [
+              {
+                "id": "card-2-photo",
+                "type": "frame",
+                "size": {
+                  "w": "fill",
+                  "h": 150
+                },
+                "radius": 16,
+                "fill": {
+                  "type": "placeholder",
+                  "seed": "salmon-sushi",
+                  "label": "Salmon Sushi"
+                }
+              },
+              {
+                "id": "card-2-meta",
+                "type": "frame",
+                "layout": {
+                  "mode": "row",
+                  "gap": 6,
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "align": "center"
+                },
+                "children": [
+                  {
+                    "id": "card-2-text",
+                    "type": "frame",
+                    "layout": {
+                      "mode": "column",
+                      "gap": 2,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "align": "start"
+                    },
+                    "children": [
+                      {
+                        "id": "card-2-name",
+                        "type": "text",
+                        "text": "Salmon Sushi",
+                        "style": "{type.label}",
+                        "fill": "{color.on-surface}"
+                      },
+                      {
+                        "id": "card-2-sub",
+                        "type": "text",
+                        "text": "Sakura  \u00b7  35 min",
+                        "style": {
+                          "fontSize": 13,
+                          "fontWeight": 400,
+                          "lineHeight": 18
+                        },
+                        "fill": "#64748B"
+                      }
+                    ],
+                    "size": {
+                      "w": "fill"
+                    }
+                  },
+                  {
+                    "id": "card-2-star",
+                    "type": "icon",
+                    "src": "star",
+                    "size": {
+                      "w": 18,
+                      "h": 18
+                    },
+                    "fill": "#F59E0B"
+                  },
+                  {
+                    "id": "card-2-rating",
+                    "type": "text",
+                    "text": "4.6",
+                    "style": {
+                      "fontSize": 14,
+                      "fontWeight": 600,
+                      "lineHeight": 20
+                    },
+                    "fill": "{color.on-surface}"
+                  }
+                ],
+                "size": {
+                  "w": "fill"
+                }
+              }
+            ],
+            "size": {
+              "w": "fill"
+            }
+          }
+        ],
+        "size": {
+          "w": "fill",
+          "h": "fill"
+        }
+      },
+      {
+        "id": "tabs",
+        "type": "frame",
+        "layout": {
+          "mode": "row",
+          "gap": 0,
+          "padding": [
+            8,
+            8,
+            4,
+            8
+          ],
+          "align": "start"
+        },
+        "children": [
+          {
+            "id": "tab-home",
+            "type": "frame",
+            "layout": {
+              "mode": "column",
+              "gap": 4,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": "center"
+            },
+            "children": [
+              {
+                "id": "tab-home-icon",
+                "type": "icon",
+                "src": "house",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "{color.primary}"
+              },
+              {
+                "id": "tab-home-label",
+                "type": "text",
+                "text": "Home",
+                "style": {
+                  "fontSize": 11,
+                  "fontWeight": 600,
+                  "lineHeight": 14
+                },
+                "fill": "{color.primary}"
+              }
+            ],
+            "size": {
+              "w": "fill"
+            }
+          },
+          {
+            "id": "tab-search",
+            "type": "frame",
+            "layout": {
+              "mode": "column",
+              "gap": 4,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": "center"
+            },
+            "children": [
+              {
+                "id": "tab-search-icon",
+                "type": "icon",
+                "src": "search",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "tab-search-label",
+                "type": "text",
+                "text": "Explore",
+                "style": {
+                  "fontSize": 11,
+                  "fontWeight": 500,
+                  "lineHeight": 14
+                },
+                "fill": "#64748B"
+              }
+            ],
+            "size": {
+              "w": "fill"
+            }
+          },
+          {
+            "id": "tab-orders",
+            "type": "frame",
+            "layout": {
+              "mode": "column",
+              "gap": 4,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": "center"
+            },
+            "children": [
+              {
+                "id": "tab-orders-icon",
+                "type": "icon",
+                "src": "shopping-bag",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "tab-orders-label",
+                "type": "text",
+                "text": "Orders",
+                "style": {
+                  "fontSize": 11,
+                  "fontWeight": 500,
+                  "lineHeight": 14
+                },
+                "fill": "#64748B"
+              }
+            ],
+            "size": {
+              "w": "fill"
+            }
+          },
+          {
+            "id": "tab-me",
+            "type": "frame",
+            "layout": {
+              "mode": "column",
+              "gap": 4,
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "align": "center"
+            },
+            "children": [
+              {
+                "id": "tab-me-icon",
+                "type": "icon",
+                "src": "user",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "tab-me-label",
+                "type": "text",
+                "text": "Profile",
+                "style": {
+                  "fontSize": 11,
+                  "fontWeight": 500,
+                  "lineHeight": 14
+                },
+                "fill": "#64748B"
+              }
+            ],
+            "size": {
+              "w": "fill"
+            }
+          }
+        ],
+        "size": {
+          "w": "fill"
+        },
+        "safeArea": [
+          "bottom"
+        ],
+        "fill": "#F1F5F9"
+      }
+    ]
+  }
+}

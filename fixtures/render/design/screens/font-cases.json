@@ -1,0 +1,24 @@
+{
+  "schema": "protodactyl/1",
+  "id": "font-cases",
+  "name": "Font cases",
+  "device": "pixel-8",
+  "root": {
+    "id": "root",
+    "type": "frame",
+    "size": {
+      "w": "fill",
+      "h": "fill"
+    },
+    "children": [
+      {
+        "id": "missing-font",
+        "type": "text",
+        "text": "Font fallback",
+        "style": {
+          "fontFamily": "Roboto"
+        }
+      }
+    ]
+  }
+}

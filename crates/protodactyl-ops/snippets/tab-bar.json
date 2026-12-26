@@ -1,0 +1,268 @@
+{
+  "description": "Bottom tab bar pinned to the bottom edge, one icon-and-label tab per item, padded by the bottom inset: hairline divider and a primary-coloured selected tab on iOS, a Material 3 navigation bar with a pill behind the selected icon on Android",
+  "params": {
+    "items": {
+      "kind": "list",
+      "default": [
+        {
+          "icon": "house",
+          "label": "Home"
+        },
+        {
+          "icon": "search",
+          "label": "Search"
+        },
+        {
+          "icon": "heart",
+          "label": "Saved"
+        },
+        {
+          "icon": "user",
+          "label": "Account"
+        }
+      ],
+      "description": "tabs as a JSON list of {icon, label}; icon is a bundled icon name",
+      "itemFields": {
+        "icon": "icon",
+        "label": "text"
+      },
+      "minItems": 1,
+      "maxItems": 5,
+      "maxItemsHint": "a tab bar fits at most five destinations on iOS and Android; move the rest into a More tab or a menu"
+    },
+    "platform": {
+      "kind": "choice",
+      "default": "adaptive",
+      "description": "adaptive draws the iOS form on iOS and web devices and the Material 3 form on Android devices, decided when rendering; ios or android fix one form",
+      "choices": [
+        "adaptive",
+        "ios",
+        "android"
+      ]
+    },
+    "selected": {
+      "kind": "number",
+      "default": 1,
+      "description": "which tab is selected, counting from 1: 1 is the first tab and 4 the fourth; 0 is refused",
+      "indexOf": "items"
+    }
+  },
+  "tokens": [
+    "color.on-surface",
+    "color.on-surface-variant",
+    "color.outline-variant",
+    "color.primary",
+    "color.surface",
+    "color.surface-container"
+  ],
+  "template": {
+    "id": "tab-bar",
+    "type": "frame",
+    "name": "Tab bar",
+    "layout": {
+      "mode": "column"
+    },
+    "size": {
+      "w": "fill",
+      "h": "hug"
+    },
+    "position": {
+      "x": 0,
+      "y": 0,
+      "absolute": true
+    },
+    "constraints": {
+      "h": "left-right",
+      "v": "bottom"
+    },
+    "fill": {
+      "$switch": "platform",
+      "ios": "{color.surface}",
+      "android": "{color.surface-container}"
+    },
+    "safeArea": [
+      "bottom"
+    ],
+    "children": [
+      {
+        "$switch": "platform",
+        "ios": [
+          {
+            "id": "divider",
+            "type": "frame",
+            "size": {
+              "w": "fill",
+              "h": 1
+            },
+            "fill": "{color.outline-variant}"
+          }
+        ],
+        "android": []
+      },
+      {
+        "id": "row",
+        "type": "frame",
+        "layout": {
+          "mode": "row",
+          "align": "center"
+        },
+        "size": {
+          "w": "fill",
+          "h": {
+            "$switch": "platform",
+            "ios": 49,
+            "android": 80
+          }
+        },
+        "children": [
+          {
+            "$switch": "platform",
+            "ios": [
+              {
+                "$repeat": "items",
+                "node": {
+                  "id": "item-{item.index}",
+                  "type": "frame",
+                  "role": "tab",
+                  "layout": {
+                    "mode": "column",
+                    "align": "center",
+                    "justify": "center",
+                    "gap": 2
+                  },
+                  "size": {
+                    "w": "fill",
+                    "h": "fill"
+                  },
+                  "children": [
+                    {
+                      "id": "item-{item.index}-icon",
+                      "type": "icon",
+                      "src": "{item.icon}",
+                      "size": {
+                        "w": 24,
+                        "h": 24
+                      },
+                      "fill": "{color.on-surface-variant}"
+                    },
+                    {
+                      "id": "item-{item.index}-label",
+                      "type": "text",
+                      "text": "{item.label}",
+                      "style": {
+                        "fontFamily": "Inter",
+                        "fontSize": 11,
+                        "fontWeight": 500,
+                        "lineHeight": 14
+                      },
+                      "fill": "{color.on-surface-variant}",
+                      "size": {
+                        "w": "fill",
+                        "h": "hug"
+                      },
+                      "align": "center",
+                      "maxLines": 1,
+                      "overflow": "ellipsis"
+                    }
+                  ]
+                },
+                "selected": {
+                  "item-{item.index}-icon": {
+                    "fill": "{color.primary}"
+                  },
+                  "item-{item.index}-label": {
+                    "fill": "{color.primary}"
+                  }
+                }
+              }
+            ],
+            "android": [
+              {
+                "$repeat": "items",
+                "node": {
+                  "id": "item-{item.index}",
+                  "type": "frame",
+                  "role": "tab",
+                  "layout": {
+                    "mode": "column",
+                    "align": "center",
+                    "justify": "center",
+                    "gap": 8
+                  },
+                  "size": {
+                    "w": "fill",
+                    "h": "fill"
+                  },
+                  "children": [
+                    {
+                      "id": "item-{item.index}-indicator",
+                      "type": "rect",
+                      "size": {
+                        "w": 64,
+                        "h": 32
+                      },
+                      "position": {
+                        "x": 0,
+                        "y": 12,
+                        "absolute": true
+                      },
+                      "constraints": {
+                        "h": "center",
+                        "v": "top"
+                      },
+                      "fill": "{color.primary}",
+                      "opacity": 0.16,
+                      "radius": 16,
+                      "visible": false
+                    },
+                    {
+                      "id": "item-{item.index}-icon",
+                      "type": "icon",
+                      "src": "{item.icon}",
+                      "size": {
+                        "w": 24,
+                        "h": 24
+                      },
+                      "fill": "{color.on-surface-variant}"
+                    },
+                    {
+                      "id": "item-{item.index}-label",
+                      "type": "text",
+                      "text": "{item.label}",
+                      "style": {
+                        "fontFamily": "Inter",
+                        "fontSize": 12,
+                        "fontWeight": 500,
+                        "lineHeight": 16
+                      },
+                      "fill": "{color.on-surface-variant}",
+                      "size": {
+                        "w": "fill",
+                        "h": "hug"
+                      },
+                      "align": "center",
+                      "maxLines": 1,
+                      "overflow": "ellipsis"
+                    }
+                  ]
+                },
+                "selected": {
+                  "item-{item.index}-indicator": {
+                    "visible": true
+                  },
+                  "item-{item.index}-icon": {
+                    "fill": "{color.on-surface}"
+                  },
+                  "item-{item.index}-label": {
+                    "fill": "{color.on-surface}",
+                    "style.fontWeight": 700
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "schema": "protodactyl/1",
+  "id": "typical",
+  "name": "Typical Material screen",
+  "device": "pixel-8",
+  "mode": "light",
+  "notes": "A typical Material screen: app bar, text field with label and error, image, list tile, button and a google_fonts style footnote.",
+  "root": {
+    "id": "root",
+    "type": "frame",
+    "layout": {
+      "mode": "column",
+      "align": "stretch"
+    },
+    "size": {
+      "w": "fill",
+      "h": "fill"
+    },
+    "fill": "{color.surface}",
+    "children": [
+      {
+        "id": "appbar",
+        "type": "frame",
+        "layout": {
+          "mode": "row",
+          "padding": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "align": "start"
+        },
+        "size": {
+          "w": "fill",
+          "h": 56
+        },
+        "fill": "{color.surface}",
+        "children": [
+          {
+            "id": "appbar-title",
+            "type": "text",
+            "role": "heading",
+            "text": "Account",
+            "style": "{type.label}",
+            "fill": "{color.on-surface}"
+          }
+        ]
+      },
+      {
+        "id": "body",
+        "type": "frame",
+        "layout": {
+          "mode": "column",
+          "gap": "{space.md}",
+          "padding": "{space.lg}",
+          "align": "stretch"
+        },
+        "size": {
+          "w": "fill",
+          "h": "fill"
+        },
+        "fill": "{color.surface}",
+        "children": [
+          {
+            "id": "avatar",
+            "type": "image",
+            "role": "image",
+            "size": {
+              "w": 64,
+              "h": 64
+            },
+            "src": "images/avatar.png"
+          },
+          {
+            "id": "email",
+            "type": "frame",
+            "role": "textfield",
+            "layout": {
+              "mode": "column",
+              "gap": 24,
+              "padding": [
+                20,
+                0,
+                0,
+                16
+              ],
+              "align": "start"
+            },
+            "size": {
+              "w": "fill",
+              "h": 76
+            },
+            "radius": "{radius.md}",
+            "stroke": {
+              "color": "#B00020",
+              "width": 1
+            },
+            "children": [
+              {
+                "id": "email-label",
+                "type": "text",
+                "text": "Email",
+                "style": {
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": 400,
+                  "lineHeight": 16,
+                  "letterSpacing": 0.5
+                },
+                "fill": "#B00020"
+              },
+              {
+                "id": "email-error",
+                "type": "text",
+                "text": "Enter a valid email",
+                "style": {
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": 400,
+                  "lineHeight": 15.96,
+                  "letterSpacing": 0.4
+                },
+                "fill": "#B00020"
+              }
+            ]
+          },
+          {
+            "id": "plan",
+            "type": "frame",
+            "layout": {
+              "mode": "column",
+              "padding": [
+                12,
+                0,
+                0,
+                0
+              ],
+              "align": "stretch"
+            },
+            "size": {
+              "w": "fill",
+              "h": 72
+            },
+            "children": [
+              {
+                "id": "plan-title",
+                "type": "text",
+                "text": "Pro plan",
+                "style": "{type.body}",
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "plan-subtitle",
+                "type": "text",
+                "text": "Renews on 1 January",
+                "style": "{type.body}",
+                "fill": "{color.on-surface}"
+              }
+            ]
+          },
+          {
+            "id": "footnote",
+            "type": "text",
+            "text": "Typeset in Inter",
+            "style": "{type.body}",
+            "fill": "{color.on-surface}"
+          },
+          {
+            "id": "spacer",
+            "type": "frame",
+            "size": {
+              "w": "fill",
+              "h": "fill"
+            }
+          },
+          {
+            "id": "save",
+            "type": "instance",
+            "component": "button",
+            "variant": {
+              "kind": "primary"
+            },
+            "props": {
+              "label": "Save changes"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

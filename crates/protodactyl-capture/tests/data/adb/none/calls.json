@@ -1,0 +1,6 @@
+{
+  "recorded": false,
+  "calls": [
+    {"args": ["devices", "-l"], "out": "devices.txt"}
+  ]
+}

@@ -1,0 +1,16 @@
+[package]
+name = "protodactyl-compare"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+protodactyl-model = { path = "../protodactyl-model" }
+protodactyl-layout = { path = "../protodactyl-layout" }
+protodactyl-render = { path = "../protodactyl-render" }
+protodactyl-context = { path = "../protodactyl-context" }
+pathfinding.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+unicode-normalization = "0.1"

@@ -1,0 +1,102 @@
+{
+  "schema": "protodactyl.capture/1",
+  "source": "web",
+  "screen": "login",
+  "state": "default",
+  "device": "pixel-8",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "density": 2.625
+  },
+  "systemUi": "excluded",
+  "elements": [
+    {
+      "id": "mock-root",
+      "nativeType": "div",
+      "role": "none",
+      "bounds": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "text": null,
+      "styleSource": "exact",
+      "children": [
+        {
+          "id": "mock-wrap",
+          "nativeType": "div",
+          "role": "none",
+          "bounds": [
+            24,
+            24,
+            342,
+            36
+          ],
+          "text": null,
+          "styleSource": "exact",
+          "children": [
+            {
+              "id": "mock-inner",
+              "nativeType": "div",
+              "role": "none",
+              "bounds": [
+                32,
+                32,
+                326,
+                20
+              ],
+              "text": null,
+              "styleSource": "exact",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "mock-wrap2",
+          "nativeType": "div",
+          "role": "none",
+          "bounds": [
+            24,
+            76,
+            342,
+            54
+          ],
+          "text": null,
+          "styleSource": "exact",
+          "children": [
+            {
+              "id": "mock-inner2",
+              "nativeType": "div",
+              "role": "none",
+              "bounds": [
+                24,
+                76,
+                342,
+                20
+              ],
+              "text": null,
+              "styleSource": "exact",
+              "children": []
+            },
+            {
+              "id": "mock-extra",
+              "nativeType": "div",
+              "role": "none",
+              "bounds": [
+                24,
+                100,
+                40,
+                30
+              ],
+              "text": null,
+              "styleSource": "exact",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

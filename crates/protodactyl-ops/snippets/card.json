@@ -1,0 +1,174 @@
+{
+  "description": "Card: a photo chosen for the title, clipped by the card's rounded corners, title and a meta line, lifted with a soft shadow; on Android the Material 3 elevated card",
+  "params": {
+    "platform": {
+      "kind": "choice",
+      "default": "adaptive",
+      "description": "adaptive draws the iOS form on iOS and web devices and the Material 3 form on Android devices, decided when rendering; ios or android fix one form",
+      "choices": [
+        "adaptive",
+        "ios",
+        "android"
+      ]
+    },
+    "category": {
+      "kind": "choice",
+      "default": "food",
+      "description": "photo category for the card image; none draws a placeholder",
+      "choices": [
+        "{photo.categories}",
+        "none"
+      ]
+    },
+    "title": {
+      "kind": "text",
+      "default": "Miso Ramen",
+      "description": "card title, one line with an ellipsis"
+    },
+    "meta": {
+      "kind": "text",
+      "default": "4.8 · 25 min · Free delivery",
+      "description": "small line under the title"
+    },
+    "seed": {
+      "kind": "text",
+      "default": "{slug.title}",
+      "description": "photo seed; defaults to the title, so cards with different titles get different photos; pin photo:<id> on the image to keep one"
+    }
+  },
+  "tokens": [
+    "color.on-surface",
+    "color.on-surface-variant",
+    "color.surface",
+    "elevation.md",
+    "elevation.sm",
+    "radius.lg",
+    "space.md",
+    "space.sm",
+    "space.xs",
+    "type.caption",
+    "type.label"
+  ],
+  "template": {
+    "id": "card",
+    "type": "frame",
+    "name": "Card",
+    "layout": {
+      "mode": "column",
+      "padding": [
+        0,
+        "{space.md}",
+        0,
+        "{space.md}"
+      ]
+    },
+    "size": {
+      "w": "fill",
+      "h": "hug"
+    },
+    "children": [
+      {
+        "id": "surface",
+        "type": "frame",
+        "layout": {
+          "mode": "column"
+        },
+        "size": {
+          "w": "fill",
+          "h": "hug"
+        },
+        "fill": "{color.surface}",
+        "radius": {
+          "$switch": "platform",
+          "ios": "{radius.lg}",
+          "android": 12
+        },
+        "clip": true,
+        "effects": [
+          {
+            "$switch": "platform",
+            "ios": "{elevation.md}",
+            "android": "{elevation.sm}"
+          }
+        ],
+        "children": [
+          {
+            "id": "image",
+            "type": "image",
+            "src": {
+              "$switch": "category",
+              "none": "placeholder:{param.seed}",
+              "else": "photo:{param.category}/{param.seed}"
+            },
+            "fit": "cover",
+            "size": {
+              "w": "fill",
+              "h": 160
+            }
+          },
+          {
+            "id": "body",
+            "type": "frame",
+            "layout": {
+              "mode": "column",
+              "gap": "{space.xs}",
+              "padding": [
+                12,
+                16,
+                16,
+                16
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "children": [
+              {
+                "id": "title",
+                "type": "text",
+                "text": "{param.title}",
+                "style": "{type.label}",
+                "fill": "{color.on-surface}",
+                "size": {
+                  "w": "fill",
+                  "h": "hug"
+                },
+                "maxLines": 1,
+                "overflow": "ellipsis"
+              },
+              {
+                "id": "meta",
+                "type": "frame",
+                "layout": {
+                  "mode": "row",
+                  "align": "center",
+                  "gap": "{space.sm}"
+                },
+                "size": {
+                  "w": "fill",
+                  "h": "hug"
+                },
+                "children": [
+                  {
+                    "id": "meta-text",
+                    "type": "text",
+                    "text": "{param.meta}",
+                    "style": "{type.caption}",
+                    "fill": "{color.on-surface-variant}",
+                    "size": {
+                      "w": "fill",
+                      "h": "hug"
+                    },
+                    "maxLines": 1,
+                    "overflow": "ellipsis"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "adapter": {
+    "frameworkVersion": "compose-ui 1.12.1; robolectric 4.18.1",
+    "name": "protodactyl-compose",
+    "version": "0.1.0"
+  },
+  "device": "pixel-8",
+  "elements": [
+    {
+      "bounds": [
+        24,
+        24,
+        74.286,
+        27.81
+      ],
+      "children": [],
+      "id": "title",
+      "nativeType": "Text",
+      "role": "none",
+      "style": {
+        "color": "#111827",
+        "fontSize": 24,
+        "fontWeight": 700
+      },
+      "styleSource": "exact",
+      "text": "Sign in"
+    },
+    {
+      "bounds": [
+        24,
+        51.81,
+        363.81,
+        48
+      ],
+      "children": [
+        {
+          "bounds": [
+            196.952,
+            65.905,
+            18.286,
+            20.19
+          ],
+          "children": [],
+          "id": null,
+          "nativeType": "Text",
+          "role": "none",
+          "style": {
+            "color": "#FFFFFF",
+            "fontFamily": "sans-serif",
+            "fontSize": 14,
+            "fontWeight": 500,
+            "lineHeight": 20
+          },
+          "styleSource": "exact",
+          "text": "Go"
+        }
+      ],
+      "id": "submit",
+      "nativeType": "Button",
+      "role": "button",
+      "style": {},
+      "styleSource": "none",
+      "text": null
+    },
+    {
+      "bounds": [
+        24,
+        99.81,
+        20.19,
+        20.19
+      ],
+      "children": [],
+      "id": null,
+      "nativeType": "Image",
+      "role": "image",
+      "style": {},
+      "styleSource": "none",
+      "text": null
+    }
+  ],
+  "image": "screen.png",
+  "schema": "protodactyl.capture/1",
+  "screen": "login",
+  "source": "compose-host",
+  "state": "default",
+  "systemUi": "excluded",
+  "viewport": {
+    "density": 2.625,
+    "height": 915,
+    "width": 412
+  }
+}

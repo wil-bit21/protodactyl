@@ -1,0 +1,3919 @@
+{
+  "schema": "protodactyl/1",
+  "id": "m10-perf",
+  "name": "M10 perf",
+  "device": "iphone-15",
+  "root": {
+    "id": "root",
+    "type": "frame",
+    "layout": {
+      "mode": "column",
+      "gap": 0
+    },
+    "size": {
+      "w": "fill",
+      "h": "fill"
+    },
+    "fill": "{color.surface}",
+    "children": [
+      {
+        "id": "header",
+        "type": "frame",
+        "layout": {
+          "mode": "column",
+          "padding": [
+            8,
+            16,
+            8,
+            16
+          ]
+        },
+        "safeArea": [
+          "top"
+        ],
+        "size": {
+          "w": "fill"
+        },
+        "children": [
+          {
+            "id": "header-title",
+            "type": "text",
+            "text": "Perf feed",
+            "style": {
+              "fontSize": 22,
+              "lineHeight": 28,
+              "fontWeight": 700
+            },
+            "size": {
+              "w": "fill"
+            }
+          }
+        ]
+      },
+      {
+        "id": "feed",
+        "type": "frame",
+        "layout": {
+          "mode": "column",
+          "gap": 8,
+          "padding": 16
+        },
+        "scroll": {
+          "axis": "y"
+        },
+        "size": {
+          "w": "fill",
+          "h": "fill"
+        },
+        "children": [
+          {
+            "id": "row-0",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "photo-0",
+                "type": "image",
+                "src": "placeholder:dish-0",
+                "size": {
+                  "w": 56,
+                  "h": 56
+                },
+                "radius": 8
+              },
+              {
+                "id": "icon-0",
+                "type": "icon",
+                "src": "wifi-off",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#E8590C"
+              },
+              {
+                "id": "title-0",
+                "type": "text",
+                "text": "Item 0",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-0",
+                "type": "text",
+                "text": "Details 0",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-0",
+                "type": "text",
+                "text": "$0.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-1",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "photo-1",
+                "type": "image",
+                "src": "placeholder:dish-1",
+                "size": {
+                  "w": 56,
+                  "h": 56
+                },
+                "radius": 8
+              },
+              {
+                "id": "icon-1",
+                "type": "icon",
+                "src": "house",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#1F2937"
+              },
+              {
+                "id": "title-1",
+                "type": "text",
+                "text": "Item 1",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-1",
+                "type": "text",
+                "text": "Details 1",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-1",
+                "type": "text",
+                "text": "$1.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-2",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "photo-2",
+                "type": "image",
+                "src": "placeholder:dish-2",
+                "size": {
+                  "w": 56,
+                  "h": 56
+                },
+                "radius": 8
+              },
+              {
+                "id": "icon-2",
+                "type": "icon",
+                "src": "search",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#E8590C"
+              },
+              {
+                "id": "title-2",
+                "type": "text",
+                "text": "Item 2",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-2",
+                "type": "text",
+                "text": "Details 2",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-2",
+                "type": "text",
+                "text": "$2.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-3",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "photo-3",
+                "type": "image",
+                "src": "placeholder:dish-3",
+                "size": {
+                  "w": 56,
+                  "h": 56
+                },
+                "radius": 8
+              },
+              {
+                "id": "icon-3",
+                "type": "icon",
+                "src": "shopping-bag",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#1F2937"
+              },
+              {
+                "id": "title-3",
+                "type": "text",
+                "text": "Item 3",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-3",
+                "type": "text",
+                "text": "Details 3",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-3",
+                "type": "text",
+                "text": "$3.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-4",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "photo-4",
+                "type": "image",
+                "src": "placeholder:dish-4",
+                "size": {
+                  "w": 56,
+                  "h": 56
+                },
+                "radius": 8
+              },
+              {
+                "id": "icon-4",
+                "type": "icon",
+                "src": "star",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#E8590C"
+              },
+              {
+                "id": "title-4",
+                "type": "text",
+                "text": "Item 4",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-4",
+                "type": "text",
+                "text": "Details 4",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-4",
+                "type": "text",
+                "text": "$4.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-5",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "photo-5",
+                "type": "image",
+                "src": "placeholder:dish-5",
+                "size": {
+                  "w": 56,
+                  "h": 56
+                },
+                "radius": 8
+              },
+              {
+                "id": "icon-5",
+                "type": "icon",
+                "src": "heart",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#1F2937"
+              },
+              {
+                "id": "title-5",
+                "type": "text",
+                "text": "Item 5",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-5",
+                "type": "text",
+                "text": "Details 5",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-5",
+                "type": "text",
+                "text": "$5.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-6",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "photo-6",
+                "type": "image",
+                "src": "placeholder:dish-6",
+                "size": {
+                  "w": 56,
+                  "h": 56
+                },
+                "radius": 8
+              },
+              {
+                "id": "icon-6",
+                "type": "icon",
+                "src": "bell",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#E8590C"
+              },
+              {
+                "id": "title-6",
+                "type": "text",
+                "text": "Item 6",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-6",
+                "type": "text",
+                "text": "Details 6",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-6",
+                "type": "text",
+                "text": "$6.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-7",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "photo-7",
+                "type": "image",
+                "src": "placeholder:dish-7",
+                "size": {
+                  "w": 56,
+                  "h": 56
+                },
+                "radius": 8
+              },
+              {
+                "id": "icon-7",
+                "type": "icon",
+                "src": "user",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#1F2937"
+              },
+              {
+                "id": "title-7",
+                "type": "text",
+                "text": "Item 7",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-7",
+                "type": "text",
+                "text": "Details 7",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-7",
+                "type": "text",
+                "text": "$7.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-8",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "photo-8",
+                "type": "image",
+                "src": "placeholder:dish-8",
+                "size": {
+                  "w": 56,
+                  "h": 56
+                },
+                "radius": 8
+              },
+              {
+                "id": "icon-8",
+                "type": "icon",
+                "src": "settings",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#E8590C"
+              },
+              {
+                "id": "title-8",
+                "type": "text",
+                "text": "Item 8",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-8",
+                "type": "text",
+                "text": "Details 8",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-8",
+                "type": "text",
+                "text": "$8.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-9",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "photo-9",
+                "type": "image",
+                "src": "placeholder:dish-9",
+                "size": {
+                  "w": 56,
+                  "h": 56
+                },
+                "radius": 8
+              },
+              {
+                "id": "icon-9",
+                "type": "icon",
+                "src": "mail",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#1F2937"
+              },
+              {
+                "id": "title-9",
+                "type": "text",
+                "text": "Item 9",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-9",
+                "type": "text",
+                "text": "Details 9",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-9",
+                "type": "text",
+                "text": "$9.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-10",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-10",
+                "type": "icon",
+                "src": "camera",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#E8590C"
+              },
+              {
+                "id": "title-10",
+                "type": "text",
+                "text": "Item 10",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-10",
+                "type": "text",
+                "text": "Details 10",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-10",
+                "type": "text",
+                "text": "$10.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-11",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-11",
+                "type": "icon",
+                "src": "calendar",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#1F2937"
+              },
+              {
+                "id": "title-11",
+                "type": "text",
+                "text": "Item 11",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-11",
+                "type": "text",
+                "text": "Details 11",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-11",
+                "type": "text",
+                "text": "$11.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-12",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-12",
+                "type": "icon",
+                "src": "clock",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#E8590C"
+              },
+              {
+                "id": "title-12",
+                "type": "text",
+                "text": "Item 12",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-12",
+                "type": "text",
+                "text": "Details 12",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-12",
+                "type": "text",
+                "text": "$12.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-13",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-13",
+                "type": "icon",
+                "src": "map-pin",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#1F2937"
+              },
+              {
+                "id": "title-13",
+                "type": "text",
+                "text": "Item 13",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-13",
+                "type": "text",
+                "text": "Details 13",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-13",
+                "type": "text",
+                "text": "$13.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-14",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-14",
+                "type": "icon",
+                "src": "phone",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#E8590C"
+              },
+              {
+                "id": "title-14",
+                "type": "text",
+                "text": "Item 14",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-14",
+                "type": "text",
+                "text": "Details 14",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-14",
+                "type": "text",
+                "text": "$14.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-15",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-15",
+                "type": "icon",
+                "src": "trash",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#1F2937"
+              },
+              {
+                "id": "title-15",
+                "type": "text",
+                "text": "Item 15",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-15",
+                "type": "text",
+                "text": "Details 15",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-15",
+                "type": "text",
+                "text": "$15.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-16",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-16",
+                "type": "icon",
+                "src": "plus",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#E8590C"
+              },
+              {
+                "id": "title-16",
+                "type": "text",
+                "text": "Item 16",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-16",
+                "type": "text",
+                "text": "Details 16",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-16",
+                "type": "text",
+                "text": "$16.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-17",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-17",
+                "type": "icon",
+                "src": "check",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#1F2937"
+              },
+              {
+                "id": "title-17",
+                "type": "text",
+                "text": "Item 17",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-17",
+                "type": "text",
+                "text": "Details 17",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-17",
+                "type": "text",
+                "text": "$17.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-18",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-18",
+                "type": "icon",
+                "src": "x",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#E8590C"
+              },
+              {
+                "id": "title-18",
+                "type": "text",
+                "text": "Item 18",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-18",
+                "type": "text",
+                "text": "Details 18",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-18",
+                "type": "text",
+                "text": "$18.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-19",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-19",
+                "type": "icon",
+                "src": "menu",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#1F2937"
+              },
+              {
+                "id": "title-19",
+                "type": "text",
+                "text": "Item 19",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-19",
+                "type": "text",
+                "text": "Details 19",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-19",
+                "type": "text",
+                "text": "$19.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-20",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-20",
+                "type": "icon",
+                "src": "wifi-off",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#E8590C"
+              },
+              {
+                "id": "title-20",
+                "type": "text",
+                "text": "Item 20",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-20",
+                "type": "text",
+                "text": "Details 20",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-20",
+                "type": "text",
+                "text": "$20.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-21",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-21",
+                "type": "icon",
+                "src": "house",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#1F2937"
+              },
+              {
+                "id": "title-21",
+                "type": "text",
+                "text": "Item 21",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-21",
+                "type": "text",
+                "text": "Details 21",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-21",
+                "type": "text",
+                "text": "$21.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-22",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-22",
+                "type": "icon",
+                "src": "search",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#E8590C"
+              },
+              {
+                "id": "title-22",
+                "type": "text",
+                "text": "Item 22",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-22",
+                "type": "text",
+                "text": "Details 22",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-22",
+                "type": "text",
+                "text": "$22.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-23",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-23",
+                "type": "icon",
+                "src": "shopping-bag",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#1F2937"
+              },
+              {
+                "id": "title-23",
+                "type": "text",
+                "text": "Item 23",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-23",
+                "type": "text",
+                "text": "Details 23",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-23",
+                "type": "text",
+                "text": "$23.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-24",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-24",
+                "type": "icon",
+                "src": "star",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#E8590C"
+              },
+              {
+                "id": "title-24",
+                "type": "text",
+                "text": "Item 24",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-24",
+                "type": "text",
+                "text": "Details 24",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-24",
+                "type": "text",
+                "text": "$24.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-25",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-25",
+                "type": "icon",
+                "src": "heart",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#1F2937"
+              },
+              {
+                "id": "title-25",
+                "type": "text",
+                "text": "Item 25",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-25",
+                "type": "text",
+                "text": "Details 25",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-25",
+                "type": "text",
+                "text": "$25.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-26",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-26",
+                "type": "icon",
+                "src": "bell",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#E8590C"
+              },
+              {
+                "id": "title-26",
+                "type": "text",
+                "text": "Item 26",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-26",
+                "type": "text",
+                "text": "Details 26",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-26",
+                "type": "text",
+                "text": "$26.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-27",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-27",
+                "type": "icon",
+                "src": "user",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#1F2937"
+              },
+              {
+                "id": "title-27",
+                "type": "text",
+                "text": "Item 27",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-27",
+                "type": "text",
+                "text": "Details 27",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-27",
+                "type": "text",
+                "text": "$27.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-28",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-28",
+                "type": "icon",
+                "src": "settings",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#E8590C"
+              },
+              {
+                "id": "title-28",
+                "type": "text",
+                "text": "Item 28",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-28",
+                "type": "text",
+                "text": "Details 28",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-28",
+                "type": "text",
+                "text": "$28.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-29",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-29",
+                "type": "icon",
+                "src": "mail",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#1F2937"
+              },
+              {
+                "id": "title-29",
+                "type": "text",
+                "text": "Item 29",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-29",
+                "type": "text",
+                "text": "Details 29",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-29",
+                "type": "text",
+                "text": "$29.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-30",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-30",
+                "type": "icon",
+                "src": "camera",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#E8590C"
+              },
+              {
+                "id": "title-30",
+                "type": "text",
+                "text": "Item 30",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-30",
+                "type": "text",
+                "text": "Details 30",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-30",
+                "type": "text",
+                "text": "$30.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-31",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-31",
+                "type": "icon",
+                "src": "calendar",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#1F2937"
+              },
+              {
+                "id": "title-31",
+                "type": "text",
+                "text": "Item 31",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-31",
+                "type": "text",
+                "text": "Details 31",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-31",
+                "type": "text",
+                "text": "$31.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-32",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-32",
+                "type": "icon",
+                "src": "clock",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#E8590C"
+              },
+              {
+                "id": "title-32",
+                "type": "text",
+                "text": "Item 32",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-32",
+                "type": "text",
+                "text": "Details 32",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-32",
+                "type": "text",
+                "text": "$32.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-33",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-33",
+                "type": "icon",
+                "src": "map-pin",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#1F2937"
+              },
+              {
+                "id": "title-33",
+                "type": "text",
+                "text": "Item 33",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-33",
+                "type": "text",
+                "text": "Details 33",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-33",
+                "type": "text",
+                "text": "$33.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-34",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-34",
+                "type": "icon",
+                "src": "phone",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#E8590C"
+              },
+              {
+                "id": "title-34",
+                "type": "text",
+                "text": "Item 34",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-34",
+                "type": "text",
+                "text": "Details 34",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-34",
+                "type": "text",
+                "text": "$34.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-35",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-35",
+                "type": "icon",
+                "src": "trash",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#1F2937"
+              },
+              {
+                "id": "title-35",
+                "type": "text",
+                "text": "Item 35",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-35",
+                "type": "text",
+                "text": "Details 35",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-35",
+                "type": "text",
+                "text": "$35.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-36",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-36",
+                "type": "icon",
+                "src": "plus",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#E8590C"
+              },
+              {
+                "id": "title-36",
+                "type": "text",
+                "text": "Item 36",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-36",
+                "type": "text",
+                "text": "Details 36",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-36",
+                "type": "text",
+                "text": "$36.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-37",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-37",
+                "type": "icon",
+                "src": "check",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#1F2937"
+              },
+              {
+                "id": "title-37",
+                "type": "text",
+                "text": "Item 37",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-37",
+                "type": "text",
+                "text": "Details 37",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-37",
+                "type": "text",
+                "text": "$37.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-38",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-38",
+                "type": "icon",
+                "src": "x",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#E8590C"
+              },
+              {
+                "id": "title-38",
+                "type": "text",
+                "text": "Item 38",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-38",
+                "type": "text",
+                "text": "Details 38",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-38",
+                "type": "text",
+                "text": "$38.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-39",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-39",
+                "type": "icon",
+                "src": "menu",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#1F2937"
+              },
+              {
+                "id": "title-39",
+                "type": "text",
+                "text": "Item 39",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-39",
+                "type": "text",
+                "text": "Details 39",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-39",
+                "type": "text",
+                "text": "$39.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-40",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-40",
+                "type": "icon",
+                "src": "wifi-off",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#E8590C"
+              },
+              {
+                "id": "title-40",
+                "type": "text",
+                "text": "Item 40",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-40",
+                "type": "text",
+                "text": "Details 40",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-40",
+                "type": "text",
+                "text": "$40.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-41",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-41",
+                "type": "icon",
+                "src": "house",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#1F2937"
+              },
+              {
+                "id": "title-41",
+                "type": "text",
+                "text": "Item 41",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-41",
+                "type": "text",
+                "text": "Details 41",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-41",
+                "type": "text",
+                "text": "$41.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-42",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-42",
+                "type": "icon",
+                "src": "search",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#E8590C"
+              },
+              {
+                "id": "title-42",
+                "type": "text",
+                "text": "Item 42",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-42",
+                "type": "text",
+                "text": "Details 42",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-42",
+                "type": "text",
+                "text": "$42.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-43",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-43",
+                "type": "icon",
+                "src": "shopping-bag",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#1F2937"
+              },
+              {
+                "id": "title-43",
+                "type": "text",
+                "text": "Item 43",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-43",
+                "type": "text",
+                "text": "Details 43",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-43",
+                "type": "text",
+                "text": "$43.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-44",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-44",
+                "type": "icon",
+                "src": "star",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#E8590C"
+              },
+              {
+                "id": "title-44",
+                "type": "text",
+                "text": "Item 44",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-44",
+                "type": "text",
+                "text": "Details 44",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-44",
+                "type": "text",
+                "text": "$44.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-45",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-45",
+                "type": "icon",
+                "src": "heart",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#1F2937"
+              },
+              {
+                "id": "title-45",
+                "type": "text",
+                "text": "Item 45",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-45",
+                "type": "text",
+                "text": "Details 45",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              },
+              {
+                "id": "price-45",
+                "type": "text",
+                "text": "$45.00",
+                "style": {
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                  "fontWeight": 500
+                },
+                "fill": "{color.primary}"
+              }
+            ]
+          },
+          {
+            "id": "row-46",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-46",
+                "type": "icon",
+                "src": "bell",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#E8590C"
+              },
+              {
+                "id": "title-46",
+                "type": "text",
+                "text": "Item 46",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-46",
+                "type": "text",
+                "text": "Details 46",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              }
+            ]
+          },
+          {
+            "id": "row-47",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-47",
+                "type": "icon",
+                "src": "user",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#1F2937"
+              },
+              {
+                "id": "title-47",
+                "type": "text",
+                "text": "Item 47",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-47",
+                "type": "text",
+                "text": "Details 47",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              }
+            ]
+          },
+          {
+            "id": "row-48",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-48",
+                "type": "icon",
+                "src": "settings",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#E8590C"
+              },
+              {
+                "id": "title-48",
+                "type": "text",
+                "text": "Item 48",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-48",
+                "type": "text",
+                "text": "Details 48",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              }
+            ]
+          },
+          {
+            "id": "row-49",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-49",
+                "type": "icon",
+                "src": "mail",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#1F2937"
+              },
+              {
+                "id": "title-49",
+                "type": "text",
+                "text": "Item 49",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-49",
+                "type": "text",
+                "text": "Details 49",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              }
+            ]
+          },
+          {
+            "id": "row-50",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-50",
+                "type": "icon",
+                "src": "camera",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#E8590C"
+              },
+              {
+                "id": "title-50",
+                "type": "text",
+                "text": "Item 50",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-50",
+                "type": "text",
+                "text": "Details 50",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              }
+            ]
+          },
+          {
+            "id": "row-51",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-51",
+                "type": "icon",
+                "src": "calendar",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#1F2937"
+              },
+              {
+                "id": "title-51",
+                "type": "text",
+                "text": "Item 51",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-51",
+                "type": "text",
+                "text": "Details 51",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              }
+            ]
+          },
+          {
+            "id": "row-52",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-52",
+                "type": "icon",
+                "src": "clock",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#E8590C"
+              },
+              {
+                "id": "title-52",
+                "type": "text",
+                "text": "Item 52",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-52",
+                "type": "text",
+                "text": "Details 52",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              }
+            ]
+          },
+          {
+            "id": "row-53",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-53",
+                "type": "icon",
+                "src": "map-pin",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#1F2937"
+              },
+              {
+                "id": "title-53",
+                "type": "text",
+                "text": "Item 53",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-53",
+                "type": "text",
+                "text": "Details 53",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              }
+            ]
+          },
+          {
+            "id": "row-54",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-54",
+                "type": "icon",
+                "src": "phone",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#E8590C"
+              },
+              {
+                "id": "title-54",
+                "type": "text",
+                "text": "Item 54",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-54",
+                "type": "text",
+                "text": "Details 54",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              }
+            ]
+          },
+          {
+            "id": "row-55",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-55",
+                "type": "icon",
+                "src": "trash",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#1F2937"
+              },
+              {
+                "id": "title-55",
+                "type": "text",
+                "text": "Item 55",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-55",
+                "type": "text",
+                "text": "Details 55",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              }
+            ]
+          },
+          {
+            "id": "row-56",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-56",
+                "type": "icon",
+                "src": "plus",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#E8590C"
+              },
+              {
+                "id": "title-56",
+                "type": "text",
+                "text": "Item 56",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-56",
+                "type": "text",
+                "text": "Details 56",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              }
+            ]
+          },
+          {
+            "id": "row-57",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-57",
+                "type": "icon",
+                "src": "check",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#1F2937"
+              },
+              {
+                "id": "title-57",
+                "type": "text",
+                "text": "Item 57",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-57",
+                "type": "text",
+                "text": "Details 57",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              }
+            ]
+          },
+          {
+            "id": "row-58",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-58",
+                "type": "icon",
+                "src": "x",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#E8590C"
+              },
+              {
+                "id": "title-58",
+                "type": "text",
+                "text": "Item 58",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-58",
+                "type": "text",
+                "text": "Details 58",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              }
+            ]
+          },
+          {
+            "id": "row-59",
+            "type": "frame",
+            "layout": {
+              "mode": "row",
+              "gap": 12,
+              "align": "center",
+              "padding": [
+                8,
+                12,
+                8,
+                12
+              ]
+            },
+            "size": {
+              "w": "fill",
+              "h": "hug"
+            },
+            "fill": "#F1F5F9",
+            "radius": 12,
+            "children": [
+              {
+                "id": "icon-59",
+                "type": "icon",
+                "src": "menu",
+                "size": {
+                  "w": 24,
+                  "h": 24
+                },
+                "fill": "#1F2937"
+              },
+              {
+                "id": "title-59",
+                "type": "text",
+                "text": "Item 59",
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 20,
+                  "fontWeight": 600
+                },
+                "fill": "{color.on-surface}"
+              },
+              {
+                "id": "meta-59",
+                "type": "text",
+                "text": "Details 59",
+                "style": {
+                  "fontSize": 13,
+                  "lineHeight": 16
+                },
+                "fill": "#64748B"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

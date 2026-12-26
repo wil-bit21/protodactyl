@@ -1,0 +1,56 @@
+{
+  "schema": "protodactyl/1",
+  "id": "login",
+  "name": "Log in",
+  "device": "pixel-8",
+  "mode": "light",
+  "root": {
+    "id": "root",
+    "type": "frame",
+    "layout": {
+      "mode": "column",
+      "gap": 16,
+      "padding": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "align": "center"
+    },
+    "size": {
+      "w": "fill",
+      "h": "fill"
+    },
+    "fill": "{color.surface}",
+    "children": [
+      {
+        "id": "box",
+        "type": "frame",
+        "size": {
+          "w": 100,
+          "h": 50
+        },
+        "fill": "{color.surface}"
+      },
+      {
+        "id": "a",
+        "type": "frame",
+        "size": {
+          "w": 100,
+          "h": 20
+        },
+        "fill": "{color.surface}"
+      },
+      {
+        "id": "b",
+        "type": "frame",
+        "size": {
+          "w": 100,
+          "h": 20
+        },
+        "fill": "{color.surface}"
+      }
+    ]
+  }
+}

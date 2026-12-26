@@ -1,0 +1,12 @@
+analyzer:
+  errors:
+    deprecated_member_use: ignore
+  exclude:
+    - build/**
+
+linter:
+  rules:
+    - avoid_print
+    - prefer_final_locals
+    - unnecessary_this
+    - use_super_parameters

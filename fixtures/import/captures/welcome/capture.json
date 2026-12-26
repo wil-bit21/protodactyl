@@ -1,0 +1,165 @@
+{
+  "schema": "protodactyl.capture/1",
+  "source": "web",
+  "adapter": {
+    "name": "protodactyl-web",
+    "version": "0.1.0"
+  },
+  "screen": "welcome",
+  "state": "default",
+  "device": "pixel-8",
+  "viewport": {
+    "width": 412,
+    "height": 915,
+    "density": 2.625
+  },
+  "image": "capture.png",
+  "systemUi": "excluded",
+  "elements": [
+    {
+      "id": "root",
+      "nativeType": "div",
+      "role": "none",
+      "bounds": [
+        0,
+        0,
+        412,
+        915
+      ],
+      "text": null,
+      "style": {
+        "background": "#FFFFFF",
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "gap": 16
+      },
+      "styleSource": "exact",
+      "children": [
+        {
+          "id": "title",
+          "nativeType": "h1",
+          "role": "heading",
+          "bounds": [
+            24,
+            24,
+            172.578125,
+            32
+          ],
+          "text": "Welcome back",
+          "style": {
+            "color": "#0F172A",
+            "fontSize": 24,
+            "lineHeight": 32,
+            "fontWeight": 700,
+            "fontFamily": "Inter"
+          },
+          "styleSource": "exact",
+          "children": []
+        },
+        {
+          "id": "subtitle",
+          "nativeType": "p",
+          "role": "none",
+          "bounds": [
+            24,
+            72,
+            345.046875,
+            48
+          ],
+          "text": "Sign in to continue and pick up where you left off",
+          "style": {
+            "color": "#0F172A",
+            "fontSize": 16,
+            "lineHeight": 24,
+            "fontWeight": 400,
+            "fontFamily": "Inter"
+          },
+          "styleSource": "exact",
+          "children": []
+        },
+        {
+          "id": "card",
+          "nativeType": "div",
+          "role": "none",
+          "bounds": [
+            24,
+            136,
+            300,
+            80
+          ],
+          "text": null,
+          "style": {
+            "background": "#2563EB"
+          },
+          "styleSource": "exact",
+          "children": []
+        },
+        {
+          "id": "hero",
+          "nativeType": "img",
+          "role": "image",
+          "bounds": [
+            24,
+            232,
+            160,
+            80
+          ],
+          "text": null,
+          "style": {},
+          "styleSource": "exact",
+          "children": []
+        },
+        {
+          "id": "banner",
+          "nativeType": "div",
+          "role": "none",
+          "bounds": [
+            24,
+            328,
+            364,
+            24
+          ],
+          "text": null,
+          "style": {
+            "background": "#FACC15"
+          },
+          "styleSource": "exact",
+          "children": []
+        },
+        {
+          "id": "submit",
+          "nativeType": "button",
+          "role": "button",
+          "bounds": [
+            24,
+            368,
+            364,
+            48
+          ],
+          "text": "Sign in",
+          "style": {
+            "background": "#2563EB",
+            "color": "#FFFFFF",
+            "fontSize": 16,
+            "lineHeight": 24,
+            "radius": 12,
+            "fontWeight": 600,
+            "fontFamily": "Inter",
+            "padding": [
+              12,
+              16,
+              12,
+              16
+            ]
+          },
+          "styleSource": "exact",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

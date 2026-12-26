@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+*.ttf binary
+crates/protodactyl-capture/tests/data/adb/flutter/dump.xml -text

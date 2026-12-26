@@ -1,0 +1,21 @@
+{
+  "schema": "protodactyl/1",
+  "id": "login",
+  "name": "Log in",
+  "device": "pixel-8",
+  "mode": "light",
+  "root": {
+    "id": "root",
+    "type": "frame",
+    "layout": { "mode": "column", "gap": 16, "padding": [24, 24, 24, 24], "align": "start" },
+    "size": { "w": "fill", "h": "fill" },
+    "fill": "{color.surface}",
+    "children": [
+      { "id": "title", "type": "text", "text": "Welcome back", "style": "{type.headline}", "fill": "{color.on-surface}", "role": "heading" },
+      { "id": "subtitle", "type": "text", "text": "Sign in to continue and pick up where you left off", "style": "{type.body}", "fill": "{color.on-surface}" },
+      { "id": "card", "type": "frame", "size": { "w": 300, "h": 80 }, "fill": "{color.primary}" },
+      { "id": "block", "type": "frame", "size": { "w": 40, "h": 40 }, "fill": "{color.on-surface}" },
+      { "id": "dot", "type": "frame", "size": { "w": 2, "h": 2 }, "fill": "{color.on-surface}" }
+    ]
+  }
+}

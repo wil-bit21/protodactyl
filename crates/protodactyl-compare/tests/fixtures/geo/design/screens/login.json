@@ -1,0 +1,100 @@
+{
+  "schema": "protodactyl/1",
+  "id": "login",
+  "name": "Log in",
+  "device": "pixel-8",
+  "mode": "light",
+  "root": {
+    "id": "root",
+    "type": "frame",
+    "layout": {
+      "mode": "column",
+      "gap": 16,
+      "padding": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "align": "start"
+    },
+    "size": {
+      "w": "fill",
+      "h": "fill"
+    },
+    "fill": "{color.surface}",
+    "children": [
+      {
+        "id": "title",
+        "type": "text",
+        "text": "Welcome back",
+        "style": "{type.headline}",
+        "fill": "{color.on-surface}",
+        "role": "heading"
+      },
+      {
+        "id": "subtitle",
+        "type": "text",
+        "text": "Sign in to continue",
+        "style": "{type.body}",
+        "fill": "{color.on-surface}"
+      },
+      {
+        "id": "submit",
+        "type": "instance",
+        "component": "button",
+        "variant": {
+          "kind": "primary"
+        },
+        "props": {
+          "label": "Sign in"
+        }
+      },
+      {
+        "id": "card",
+        "type": "frame",
+        "size": {
+          "w": 100,
+          "h": 50
+        },
+        "fill": "{color.surface}"
+      },
+      {
+        "id": "badge",
+        "type": "frame",
+        "size": {
+          "w": 60,
+          "h": 20
+        },
+        "fill": "{color.surface}",
+        "compare": {
+          "position": 10
+        }
+      },
+      {
+        "id": "chip",
+        "type": "frame",
+        "size": {
+          "w": 40,
+          "h": 20
+        },
+        "fill": "{color.surface}",
+        "compare": {
+          "size": 6
+        }
+      },
+      {
+        "id": "pill",
+        "type": "frame",
+        "size": {
+          "w": 40,
+          "h": 20
+        },
+        "fill": "{color.surface}",
+        "compare": {
+          "size": 2
+        }
+      }
+    ]
+  }
+}
