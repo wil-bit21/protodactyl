@@ -462,7 +462,6 @@ fn the_command_renders_what_changed_and_lists_ids() {
     let text = String::from_utf8_lossy(&output.stdout).into_owned();
     assert!(output.status.success(), "{text}");
     for file in ["home.png", "dish.png"] {
-        assert!(text.contains(&format!("rendered design/.protodactyl/renders/{file}")));
         assert!(
             dir.path()
                 .join("design/.protodactyl/renders")
@@ -470,9 +469,8 @@ fn the_command_renders_what_changed_and_lists_ids() {
                 .is_file()
         );
     }
-    assert!(text.contains("ids of home:"), "{text}");
-    assert!(text.contains("    chip-row (+"), "{text}");
-    assert!(text.contains("      ramen (dish-card)"), "{text}");
+    assert!(text.contains("ids home: root["), "{text}");
+    assert!(text.contains(" chip-row* scroll[ramen tacos]"), "{text}");
     let output = protodactyl(dir.path())
         .args(["sketch", "-"])
         .write_stdin("edit dish\n  ~ add \"Order\"\n")
@@ -480,11 +478,11 @@ fn the_command_renders_what_changed_and_lists_ids() {
         .unwrap();
     let text = String::from_utf8_lossy(&output.stdout).into_owned();
     assert!(
-        text.contains("rendered design/.protodactyl/renders/dish.png"),
+        text.contains("picture design/.protodactyl/renders/dish.png"),
         "{text}"
     );
     assert!(!text.contains("home.png"), "{text}");
-    assert!(!text.contains("ids of"), "{text}");
+    assert!(!text.contains("ids "), "{text}");
     let output = protodactyl(dir.path())
         .args(["sketch", "--ids", "dish"])
         .output()

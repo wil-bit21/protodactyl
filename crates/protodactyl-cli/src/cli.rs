@@ -1167,6 +1167,21 @@ pub struct SketchArgs {
     pub ids: Option<String>,
     #[arg(long, help = "do not render the screens that changed")]
     pub no_render: bool,
+    #[arg(
+        long,
+        value_name = "KIT",
+        help = "create the project first when there is none, with this kit: ios or material3; an existing project is left as it is"
+    )]
+    pub kit: Option<String>,
+    #[arg(
+        long,
+        value_delimiter = ',',
+        value_parser = parse_target,
+        value_name = "LIST",
+        requires = "kit",
+        help = "with --kit: comma-separated app frameworks of the new project: flutter, compose, rn, web"
+    )]
+    pub target: Vec<Target>,
     #[command(flatten)]
     pub write: WriteFlags,
 }
@@ -1237,8 +1252,18 @@ pub enum ScaffoldCommand {
             help = "name of the stylesheet the pages share"
         )]
         stylesheet: String,
+        #[arg(
+            long,
+            help = "put the tokens in that stylesheet too, instead of in a separate tokens.css"
+        )]
+        one_stylesheet: bool,
         #[arg(long, help = "overwrite pages that already exist and differ")]
         force: bool,
+        #[arg(
+            long,
+            help = "compare every page with the mockup after writing it; exit 3 when one differs"
+        )]
+        check: bool,
     },
     #[command(about = "Write a React Native test harness file that renders a screen")]
     Rn {

@@ -5,8 +5,8 @@ use protodactyl_model::schema::FileKind;
 use protodactyl_model::suggest::closest;
 use protodactyl_model::{
     Action, Align, Component, ErrorCode, LayoutMode, Node, NodeAddress, NodeId, NodeKind, Padding,
-    Project, PropDef, PropType, ProtodactylError, Result, Screen, State, TokenType, Transition,
-    TransitionType, Trigger, icon_exists, suggest_icon,
+    Platform, Project, PropDef, PropType, ProtodactylError, Result, Screen, State, TokenType,
+    Transition, TransitionType, Trigger, icon_exists, suggest_icon,
 };
 use protodactyl_model::{Override, OverrideOp};
 use serde_json::{Value, json};
@@ -120,13 +120,15 @@ fn place_in(root: &Node, id: &str) -> Option<Place> {
 #[derive(Default)]
 struct Scope {
     used: BTreeSet<String>,
+    reserved: BTreeSet<String>,
     links: Vec<(String, Vec<Word>, usize)>,
     props: Option<BTreeMap<String, PropType>>,
 }
 
 impl Scope {
     fn claim(&mut self, wanted: &str, explicit: bool) -> Result<String> {
-        if self.used.insert(wanted.to_string()) {
+        let free = explicit || !self.reserved.contains(wanted);
+        if free && self.used.insert(wanted.to_string()) {
             return Ok(wanted.to_string());
         }
         if explicit {
@@ -139,7 +141,7 @@ impl Scope {
         let mut number = 2;
         loop {
             let next = format!("{wanted}-{number}");
-            if self.used.insert(next.clone()) {
+            if !self.reserved.contains(&next) && self.used.insert(next.clone()) {
                 return Ok(next);
             }
             number += 1;
@@ -322,6 +324,11 @@ impl Sketcher {
                 one("layout.mode", json!(value))
             }
             "bg" | "color" if raw == "none" => one("fill", Value::Null),
+            "bg" | "color" if raw.starts_with('$') && scope.props.is_some() => {
+                Err(invalid(format!("a component cannot take a color as {raw}")).with_hint(
+                    "only texts and pictures can differ between uses; use one color such as surface-container, or img $photo for a picture",
+                ))
+            }
             "bg" | "color" => one("fill", self.token("color", raw)?),
             "r" => one("radius", self.sides("radius", raw)?),
             "shadow" if raw == "none" => one("effects", json!([])),
@@ -590,6 +597,9 @@ impl Sketcher {
         if hide_action && let Some(action) = node.find_mut(&format!("{id}-action")) {
             action.visible = Some(false);
         }
+        if name == "large-title" {
+            extra.insert(0, ("fill".to_string(), Value::Null));
+        }
         if place.padded && SELF_PADDED.contains(&name) {
             extra.insert(0, ("layout.padding".to_string(), json!(0)));
         }
@@ -642,6 +652,9 @@ impl Sketcher {
         for child in &line.children {
             let child = self.build(child, inner, scope)?;
             node.children.push(child);
+        }
+        if node.clip.is_none() && corners_show(&node) {
+            node.clip = Some(true);
         }
         Ok(node)
     }
@@ -978,7 +991,10 @@ impl Sketcher {
         if first.is_some_and(|first| !TOP_AWARE.contains(&first)) {
             pairs.push(("safeArea".to_string(), json!(["top"])));
         }
-        let mut scope = Scope::default();
+        let mut scope = Scope {
+            reserved: named_ids(&line.children),
+            ..Scope::default()
+        };
         scope.claim("root", true)?;
         for word in &rest {
             pairs.extend(match &word.key {
@@ -993,6 +1009,29 @@ impl Sketcher {
         for child in &line.children {
             let node = self.build(child, place, &mut scope)?;
             root.children.push(node);
+        }
+        let used_device = device
+            .as_deref()
+            .or(old.as_ref().and_then(|screen| screen.device.as_deref()))
+            .unwrap_or(&self.project.manifest.default_device);
+        let web = self
+            .project
+            .manifest
+            .device(used_device)
+            .is_some_and(|device| device.platform == Platform::Web);
+        if web
+            && !place.padded
+            && let Some(top) = line.children.first()
+            && top.head == "large-title"
+            && !top
+                .words
+                .iter()
+                .any(|word| word.key.as_deref() == Some("pad"))
+        {
+            let title = root.children.remove(0);
+            let room = json!(["{space.md}", "{space.md}", "{space.sm}", "{space.md}"]);
+            let title = set(&title, vec![("layout.padding".to_string(), room)])?;
+            root.children.insert(0, title);
         }
         let title = || {
             let spaced = id.replace('-', " ");
@@ -1094,6 +1133,7 @@ impl Sketcher {
         let mut root = root.clone();
         root.id = Some(id.clone());
         let mut scope = Scope {
+            reserved: named_ids(&line.children),
             props: Some(BTreeMap::new()),
             ..Scope::default()
         };
@@ -1133,6 +1173,7 @@ impl Sketcher {
         };
         let mut scope = Scope {
             used: ids(&component.base),
+            reserved: named_ids(&line.children),
             links: Vec::new(),
             props: Some(BTreeMap::new()),
         };
@@ -1163,6 +1204,7 @@ impl Sketcher {
         used.extend(screen.state_added_nodes().map(|(_, n)| n.id.to_string()));
         let mut scope = Scope {
             used,
+            reserved: named_ids(&line.children),
             ..Scope::default()
         };
         match &state {
@@ -1588,6 +1630,26 @@ fn change(op: OverrideOp, target: &str, index: Option<usize>, node: Option<Node>
         node,
         set: BTreeMap::new(),
     }
+}
+
+fn named_ids(lines: &[Line]) -> BTreeSet<String> {
+    lines
+        .iter()
+        .flat_map(|line| line.id.iter().cloned().chain(named_ids(&line.children)))
+        .collect()
+}
+
+fn corners_show(node: &Node) -> bool {
+    let flush = node
+        .layout
+        .as_ref()
+        .is_some_and(|layout| layout.mode != LayoutMode::None && layout.padding.is_none());
+    let free = |child: &Node| child.position.as_ref().is_some_and(|at| at.absolute);
+    let painted = |child: &Node| child.r#type == NodeKind::Image || child.fill.is_some();
+    flush
+        && node.radius.is_some()
+        && !node.children.iter().any(free)
+        && node.children.iter().any(painted)
 }
 
 fn bare(id: &str, kind: NodeKind) -> Result<Node> {

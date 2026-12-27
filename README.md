@@ -49,7 +49,7 @@ You talk to your coding agent, and the agent uses the `protodactyl` commands. Yo
 
 ### 1. Sketch the screens
 
-The agent starts from an iOS or Material 3 kit and draws the screens with `protodactyl sketch`, a notation of a few indented lines for each screen. One command applies the sketch, checks it and renders the pictures. Each screen is stored as one JSON file in `design/screens/`.
+The agent starts from an iOS or Material 3 kit and draws the screens with `protodactyl sketch`, a notation of a few indented lines for each screen. One command creates the project if needed, applies the sketch, reports cut, overlapping, off-screen and hard-to-read text in words, and draws the changed screens side by side in one picture. Each screen is stored as one JSON file in `design/screens/`.
 
 ```text
 screen home iphone-15 gap=12
@@ -129,11 +129,10 @@ protodactyl screen add dashboard --device web-desktop
 Once the design is approved, the shortest way to code is to let Protodactyl write the pages:
 
 ```sh
-protodactyl scaffold html
-protodactyl compare --all
+protodactyl scaffold html --check
 ```
 
-The first command writes a page for each screen with `screens.css`, `tokens.css` and the fonts, tags every element and records the page addresses. The second confirms that the pages match the mockup.
+It writes a page for each screen with `screens.css`, `tokens.css` and the fonts, tags every element and records the page addresses. `--check` then confirms that the pages match the mockup.
 
 To connect a mockup to code you write yourself, in any web stack, follow these steps. Protodactyl reads the rendered page in a browser, so the stack does not matter.
 
@@ -264,7 +263,7 @@ Open your app folder in Claude Code or Codex and ask:
 
 > Mock up a login screen and a home screen with Protodactyl. Show me before you build anything.
 
-The agent creates the mockups, checks the renders and gives you a local link to the editor. Ask for changes until you are happy, then tell it to build. It builds from the mockup and uses `protodactyl compare` to check the result.
+The agent creates the mockups, checks the renders and gives you a local link to the editor. You can also call a skill yourself: `/protodactyl-mockup a login screen and a home screen`, then `/protodactyl-build` once you approve the design. With the Claude Code plugin the names start with `protodactyl:`, for example `/protodactyl:protodactyl-mockup`. Ask for changes until you are happy, then tell it to build. It builds from the mockup and uses `protodactyl compare` to check the result.
 
 Any other agent that can run shell commands works too. Tell it to run `protodactyl guide`.
 

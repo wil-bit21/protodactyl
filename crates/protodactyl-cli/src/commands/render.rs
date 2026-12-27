@@ -6,7 +6,7 @@ use protodactyl_model::{
     DiskAssets, ErrorCode, Project, ProtodactylError, Result, ScreenRef, explain_absent,
     resolve_screen,
 };
-use protodactyl_render::{RenderOptions, encode_png, render_image, render_svg};
+use protodactyl_render::{Image, RenderOptions, encode_png, render_image, render_svg};
 use protodactyl_text::FontSet;
 use serde_json::json;
 
@@ -18,6 +18,7 @@ pub(crate) struct RenderOutput {
     pub(crate) label: String,
     pub(crate) destination: PathBuf,
     pub(crate) bytes: Vec<u8>,
+    pub(crate) image: Option<Image>,
     width: u32,
     height: u32,
     pub(crate) warnings: Vec<protodactyl_model::validate::Diagnostic>,
@@ -149,7 +150,7 @@ pub(crate) fn render_one(
     {
         return Err(render_failure(screen, explained));
     }
-    let (bytes, width, height) = match format {
+    let (bytes, image, width, height) = match format {
         RenderFormat::Png => {
             let image = render_image(&resolved, &layout, &mut fonts, &assets, &options)
                 .map_err(|error| render_failure(screen, error))?;
@@ -160,14 +161,15 @@ pub(crate) fn render_one(
                     "cannot encode rendered image as PNG",
                 ));
             }
-            (bytes, image.width, image.height)
+            let (width, height) = (image.width, image.height);
+            (bytes, Some(image), width, height)
         }
         RenderFormat::Svg => {
             let svg = render_svg(&resolved, &layout, &mut fonts, &assets, &options)
                 .map_err(|error| render_failure(screen, error))?;
             let width = (layout.width * scale).round() as u32;
             let height = (layout.height * scale).round() as u32;
-            (svg.into_bytes(), width, height)
+            (svg.into_bytes(), None, width, height)
         }
     };
     let mut warnings = fonts.take_warnings();
@@ -190,6 +192,7 @@ pub(crate) fn render_one(
         label,
         destination,
         bytes,
+        image,
         width,
         height,
         warnings,

@@ -1383,6 +1383,9 @@ pub async fn validate(State(state): State<AppState>) -> Response {
         diagnostics.extend(protodactyl_context::status_bar_diagnostics(
             &snapshot.project,
         ));
+        diagnostics.extend(protodactyl_context::certain_fit_diagnostics(
+            &snapshot.project,
+        ));
         diagnostics.sort_by(|a, b| (&a.file, &a.at).cmp(&(&b.file, &b.at)));
         Ok(json!({"diagnostics": diagnostics, "projectRev": snapshot.rev}))
     })

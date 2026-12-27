@@ -8,7 +8,7 @@ use protodactyl_model::{
 use protodactyl_ops::Op;
 use serde_json::{Value, json};
 
-use crate::cli::ScaffoldCommand;
+use crate::cli::{CompareArgs, CompareFormat, DeviceFlags, ScaffoldCommand};
 use crate::commands::common::{Reply, finish, load, submit, usage};
 
 pub fn run(json: bool, project: Option<PathBuf>, command: ScaffoldCommand) -> i32 {
@@ -41,10 +41,25 @@ fn execute(project: Option<PathBuf>, command: ScaffoldCommand) -> Result<Reply> 
         ScaffoldCommand::Html {
             out,
             stylesheet,
+            one_stylesheet,
             force,
+            check,
         } => {
             let (root, loaded) = load(project.clone())?;
-            crate::commands::html::scaffold(&root, project, &loaded, out, &stylesheet, force)
+            let written = crate::commands::html::scaffold(
+                &root,
+                project.clone(),
+                &loaded,
+                out,
+                &stylesheet,
+                one_stylesheet,
+                force,
+            )?;
+            if check {
+                checked(project, written)
+            } else {
+                Ok(written)
+            }
         }
         ScaffoldCommand::Rn {
             screen,
@@ -92,6 +107,50 @@ fn execute(project: Option<PathBuf>, command: ScaffoldCommand) -> Result<Reply> 
 const SCREEN_TEMPLATE: &str = include_str!("../../templates/rn/screen.tsx.tmpl");
 const ROUTE_TEMPLATE: &str = include_str!("../../templates/rn/route.tsx.tmpl");
 const STRUCTURAL_TEMPLATE: &str = include_str!("../../templates/rn/structural.test.tsx.tmpl");
+
+fn checked(project: Option<PathBuf>, written: Reply) -> Result<Reply> {
+    let args = CompareArgs {
+        screen: None,
+        all: true,
+        target: Some("web".to_string()),
+        capture: None,
+        format: CompareFormat::Md,
+        strict: false,
+        mode: None,
+        url: None,
+        route: None,
+        harness: false,
+        structural: false,
+        module: None,
+        device: DeviceFlags {
+            source: None,
+            serial: None,
+            as_is: false,
+            adb_fixture: None,
+            device: None,
+        },
+    };
+    let compared = crate::commands::compare::execute(project, args, false)?;
+    let summary = &compared.data["summary"];
+    let quiet = summary["pass"] == true && summary["warnings"] == 0;
+    let result = if quiet {
+        format!("checked: all {} pages match the mockup", summary["screens"])
+    } else {
+        compared.text.trim_end().to_string()
+    };
+    let head = written
+        .text
+        .split(" Check the pages with:")
+        .next()
+        .unwrap_or_default();
+    let mut reply = Reply::new(
+        json!({"files": written.data["files"], "compare": compared.data}),
+        format!("{head}\n{result}"),
+    )
+    .with_exit(compared.exit);
+    reply.warnings = compared.warnings;
+    Ok(reply)
+}
 
 fn has_expo_router(root: &Path) -> bool {
     let Ok(bytes) = std::fs::read(root.join("package.json")) else {

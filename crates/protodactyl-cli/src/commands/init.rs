@@ -320,7 +320,7 @@ fn io_error(path: &Path, error: std::io::Error) -> ProtodactylError {
     )
 }
 
-fn execute(project: Option<PathBuf>, args: &InitArgs) -> Result<(Value, String)> {
+pub(crate) fn create(project: Option<PathBuf>, args: &InitArgs) -> Result<(Value, String)> {
     if let Some(name) = args.kit.as_deref() {
         find_kit(name)?;
     }
@@ -373,7 +373,7 @@ fn execute(project: Option<PathBuf>, args: &InitArgs) -> Result<(Value, String)>
 }
 
 pub fn run(json: bool, project: Option<PathBuf>, args: InitArgs) -> i32 {
-    match execute(project, &args) {
+    match create(project, &args) {
         Ok((data, text)) => emit_ok(json, data, Vec::new(), || text),
         Err(error) => emit_err(json, &error),
     }

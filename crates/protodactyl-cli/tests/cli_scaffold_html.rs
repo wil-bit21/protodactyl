@@ -208,3 +208,52 @@ fn edge_generated_pages_match_the_mockup() {
         assert_eq!(row["summary"]["warnings"], 0, "{row}");
     }
 }
+
+#[test]
+#[ignore]
+fn edge_pages_can_be_written_and_checked_in_one_command() {
+    let dir = project();
+    let output = protodactyl(dir.path())
+        .args(["scaffold", "html", "--check"])
+        .output()
+        .unwrap();
+    let text = String::from_utf8_lossy(&output.stdout).into_owned();
+    assert_eq!(output.status.code(), Some(0), "{text}");
+    assert!(
+        text.contains("checked: all 3 pages match the mockup"),
+        "{text}"
+    );
+    assert!(text.contains("no outside request"), "{text}");
+}
+
+#[test]
+#[ignore]
+fn edge_pages_with_one_stylesheet_match_the_mockup() {
+    let dir = project();
+    protodactyl(dir.path())
+        .args(["scaffold", "html", "--check", "--one-stylesheet"])
+        .assert()
+        .code(0);
+}
+
+#[test]
+fn the_tokens_can_live_in_the_shared_stylesheet() {
+    let dir = project();
+    let args = [
+        "scaffold",
+        "html",
+        "--stylesheet",
+        "styles.css",
+        "--one-stylesheet",
+    ];
+    for _ in 0..2 {
+        protodactyl(dir.path()).args(args).assert().code(0);
+    }
+    let css = read(&dir, "styles.css");
+    assert!(css.contains("--color-primary:"));
+    assert!(css.contains("@font-face"));
+    assert_eq!(css.matches("box-sizing: border-box").count(), 1);
+    assert!(!dir.path().join("tokens.css").exists());
+    let home = read(&dir, "index.html");
+    assert_eq!(home.matches("rel=\"stylesheet\"").count(), 1);
+}

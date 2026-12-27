@@ -9,7 +9,7 @@ use serde_json::{Value, json};
 use crate::context::project_root;
 use crate::output::{emit_err, emit_ok};
 
-fn name_of<T: serde::Serialize>(value: &T) -> String {
+pub(crate) fn name_of<T: serde::Serialize>(value: &T) -> String {
     match serde_json::to_value(value) {
         Ok(Value::String(text)) => text,
         _ => String::new(),
@@ -80,6 +80,7 @@ fn load(project: Option<PathBuf>) -> Result<(Vec<Diagnostic>, String)> {
     let mut diagnostics = validate(&loaded);
     diagnostics.extend(collision_diagnostics(&loaded));
     diagnostics.extend(protodactyl_context::status_bar_diagnostics(&loaded));
+    diagnostics.extend(protodactyl_context::certain_fit_diagnostics(&loaded));
     diagnostics.sort_by(|a, b| (&a.file, &a.at).cmp(&(&b.file, &b.at)));
     Ok((diagnostics, project_rev))
 }

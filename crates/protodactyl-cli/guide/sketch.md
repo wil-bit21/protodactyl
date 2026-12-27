@@ -1,6 +1,6 @@
 # Sketch
 
-A sketch is the shortest way to draw and change screens. Write a few indented lines to a file and run `protodactyl sketch <file>` (or `-` for stdin). One command applies the sketch as a single undo step, checks it, renders the screens that changed to `design/.protodactyl/renders/` and prints the ids of new screens. A mistake changes nothing and names its line. `--dry-run` shows the diff, `--no-render` skips the pictures and `protodactyl sketch --ids [screen]` prints ids later.
+A sketch is the shortest way to draw and change screens. Write a few indented lines to a file and run `protodactyl sketch <file>` (or `-` for stdin). One command applies the sketch as a single undo step, checks the layout, renders the screens that changed to `design/.protodactyl/renders/` and prints the ids of new screens. When several screens changed, the `picture` it names shows them side by side. With `--kit ios` or `--kit material3` (and `--target web` for a website) it creates the project first when there is none. A mistake changes nothing and names its line. `--dry-run` shows the diff, `--no-render` skips the pictures and `protodactyl sketch --ids [screen]` prints ids later.
 
 A sketch writes the same JSON files as `protodactyl apply`. Use `apply` for what a sketch cannot say: variants of your own components, gradients, per-platform values and custom devices.
 
@@ -94,9 +94,22 @@ Flags: `fill` (full width; `h=fill` is full height), `grow` (take the space that
 
 Links: `-> <screen>`, `-> back`, `-> overlay:<screen>`, `-> close`, `-> state:<name>`, `-> https://…` and `-> none` to remove a link.
 
+## Layout checks
+
+Every sketch reports what is wrong with the screens it drew, so a picture is not needed to find it:
+
+| Code | Meaning |
+| --- | --- |
+| `TEXT_CUT` | A text is shortened with an ellipsis, or does not fit the box around it. |
+| `TEXT_OVERLAP` | A text is drawn over another one, with nothing painted between them. |
+| `OFF_SCREEN` | Content lies outside the screen and nothing scrolls to it. |
+| `LOW_CONTRAST` | A text has less than 2.5 to 1 contrast with the plain color behind it. |
+
+They never fail the command. `protodactyl validate` repeats `TEXT_OVERLAP` and `OFF_SCREEN` for the whole project.
+
 ## Ids
 
-`#id` after the kind names an element. Without it the id comes from the quoted text (`"Add to cart"` becomes `add-to-cart`, at most four words) and otherwise from the kind (`scroll`, then `scroll-2`). The command prints the ids of each screen it draws. Elements inside a ready-made part start with its id, such as `app-bar-title`.
+`#id` after the kind names an element. Without it the id comes from the quoted text (`"Add to cart"` becomes `add-to-cart`, at most four words) and otherwise from the kind (`scroll`, then `scroll-2`). The command prints the ids of each screen it draws as a nested list: `scroll[ramen tacos]` holds two elements, and `app-bar*` has parts whose ids start with `app-bar-`, such as `app-bar-title`. `--ids` prints them with their texts.
 
 ## Changing what exists
 

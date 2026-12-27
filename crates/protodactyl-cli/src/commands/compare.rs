@@ -365,7 +365,7 @@ fn error_row(sref: &ScreenRef, error: &ProtodactylError) -> Result<Value> {
     }))
 }
 
-fn execute(project: Option<PathBuf>, args: CompareArgs, human: bool) -> Result<Reply> {
+pub(crate) fn execute(project: Option<PathBuf>, args: CompareArgs, human: bool) -> Result<Reply> {
     if args.all && args.capture.is_some() {
         return Err(usage(
             "--capture cannot be combined with --all",

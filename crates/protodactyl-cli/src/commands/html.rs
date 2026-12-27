@@ -49,6 +49,7 @@ struct Writer<'a> {
     screen: String,
     field: bool,
     stylesheet: String,
+    single: bool,
 }
 
 fn px(value: f64) -> String {
@@ -717,8 +718,12 @@ impl<'a> Writer<'a> {
             .map(|mode| format!(" data-theme=\"{}\"", escape(mode)))
             .unwrap_or_default();
         let title = escape(screen.name.as_deref().unwrap_or(id));
+        let tokens = match self.single {
+            true => "",
+            false => "<link rel=\"stylesheet\" href=\"tokens.css\">\n",
+        };
         let html = format!(
-            "<!doctype html>\n<html lang=\"en\"{theme}>\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>{title}</title>\n<link rel=\"stylesheet\" href=\"tokens.css\">\n<link rel=\"stylesheet\" href=\"{}\">\n</head>\n<body>\n{body}</body>\n</html>\n",
+            "<!doctype html>\n<html lang=\"en\"{theme}>\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>{title}</title>\n{tokens}<link rel=\"stylesheet\" href=\"{}\">\n</head>\n<body>\n{body}</body>\n</html>\n",
             escape(&self.stylesheet)
         );
         Ok(Page {
@@ -789,6 +794,7 @@ pub fn scaffold(
     project: &Project,
     out: Option<PathBuf>,
     stylesheet: &str,
+    single: bool,
     force: bool,
 ) -> Result<Reply> {
     if project.screens.is_empty() {
@@ -844,6 +850,7 @@ pub fn scaffold(
         screen: String::new(),
         field: false,
         stylesheet: stylesheet.to_string(),
+        single,
     };
     let ids: Vec<String> = project.screens.keys().cloned().collect();
     let mut pages = Vec::new();
@@ -862,7 +869,12 @@ pub fn scaffold(
     written.push((stylesheet.to_string(), css.into_bytes()));
     let taken: Vec<&str> = written
         .iter()
-        .filter(|(name, bytes)| std::fs::read(target.join(name)).is_ok_and(|found| found != *bytes))
+        .filter(|(name, bytes)| {
+            std::fs::read(target.join(name)).is_ok_and(|found| {
+                let merged = single && name == stylesheet && found.ends_with(bytes);
+                found != *bytes && !merged
+            })
+        })
         .map(|(name, _)| name.as_str())
         .collect();
     if !taken.is_empty() && !force {
@@ -880,13 +892,30 @@ pub fn scaffold(
     for (name, bytes) in &written {
         put(&target.join(name), bytes)?;
     }
-    let theme = folder.join("tokens.css");
-    crate::commands::token::export_web(project_arg.clone(), root.join(&theme))?;
+    let theme = root.join(folder.join("tokens.css"));
+    let kept = std::fs::read(&theme).ok().filter(|_| single);
+    crate::commands::token::export_web(project_arg.clone(), theme.clone())?;
+    if single {
+        let sheet = target.join(stylesheet);
+        let mut merged = std::fs::read(&theme).map_err(internal)?;
+        merged.push(b'\n');
+        merged.extend(std::fs::read(&sheet).map_err(internal)?);
+        put(&sheet, &merged)?;
+        match kept {
+            Some(bytes) => put(&theme, &bytes)?,
+            None => std::fs::remove_file(&theme).map_err(internal)?,
+        }
+    }
     let address = |file: &str| folder.join(file).to_string_lossy().replace('\\', "/");
     let mut names: Vec<String> = written.iter().map(|(name, _)| address(name)).collect();
-    names.push(address("tokens.css"));
+    let styles = if single {
+        format!("{stylesheet} (with the tokens in it)")
+    } else {
+        names.push(address("tokens.css"));
+        format!("{stylesheet}, tokens.css")
+    };
     let text = format!(
-        "wrote {} pages from the mockup: {}\nalso wrote {stylesheet}, tokens.css and the fonts. Every element carries its data-mock-id.\nfonts and pictures are local files, so the pages make no outside request. open a state with ?state=<name>. Check the pages with: protodactyl compare --all --target web",
+        "wrote {} pages from the mockup: {}\nalso wrote {styles} and the fonts. Every element carries its data-mock-id.\nfonts and pictures are local files, so the pages make no outside request. open a state with ?state=<name>. Check the pages with: protodactyl compare --all --target web",
         pages.len(),
         pages
             .iter()

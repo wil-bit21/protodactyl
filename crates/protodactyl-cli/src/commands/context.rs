@@ -38,7 +38,7 @@ fn render_args(mode: Option<&str>) -> RenderArgs {
         out: None,
         out_dir: None,
         format: Some(RenderFormat::Png),
-        scale: None,
+        scale: Some(1.0),
         frame: false,
         system_ui: true,
         mode: mode.map(str::to_string),

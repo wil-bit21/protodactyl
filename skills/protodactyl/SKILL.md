@@ -1,6 +1,7 @@
 ---
 name: protodactyl
 description: Use when the user mentions Protodactyl, wants to set it up, or wants the whole path from an app idea to a built and checked app through mockups. For one step alone, use protodactyl-mockup, protodactyl-build, protodactyl-check or protodactyl-import.
+argument-hint: "[app idea]"
 ---
 
 # Protodactyl
@@ -20,9 +21,9 @@ If `protodactyl` is still not found after installing, call it by its full path: 
 
 Each step has its own skill with the details. If a skill is not installed, the commands here and `protodactyl guide` are enough.
 
-1. **Mock up** (`protodactyl-mockup`). Run `protodactyl init --kit ios`, `--kit material3` or `--target web` if there is no `design/` folder. Draw and change screens with `protodactyl sketch <file>`, which applies, checks and renders in one command, and look at the pictures. An app that already exists starts from `protodactyl-import` instead.
+1. **Mock up** (`protodactyl-mockup`). Draw and change screens with `protodactyl sketch - --kit ios`, `--kit material3` or `--kit ios --target web`. One command creates `design/`, applies the sketch, checks the layout and draws one picture of the changed screens. An app that already exists starts from `protodactyl-import` instead.
 2. **Get approval.** Start `protodactyl serve --no-open` in the background and give the user the URL it prints. Change the mockup until the user approves. Do not start building the app before that.
-3. **Build** (`protodactyl-build`). Write each screen from `protodactyl context <screen> --target <framework>`.
+3. **Build** (`protodactyl-build`). For the web, `protodactyl scaffold html --check` writes and checks the pages. For other frameworks, write each screen from `protodactyl context <screen> --target <framework>`.
 4. **Check** (`protodactyl-check`). Run `protodactyl compare <screen> --target <framework>` and fix the findings.
 
 ## Look things up cheaply

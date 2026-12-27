@@ -33,6 +33,7 @@ mod schema;
 mod screen;
 mod serve;
 mod shared;
+pub(crate) mod sheet;
 mod sketch;
 mod snippet;
 mod state;

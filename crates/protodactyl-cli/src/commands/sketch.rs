@@ -1,25 +1,29 @@
 use std::path::PathBuf;
 
-use protodactyl_model::{Node, NodeKind, Platform, PlatformForm, Project, Result, ScreenRef};
+use protodactyl_model::validate::Diagnostic;
+use protodactyl_model::{
+    ErrorCode, Node, NodeKind, Platform, PlatformForm, Project, Result, ScreenRef,
+};
 use protodactyl_ops::Op;
 use protodactyl_ops::sketch::compile;
 use serde_json::json;
 
-use crate::cli::{RenderArgs, RenderFormat, SketchArgs};
+use crate::cli::{InitArgs, RenderArgs, RenderFormat, SketchArgs, WriteFlags};
 use crate::commands::common::{Reply, dedup_diagnostics, finish, load, read_input, submit, usage};
 use crate::commands::render::{render_one, write_outputs};
+use crate::commands::sheet::{self, Shot};
+use crate::commands::validate::name_of;
+use crate::context::project_root;
 
 const TEXT_LIMIT: usize = 28;
+const FINDING_LIMIT: usize = 12;
 
 pub fn run(json: bool, project: Option<PathBuf>, args: SketchArgs) -> i32 {
     finish(json, execute(project, args))
 }
 
 fn outline(node: &Node, android: bool, depth: usize, lines: &mut Vec<String>) {
-    if node
-        .platform
-        .is_some_and(|form| (form == PlatformForm::Android) != android)
-    {
+    if !drawn_for(node, android) {
         return;
     }
     let mut line = format!("{}{}", "  ".repeat(depth), node.id);
@@ -53,16 +57,118 @@ fn outline(node: &Node, android: bool, depth: usize, lines: &mut Vec<String>) {
     }
 }
 
+fn drawn_for(node: &Node, android: bool) -> bool {
+    node.platform
+        .is_none_or(|form| (form == PlatformForm::Android) == android)
+}
+
+fn brief(node: &Node, android: bool) -> String {
+    let id = node.id.to_string();
+    let prefix = format!("{id}-");
+    let children: Vec<&Node> = node
+        .children
+        .iter()
+        .filter(|child| drawn_for(child, android))
+        .collect();
+    if children.is_empty() {
+        return id;
+    }
+    if children.iter().all(|c| c.id.as_str().starts_with(&prefix)) {
+        return format!("{id}*");
+    }
+    let inside: Vec<String> = children.iter().map(|c| brief(c, android)).collect();
+    format!("{id}[{}]", inside.join(" "))
+}
+
+fn is_android(project: &Project, device: Option<&str>) -> bool {
+    project
+        .manifest
+        .device(device.unwrap_or(&project.manifest.default_device))
+        .is_some_and(|device| device.platform == Platform::Android)
+}
+
+fn brief_ids(project: &Project, id: &str) -> Result<String> {
+    let screen = project.screen(id)?;
+    let android = is_android(project, screen.device.as_deref());
+    Ok(format!("ids {id}: {}", brief(&screen.root, android)))
+}
+
+fn finding(item: &Diagnostic) -> String {
+    format!(
+        "{} {}: {}; {}",
+        name_of(&item.code),
+        item.at.as_deref().unwrap_or_default(),
+        item.message,
+        item.hint.as_deref().unwrap_or_default()
+    )
+}
+
+fn changed(data: &serde_json::Value) -> String {
+    let names = |key: &str| {
+        data[key]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(|path| path.as_str())
+            .map(|path| {
+                path.trim_end_matches(".json")
+                    .rsplit('/')
+                    .next()
+                    .unwrap_or(path)
+                    .to_string()
+            })
+            .collect::<Vec<_>>()
+    };
+    let mut written = names("created");
+    written.extend(names("changed"));
+    let removed = names("removed");
+    let mut parts = Vec::new();
+    if !written.is_empty() {
+        parts.push(format!("wrote {}", written.join(", ")));
+    }
+    if !removed.is_empty() {
+        parts.push(format!("removed {}", removed.join(", ")));
+    }
+    if parts.is_empty() {
+        "no changes".to_string()
+    } else {
+        parts.join("; ")
+    }
+}
+
+fn ensure_project(project: Option<PathBuf>, args: &SketchArgs) -> Result<()> {
+    let Err(mut error) = project_root(project.clone()) else {
+        return Ok(());
+    };
+    if error.code != ErrorCode::NoProject {
+        return Err(error);
+    }
+    if args.kit.is_none() || args.write.dry_run {
+        error.hint = Some(
+            "add --kit ios or --kit material3 (and --target web for a website) to create the project with this sketch"
+                .to_string(),
+        );
+        return Err(error);
+    }
+    crate::commands::init::create(
+        project,
+        &InitArgs {
+            device: None,
+            target: args.target.clone(),
+            name: None,
+            kit: args.kit.clone(),
+            write: WriteFlags {
+                dry_run: false,
+                expect_rev: None,
+            },
+        },
+    )
+    .map(|_| ())
+}
+
 fn ids(project: &Project, id: &str) -> Result<String> {
     let screen = project.screen(id)?;
-    let device = screen
-        .device
-        .as_deref()
-        .unwrap_or(&project.manifest.default_device);
-    let android = project
-        .manifest
-        .device(device)
-        .is_some_and(|device| device.platform == Platform::Android);
+    let android = is_android(project, screen.device.as_deref());
     let mut lines = vec![format!("ids of {id}:")];
     outline(&screen.root, android, 1, &mut lines);
     for (name, state) in &screen.states {
@@ -111,6 +217,7 @@ fn execute(project: Option<PathBuf>, args: SketchArgs) -> Result<Reply> {
         return Ok(Reply::new(json!({"ids": text}), text));
     };
     let (bytes, name) = read_input(source)?;
+    ensure_project(project.clone(), &args)?;
     let text = String::from_utf8_lossy(&bytes);
     let (_, before) = load(project.clone())?;
     let sketch = compile(&before, &text).map_err(|mut error| {
@@ -119,6 +226,7 @@ fn execute(project: Option<PathBuf>, args: SketchArgs) -> Result<Reply> {
     })?;
     let mut drawn: Vec<String> = Vec::new();
     let mut listed: Vec<String> = Vec::new();
+    let mut redrawn: Vec<String> = Vec::new();
     let mut everything = false;
     for op in &sketch.ops {
         match op {
@@ -127,6 +235,7 @@ fn execute(project: Option<PathBuf>, args: SketchArgs) -> Result<Reply> {
                 if !before.screens.contains_key(&id) || text_redraws(&text, &id) {
                     listed.push(id.clone());
                 }
+                redrawn.push(id.clone());
                 drawn.push(id);
             }
             Op::TokenSet { .. } | Op::ComponentPut { .. } => everything = true,
@@ -148,25 +257,55 @@ fn execute(project: Option<PathBuf>, args: SketchArgs) -> Result<Reply> {
             .any(|state| state.starts_with(&format!("{id}@")))
     });
     drawn.extend(sketch.edited);
-    let mut lines = vec![reply.text.clone()];
-    let mut files = Vec::new();
+    let screens = drawn
+        .iter()
+        .map(|label| ScreenRef::parse(label))
+        .collect::<Result<Vec<_>>>()?;
+    let mut lines = vec![changed(&reply.data)];
+    let mut shots = Vec::new();
+    let mut renders = Vec::new();
+    let mut pictures = Vec::new();
     if !args.no_render {
         let render = render_args();
-        for label in &drawn {
-            let screen = ScreenRef::parse(label)?;
-            let output = render_one(&root, &after, &render, RenderFormat::Png, &screen)?;
+        for screen in &screens {
+            let mut output = render_one(&root, &after, &render, RenderFormat::Png, screen)?;
+            let same = std::fs::read(&output.destination).is_ok_and(|old| old == output.bytes);
             write_outputs(std::slice::from_ref(&output))?;
-            lines.push(format!("rendered {}", output.label));
-            files.push(output.label.clone());
-            reply.warnings.extend(output.warnings);
+            renders.push(output.label.clone());
+            if same && !redrawn.contains(&screen.to_string()) {
+                continue;
+            }
+            reply.warnings.append(&mut output.warnings);
+            if let Some(image) = output.image.take() {
+                shots.push(Shot {
+                    screen: screen.clone(),
+                    label: output.label,
+                    image,
+                });
+            }
+        }
+        pictures = sheet::write(&root, &shots)?;
+    }
+    let findings = protodactyl_context::fit_diagnostics(&after, &screens);
+    if findings.is_empty() {
+        lines.push("layout checks: no problems".to_string());
+    } else {
+        lines.push(format!("layout checks: {} to fix", findings.len()));
+        lines.extend(findings.iter().take(FINDING_LIMIT).map(finding));
+        if findings.len() > FINDING_LIMIT {
+            lines.push(format!("and {} more", findings.len() - FINDING_LIMIT));
         }
     }
+    lines.extend(pictures.iter().map(sheet::Picture::line));
     for id in &listed {
-        lines.push(ids(&after, id)?);
+        lines.push(brief_ids(&after, id)?);
     }
     reply.warnings = dedup_diagnostics(reply.warnings);
     if let serde_json::Value::Object(map) = &mut reply.data {
-        map.insert("renders".to_string(), json!(files));
+        let sheets: Vec<&str> = pictures.iter().map(|item| item.label.as_str()).collect();
+        map.insert("renders".to_string(), json!(renders));
+        map.insert("pictures".to_string(), json!(sheets));
+        map.insert("findings".to_string(), json!(findings));
     }
     reply.text = lines.join("\n");
     Ok(reply)

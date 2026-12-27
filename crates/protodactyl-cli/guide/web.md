@@ -27,10 +27,11 @@ Shadow tokens (type `shadow`, for example `elevation.card`) export as the CSS va
 `protodactyl scaffold html` writes the web pages for you, so you start from markup that already matches:
 
 ```sh
-protodactyl scaffold html
-protodactyl compare --all --target web
+protodactyl scaffold html --check
 ```
 
+- `--one-stylesheet` puts the tokens in the shared stylesheet too, instead of in a separate `tokens.css`.
+- `--check` runs `protodactyl compare --all --target web` right after writing: one line when all pages match, the findings and exit code 3 when one does not.
 - It writes one page for each screen, named `<screen>.html`. The first screen of the flow is `index.html`. All pages share `screens.css` (`--stylesheet <name>.css` renames it) and link `tokens.css`, which is exported with the fonts beside them. `--out <folder>` writes into a folder of the app instead of its root.
 - Layout is flexbox and grid with token variables: a mockup row is `display: flex`, a `fill` size is `flex: 1 1 0` or `align-self: stretch`, a stroke is an `outline`, so it takes no room, as in the mockup.
 - Every element carries `data-mock-id`. A component is one set of classes named after it, such as `.dish-card` and `.dish-card-label`, shared by all its uses.
