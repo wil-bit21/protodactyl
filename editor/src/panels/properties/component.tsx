@@ -5,7 +5,7 @@ import { project } from "../../store";
 import { componentIds } from "../components-model";
 import { type ComponentDoc, Panel, type Raw } from "./context";
 import { IconField } from "./icon";
-import { CheckField, Section, SelectField, setOf, TextField, unsetOf, ValueField } from "./fields";
+import { ColorField, CheckField, Section, SelectField, setOf, TextField, unsetOf, ValueField } from "./fields";
 
 const componentFile = (id: string) => view().file(`components/${id}.json`) as ComponentDoc | null;
 
@@ -88,6 +88,18 @@ export function ComponentSection(props: { component: ComponentDoc | null | undef
               label={name}
               raw={set ? value : undefined}
               fallback={typeof def.default === "string" ? def.default : undefined}
+            />
+          );
+        }
+        if (def.type === "color") {
+          return (
+            <ColorField
+              key={name}
+              field={field}
+              label={name}
+              raw={set ? value : def.default}
+              set={(next) => setOf(field, next)}
+              unset={unsetOf(field)}
             />
           );
         }

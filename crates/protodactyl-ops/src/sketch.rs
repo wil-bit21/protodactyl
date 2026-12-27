@@ -4,9 +4,9 @@ use protodactyl_model::path::{apply_set, parse_cli_value};
 use protodactyl_model::schema::FileKind;
 use protodactyl_model::suggest::closest;
 use protodactyl_model::{
-    Action, Align, Component, ErrorCode, LayoutMode, Node, NodeAddress, NodeId, NodeKind, Padding,
-    Platform, Project, PropDef, PropType, ProtodactylError, Result, Screen, State, TokenType,
-    Transition, TransitionType, Trigger, icon_exists, suggest_icon,
+    Action, Align, Component, Edge, ErrorCode, LayoutMode, Node, NodeAddress, NodeId, NodeKind,
+    Padding, Platform, Project, PropDef, PropType, ProtodactylError, Result, Screen, SizeValue,
+    State, TokenType, Transition, TransitionType, Trigger, icon_exists, suggest_icon,
 };
 use protodactyl_model::{Override, OverrideOp};
 use serde_json::{Value, json};
@@ -43,6 +43,45 @@ const KEYS: [&str; 30] = [
     "color", "r", "shadow", "border", "opacity", "scroll", "safe", "lines", "role", "src", "text",
     "style", "abs", "mode", "note", "icon", "fit", "name",
 ];
+const INSIDE_ONLY: [&str; 13] = [
+    "color", "pad", "gap", "align", "justify", "cols", "mode", "lines", "text", "style", "src",
+    "scroll", "safe",
+];
+type KitRole = (&'static str, &'static str, &'static str, bool, [f64; 2]);
+const KIT_ROLES: [KitRole; 4] = [
+    (
+        "color.primary-container",
+        "#EADDFF",
+        "#4F378B",
+        true,
+        [0.82, 0.6],
+    ),
+    (
+        "color.secondary-container",
+        "#E8DEF8",
+        "#4A4458",
+        true,
+        [0.86, 0.68],
+    ),
+    (
+        "color.on-primary-container",
+        "#21005D",
+        "#EADDFF",
+        false,
+        [0.7, 0.82],
+    ),
+    (
+        "color.on-secondary-container",
+        "#1D192B",
+        "#E8DEF8",
+        false,
+        [0.78, 0.86],
+    ),
+];
+const MOST_IDS: usize = 40;
+const PAGE_HEIGHT: f64 = 400.0;
+const UNSAID: [&str; 4] = ["helper", "subtitle", "meta", "placeholder"];
+const KIND_NAMES: [[&str; 2]; 2] = [["tinted", "tonal"], ["plain", "text"]];
 const MAX_SLUG_WORDS: usize = 4;
 
 #[derive(Debug)]
@@ -181,6 +220,7 @@ enum PropUse {
     Text,
     Icon,
     Image,
+    Color,
 }
 
 fn prop_order(component: &Component) -> Vec<(String, PropUse)> {
@@ -209,11 +249,44 @@ fn prop_order(component: &Component) -> Vec<(String, PropUse)> {
             };
             note(src, role);
         }
+        let painted = [
+            node.fill.as_ref().map(|fill| json!(fill)),
+            node.stroke.as_ref().map(|stroke| json!(stroke.color)),
+        ];
+        for color in painted.iter().flatten().filter_map(Value::as_str) {
+            note(color, PropUse::Color);
+        }
         for value in node.props.values().filter_map(Value::as_str) {
             note(value, PropUse::Text);
         }
     }
     order
+}
+
+fn variant_value(allowed: &[Value], raw: &str) -> Value {
+    let value = parse_cli_value(raw);
+    if allowed.contains(&value) {
+        return value;
+    }
+    KIND_NAMES
+        .iter()
+        .filter(|names| names.contains(&raw))
+        .flatten()
+        .map(|name| json!(name))
+        .find(|name| allowed.contains(name))
+        .unwrap_or(value)
+}
+
+pub fn is_ready_made(node: &Node) -> bool {
+    let prefix = format!("{}-", node.id);
+    !node.children.is_empty()
+        && node.children.iter().all(|child| {
+            child
+                .id
+                .as_str()
+                .strip_prefix(&prefix)
+                .is_some_and(|rest| rest.parse::<u32>().is_err())
+        })
 }
 
 fn image_src(word: &str, quoted: bool) -> String {
@@ -308,7 +381,14 @@ impl Sketcher {
             ),
             "pad" => one("layout.padding", self.sides("space", raw)?),
             "gap" => one("layout.gap", self.dim("space", raw)?),
-            "align" if text => one("align", json!(raw)),
+            "align" if text => {
+                let side = match raw {
+                    "start" => "left",
+                    "end" => "right",
+                    side => side,
+                };
+                one("align", json!(side))
+            }
             "align" => one("layout.align", json!(raw)),
             "justify" => {
                 let value = match raw {
@@ -325,9 +405,7 @@ impl Sketcher {
             }
             "bg" | "color" if raw == "none" => one("fill", Value::Null),
             "bg" | "color" if raw.starts_with('$') && scope.props.is_some() => {
-                Err(invalid(format!("a component cannot take a color as {raw}")).with_hint(
-                    "only texts and pictures can differ between uses; use one color such as surface-container, or img $photo for a picture",
-                ))
+                one("fill", json!(scope.text(raw, PropType::Color)))
             }
             "bg" | "color" => one("fill", self.token("color", raw)?),
             "r" => one("radius", self.sides("radius", raw)?),
@@ -452,6 +530,7 @@ impl Sketcher {
         let of = |wanted: bool| -> Vec<String> {
             order
                 .iter()
+                .filter(|(_, role)| *role != PropUse::Color)
                 .filter(|(_, role)| (*role == PropUse::Text) == wanted)
                 .map(|(name, _)| name.clone())
                 .collect()
@@ -464,6 +543,15 @@ impl Sketcher {
                 Some(key) if component.props.contains_key(key) => {
                     let role = order.iter().find(|(name, _)| name == key).map(|s| s.1);
                     let icon = component.props[key].r#type == PropType::Icon;
+                    if component.props[key].r#type == PropType::Color {
+                        let value = if word.text.starts_with('$') && scope.props.is_some() {
+                            json!(scope.text(&word.text, PropType::Color))
+                        } else {
+                            self.token("color", &word.text)?
+                        };
+                        pairs.push((format!("props.{key}"), value));
+                        continue;
+                    }
                     let value = if role == Some(PropUse::Image) {
                         json!(image_src(
                             &scope.text(&word.text, PropType::Text),
@@ -479,7 +567,18 @@ impl Sketcher {
                     pairs.push((format!("props.{key}"), value));
                 }
                 Some(key) if component.variants.contains_key(key) => {
-                    pairs.push((format!("variant.{key}"), parse_cli_value(&word.text)));
+                    let value = variant_value(&component.variants[key], &word.text);
+                    pairs.push((format!("variant.{key}"), value));
+                }
+                Some(key) if INSIDE_ONLY.contains(&key.as_str()) => {
+                    return Err(invalid(format!(
+                        "{key} cannot change on one use of the component {:?}",
+                        component.id.as_str()
+                    ))
+                    .with_hint(format!(
+                        "set it inside `edit {}`; one use takes its own texts, w, h, bg, border, r, shadow and opacity",
+                        component.id
+                    )));
                 }
                 Some(key) => {
                     pairs.extend(self.attribute(NodeKind::Instance, key, &word.text, scope)?);
@@ -587,6 +686,15 @@ impl Sketcher {
                 }
             }
         }
+        for key in UNSAID {
+            if snippet
+                .params
+                .get(key)
+                .is_some_and(|def| def.kind == ParamKind::Text)
+            {
+                params.entry(key.to_string()).or_insert(json!(""));
+            }
+        }
         if name == "app-bar" && !params.contains_key("action") {
             hide_action = true;
         }
@@ -653,6 +761,13 @@ impl Sketcher {
             let child = self.build(child, inner, scope)?;
             node.children.push(child);
         }
+        if inner.row && line.children.iter().any(|child| !child.is_button()) {
+            for (child, built) in line.children.iter().zip(&mut node.children) {
+                if child.is_button() && !child.sets_width() {
+                    built.size.get_or_insert_default().w = Some(SizeValue::Hug);
+                }
+            }
+        }
         if node.clip.is_none() && corners_show(&node) {
             node.clip = Some(true);
         }
@@ -675,7 +790,12 @@ impl Sketcher {
             scope.links.push((from, target, line.number));
         }
         let built_in = BUILT_IN.contains(&name) && name != "btn";
-        let snippet = snippets::names().contains(&name);
+        let inner_title = name == "large-title" && place.padded;
+        let name = match inner_title && self.project.tokens.get("type.large-title").is_none() {
+            true => "title",
+            false => name,
+        };
+        let snippet = snippets::names().contains(&name) && !inner_title;
         let style = !snippet && self.project.tokens.get(&format!("type.{name}")).is_some();
         if !built_in && !style {
             let own = self.component_known(name);
@@ -697,6 +817,9 @@ impl Sketcher {
                 return Err(unknown("element", name, names.iter().map(String::as_str)));
             };
             let mut pairs = self.fill_instance(&component, &words, Some(place), scope)?;
+            if name == "btn" {
+                pairs.insert(0, ("size.w".to_string(), json!("fill")));
+            }
             pairs.insert(0, ("component".to_string(), json!(component.id)));
             return set(&bare(&id, NodeKind::Instance)?, pairs);
         }
@@ -731,7 +854,16 @@ impl Sketcher {
                     _ => push("size", json!({"w": "fill", "h": "hug"})),
                 }
                 if name == "row" {
-                    push("layout.align", json!("center"));
+                    let page = !place.row
+                        && words.iter().any(|word| match word.key.as_deref() {
+                            Some("h") => word.text.parse().is_ok_and(|h: f64| h >= PAGE_HEIGHT),
+                            None => !word.quoted && word.text == "grow",
+                            _ => false,
+                        });
+                    push(
+                        "layout.align",
+                        json!(if page { "stretch" } else { "center" }),
+                    );
                 }
                 if name == "bar" {
                     push("layout.padding", json!([12, 16, 12, 16]));
@@ -935,7 +1067,32 @@ impl Sketcher {
         else {
             return Vec::new();
         };
-        tokens
+        let mut roles = Vec::new();
+        if path == "color.primary"
+            && let Some(accent) = rgb(new)
+        {
+            for (name, light, dark, toward, amounts) in KIT_ROLES {
+                let (default, amount) = match mode {
+                    "dark" => (dark, amounts[1]),
+                    _ => (light, amounts[0]),
+                };
+                if hex(name).as_deref() == Some(default) {
+                    let shade = if (mode == "dark") == toward {
+                        0.0
+                    } else {
+                        255.0
+                    };
+                    let mixed = accent.map(|part| (part + (shade - part) * amount).round() as u8);
+                    let [r, g, b] = mixed;
+                    roles.push((
+                        name.to_string(),
+                        json!(format!("#{r:02X}{g:02X}{b:02X}")),
+                        Some(mode.to_string()),
+                    ));
+                }
+            }
+        }
+        let same = tokens
             .entries()
             .iter()
             .filter(|(name, token)| *name != path && token.kind == TokenType::Color)
@@ -948,8 +1105,9 @@ impl Sketcher {
                         Some(mode.to_string()),
                     )
                 })
-            })
-            .collect()
+            });
+        roles.extend(same);
+        roles
     }
 
     fn screen(&mut self, line: &Line) -> Result<()> {
@@ -1178,7 +1336,8 @@ impl Sketcher {
             props: Some(BTreeMap::new()),
         };
         for step in &line.children {
-            self.step(&mut component.base, step, &mut scope)
+            let named = by_field(&component.base, step);
+            self.step(&mut component.base, &named, &mut scope)
                 .map_err(|error| step_error(step, error))?;
         }
         let added = scope.props.unwrap_or_default();
@@ -1372,14 +1531,19 @@ impl Sketcher {
                         "= {id} needs one element indented under it"
                     )));
                 };
+                let id = find(root, &id)?.id.to_string();
+                let outermost = root.id.as_str() == id;
                 let place = parent_place(root, &id).unwrap_or_default();
                 for node in find(root, &id)?.walk() {
                     scope.used.remove(node.id.as_str());
                 }
                 let mut child = child.clone();
+                if outermost {
+                    child.id = Some(id.clone());
+                }
                 child.id.get_or_insert_with(|| id.clone());
                 let node = self.build(&child, place, scope)?;
-                if root.id.as_str() == id {
+                if outermost {
                     *root = node;
                     return Ok(());
                 }
@@ -1498,6 +1662,22 @@ impl Sketcher {
         Ok(())
     }
 
+    fn forget_values(&mut self) {
+        let known: BTreeMap<&String, BTreeSet<String>> = self
+            .components
+            .iter()
+            .filter_map(|id| {
+                let component = self.project.components.get(id)?;
+                Some((id, component.props.keys().cloned().collect()))
+            })
+            .collect();
+        for (id, screen) in &mut self.project.screens {
+            if forget_unknown(&mut screen.root, &known) {
+                self.screens.insert(id.clone());
+            }
+        }
+    }
+
     fn finish(mut self, before: &Project) -> Result<Sketch> {
         for (path, token) in self.project.tokens.entries() {
             if before.tokens.get(path).is_some()
@@ -1535,6 +1715,7 @@ impl Sketcher {
                 }),
             }
         }
+        self.forget_values();
         for id in &self.components {
             self.ops.push(Op::ComponentPut {
                 component: self.project.component(id)?.clone(),
@@ -1558,6 +1739,7 @@ impl Sketcher {
                     });
                 }
             }
+            stack_bottom_bars(&mut screen.root);
             self.ops.push(Op::ScreenPut { screen });
         }
         self.ops.append(&mut self.links);
@@ -1612,6 +1794,7 @@ fn prop_defs(
     for (name, kind) in added {
         let default = match kind {
             PropType::Icon => json!("circle"),
+            PropType::Color => json!("#E5E7EB"),
             _ => json!(name),
         };
         defs.entry(name).or_insert(PropDef {
@@ -1637,6 +1820,115 @@ fn named_ids(lines: &[Line]) -> BTreeSet<String> {
         .iter()
         .flat_map(|line| line.id.iter().cloned().chain(named_ids(&line.children)))
         .collect()
+}
+
+fn by_field(base: &Node, step: &Line) -> Line {
+    let mut step = step.clone();
+    let places: &[usize] = match step.head.as_str() {
+        "+" => &[1],
+        ">" => &[0, 2],
+        _ => &[0],
+    };
+    for word in places {
+        let Some(word) = step.words.get_mut(*word) else {
+            continue;
+        };
+        if word.key.is_some() || word.text == "root" || base.find(&word.text).is_some() {
+            continue;
+        }
+        let bound = format!("{{props.{}}}", word.text);
+        let shows = |node: &&Node| {
+            node.text.as_deref() == Some(&bound) || node.src.as_deref() == Some(&bound)
+        };
+        let mut found = base.walk().filter(shows);
+        if let (Some(node), None) = (found.next(), found.next()) {
+            word.text = node.id.to_string();
+        }
+    }
+    step
+}
+
+fn forget_unknown(node: &mut Node, known: &BTreeMap<&String, BTreeSet<String>>) -> bool {
+    let before = node.props.len();
+    if let Some(props) = node.component.as_ref().and_then(|name| known.get(name)) {
+        node.props.retain(|prop, _| props.contains(prop));
+    }
+    let mut changed = node.props.len() != before;
+    for child in &mut node.children {
+        changed |= forget_unknown(child, known);
+    }
+    changed
+}
+
+fn rgb(hex: &str) -> Option<[f64; 3]> {
+    let part = |at: usize| {
+        u8::from_str_radix(hex.get(at..at + 2)?, 16)
+            .ok()
+            .map(f64::from)
+    };
+    Some([part(1)?, part(3)?, part(5)?])
+}
+
+fn pinned(node: &Node) -> bool {
+    node.position.as_ref().is_some_and(|place| place.absolute)
+}
+
+fn fills_height(node: &Node) -> bool {
+    node.size
+        .as_ref()
+        .is_some_and(|size| size.h == Some(SizeValue::Fill))
+}
+
+fn unpin(node: &mut Node) {
+    node.position = None;
+    node.constraints = None;
+}
+
+fn unpin_inner_tabs(node: &mut Node) {
+    for child in &mut node.children {
+        if child.id.as_str() == "tab-bar" && pinned(child) {
+            unpin(child);
+        }
+        unpin_inner_tabs(child);
+    }
+}
+
+fn stack_bottom_bars(root: &mut Node) {
+    for node in &mut root.children {
+        unpin_inner_tabs(node);
+    }
+    let of = |wanted: &dyn Fn(&Node) -> bool| root.children.iter().position(wanted);
+    let (Some(tabs), Some(body)) = (
+        of(&|node| node.id.as_str() == "tab-bar" && pinned(node)),
+        of(&fills_height),
+    ) else {
+        return;
+    };
+    let is_bar = |(at, node): (usize, &Node)| {
+        !pinned(node) && (node.safe_area.contains(&Edge::Bottom) || at > body)
+    };
+    if !root.children.iter().enumerate().any(is_bar) {
+        return;
+    }
+    for node in root.children.iter_mut().filter(|node| !pinned(node)) {
+        node.safe_area.retain(|edge| *edge != Edge::Bottom);
+    }
+    let mut tabs = root.children.remove(tabs);
+    unpin(&mut tabs);
+    root.children.push(tabs);
+}
+
+impl Line {
+    fn is_button(&self) -> bool {
+        self.head == "btn"
+    }
+
+    fn sets_width(&self) -> bool {
+        self.split_link().0.iter().any(|word| match &word.key {
+            Some(key) => key == "w",
+            None => !word.quoted && ["fill", "grow", "hug"].contains(&word.text.as_str()),
+        })
+    }
 }
 
 fn corners_show(node: &Node) -> bool {
@@ -1704,6 +1996,11 @@ fn find<'a>(root: &'a Node, id: &str) -> Result<&'a Node> {
         let known: Vec<&str> = root.walk().map(|node| node.id.as_str()).collect();
         let hint = match closest(id, known.iter().copied()) {
             Some(near) => format!("did you mean {near:?}?"),
+            None if known.len() > MOST_IDS => format!(
+                "ids: {} and {} more",
+                known[..MOST_IDS].join(", "),
+                known.len() - MOST_IDS
+            ),
             None => format!("ids: {}", known.join(", ")),
         };
         ProtodactylError::new(

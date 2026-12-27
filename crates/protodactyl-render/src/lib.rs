@@ -30,6 +30,7 @@ pub struct RenderOptions {
     pub system_ui: bool,
     pub highlight: Option<String>,
     pub background: Option<Color>,
+    pub under: Option<Image>,
     pub insets: Option<[f64; 4]>,
 }
 
@@ -41,6 +42,7 @@ impl Default for RenderOptions {
             system_ui: true,
             highlight: None,
             background: None,
+            under: None,
             insets: None,
         }
     }
@@ -594,6 +596,20 @@ fn paint_screen(
     let mut pixmap = new_pixmap((width, height))?;
     if let Some(background) = opts.background {
         pixmap.fill(paint::skia_color(background));
+    }
+    if let Some(under) = opts
+        .under
+        .as_ref()
+        .filter(|under| (under.width, under.height) == (pixmap.width(), pixmap.height()))
+    {
+        for (pixel, color) in pixmap
+            .pixels_mut()
+            .iter_mut()
+            .zip(under.rgba.as_chunks::<4>().0)
+        {
+            *pixel =
+                tiny_skia::ColorU8::from_rgba(color[0], color[1], color[2], color[3]).premultiply();
+        }
     }
     let mut nodes = BTreeMap::new();
     collect(&screen.root, &mut nodes);

@@ -1087,6 +1087,22 @@ impl<'a> Checker<'a> {
         }
     }
 
+    fn check_color_prop_value(&mut self, value: &Value, at: String) {
+        let parsed = value
+            .as_str()
+            .and_then(|text| ColorValue::try_from(text.to_string()).ok());
+        match parsed {
+            Some(ColorValue::Token(token)) => self.check_reference(token.path(), at),
+            Some(ColorValue::Hex(_)) => {}
+            None => self.error(
+                DiagCode::InvalidValue,
+                Some(at),
+                format!("{value} is not a color"),
+                Some("use #RRGGBB or a color token such as {color.primary}".into()),
+            ),
+        }
+    }
+
     fn check_reference(&mut self, path: &str, at: String) {
         if self.props.is_some()
             && let Some(name) = path.strip_prefix("props.")
@@ -1317,6 +1333,9 @@ impl<'a> Checker<'a> {
                 ),
                 Some(def) if def.r#type == PropType::Icon => {
                     self.check_icon_prop_value(value, format!("{id}.props.{key}"));
+                }
+                Some(def) if def.r#type == PropType::Color => {
+                    self.check_color_prop_value(value, format!("{id}.props.{key}"));
                 }
                 Some(_) => {}
             }
@@ -1598,6 +1617,9 @@ fn check_component(
     for (name, def) in &component.props {
         if def.r#type == PropType::Icon {
             checker.check_icon_prop_value(&def.default, format!("props.{name}.default"));
+        }
+        if def.r#type == PropType::Color {
+            checker.check_color_prop_value(&def.default, format!("props.{name}.default"));
         }
     }
     checker.check_tree(&component.base);

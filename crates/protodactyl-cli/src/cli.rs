@@ -120,6 +120,14 @@ pub enum Command {
         about = "Draw or change screens from a short indented sketch, then render what changed; the cheapest way to author. See protodactyl guide --topic sketch"
     )]
     Sketch(SketchArgs),
+    #[command(
+        about = "Show what changed in the design since a git version: a before and after picture and the changed lines of every screen"
+    )]
+    Diff(DiffArgs),
+    #[command(
+        about = "Serve the design tools over MCP on stdin and stdout, for agents that have no shell"
+    )]
+    Mcp,
     #[command(about = "Undo the most recent recorded write (CLI or editor)")]
     Undo(StepArgs),
     #[command(about = "Redo what undo took back")]
@@ -178,7 +186,7 @@ pub enum RenderFormat {
     Svg,
 }
 
-#[derive(Debug, Args)]
+#[derive(Debug, Clone, Args)]
 pub struct RenderArgs {
     #[arg(
         value_name = "SCREEN",
@@ -404,6 +412,7 @@ pub enum SnippetCommand {
 pub enum InspectFormat {
     Tree,
     Json,
+    Sketch,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum)]
@@ -461,7 +470,11 @@ pub struct InspectArgs {
         help = "print only this node and its children, by node id, e.g. card-burger"
     )]
     pub node: Option<String>,
-    #[arg(long, value_enum, help = "output format: tree or json; default tree")]
+    #[arg(
+        long,
+        value_enum,
+        help = "output format: tree, json, or sketch (the screen as short sketch lines with its ids, links and states; the cheapest to read); default tree"
+    )]
     pub format: Option<InspectFormat>,
     #[arg(
         long,
@@ -975,6 +988,25 @@ pub enum ComponentCommand {
         #[command(flatten)]
         write: WriteFlags,
     },
+    #[command(
+        about = "Copy components from another project, with the components, tokens and files they use; run it again to update them"
+    )]
+    Pull {
+        #[arg(
+            value_name = "DIR",
+            help = "folder of the other project, which contains design/"
+        )]
+        from: PathBuf,
+        #[arg(help = "component ids; all components without it")]
+        ids: Vec<String>,
+        #[arg(
+            long,
+            help = "also take over the other project's value of tokens that this project already has"
+        )]
+        tokens: bool,
+        #[command(flatten)]
+        write: WriteFlags,
+    },
     #[command(about = "Create a component from a whole component JSON file, or replace it")]
     Put {
         #[arg(
@@ -1147,6 +1179,22 @@ pub struct ApplyArgs {
     pub source: String,
     #[command(flatten)]
     pub write: WriteFlags,
+}
+
+#[derive(Debug, Args)]
+pub struct DiffArgs {
+    #[arg(
+        value_name = "REV",
+        default_value = "HEAD",
+        help = "git commit, branch or tag to compare the design files with"
+    )]
+    pub rev: String,
+    #[arg(
+        long,
+        value_name = "ID",
+        help = "look at this screen only, optionally with a state as screen@state"
+    )]
+    pub screen: Option<String>,
 }
 
 #[derive(Debug, Args)]

@@ -430,6 +430,44 @@
     "writes": false
   },
   {
+    "about": "Copy components from another project, with the components, tokens and files they use; run it again to update them",
+    "args": [
+      {
+        "help": "folder of the other project, which contains design/",
+        "kind": "positional",
+        "name": "from",
+        "required": true
+      },
+      {
+        "help": "component ids; all components without it",
+        "kind": "positional",
+        "name": "ids",
+        "required": false
+      },
+      {
+        "help": "also take over the other project's value of tokens that this project already has",
+        "kind": "flag",
+        "name": "tokens",
+        "required": false
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "component pull",
+    "usage": "protodactyl component pull [OPTIONS] <DIR> [IDS]...",
+    "writes": true
+  },
+  {
     "about": "Create a component from a whole component JSON file, or replace it",
     "args": [
       {
@@ -537,7 +575,7 @@
     "about": "Set fields of protodactyl.json by dotted path, e.g. name or tolerances.position",
     "args": [
       {
-        "help": "field=value pairs, e.g. name=Acme defaultDevice=iphone-15 tolerances.position=2",
+        "help": "field=value pairs, e.g. name=Acme defaultDevice=iphone-15 targets=web (or web,rn) tolerances.position=2",
         "kind": "positional",
         "name": "pairs",
         "required": true
@@ -656,6 +694,26 @@
     "args": [],
     "name": "device list",
     "usage": "protodactyl device list [OPTIONS]",
+    "writes": false
+  },
+  {
+    "about": "Show what changed in the design since a git version: a before and after picture and the changed lines of every screen",
+    "args": [
+      {
+        "help": "git commit, branch or tag to compare the design files with",
+        "kind": "positional",
+        "name": "rev",
+        "required": false
+      },
+      {
+        "help": "look at this screen only, optionally with a state as screen@state",
+        "kind": "flag",
+        "name": "screen",
+        "required": false
+      }
+    ],
+    "name": "diff",
+    "usage": "protodactyl diff [OPTIONS] [REV]",
     "writes": false
   },
   {
@@ -834,13 +892,14 @@
         "required": false
       },
       {
-        "help": "print one chapter or section: authoring, layout, visuals, editing, import, compare, serve or errors; all prints everything (about 80 KB); default is the Start here page only",
+        "help": "print one chapter or section: sketch, authoring, layout, visuals, editing, import, compare, serve or errors; all prints everything (about 90 KB); default is the Start here page only",
         "kind": "flag",
         "name": "topic",
         "required": false,
         "values": [
           "all",
           "authoring",
+          "sketch",
           "layout",
           "visuals",
           "editing",
@@ -1249,7 +1308,7 @@
     "about": "Create design/ in the current folder (or --project DIR) with a starter token set; --kit adds components",
     "args": [
       {
-        "help": "default device id for new screens, e.g. pixel-8 or iphone-15; run protodactyl device list",
+        "help": "default device id for new screens, e.g. pixel-8 or iphone-15; run protodactyl device list; default is iphone-15 with --kit ios, otherwise pixel-8",
         "kind": "flag",
         "name": "device",
         "required": false
@@ -1309,13 +1368,14 @@
         "required": false
       },
       {
-        "help": "output format: tree or json; default tree",
+        "help": "output format: tree, json, or sketch (the screen as short sketch lines with its ids, links and states; the cheapest to read); default tree",
         "kind": "flag",
         "name": "format",
         "required": false,
         "values": [
           "tree",
-          "json"
+          "json",
+          "sketch"
         ]
       },
       {
@@ -1340,6 +1400,13 @@
     "args": [],
     "name": "kit list",
     "usage": "protodactyl kit list [OPTIONS]",
+    "writes": false
+  },
+  {
+    "about": "Serve the design tools over MCP on stdin and stdout, for agents that have no shell",
+    "args": [],
+    "name": "mcp",
+    "usage": "protodactyl mcp [OPTIONS]",
     "writes": false
   },
   {
@@ -1579,6 +1646,96 @@
     "writes": true
   },
   {
+    "about": "Print the author, source and licence notice of every bundled photo, or of one photo when you give its id",
+    "args": [
+      {
+        "help": "a photo id such as food-03 (or a src such as photo:food-03); omit it to print every notice",
+        "kind": "positional",
+        "name": "id",
+        "required": false
+      }
+    ],
+    "name": "photo license",
+    "usage": "protodactyl photo license [OPTIONS] [ID]",
+    "writes": false
+  },
+  {
+    "about": "List the bundled photos with id, category, title and tags, and how many there are per category",
+    "args": [
+      {
+        "help": "list only this category",
+        "kind": "flag",
+        "name": "category",
+        "required": false,
+        "values": [
+          "food",
+          "people",
+          "product",
+          "place",
+          "interior",
+          "nature"
+        ]
+      }
+    ],
+    "name": "photo list",
+    "usage": "protodactyl photo list [OPTIONS]",
+    "writes": false
+  },
+  {
+    "about": "Find photos by subject, tag, category or title word, best match first; each result prints the src to use",
+    "args": [
+      {
+        "help": "words to look for, for example: ramen, or a request pasted as photo:food/ramen",
+        "kind": "positional",
+        "name": "query",
+        "required": true
+      },
+      {
+        "help": "look only in this category",
+        "kind": "flag",
+        "name": "category",
+        "required": false,
+        "values": [
+          "food",
+          "people",
+          "product",
+          "place",
+          "interior",
+          "nature"
+        ]
+      },
+      {
+        "help": "most results to print, at least 1",
+        "kind": "flag",
+        "name": "limit",
+        "required": false
+      }
+    ],
+    "name": "photo search",
+    "usage": "protodactyl photo search [OPTIONS] <WORD>...",
+    "writes": false
+  },
+  {
+    "about": "Show one photo's title, tags, size, author, licence and source, or write its file with --out to use the same photo in app code",
+    "args": [
+      {
+        "help": "a photo id such as food-03, or a src: photo:food-03, photo:food/ramen or photo:food",
+        "kind": "positional",
+        "name": "target",
+        "required": true
+      },
+      {
+        "help": "write the photo's WebP file to this .webp path",
+        "kind": "flag",
+        "name": "out",
+        "required": false
+      }
+    ],
+    "name": "photo show",
+    "usage": "protodactyl photo show [OPTIONS] <TARGET>",
+    "writes": false
+  },
+  {
     "about": "Redo what undo took back",
     "args": [
       {
@@ -1770,6 +1927,44 @@
     ],
     "name": "scaffold flutter",
     "usage": "protodactyl scaffold flutter [OPTIONS] <SCREEN>",
+    "writes": false
+  },
+  {
+    "about": "Write an HTML page for every screen and state, built from the mockup, with a shared stylesheet",
+    "args": [
+      {
+        "help": "folder inside the app to write to; default is the app's root folder",
+        "kind": "flag",
+        "name": "out",
+        "required": false
+      },
+      {
+        "help": "name of the stylesheet the pages share",
+        "kind": "flag",
+        "name": "stylesheet",
+        "required": false
+      },
+      {
+        "help": "put the tokens in that stylesheet too, instead of in a separate tokens.css",
+        "kind": "flag",
+        "name": "one-stylesheet",
+        "required": false
+      },
+      {
+        "help": "overwrite pages that already exist and differ",
+        "kind": "flag",
+        "name": "force",
+        "required": false
+      },
+      {
+        "help": "compare every page with the mockup after writing it; exit 3 when one differs",
+        "kind": "flag",
+        "name": "check",
+        "required": false
+      }
+    ],
+    "name": "scaffold html",
+    "usage": "protodactyl scaffold html [OPTIONS]",
     "writes": false
   },
   {
@@ -2047,7 +2242,7 @@
     "about": "Serve the visual editor for this project on localhost",
     "args": [
       {
-        "help": "port to listen on, e.g. 4000; default is a free port chosen by the system",
+        "help": "port to listen on, e.g. 4000; default is the first free port from 4600 to 4699",
         "kind": "flag",
         "name": "port",
         "required": false
@@ -2068,6 +2263,56 @@
     "name": "serve",
     "usage": "protodactyl serve [OPTIONS]",
     "writes": false
+  },
+  {
+    "about": "Draw or change screens from a short indented sketch, then render what changed; the cheapest way to author. See protodactyl guide --topic sketch",
+    "args": [
+      {
+        "help": "path of a sketch file, or - for stdin; see protodactyl guide --topic sketch",
+        "kind": "positional",
+        "name": "source",
+        "required": false
+      },
+      {
+        "help": "print the element ids of a screen (or of every screen) and change nothing",
+        "kind": "flag",
+        "name": "ids",
+        "required": false
+      },
+      {
+        "help": "do not render the screens that changed",
+        "kind": "flag",
+        "name": "no-render",
+        "required": false
+      },
+      {
+        "help": "create the project first when there is none, with this kit: ios or material3; an existing project is left as it is",
+        "kind": "flag",
+        "name": "kit",
+        "required": false
+      },
+      {
+        "help": "with --kit: comma-separated app frameworks of the new project: flutter, compose, rn, web",
+        "kind": "flag",
+        "name": "target",
+        "required": false
+      },
+      {
+        "help": "print the diff this command would write and change nothing",
+        "kind": "flag",
+        "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "refuse the write (exit 5) unless the file is still at this rev, as printed by screen show or a previous write",
+        "kind": "flag",
+        "name": "expect-rev",
+        "required": false
+      }
+    ],
+    "name": "sketch",
+    "usage": "protodactyl sketch [OPTIONS] [FILE]",
+    "writes": true
   },
   {
     "about": "Insert a snippet as one node tree under a parent, adding any design tokens it needs",
@@ -2411,6 +2656,12 @@
         "help": "print the file instead of writing it",
         "kind": "flag",
         "name": "dry-run",
+        "required": false
+      },
+      {
+        "help": "web only: do not write the mockup's font files to fonts/ beside the theme file or add @font-face rules for them",
+        "kind": "flag",
+        "name": "no-fonts",
         "required": false
       }
     ],

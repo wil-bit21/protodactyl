@@ -70,6 +70,8 @@ export const BOOLEAN_FLAGS = new Set([
 ]);
 
 export const TERMINAL_WRITES: Record<string, string> = {
+  sketch: "it reads a sketch file or what you type in the terminal",
+  "component pull": "it reads another project folder on disk",
   init: "it creates a new project in the folder you run it in",
   migrate: "it rewrites project files from an older schema, which an editor undo cannot bring back",
   "import compose": "it reads a screenshot and an element dump from a capture folder on disk",

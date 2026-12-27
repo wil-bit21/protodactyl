@@ -1,16 +1,18 @@
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
 
 use protodactyl_model::suggest::closest;
 use protodactyl_model::{
-    Component, ErrorCode, Node, ProtodactylError, Result, from_json_bytes, rev,
+    Component, ErrorCode, Node, Project, ProtodactylError, Result, from_json_bytes, rev,
 };
 use protodactyl_ops::Op;
 use protodactyl_ops::store::project_rev_on_disk;
 use serde_json::{Value, json};
 
-use crate::cli::ComponentCommand;
-use crate::commands::common::{Reply, finish, internal, load, parse_pairs, read_input, submit};
+use crate::cli::{ComponentCommand, WriteFlags};
+use crate::commands::common::{
+    Reply, finish, internal, load, parse_pairs, read_input, submit, submit_with_files,
+};
 use crate::output::table;
 
 fn list(project: Option<PathBuf>) -> Result<Reply> {
@@ -101,6 +103,133 @@ fn scoped_to_node(
         .collect())
 }
 
+fn strings<'a>(value: &'a Value, found: &mut Vec<&'a str>) {
+    match value {
+        Value::String(text) => found.push(text),
+        Value::Array(items) => items.iter().for_each(|item| strings(item, found)),
+        Value::Object(fields) => fields.values().for_each(|item| strings(item, found)),
+        _ => {}
+    }
+}
+
+fn token_paths(value: &Value) -> Vec<String> {
+    let mut texts = Vec::new();
+    strings(value, &mut texts);
+    texts
+        .iter()
+        .filter_map(|text| text.strip_prefix('{')?.strip_suffix('}'))
+        .map(str::to_string)
+        .collect()
+}
+
+fn needed_components(library: &Project, ids: Vec<String>) -> Result<BTreeSet<String>> {
+    let mut wanted = match ids.is_empty() {
+        true => library.components.keys().cloned().collect(),
+        false => ids,
+    };
+    let mut needed = BTreeSet::new();
+    while let Some(id) = wanted.pop() {
+        let component = library.component(&id)?;
+        if !needed.insert(id) {
+            continue;
+        }
+        wanted.extend(
+            component
+                .base
+                .walk()
+                .filter_map(|node| node.component.clone()),
+        );
+        wanted.extend(component.variant_rules.iter().filter_map(|rule| {
+            let swapped = rule.set.get("component")?.as_str()?;
+            Some(swapped.to_string())
+        }));
+    }
+    Ok(needed)
+}
+
+fn token_ops(library: &Project, here: &Project, all: bool, mut paths: Vec<String>) -> Vec<Op> {
+    let doc = library.tokens.to_json();
+    let mut seen = BTreeSet::new();
+    let mut ops = Vec::new();
+    while let Some(path) = paths.pop() {
+        let Some(token) = library.tokens.get(&path) else {
+            continue;
+        };
+        if !seen.insert(path.clone()) {
+            continue;
+        }
+        let stored = path
+            .split('.')
+            .try_fold(&doc, |node, part| node.get(part))
+            .and_then(|leaf| leaf.get("$value"))
+            .cloned()
+            .unwrap_or(Value::Null);
+        paths.extend(token_paths(&stored));
+        if !all && here.tokens.get(&path).is_some() {
+            continue;
+        }
+        let modes = &library.tokens.modes;
+        let by_mode = stored
+            .as_object()
+            .filter(|map| !map.is_empty() && map.keys().all(|key| modes.contains(key)));
+        let set = |value: Value, mode: Option<String>| Op::TokenSet {
+            path: path.clone(),
+            value,
+            mode,
+            kind: Some(token.kind),
+        };
+        match by_mode {
+            Some(map) => ops.extend(
+                map.iter()
+                    .filter(|(mode, _)| here.tokens.modes.contains(mode))
+                    .map(|(mode, value)| set(value.clone(), Some(mode.clone()))),
+            ),
+            None => ops.push(set(stored, None)),
+        }
+    }
+    ops
+}
+
+fn pull(
+    project: Option<PathBuf>,
+    from: PathBuf,
+    ids: Vec<String>,
+    tokens: bool,
+    write: &WriteFlags,
+) -> Result<Reply> {
+    let (_, here) = load(project.clone())?;
+    let (library_root, library) = load(Some(from))?;
+    let needed = needed_components(&library, ids)?;
+    let mut paths = Vec::new();
+    let mut files = BTreeMap::new();
+    let mut puts = Vec::new();
+    for id in &needed {
+        let component = library.component(id)?;
+        let value = serde_json::to_value(component).map_err(internal)?;
+        paths.extend(token_paths(&value));
+        let mut texts = Vec::new();
+        strings(&value, &mut texts);
+        for name in texts.iter().filter(|text| is_file_name(text)) {
+            let path = library_root.join("design/assets").join(name);
+            if let Ok(bytes) = std::fs::read(path) {
+                files.insert(format!("assets/{name}"), bytes);
+            }
+        }
+        puts.push(Op::ComponentPut {
+            component: component.clone(),
+        });
+    }
+    let mut ops = token_ops(&library, &here, tokens, paths);
+    ops.append(&mut puts);
+    submit_with_files(project, ops, write, &files)
+}
+
+fn is_file_name(text: &str) -> bool {
+    let safe =
+        |part: &str| !part.is_empty() && !part.starts_with('.') && !part.contains([':', '\\']);
+    text.contains('.') && !text.contains(char::is_whitespace) && text.split('/').all(safe)
+}
+
 pub fn run(json: bool, project: Option<PathBuf>, command: ComponentCommand) -> i32 {
     finish(json, execute(project, command))
 }
@@ -136,6 +265,12 @@ fn execute(project: Option<PathBuf>, command: ComponentCommand) -> Result<Reply>
             }
             submit(project, vec![Op::ComponentSet { id, set }], &write, None)
         }
+        ComponentCommand::Pull {
+            from,
+            ids,
+            tokens,
+            write,
+        } => pull(project, from, ids, tokens, &write),
         ComponentCommand::Rm { id, write } => {
             submit(project, vec![Op::ComponentRm { id }], &write, None)
         }

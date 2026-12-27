@@ -34,6 +34,19 @@ What the table says:
 
 The "before" column is the run of the same day in `results/2026-12-26-agents.json`. The direct arm was run again with the new mockup arm and came out the same as before ($0.22 then, $0.23 now).
 
+### At high effort, 28 December 2026
+
+The same task with Sonnet 5.6 at high effort, three runs each. "Before" is commit `b75ddf9`. "Tokens" counts everything sent and received, including input read from the cache.
+
+| | Direct | Mockup first, before | Mockup first |
+| --- | ---: | ---: | ---: |
+| Tokens | 461,489 (367,422 to 867,343) | 1,154,812 (810,264 to 1,420,460) | 1,034,152 (966,286 to 1,082,805) |
+| Cost | $0.32 ($0.28 to $0.43) | $0.40 ($0.29 to $0.44) | $0.37 ($0.35 to $0.40) |
+| Agent time | 107 s (99 to 159 s) | 139 s (115 to 147 s) | 123 s (109 to 130 s) |
+| Checks passed, of 12 | 12 | 12 | 12 |
+
+The new mockup skill did not make this measurably cheaper: the difference is within the spread. It was changed for better designs. On four other apps the same model compared drawings made with the old and the new skill, without knowing which was which: the new one was judged better 14 times and worse 6 times. That is a small sample, and nobody has checked it by eye.
+
 ### What changed between the two runs
 
 1. **`protodactyl sketch`.** The agent draws and changes screens in a short indented notation instead of JSON operations. The first version of the app is about 1,200 characters where it was 9,000 to 10,000, and one command applies, checks and renders. With only this change and items 3 to 5, mockup first cost $0.74 (`results/2026-12-26-agents-sketch-only.json`).

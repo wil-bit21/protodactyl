@@ -11,6 +11,7 @@ use crate::node::Node;
 pub enum PropType {
     Text,
     Icon,
+    Color,
     Boolean,
     Number,
     Instance,

@@ -1,4 +1,5 @@
-use std::sync::OnceLock;
+use std::collections::BTreeMap;
+use std::sync::{Mutex, OnceLock};
 
 pub const SET: &str = "lucide";
 
@@ -6,6 +7,7 @@ const TSV: &str = include_str!("../data/lucide.tsv");
 const VERSION_FILE: &str = include_str!("../data/VERSION");
 const SYNONYMS: &str = include_str!("../data/synonyms.tsv");
 const LICENSE: &str = include_str!("../data/LICENSE");
+const FILLED_SUFFIX: &str = "-filled";
 const SVG_OPEN: &str = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">";
 
 pub struct IconEntry {
@@ -133,6 +135,26 @@ pub fn resolve(name: &str) -> Option<&'static IconEntry> {
         .binary_search_by(|(alias, _)| (*alias).cmp(name))
         .ok()
         .map(|index| &data.entries[data.aliases[index].1])
+        .or_else(|| filled(name))
+}
+
+fn filled(name: &str) -> Option<&'static IconEntry> {
+    static FILLED: Mutex<BTreeMap<&'static str, &'static IconEntry>> = Mutex::new(BTreeMap::new());
+    let outline = resolve(name.strip_suffix(FILLED_SUFFIX)?)?;
+    let mut known = FILLED
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner());
+    if let Some(entry) = known.get(outline.name) {
+        return Some(entry);
+    }
+    let entry: &'static IconEntry = Box::leak(Box::new(IconEntry {
+        name: Box::leak(format!("{}{FILLED_SUFFIX}", outline.name).into_boxed_str()),
+        tags: outline.tags.clone(),
+        aliases: Vec::new(),
+        body: Box::leak(format!("<g fill=\"#000000\">{}</g>", outline.body).into_boxed_str()),
+    }));
+    known.insert(outline.name, entry);
+    Some(entry)
 }
 
 pub fn names() -> Vec<&'static str> {

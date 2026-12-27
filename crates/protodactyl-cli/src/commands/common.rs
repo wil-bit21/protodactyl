@@ -288,6 +288,25 @@ pub fn submit(
     flags: &WriteFlags,
     screen: Option<&str>,
 ) -> Result<Reply> {
+    submit_ops(project, ops, flags, screen, &BTreeMap::new())
+}
+
+pub fn submit_with_files(
+    project: Option<PathBuf>,
+    ops: Vec<Op>,
+    flags: &WriteFlags,
+    files: &BTreeMap<String, Vec<u8>>,
+) -> Result<Reply> {
+    submit_ops(project, ops, flags, None, files)
+}
+
+fn submit_ops(
+    project: Option<PathBuf>,
+    ops: Vec<Op>,
+    flags: &WriteFlags,
+    screen: Option<&str>,
+    files: &BTreeMap<String, Vec<u8>>,
+) -> Result<Reply> {
     let root = project_root(project)?;
     let opts = WriteOpts {
         dry_run: flags.dry_run,
@@ -296,7 +315,7 @@ pub fn submit(
         restore: false,
         record: cli_record(current_label()),
     };
-    let outcome = run_ops(&root, ops, &opts, &BTreeMap::new())?;
+    let outcome = run_ops(&root, ops, &opts, files)?;
     let text = write_text(&outcome);
     let data = match (&outcome.diff, &outcome.commit) {
         (Some(diff), _) => serde_json::json!({"diff": diff}),

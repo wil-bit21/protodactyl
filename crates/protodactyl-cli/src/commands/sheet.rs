@@ -72,8 +72,10 @@ fn join(shots: &[Shot]) -> Image {
         for (row, line) in shot.image.rgba.chunks_exact(wide * 4).enumerate() {
             let from = (row * width as usize + left) * 4;
             for (to, pixel) in rgba[from..from + wide * 4]
-                .chunks_exact_mut(4)
-                .zip(line.chunks_exact(4))
+                .as_chunks_mut::<4>()
+                .0
+                .iter_mut()
+                .zip(line.as_chunks::<4>().0)
             {
                 to.copy_from_slice(&over_paper(pixel));
             }
@@ -128,13 +130,21 @@ pub(crate) fn write(root: &Path, shots: &[Shot]) -> Result<Vec<Picture>> {
     Ok(pictures)
 }
 
+pub(crate) fn write_pair(root: &Path, label: &str, shots: &[Shot]) -> Result<String> {
+    let folder = root.join(FOLDER);
+    std::fs::create_dir_all(&folder).map_err(internal)?;
+    let name = format!("_diff-{label}.png");
+    std::fs::write(folder.join(&name), encode_png(&join(shots))).map_err(internal)?;
+    Ok(format!("{FOLDER}/{name}"))
+}
+
 #[cfg(test)]
 mod tests {
     use super::rows;
 
     #[test]
     fn screens_fill_a_sheet_up_to_its_width() {
-        assert_eq!(rows(&[422, 422, 422]), [0..3]);
+        assert_eq!(rows(&[422, 422, 422]), Vec::from_iter(Some(0..3)));
         assert_eq!(rows(&[422, 422, 422, 422]), [0..3, 3..4]);
         assert_eq!(rows(&[1472, 422]), [0..1, 1..2]);
         assert_eq!(rows(&[]), []);

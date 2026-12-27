@@ -296,6 +296,21 @@ fn forward_value(value: &Value, props: &BTreeMap<String, Value>) -> Value {
     }
 }
 
+fn bind_color(color: &mut ColorValue, props: &BTreeMap<String, Value>) {
+    let ColorValue::Token(token) = color else {
+        return;
+    };
+    let bound = token
+        .path()
+        .strip_prefix("props.")
+        .and_then(|name| props.get(name))
+        .and_then(Value::as_str)
+        .and_then(|text| ColorValue::try_from(text.to_string()).ok());
+    if let Some(bound) = bound {
+        *color = bound;
+    }
+}
+
 fn substitute_props(node: &mut Node, props: &BTreeMap<String, Value>) {
     if node.r#type == NodeKind::Instance {
         for value in node.props.values_mut().chain(node.variant.values_mut()) {
@@ -313,7 +328,11 @@ fn substitute_props(node: &mut Node, props: &BTreeMap<String, Value>) {
         node.src = if null { None } else { Some(out) };
         hide |= null;
     }
+    if let Some(stroke) = &mut node.stroke {
+        bind_color(&mut stroke.color, props);
+    }
     match &mut node.fill {
+        Some(Paint::Color(color)) => bind_color(color, props),
         Some(Paint::Placeholder { seed, label, .. }) => {
             *seed = substitute(seed, props).0;
             if let Some(text) = label {
@@ -1180,6 +1199,18 @@ impl Resolver<'_> {
         }
         if node.opacity.is_some() {
             base.opacity = node.opacity;
+        }
+        if node.fill.is_some() {
+            base.fill = node.fill.clone();
+        }
+        if node.stroke.is_some() {
+            base.stroke = node.stroke.clone();
+        }
+        if node.radius.is_some() {
+            base.radius = node.radius.clone();
+        }
+        if !node.effects.is_empty() {
+            base.effects = node.effects.clone();
         }
         if node.role.is_some() {
             base.role = node.role;

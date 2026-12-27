@@ -6,11 +6,11 @@ argument-hint: "[what to draw or change]"
 
 # Mock up screens with Protodactyl
 
-The result is mockup files in `design/`. Write no application code here. This page is all you need: do not read the guide, the token file or the JSON in `design/` first.
+The result is mockup files in `design/`. Write no application code here. This page is all you need: do not read the guide or the files in `design/`, and do not look around the folder first.
 
 ## Draw
 
-Send the whole app in one command. It creates `design/` when there is none, applies everything or nothing, checks the layout and draws the pictures:
+You draw the screens. Send the whole app in one command. It creates `design/` when there is none, applies everything or nothing, checks the layout and draws the pictures:
 
 ```sh
 protodactyl sketch - --kit ios --target web <<'EOF'
@@ -18,13 +18,15 @@ protodactyl sketch - --kit ios --target web <<'EOF'
 EOF
 ```
 
-| Look | Flags | Device |
+| Look | Flags for the first sketch | Device |
 | --- | --- | --- |
 | iPhone | `--kit ios` | `iphone-15` |
 | Android | `--kit material3` | `pixel-8` |
 | Website | `--kit ios --target web` | `web-mobile`, `web-desktop` |
 
-Without a POSIX shell, write the sketch to a file and pass its name instead of `-`. A sketch looks like this:
+Without a POSIX shell, write the sketch to a file and pass its name instead of `-`.
+
+A line is `kind[#id] "text" attributes -> target`; indent children by two spaces:
 
 ```
 color.primary #2F6B4F
@@ -34,35 +36,29 @@ component plant-card
     col gap=2 grow
       label $name
       caption $care muted
+    box pad=4,10 r=full bg=$tint
+      caption $stock
 screen shop iphone-15 gap=12
   large-title "Fern & Co"
   search-bar "Search plants"
   chip-row All|Indoor|Outdoor
   scroll pad=16 gap=12
-    plant-card#monstera monstera "Monstera" "Bright light · $24.00" -> plant
-    plant-card#pothos pothos "Golden Pothos" "Low light · $12.00"
+    plant-card#monstera nature/monstera "Monstera" "Bright light · $24.00" "In stock" tint=#CFE8D5 -> plant
 screen plant iphone-15
-  app-bar "Monstera" -> back
+  app-bar "" -> back
   scroll pad=16 gap=16
-    img monstera h=200 r=lg
-    body "Easy to grow, with large split leaves" muted
-    row justify=between
-      body "Ceramic pot"
-      body "$8.00" muted
+    img nature/monstera h=220 r=lg
+    col gap=4
+      title "Monstera"
+      body "Easy to grow, with large split leaves" muted
+    col pad=0,16 bg=surface r=lg
+      row pad=14,0 gap=12
+        icon square color=on-surface-variant
+        body "Ceramic pot" grow
+        body "$8.00" muted
   bar
     btn#add "Add to cart" -> shop
 ```
-
-- A line is `kind[#id] "text" attributes -> target`. Indent children by two spaces.
-- Containers: `col`, `row`, `grid cols=2`, `scroll` (takes the remaining height), `bar` (bottom bar), `box`, `stack`, `spacer`, `divider`.
-- Text: `title`, `headline`, `body`, `label`, `caption`. Also `icon <name>`, `btn "Label"` (full width; `kind=tinted`, `icon=plus`, `hug` for a narrow one).
-- Pictures: `img <subject>` draws a photo placeholder. For a plain colored block write `box 72x72 bg=surface-container r=md`.
-- Ready-made: `app-bar "Title"`, `large-title "Title"`, `search-bar "Hint"`, `chip-row A|B|C`, `list-row "Title" "Subtitle" leading=<icon>`, `card "Title" "meta"`, `tab-bar house:Home|user:Account`, `text-field "Label" "Hint"`, `toast "Text"`.
-- A `component` is drawn once and used by its name. `$name` marks what each use fills in: quoted values fill texts in order, a bare word fills the picture. Colors cannot be filled in.
-- Attributes: `w` `h` `72x72` `pad=16` `pad=12,16` `gap` `align` `justify=between` `bg` `color` `r` `shadow=sm` `border=outline-variant` `lines=1` `opacity`. Flags: `grow` (take the space that is left) `fill` (full width) `hug` `center` `muted` `hidden`.
-- Colors are token names: `primary`, `on-primary`, `surface`, `surface-container`, `on-surface`, `on-surface-variant`, `outline-variant`. Spacing and radius take numbers or `xs` `sm` `md` `lg` `xl`.
-- An id comes from `#id`, else from the quoted text (`"Add to cart"` is `add-to-cart`), else from the kind.
-- Links: `-> screen`, `-> back`, `-> state:name`, `-> overlay:screen`.
 
 ## Change
 
@@ -75,9 +71,14 @@ edit shop
   ~ monstera "Monstera Deliciosa"
   - pothos
   + into scroll
-    plant-card#fern fern "Boston Fern" "Shade · $15.00"
+    plant-card#fern nature/fern "Boston Fern" "Shade · $15.00" "2 left" tint=#F6E0B5
 edit plant-card
-  ~ label color=primary
+  = root
+    col pad=12 gap=8 bg=surface r=lg
+      img $photo h=120 r=md
+      label $name color=primary
+      caption $care muted
+      caption $stock color=$tint
 edit plant@sold-out
   - scroll bar
   + into root
@@ -86,17 +87,54 @@ edit plant@sold-out
       btn#browse "Browse plants" -> shop
 ```
 
-`~ id` changes text, attributes or the link. `+ before|after|into|first id` adds the lines under it. `- id` removes. `> id before|after|into id` moves. `= id` draws one element again. `root` is the outermost element of a screen or component. `edit screen@state` adds a state such as empty, loading or error and leaves the screen itself alone; it takes `~`, `+` and `-`.
+`~ id` changes text, attributes or link. `+ before|after|into|first id` adds the lines under it. `- id` removes. `> id before|after|into id` moves. `= id` draws an element again. `root` is the outermost element of a screen or component. `edit screen@state` makes a state (empty, loading, error) and leaves the screen alone; only `~`, `+`, `-`. Change what repeats once, in its component; one use of it takes its own texts, `tint`, `bg` and `border`. `drop shop`, before all other steps, deletes a screen.
 
-## Check and review
+If you do not know the ids, `protodactyl inspect <screen> --format sketch` prints a screen in a few lines. The user can also edit the mockup by hand in the browser, so read a screen this way before you change it in a later conversation.
 
-The command answers with four things: what it wrote, `layout checks`, the `picture` to open, and the ids of new screens (`x*` means its parts are named `x-…`).
+## Notation
 
-1. Fix every finding with `~` steps, all in one sketch. `TEXT_CUT`, `TEXT_OVERLAP`, `OFF_SCREEN` and `LOW_CONTRAST` name the element.
-2. When the checks report no problems, open the `picture` once. It holds all changed screens side by side, so do not open the single renders. Judge what the checks cannot: balance, spacing, hierarchy, and whether it looks like a real app.
+- Containers: `col` `row` `grid cols=2` `scroll` (takes the remaining height) `bar` (fixed at the bottom, after the scroll) `box` (hugs its content) `stack` `spacer` `divider`.
+- Text: `title` `headline` `body` `label` `caption`. `icon <lucide name>`, solid with `-filled` (`icon heart-filled`). `btn "Label"` (full width; `kind=tinted`, `kind=plain` for a less important one; `icon=plus` `hug`).
+- `img place/lisbon` is a real photo: `food/` `people/` `product/` `place/` `interior/` or `nature/` and any word; the same words give the same picture everywhere. `img lisbon` is only a soft blur. `r=full` for a face. A plain colored block is `box 72x72 bg=#F2C9A8 r=md`.
+- Ready-made: `app-bar "Title"`, `large-title "Title"`, `search-bar "Hint"`, `chip-row A|B`, `list-row "Title" "Subtitle" leading=<icon>`, `card "Title" "meta"`, `tab-bar house:Home|user:Account selected=2`, `text-field "Label" "Hint"`, `toast "Text"`. Use `search-bar` and `text-field` for every input: only they become real fields in the built page. They bring their own side padding and drop it inside a padded parent; give your own containers `pad=16`.
+- `$name`s of a component: quoted values fill the texts in order, a bare word the `img $photo`, and `tint=#A9CDB4` a color `bg=$tint`.
+- Attributes: `w` `h` `72x72` `pad=16` `pad=12,16` (vertical, horizontal) `gap` `align` `justify=between` `bg` `color` `r` `shadow=sm` `border=outline-variant` `lines=1` `opacity` `abs=x,y`. Flags: `grow` (take the space left) `fill` (full width) `hug` `center` `muted` `hidden`.
+- Colors: `primary` `on-primary` `surface` `surface-container` `on-surface` `on-surface-variant` `outline-variant` or `#RRGGBB`. Spacing: numbers or `xs` to `xl`. Radius: numbers, `sm` to `xl` or `full`.
+- Without `#id` an id comes from the quoted text (`add-to-cart`), else from the kind; in a component `name` also finds the element that shows `$name`. Ids are unique in a screen.
+- Links: `-> screen`, `back`, `state:name`, `overlay:screen`, `close`. A link goes on the line that uses a component, never inside the component; draw a part that holds several links, such as a sidebar, on each screen.
+- A sheet or dialog is a screen of its own, drawn over the screen that opens it: `screen add iphone-15 bg=#00000066`, then `spacer`, then `col pad=16 gap=16 bg=surface r=xl`; open it with `-> overlay:add`.
+- Devices: `iphone-15` `pixel-8` `web-mobile` `web-desktop`.
+
+## Design it like a finished product
+
+What the request says about the look comes before these rules.
+
+- Use every text in the request word for word. Every screen has its title, every number its label, every field its hint. Invent no other content.
+- Show on each screen where the user is: the right tab or menu item is selected.
+- One accent color, for the main button and what is selected. Photos, covers and people are real photos (`img food/ramen`), but if the request asks for plain or colored blocks, use no `img` at all: a `box` in a soft, distinct color per subject, the same on every screen (`box 72x72 bg=$tint r=md` in a component).
+- Each text has its own weight: the name first, details `muted`, and the one value people look for in `color=primary`.
+- The name of the thing a screen is about is a `title` in the content, not small in the app bar.
+- Put related rows in one card (`bg=surface r=lg`) with a `divider` between them, prices and values aligned at the right edge, a total in `headline`.
+- What needs attention or is selected is marked on its whole row or card, with a soft `bg` or a `border`, not only by a small text.
+- The main action of a phone screen sits in `bar`; the button next to or under it is quieter.
+- `list-row` has a chevron: use it only for rows that open something. A choice is a `row` with `icon square` or `icon circle`.
+- 4 to 8 between things that belong together, 16 to 24 between groups. A subtitle sits right under its title.
+- An empty state is one centered group: a large icon, the message, the button.
+
+## Check, then stop
+
+Every further command sends this whole conversation again, so use as few as you can.
+
+1. Fix every finding of `layout checks` with `~` steps, all in one sketch. `TEXT_CUT`, `TEXT_OVERLAP`, `OFF_SCREEN` and `LOW_CONTRAST` name the element.
+2. When the checks report no problems, open the file after `picture` once. It holds all changed screens side by side. Compare it with the request sentence by sentence: is every text, state and mark there? Then judge balance, spacing and hierarchy. Correct what is wrong in one sketch.
 3. After a change of only colors or wording with no findings, the picture is not needed.
-4. An error names the line and suggests the fix. Correct that line and send the sketch again.
+4. The `links` lines list every tap. Do not check again with `inspect`, `render` or `validate`, and do not read `design/`.
+5. An error names the line and suggests the fix. Correct that line and send the sketch again.
 
-For review, run `protodactyl serve --no-open` in the background and give the user the URL. When they approve, continue with `protodactyl-build`.
+`protodactyl undo` takes the last change back.
+
+## Review
+
+Run `protodactyl serve --no-open` in the background and give the user the URL. There they can move, resize, retype and restyle everything by hand; you both work on the same files. `protodactyl diff` shows what changed since the last commit, before and after. When they approve, continue with `protodactyl-build`.
 
 Everything else (all attributes, states, tokens, parts): `protodactyl guide --topic sketch`. For what a sketch cannot say, such as variants and gradients, use `protodactyl apply` (`protodactyl guide --topic authoring`).

@@ -38,7 +38,7 @@ A line without indentation is a statement. Lines indented under it belong to it.
 | Statement | Meaning |
 | --- | --- |
 | `screen <id> [device] ["Name"]` | Draw a screen from the elements under it. Drawing an existing screen again replaces its elements and keeps its states. Attributes after the id go to the root, which is a full-size column: `screen home gap=12`. |
-| `component <id>` | Define a reusable element from the one element under it. `$name` in a text, icon or picture becomes a value that each use fills in. |
+| `component <id>` | Define a reusable element from the one element under it. `$name` in a text, icon or picture becomes a value that each use fills in, and so does a color: `bg=$tint`, filled with `tint=#CFE8D5` or `tint=primary`. |
 | `edit <screen>`, `edit <screen>@<state>`, `edit <component>` | Change what exists with the steps under it. A state is created when it is missing. |
 | `drop <screen>`, `drop <screen>@<state>`, `drop <component>` | Delete it. Put `drop` lines first. |
 | `start <screen>` | Choose the first screen of the flow. Without it, the first screen drawn is the start. |
@@ -50,24 +50,24 @@ A line without indentation is a statement. Lines indented under it belong to it.
 
 | Kind | Draws |
 | --- | --- |
-| `col`, `row`, `grid`, `wrap`, `stack` | A container: full width, as high as its content. `row` centers its children vertically. `stack` places children freely; give them `abs=x,y`. |
+| `col`, `row`, `grid`, `wrap`, `stack` | A container: full width, as high as its content. `row` centers its children vertically; one with `grow` or a height of 400 or more holds the columns of a page and stretches them. `stack` places children freely; give them `abs=x,y`. |
 | `scroll` | A column that takes the remaining height and scrolls. |
 | `bar` | A bottom bar: padded, above the home indicator. |
 | `box` | A column as small as its content. With a size and a color it is a plain block: `box 72x72 bg=surface-container r=md`. |
 | `spacer` | Empty space that pushes its neighbours apart. |
 | `divider` | A hairline. |
 | `title`, `headline`, `body`, `label`, `caption` and every other `type.` token | Text in that style: `caption "Free" muted`. `text "…" style=body` is the long form. |
-| `icon <name>` | A 24 by 24 icon. Names: `protodactyl icon search <word>`. |
+| `icon <name>` | A 24 by 24 icon. `-filled` at the end of a name fills it: `icon heart-filled`. Names: `protodactyl icon search <word>`. |
 | `img <subject>` | A picture, full width and 160 high unless sized. One word draws a placeholder for that subject; `nature/fern` picks a bundled photo of that category; `photo:<id>` pins one. |
-| `btn "Label"` | The kit's button. `kind=tinted`, `icon=plus`, `hug` for a narrow one. |
-| any component id | That component. Quoted values fill its texts in order, bare words fill its pictures and icons, `name=value` sets one value or variant. |
+| `btn "Label"` | The kit's button. `kind=tinted`, `icon=plus`, `hug` for a narrow one. It is full width, but narrow in a `row` that holds other things than buttons. |
+| any component id | That component. Quoted values fill its texts in order, bare words fill its pictures and icons, `name=value` sets one value or variant. One use also takes its own `w`, `h`, `bg`, `border`, `r`, `shadow` and `opacity`; everything else is changed in the component. |
 | `app-bar "Title"` | Top bar with a back button. `action=search` adds an icon at the end. `-> back` links the back button. |
 | `large-title "Title"`, `sheet "Title"`, `toast "Text"` | Ready-made parts. |
 | `search-bar "Placeholder"`, `text-field "Label" "Placeholder"` | Fields. |
 | `chip-row A\|B\|C` | Filter chips. `selected=2`. |
 | `list-row "Title" "Subtitle"` | A list row. `leading=<icon>` or `avatar="Ana Ruiz"`. |
 | `card "Title" "meta"` | A photo card. `category=nature`. |
-| `tab-bar house:Home\|search:Search` | Bottom tabs, each `icon:Label`. `selected=2`. Give the `scroll` above it `pad=0,0,100`. |
+| `tab-bar house:Home\|search:Search` | Bottom tabs, each `icon:Label`. `selected=2`. Give the `scroll` above it `pad=0,0,100`. With a `bar` or another part under the `scroll`, the tabs stand below that part instead of over it. |
 | `skeleton`, `keyboard`, `status-pad` | Loading lines, an on-screen keyboard, room for the status bar. |
 
 The first screen element clears the status bar by itself.
@@ -113,7 +113,7 @@ They never fail the command. `protodactyl validate` repeats `TEXT_OVERLAP` and `
 
 ## Changing what exists
 
-Under `edit`, each line is one step. `root` names the outermost element of a screen or a component.
+Under `edit`, each line is one step. `root` names the outermost element of a screen or a component. In a component, `name` also finds the element that shows `$name`.
 
 | Step | Meaning |
 | --- | --- |
@@ -121,7 +121,7 @@ Under `edit`, each line is one step. `root` names the outermost element of a scr
 | `+ before <id>`, `+ after <id>`, `+ into <id>`, `+ first <id>` | Add the elements indented under the step. |
 | `- <id> <id>` | Remove elements. Links from them go too. |
 | `> <id> before <id>` | Move an element. Also `after`, `into` and `first`. |
-| `= <id>` | Draw the element again from the one element under the step. It keeps its place and id. |
+| `= <id>` | Draw the element again from the one element under the step. It keeps its place and id. `= root` draws a whole component again; values it no longer shows are forgotten where it is used. |
 
 ```sketch
 color.primary #1D4ED8
@@ -142,3 +142,11 @@ edit plant@sold-out
 ```
 
 A state takes `~`, `+` and `-`. Its changes apply to that state only, so `edit plant@sold-out` leaves `plant` as it is. Render one with `protodactyl render plant@sold-out`.
+
+## Sheets and dialogs
+
+A sheet is a screen of its own with a see-through background: `screen add iphone-15 bg=#00000066`, a `spacer`, then the sheet. Open it with `-> overlay:add`. Its picture shows it over the screen that opens it.
+
+## Reading a design as a sketch
+
+`protodactyl inspect <screen> --format sketch` prints a screen in this notation, with the components it uses. It is the shortest way to read a design.

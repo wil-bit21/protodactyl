@@ -66,7 +66,7 @@ def run(arm, number, args, out):
             break
         session = reply["session_id"]
         spent = sum(row["cost_usd"] for row in rows)
-        rows.append({"step": name, "seconds": round(seconds, 1), "cost_usd": round(reply["total_cost_usd"] - spent, 6), "turns": reply["num_turns"], "usage": {key: reply["usage"].get(key, 0) for key in COUNTS}, "denied": len(reply.get("permission_denials", [])), "result": reply.get("subtype")})
+        rows.append({"step": name, "seconds": round(seconds, 1), "cost_usd": round(reply["total_cost_usd"] - spent, 6), "turns": reply["num_turns"], "usage": {key: reply["usage"].get(key, 0) for key in COUNTS}, "tokens": sum(reply["usage"].get(key, 0) for key in COUNTS), "denied": len(reply.get("permission_denials", [])), "result": reply.get("subtype")})
         left = args.cap - sum(row["cost_usd"] for row in rows)
         print(f"{arm} {number} {name}: {seconds:.0f} s, ${rows[-1]['cost_usd']:.3f}, {reply['num_turns']} turns, {reply.get('subtype')}", flush=True)
         if reply.get("is_error") or left <= 0.02:
@@ -78,12 +78,12 @@ def run(arm, number, args, out):
     shutil.copytree(folder, kept, ignore=shutil.ignore_patterns(".protodactyl"), dirs_exist_ok=True)
     shutil.rmtree(folder, ignore_errors=True)
     shutil.rmtree(tools, ignore_errors=True)
-    return {"arm": arm, "run": number, "steps": rows, "cost_usd": round(sum(row["cost_usd"] for row in rows), 4), "seconds": round(sum(row["seconds"] for row in rows), 1), "turns": sum(row["turns"] for row in rows), "output_tokens": sum(row["usage"]["output_tokens"] for row in rows), "checks_passed": sum(checks.values()), "checks_total": len(checks), "checks": checks, "error": error}
+    return {"arm": arm, "run": number, "steps": rows, "cost_usd": round(sum(row["cost_usd"] for row in rows), 4), "seconds": round(sum(row["seconds"] for row in rows), 1), "turns": sum(row["turns"] for row in rows), "tokens": sum(row["tokens"] for row in rows), "output_tokens": sum(row["usage"]["output_tokens"] for row in rows), "checks_passed": sum(checks.values()), "checks_total": len(checks), "checks": checks, "error": error}
 
 
 def show(results):
     print("\n| | Direct, median (range) | Mockup first, median (range) |\n| --- | ---: | ---: |")
-    for label, key, form in (("Cost", "cost_usd", "${:.2f}"), ("Time", "seconds", "{:.0f} s"), ("Turns", "turns", "{:.0f}"), ("Output tokens", "output_tokens", "{:,.0f}"), ("Checks passed", "checks_passed", "{:.0f}")):
+    for label, key, form in (("Cost", "cost_usd", "${:.2f}"), ("Time", "seconds", "{:.0f} s"), ("Tokens", "tokens", "{:,.0f}"), ("Turns", "turns", "{:.0f}"), ("Output tokens", "output_tokens", "{:,.0f}"), ("Checks passed", "checks_passed", "{:.0f}")):
         cells = []
         for arm in ("direct", "mockup"):
             values = [row[key] for row in results if row["arm"] == arm]

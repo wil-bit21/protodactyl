@@ -22,7 +22,7 @@ If `protodactyl` is still not found after installing, call it by its full path: 
 Each step has its own skill with the details. If a skill is not installed, the commands here and `protodactyl guide` are enough.
 
 1. **Mock up** (`protodactyl-mockup`). Draw and change screens with `protodactyl sketch - --kit ios`, `--kit material3` or `--kit ios --target web`. One command creates `design/`, applies the sketch, checks the layout and draws one picture of the changed screens. An app that already exists starts from `protodactyl-import` instead.
-2. **Get approval.** Start `protodactyl serve --no-open` in the background and give the user the URL it prints. Change the mockup until the user approves. Do not start building the app before that.
+2. **Get approval.** Start `protodactyl serve --no-open` in the background and give the user the URL it prints. They can edit the mockup there by hand, or tell you what to change, until they approve. Do not start building the app before that.
 3. **Build** (`protodactyl-build`). For the web, `protodactyl scaffold html --check` writes and checks the pages. For other frameworks, write each screen from `protodactyl context <screen> --target <framework>`.
 4. **Check** (`protodactyl-check`). Run `protodactyl compare <screen> --target <framework>` and fix the findings.
 
@@ -30,4 +30,7 @@ Each step has its own skill with the details. If a skill is not installed, the c
 
 - `protodactyl <command> --help` for one command, `protodactyl schema op <name>` for one operation, `protodactyl schema node` for node fields.
 - `protodactyl guide` prints the full reference for the installed version. Read one chapter with `protodactyl guide --topic <name>`. Do not print `--topic all`: it is about 80 KB.
+- `protodactyl inspect <screen> --format sketch` is the shortest way to read a screen; `protodactyl diff` shows what changed since the last commit.
+- `protodactyl component pull <folder> [ids]` takes components over from another project.
+- An agent without a shell can use `protodactyl mcp`, a local MCP server with the same tools. Protodactyl itself never calls a model: you are the one who draws.
 - Do not guess commands or file formats.

@@ -210,6 +210,13 @@ const MATERIAL3: Kit = Kit {
     ],
 };
 
+pub(crate) fn kit_components() -> Vec<&'static str> {
+    [&IOS, &MATERIAL3]
+        .into_iter()
+        .flat_map(|kit| kit.components.iter().map(|(name, _)| *name))
+        .collect()
+}
+
 fn find_kit(name: &str) -> Result<&'static Kit> {
     match name {
         "material3" => Ok(&MATERIAL3),

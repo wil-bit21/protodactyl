@@ -9,6 +9,7 @@ use serde_json::Value;
 
 use crate::cli::{InspectArgs, InspectFormat};
 use crate::commands::common::{font_fallback_warnings, internal, load};
+use crate::commands::outline::read_screens;
 use crate::output::{emit_err, emit_ok};
 
 fn inspect_loaded(
@@ -59,6 +60,10 @@ fn inspect_loaded(
         InspectFormat::Tree
     });
     let (data, text) = match format {
+        InspectFormat::Sketch => match read_screens(project, &[screen.screen.to_string()]) {
+            Ok(text) => (Value::String(text.clone()), text),
+            Err(error) => return emit_err(json_output, &error),
+        },
         InspectFormat::Tree => (Value::String(tree.clone()), tree),
         InspectFormat::Json => {
             let text = match serde_json::to_string_pretty(&data) {

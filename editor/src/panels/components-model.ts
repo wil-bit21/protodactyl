@@ -8,7 +8,7 @@ type Raw = Record<string, any>;
 
 export const SCHEMA = "protodactyl/1";
 export const NEW_COMPONENT_ID = "new-component";
-export const PROP_TYPES = ["text", "boolean", "number", "icon"];
+export const PROP_TYPES = ["text", "boolean", "number", "icon", "color"];
 
 export interface ComponentFocus {
   component: string | null;
@@ -54,6 +54,7 @@ export function parseDefault(type: string, text: string): unknown {
   if (type === "boolean") return trimmed === "true";
   if (type === "number") return trimmed === "" ? 0 : Number(trimmed);
   if (type === "icon") return trimmed === "" ? null : trimmed;
+  if (type === "color") return trimmed === "" ? "{color.primary}" : trimmed;
   return text;
 }
 

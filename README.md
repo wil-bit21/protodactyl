@@ -32,7 +32,6 @@ It is also expensive. Without a prototype to work from, an agent spends costly t
 
 Protodactyl moves that iteration to before the build. The agent sketches the mockup in a text format, you look at it, ask for changes and repeat. Once you are happy with the design, the agent builds the app from it and checks the result against it.
 
-This does not make every project cheaper. In our [benchmark](#benchmarks), a change to the mockup cost about the same as a change to the code of a small static web app, and the whole job cost $0.31 with a mockup against $0.23 without one. The mockup pays off when the code is larger than the design, and when you want the result checked against what you approved.
 
 ## What agents get from it
 
@@ -161,6 +160,10 @@ Already have a site? `protodactyl import web <screen> --url <page> --device web-
 - **Compare without an emulator.** Captures run through each framework's own test tooling (Flutter, Jetpack Compose, React Native, web), then `protodactyl compare` reports structural and visual differences with fix hints.
 - **Batched, safe edits.** Every change from the CLI or the editor goes through one operation path, with dry runs, revision checks, undo and redo.
 - **Browser editor.** `protodactyl serve` opens a local editor that follows the files and shows what the agent changes as it happens. You can draw, move and resize elements on the canvas, insert snippets, photos and components, edit properties, tokens, states and links, and run commands from the palette (Ctrl+K). Edits share undo and redo with the CLI. The editor also shows compare and import reports. It binds to `127.0.0.1` only.
+- **Bring your own agent.** Protodactyl has no AI inside and never calls a model. Your agent draws through the [skills](skills) or `protodactyl mcp`.
+- **Compare versions.** `protodactyl diff [version]` draws every screen that changed since a git version, before and after, and lists the changed lines.
+- **Share components.** `protodactyl component pull <folder>` copies components from another project with the tokens and files they use, and updates them when run again.
+- **MCP server.** `protodactyl mcp` gives any MCP client tools to read, draw, look at, compare and undo. It runs on your machine, without an account.
 - **States and notes.** Screens have named states such as `home@loading` that render, compare and appear in `context`. `protodactyl annotation add` attaches a note to a node, and the note shows up in `context` and `render` output.
 - **Rendering options.** `render --frame` draws the device frame and system UI, `--mode dark` renders the dark tokens, and `render --all` and `compare --all` cover every screen in one run.
 - **Phone and emulator capture.** `compare --source device|emulator` takes the screen from an Android phone or emulator over adb, and `device add --from-adb` makes a matching device profile.
@@ -169,11 +172,11 @@ Already have a site? `protodactyl import web <screen> --url <page> --device web-
 
 ## Benchmarks
 
-Measured on 26 December 2026 on a Windows 10 desktop with 8 logical processors. The scripts, method and raw results are in [`benchmarks`](benchmarks).
+Measured on a Windows 10 desktop with 8 logical processors. The scripts, method, limits and raw results are in [`benchmarks`](benchmarks).
 
 ### Mockup first against building directly
 
-Claude Code (Sonnet 5.6, medium effort) made the same 3-screen static web app both ways, with the same three rounds of change requests, three runs each. **For this small app, building directly was still a little cheaper: $0.23 against $0.31.** Values are medians, with the range in brackets.
+26 December 2026. Claude Code (Sonnet 5.6, medium effort) made the same 3-screen static web app both ways, with the same three rounds of change requests, three runs each. **For this small app, building directly was still a little cheaper: $0.23 against $0.31.** Values are medians, with the range in brackets.
 
 | | Built directly | Mockup first |
 | --- | ---: | ---: |
@@ -333,10 +336,12 @@ Colors, spacing, radii and type styles refer to tokens such as `{color.primary}`
 | `protodactyl scaffold` | Write the web pages from the mockup (`scaffold html`), or starter files for a framework adapter |
 | `protodactyl report` | Open a saved compare report |
 | `protodactyl serve` | Run the local browser editor, kept in sync with CLI changes |
+| `protodactyl diff` | Show which screens changed since a git version, before and after |
+| `protodactyl mcp` | Offer the design to an agent as a local MCP server |
 | `protodactyl undo`, `redo`, `history` | Step through recorded changes |
 | `protodactyl icon`, `photo` | Find, show and export bundled icons and photos |
 
-There are 32 commands in all. Run `protodactyl <command> --help` for options. Add `--json` for stable, machine-readable output with error codes.
+There are 34 commands in all. Run `protodactyl <command> --help` for options. Add `--json` for stable, machine-readable output with error codes.
 
 ## Framework adapters
 

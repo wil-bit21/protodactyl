@@ -237,19 +237,135 @@ fn the_same_explicit_id_twice_is_still_an_error() {
 }
 
 #[test]
-fn a_color_that_a_component_wants_filled_in_is_explained() {
+fn each_use_of_a_component_can_fill_in_a_color() {
     let dir = tempfile::tempdir().unwrap();
     let output = first_sketch(
         &dir,
-        "component dish\n  col bg=surface\n    box fill h=140 bg=$tone\n    headline $name\nscreen a web-mobile\n  dish \"Ramen\"\n",
+        "component dish\n  col bg=surface\n    box fill h=140 bg=$tone\n    headline $name\nscreen a web-mobile\n  dish \"Ramen\" tone=#F2C9A8\n  dish \"Tacos\" tone=primary\n  dish \"Salad\"\n",
         &["--no-render"],
     );
-    assert!(!output.status.success());
-    let text = said(&output);
-    assert!(
-        text.contains("cannot take a color as $tone") && text.contains("only texts and pictures"),
-        "{text}"
+    assert!(output.status.success(), "{}", said(&output));
+    let inspect = |node: &str| {
+        let output = protodactyl(dir.path())
+            .args(["context", "a", "--target", "web"])
+            .output()
+            .unwrap();
+        String::from_utf8_lossy(&output.stdout).contains(node)
+    };
+    assert!(inspect("#F2C9A8"));
+    assert!(inspect("#E5E7EB"));
+    let wrong = protodactyl(dir.path())
+        .args(["sketch", "-", "--no-render"])
+        .write_stdin("edit a\n  ~ ramen tone=nonsense\n")
+        .output()
+        .unwrap();
+    assert!(!wrong.status.success());
+}
+
+#[test]
+fn one_use_of_a_component_takes_its_own_background_but_not_its_own_padding() {
+    let dir = tempfile::tempdir().unwrap();
+    let output = first_sketch(
+        &dir,
+        "component line\n  row pad=8 bg=surface\n    body $name\nscreen a web-mobile\n  line#one \"One\" bg=#FEF2F2\n  line#two \"Two\"\n",
+        &["--no-render"],
     );
+    assert!(output.status.success(), "{}", said(&output));
+    let read = protodactyl(dir.path())
+        .args(["context", "a", "--target", "web"])
+        .output()
+        .unwrap();
+    let text = String::from_utf8_lossy(&read.stdout).to_uppercase();
+    assert_eq!(text.matches("#FEF2F2").count(), 1, "{text}");
+    let output = first_sketch(&dir, "edit a\n  ~ one pad=20\n", &["--no-render"]);
+    assert!(!output.status.success());
+    assert!(said(&output).contains("edit line"), "{}", said(&output));
+}
+
+#[test]
+fn the_columns_of_a_page_start_at_the_top_and_a_short_row_is_centered() {
+    let dir = tempfile::tempdir().unwrap();
+    let output = first_sketch(
+        &dir,
+        "screen a web-desktop\n  row#page h=900\n    col w=200\n      body \"Side\"\n    col grow\n      row#line\n        body \"Main\"\nscreen b web-desktop\n  row#page grow align=center\n    col\n      body \"Main\"\n",
+        &["--no-render"],
+    );
+    assert!(output.status.success(), "{}", said(&output));
+    let root = |screen: &str| -> Value {
+        let path = dir.path().join(format!("design/screens/{screen}.json"));
+        let file: Value = serde_json::from_slice(&std::fs::read(path).unwrap()).unwrap();
+        file["root"]["children"][0].clone()
+    };
+    assert_eq!(root("a")["layout"]["align"], "stretch");
+    assert_eq!(
+        root("a")["children"][1]["children"][0]["layout"]["align"],
+        "center"
+    );
+    assert_eq!(root("b")["layout"]["align"], "center");
+}
+
+#[test]
+fn a_button_beside_text_hugs_and_two_buttons_share_the_row() {
+    let dir = tempfile::tempdir().unwrap();
+    let app = "screen a web-mobile\n  row\n    title \"Week\"\n    btn#next \"Next\"\n    btn#wide \"Wide\" grow\n  row\n    btn#no \"No\"\n    btn#yes \"Yes\"\n";
+    assert!(first_sketch(&dir, app, &["--no-render"]).status.success());
+    let path = dir.path().join("design/screens/a.json");
+    let file: Value = serde_json::from_slice(&std::fs::read(path).unwrap()).unwrap();
+    let rows = &file["root"]["children"];
+    let width = |row: usize, at: usize| rows[row]["children"][at]["size"]["w"].clone();
+    assert_eq!(width(0, 1), "hug");
+    assert_eq!(width(0, 2), "fill");
+    assert_eq!((width(1, 0), width(1, 1)), ("fill".into(), "fill".into()));
+}
+
+#[test]
+fn a_large_title_inside_padded_content_is_only_text() {
+    for kit in ["ios", "material3"] {
+        let dir = tempfile::tempdir().unwrap();
+        let output = protodactyl(dir.path())
+            .args(["sketch", "-", "--no-render", "--kit", kit])
+            .write_stdin("screen a web-mobile\n  col pad=16\n    large-title#sum \"$250\"\n")
+            .output()
+            .unwrap();
+        assert!(output.status.success(), "{}", said(&output));
+        let path = dir.path().join("design/screens/a.json");
+        let file: Value = serde_json::from_slice(&std::fs::read(path).unwrap()).unwrap();
+        let sum = &file["root"]["children"][0]["children"][0];
+        assert_eq!(sum["type"], "text", "{kit}");
+        assert_eq!(sum["text"], "$250");
+    }
+}
+
+#[test]
+fn a_bar_stands_on_the_tab_bar_and_not_behind_it() {
+    let dir = tempfile::tempdir().unwrap();
+    let app = "screen a pixel-8\n  scroll\n    body \"Text\"\n  tab-bar house:Home|user:Me\n  bar\n    btn#go \"Go\"\nscreen b pixel-8\n  scroll\n    body \"Text\"\n  tab-bar house:Home|user:Me\n";
+    assert!(first_sketch(&dir, app, &["--no-render"]).status.success());
+    let root = |screen: &str| -> Value {
+        let path = dir.path().join(format!("design/screens/{screen}.json"));
+        let file: Value = serde_json::from_slice(&std::fs::read(path).unwrap()).unwrap();
+        file["root"].clone()
+    };
+    let parts = root("a")["children"].clone();
+    assert_eq!(parts[1]["id"], "bar");
+    assert!(parts[1].get("safeArea").is_none());
+    assert_eq!(parts[2]["id"], "tab-bar");
+    assert!(parts[2].get("position").is_none());
+    assert_eq!(root("b")["children"][1]["position"]["absolute"], true);
+    let later = "edit b\n  + into root\n    bar\n      btn#go \"Go\"\n";
+    assert!(first_sketch(&dir, later, &["--no-render"]).status.success());
+    assert_eq!(root("b")["children"][2]["id"], "tab-bar");
+    assert!(root("b")["children"][2].get("position").is_none());
+    let wrapped = "screen c pixel-8\n  scroll\n    body \"Text\"\n  col#bottom\n    row#playing pad=8\n      body \"Low Tide\"\n    tab-bar house:Home|user:Me\nscreen d pixel-8\n  scroll\n    body \"Text\"\n  row#playing pad=8\n    body \"Low Tide\"\n  tab-bar house:Home|user:Me\n";
+    assert!(
+        first_sketch(&dir, wrapped, &["--no-render"])
+            .status
+            .success()
+    );
+    let inner = root("c")["children"][1]["children"][1].clone();
+    assert_eq!(inner["id"], "tab-bar");
+    assert!(inner.get("position").is_none());
+    assert!(root("d")["children"][2].get("position").is_none());
 }
 
 #[test]
@@ -286,4 +402,73 @@ fn a_shared_change_shows_only_the_screens_that_look_different() {
         "{text}"
     );
     assert!(!text.contains("_sheet.png"), "{text}");
+}
+
+#[test]
+fn the_examples_in_the_notation_are_valid() {
+    let prompt = include_str!("../guide/notation.md").replace("\r\n", "\n");
+    let example = |start: &str| -> String {
+        let from = prompt.find(start).unwrap();
+        prompt[from..].split("\n\n").next().unwrap().to_string() + "\n"
+    };
+    let dir = tempfile::tempdir().unwrap();
+    let pothos = "    plant-card#pothos pothos \"Pothos\" \"Shade\" \"In stock\"\nscreen plant ";
+    let new = example("color.primary #2F6B4F").replacen("screen plant ", pothos, 1);
+    let output = first_sketch(&dir, &new, &["--no-render"]);
+    assert!(output.status.success(), "{}", said(&output));
+    let output = first_sketch(&dir, &example("color.primary #1D4ED8"), &["--no-render"]);
+    assert!(output.status.success(), "{}", said(&output));
+}
+
+#[test]
+fn a_component_drawn_again_forgets_the_values_it_no_longer_shows() {
+    let dir = tempfile::tempdir().unwrap();
+    let app = "component dish\n  row\n    box 40x40 bg=$tint\n    label $name\n    caption $time\nscreen a web-mobile\n  dish#one \"Ramen\" \"25 min\" tint=#F2C9A8\nscreen b web-mobile\n  dish#two \"Tacos\" \"30 min\" tint=#A9CDB4\n";
+    assert!(first_sketch(&dir, app, &["--no-render"]).status.success());
+    let step = "edit dish\n  ~ name color=primary\n  = root\n    col\n      label $name\n";
+    let output = first_sketch(&dir, step, &["--no-render"]);
+    assert!(output.status.success(), "{}", said(&output));
+    for screen in ["a", "b"] {
+        let path = dir.path().join(format!("design/screens/{screen}.json"));
+        let text = std::fs::read_to_string(path).unwrap();
+        assert!(!text.contains("tint") && !text.contains("min"), "{text}");
+    }
+}
+
+#[test]
+fn a_filled_icon_and_the_accent_of_a_kit_are_drawn() {
+    let dir = tempfile::tempdir().unwrap();
+    let app = "color.primary #B4235A\nscreen a pixel-8\n  icon heart-filled\n  body \"12\" align=end\n  btn#mix \"Shuffle\" kind=tinted\n";
+    let output = protodactyl(dir.path())
+        .args(["sketch", "-", "--no-render", "--kit", "material3"])
+        .write_stdin(app)
+        .output()
+        .unwrap();
+    assert!(output.status.success(), "{}", said(&output));
+    let tokens = std::fs::read_to_string(dir.path().join("design/tokens.json")).unwrap();
+    assert!(!tokens.contains("#E8DEF8") || !tokens.contains("#EADDFF"));
+    let output = first_sketch(&dir, "edit a\n  ~ mix color=primary\n", &["--no-render"]);
+    assert!(!output.status.success());
+}
+
+#[test]
+fn a_sheet_is_drawn_over_the_screen_that_opens_it() {
+    let dir = tempfile::tempdir().unwrap();
+    let app = "screen home iphone-15 bg=#FF0000\n  btn#add \"Add\" -> overlay:pick\nscreen pick iphone-15 bg=#00000080\n  spacer\n  col h=200 bg=surface\n    title \"Pick\"\n";
+    assert!(first_sketch(&dir, app, &["--no-render"]).status.success());
+    for frame in [None, Some("--frame")] {
+        let out = dir.path().join("pick.png");
+        let output = protodactyl(dir.path())
+            .args(["render", "pick", "--scale", "1", "--out"])
+            .arg(&out)
+            .args(frame)
+            .output()
+            .unwrap();
+        assert!(output.status.success(), "{}", said(&output));
+        let image = protodactyl_render::decode_png(&std::fs::read(&out).unwrap()).unwrap();
+        let at = ((image.height / 3 * image.width + image.width / 2) * 4) as usize;
+        let pixel = &image.rgba[at..at + 4];
+        assert!((126..=128).contains(&pixel[0]), "{pixel:?}");
+        assert_eq!(&pixel[1..], [0, 0, 255]);
+    }
 }

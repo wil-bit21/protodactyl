@@ -1,10 +1,11 @@
 use std::path::{Path, PathBuf};
 
 use protodactyl_layout::layout_screen;
+use protodactyl_model::resolve::{ResolvedPaint, ResolvedScreen};
 use protodactyl_model::validate::{DiagCode, Diagnostic, Severity};
 use protodactyl_model::{
-    DiskAssets, ErrorCode, Project, ProtodactylError, Result, ScreenRef, explain_absent,
-    resolve_screen,
+    Action, DiskAssets, ErrorCode, FlowLink, Project, ProtodactylError, Result, ScreenRef,
+    explain_absent, resolve_screen,
 };
 use protodactyl_render::{Image, RenderOptions, encode_png, render_image, render_svg};
 use protodactyl_text::FontSet;
@@ -139,6 +140,10 @@ pub(crate) fn render_one(
         system_ui: args.system_ui,
         highlight: args.highlight.clone(),
         background: None,
+        under: match format {
+            RenderFormat::Png => opener_image(root, project, args, screen, &resolved),
+            RenderFormat::Svg => None,
+        },
         insets: None,
     };
     let assets = DiskAssets::new(project.design_dir());
@@ -198,6 +203,43 @@ pub(crate) fn render_one(
         warnings,
         scale,
     })
+}
+
+fn opener_image(
+    root: &Path,
+    project: &Project,
+    args: &RenderArgs,
+    screen: &ScreenRef,
+    resolved: &ResolvedScreen,
+) -> Option<Image> {
+    let ResolvedPaint::Color(fill) = resolved.root.fill.as_ref()? else {
+        return None;
+    };
+    if fill.a == u8::MAX {
+        return None;
+    }
+    let opens = |link: &&FlowLink, target: &ScreenRef| {
+        link.action == Action::Overlay
+            && link.to.as_deref().and_then(|to| to.split('@').next())
+                == Some(target.screen.as_str())
+    };
+    let links = &project.flows.links;
+    let opener = links
+        .iter()
+        .find(|link| opens(link, screen) && link.from.screen != screen.screen)?;
+    let below = ScreenRef {
+        screen: opener.from.screen.clone(),
+        state: None,
+    };
+    if links.iter().any(|link| opens(&link, &below)) {
+        return None;
+    }
+    let mut plain = args.clone();
+    plain.highlight = None;
+    plain.frame = false;
+    render_one(root, project, &plain, RenderFormat::Png, &below)
+        .ok()?
+        .image
 }
 
 pub(crate) fn write_outputs(outputs: &[RenderOutput]) -> Result<()> {

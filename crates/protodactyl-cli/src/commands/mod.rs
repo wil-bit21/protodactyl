@@ -10,6 +10,7 @@ mod compose;
 mod config;
 mod context;
 mod device;
+mod diff;
 mod flow;
 mod flutter;
 mod gradle_wire;
@@ -22,8 +23,10 @@ mod import_all;
 mod init;
 mod inspect;
 mod kit;
+mod mcp;
 mod migrate;
 mod node;
+mod outline;
 mod photo;
 mod render;
 mod report;
@@ -67,6 +70,8 @@ pub fn run(cli: Cli) -> i32 {
         Command::Device(command) => device::run(json, project, command),
         Command::Apply(args) => apply::run(json, project, args),
         Command::Sketch(args) => sketch::run(json, project, args),
+        Command::Diff(args) => diff::run(json, project, args),
+        Command::Mcp => mcp::run(json, project),
         Command::Undo(args) => history::run_undo(json, project, args),
         Command::Redo(args) => history::run_redo(json, project, args),
         Command::History(args) => history::run_history(json, project, args),

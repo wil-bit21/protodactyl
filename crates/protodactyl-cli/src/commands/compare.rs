@@ -95,6 +95,7 @@ fn compare_screen(
         system_ui: false,
         highlight: None,
         background: None,
+        under: None,
         insets: Some(capture.viewport.safe_area.unwrap_or([0.0; 4])),
     };
     let (profile, profile_note) = stored_profile(s, &capture, stored);

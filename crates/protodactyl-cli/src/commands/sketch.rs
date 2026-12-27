@@ -1,3 +1,4 @@
+use std::collections::BTreeSet;
 use std::path::PathBuf;
 
 use protodactyl_model::validate::Diagnostic;
@@ -5,11 +6,12 @@ use protodactyl_model::{
     ErrorCode, Node, NodeKind, Platform, PlatformForm, Project, Result, ScreenRef,
 };
 use protodactyl_ops::Op;
-use protodactyl_ops::sketch::compile;
+use protodactyl_ops::sketch::{compile, is_ready_made};
 use serde_json::json;
 
 use crate::cli::{InitArgs, RenderArgs, RenderFormat, SketchArgs, WriteFlags};
 use crate::commands::common::{Reply, dedup_diagnostics, finish, load, read_input, submit, usage};
+use crate::commands::outline::links;
 use crate::commands::render::{render_one, write_outputs};
 use crate::commands::sheet::{self, Shot};
 use crate::commands::validate::name_of;
@@ -41,12 +43,7 @@ fn outline(node: &Node, android: bool, depth: usize, lines: &mut Vec<String>) {
     }
     let prefix = format!("{}-", node.id);
     let inner = node.walk().count() - 1;
-    if inner > 0
-        && node
-            .children
-            .iter()
-            .all(|c| c.id.as_str().starts_with(&prefix))
-    {
+    if is_ready_made(node) {
         line.push_str(&format!(" (+{inner} inside, ids start with {prefix})"));
         lines.push(line);
         return;
@@ -64,7 +61,6 @@ fn drawn_for(node: &Node, android: bool) -> bool {
 
 fn brief(node: &Node, android: bool) -> String {
     let id = node.id.to_string();
-    let prefix = format!("{id}-");
     let children: Vec<&Node> = node
         .children
         .iter()
@@ -73,7 +69,7 @@ fn brief(node: &Node, android: bool) -> String {
     if children.is_empty() {
         return id;
     }
-    if children.iter().all(|c| c.id.as_str().starts_with(&prefix)) {
+    if is_ready_made(node) {
         return format!("{id}*");
     }
     let inside: Vec<String> = children.iter().map(|c| brief(c, android)).collect();
@@ -180,7 +176,7 @@ fn ids(project: &Project, id: &str) -> Result<String> {
     Ok(lines.join("\n"))
 }
 
-fn render_args() -> RenderArgs {
+pub(crate) fn render_args() -> RenderArgs {
     RenderArgs {
         screen: None,
         all: false,
@@ -218,7 +214,7 @@ fn execute(project: Option<PathBuf>, args: SketchArgs) -> Result<Reply> {
     };
     let (bytes, name) = read_input(source)?;
     ensure_project(project.clone(), &args)?;
-    let text = String::from_utf8_lossy(&bytes);
+    let text = String::from_utf8_lossy(&bytes).into_owned();
     let (_, before) = load(project.clone())?;
     let sketch = compile(&before, &text).map_err(|mut error| {
         error.message = format!("{name}: {}", error.message);
@@ -299,6 +295,19 @@ fn execute(project: Option<PathBuf>, args: SketchArgs) -> Result<Reply> {
     lines.extend(pictures.iter().map(sheet::Picture::line));
     for id in &listed {
         lines.push(brief_ids(&after, id)?);
+    }
+    let shown: BTreeSet<&str> = screens
+        .iter()
+        .map(|screen| screen.screen.as_str())
+        .collect();
+    for id in shown {
+        let taps: Vec<String> = links(&after, id)
+            .iter()
+            .map(|(from, to)| format!("{from} -> {to}"))
+            .collect();
+        if !taps.is_empty() {
+            lines.push(format!("links {id}: {}", taps.join(", ")));
+        }
     }
     reply.warnings = dedup_diagnostics(reply.warnings);
     if let serde_json::Value::Object(map) = &mut reply.data {
