@@ -13,7 +13,7 @@ protodactyl-context = { path = "../protodactyl-context" }
 protodactyl-icons = { path = "../protodactyl-icons" }
 protodactyl-photos = { path = "../protodactyl-photos", features = ["bytes"] }
 axum = { version = "=0.8.4", default-features = false, features = ["http1", "tokio", "ws", "query", "json"] }
-notify = { version = "=8.0.0", default-features = false }
+notify = { version = "=8.0.0", default-features = false, features = ["macos_fsevent"] }
 rust-embed = "=8.7.2"
 subtle = "=2.6.1"
 getrandom = "=0.2.17"

@@ -40,6 +40,7 @@ jobs:
   binaries:
     needs: editor
     strategy:
+      fail-fast: false
       matrix:
         include:
           - os: ubuntu-22.04
