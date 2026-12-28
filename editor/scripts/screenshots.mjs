@@ -2,7 +2,7 @@ import { chromium } from "@playwright/test";
 import { spawn, spawnSync } from "node:child_process";
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -59,7 +59,7 @@ async function sheet(browser, name, body) {
 const browser = await chromium.launch();
 const servers = [];
 try {
-  cpSync(join(root, "examples", "showcase"), join(examples, "showcase"), { recursive: true });
+  cpSync(join(root, "examples", "showcase"), join(examples, "showcase"), { recursive: true, filter: (source) => basename(source) !== ".protodactyl" });
   cpSync(join(root, "examples", "web", "fonts"), join(examples, "web", "fonts"), { recursive: true });
   const food = join(examples, "showcase", "food");
   const store = join(examples, "showcase", "store");
@@ -99,6 +99,16 @@ try {
   const arrow = '<svg width="80" height="24"><path d="M0 12H64" stroke="#A3A3A3" stroke-width="3"/><path d="M62 2L80 12L62 22z" fill="#A3A3A3"/></svg>';
   await sheet(browser, "app-preview.png", [frames[0], frames[1]].map((src) => `<img src="${src}" style="width:360px">`).join(arrow));
 
+  const storeServer = await serve(store);
+  servers.push(storeServer.child);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(storeServer.url);
+  await page.getByTestId("screen-dashboard").click();
+  await page.mouse.move(720, 890);
+  await painted(page, '[data-testid="canvas-image"]');
+  await shot(page, "web-editor.png");
+  storeServer.child.kill();
+
   const file = join(store, "dashboard.html");
   let html = readFileSync(file, "utf8");
   for (const [good, bad] of MISTAKES) {
@@ -108,14 +118,10 @@ try {
   writeFileSync(file, html);
   cli(store, ["compare", "dashboard", "--target", "web", "--url", pathToFileURL(file).href], [3]);
 
-  const storeServer = await serve(store);
-  servers.push(storeServer.child);
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(storeServer.url);
+  const compareServer = await serve(store);
+  servers.push(compareServer.child);
+  await page.goto(compareServer.url);
   await page.getByTestId("screen-dashboard").click();
-  await page.mouse.move(720, 890);
-  await painted(page, '[data-testid="canvas-image"]');
-  await shot(page, "web-editor.png");
   await page.getByTestId("compare-button").click();
   await page.getByTestId("compare-summary-line").waitFor();
   await page.waitForTimeout(1500);
