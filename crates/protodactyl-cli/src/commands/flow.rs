@@ -1,6 +1,7 @@
 use std::path::PathBuf;
 
-use protodactyl_model::{Action, OverlayPosition, Result, Transition, TransitionType, Trigger};
+use protodactyl_model::motion_text::{easing_text, parse_transition};
+use protodactyl_model::{Action, OverlayPosition, Result, Transition, Trigger};
 use protodactyl_ops::Op;
 
 use crate::cli::FlowCommand;
@@ -23,19 +24,11 @@ const ACTIONS: [&str; 6] = [
     "open-url",
     "set-state",
 ];
-const TRANSITIONS: [&str; 4] = ["instant", "push", "slide", "dissolve"];
 const POSITIONS: [&str; 3] = ["center", "top", "bottom"];
 
-fn parse_transition(raw: &str) -> Result<Transition> {
-    let hint = "use <type>:<ms>, for example push:250";
-    let Some((kind, duration)) = raw.split_once(':') else {
-        return Err(usage(format!("invalid transition {raw:?}"), hint));
-    };
-    let duration: u32 = duration
-        .parse()
-        .map_err(|_| usage(format!("invalid transition duration in {raw:?}"), hint))?;
-    let r#type: TransitionType = parse_choice(kind, "transition type", &TRANSITIONS)?;
-    Ok(Transition { r#type, duration })
+fn transition_of(raw: &str) -> Result<Transition> {
+    parse_transition(raw)
+        .map_err(|error| usage(error.message, error.hint.as_deref().unwrap_or_default()))
 }
 
 fn list(project: Option<PathBuf>) -> Result<Reply> {
@@ -73,7 +66,7 @@ fn execute(project: Option<PathBuf>, command: FlowCommand) -> Result<Reply> {
                 ));
             }
             let action: Action = parse_choice(&action, "action", &ACTIONS)?;
-            let transition = transition.as_deref().map(parse_transition).transpose()?;
+            let transition = transition.as_deref().map(transition_of).transpose()?;
             let position: Option<OverlayPosition> = position
                 .as_deref()
                 .map(|p| parse_choice(p, "overlay position", &POSITIONS))
@@ -155,6 +148,12 @@ fn link_words(link: &serde_json::Value) -> String {
             "{kind}, {} ms",
             plain(&link["transition"]["duration"])
         ));
+        if let Ok(easing) = serde_json::from_value(link["transition"]["easing"].clone()) {
+            extras.push(easing_text(easing));
+        }
+        if let Some(direction) = link["transition"]["direction"].as_str() {
+            extras.push(direction.to_string());
+        }
     }
     if !get("delay").is_empty() {
         extras.push(format!("after {} ms", get("delay")));

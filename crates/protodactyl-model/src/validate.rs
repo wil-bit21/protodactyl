@@ -11,7 +11,9 @@ use crate::color::Color;
 use crate::component::{Component, PropDef, PropType};
 use crate::devices::builtin_devices;
 use crate::error::{ErrorCode, ProtodactylError};
+use crate::flows::Transition;
 use crate::id::ScreenRef;
+use crate::motion::{Easing, MAX_MOTION_MS, Motion};
 use crate::node::{
     Effect, EffectEntry, LayoutMode, Node, NodeKind, Padding, Radius, ScrollAxis, TextStyleValue,
 };
@@ -88,6 +90,7 @@ pub enum DiagCode {
     DeviceCapture,
     UnknownPhoto,
     VariantsSampled,
+    MotionIgnored,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -683,6 +686,9 @@ impl<'a> Checker<'a> {
                 Some("check the node against the running app, then remove \"imported\"".into()),
             );
         }
+        if let Some(motion) = &node.motion {
+            self.check_motion(node, motion);
+        }
         let refs = Refs::collect(node);
         for (field, path) in refs.tokens {
             self.check_reference(&path, format!("{id}.{field}"));
@@ -752,6 +758,91 @@ impl<'a> Checker<'a> {
             _ => {}
         }
         self.check_decoration_and_fit(node);
+    }
+
+    fn check_time(&mut self, at: String, value: u32, least: u32) {
+        if (least..=MAX_MOTION_MS).contains(&value) {
+            return;
+        }
+        self.error(
+            DiagCode::InvalidValue,
+            Some(at.clone()),
+            format!("{at} is {value} ms; it must be from {least} to {MAX_MOTION_MS} ms"),
+            Some("times are milliseconds, for example 300".into()),
+        );
+    }
+
+    fn check_easing(&mut self, at: String, easing: Option<Easing>) {
+        let Some(Easing::Bezier(points)) = easing else {
+            return;
+        };
+        let [x1, _, x2, _] = points;
+        let fits = [x1, x2].iter().all(|x| (0.0..=1.0).contains(x));
+        if fits && points.iter().all(|point| point.is_finite()) {
+            return;
+        }
+        self.error(
+            DiagCode::InvalidValue,
+            Some(at),
+            format!("easing {points:?} is not a curve: the first and third numbers are times from 0 to 1"),
+            Some("write [x1, y1, x2, y2] as in cubic-bezier, for example [0.2, 0, 0, 1], or a name such as \"standard\"".into()),
+        );
+    }
+
+    fn check_motion(&mut self, node: &Node, motion: &Motion) {
+        let id = node.id.as_str();
+        if motion.is_empty() {
+            self.push(
+                Severity::Warning,
+                DiagCode::MotionIgnored,
+                Some(format!("{id}.motion")),
+                format!("motion on {id:?} is empty, so nothing moves"),
+                Some("add enter, loop or press, or remove \"motion\"".into()),
+            );
+        }
+        if let Some(enter) = &motion.enter {
+            let at = |field: &str| format!("{id}.motion.enter.{field}");
+            self.check_time(at("duration"), enter.timing().0, 0);
+            self.check_time(at("delay"), enter.delay, 0);
+            self.check_time(at("stagger"), enter.stagger, 0);
+            self.check_easing(at("easing"), enter.easing);
+            let holds = matches!(
+                node.r#type,
+                NodeKind::Frame | NodeKind::Group | NodeKind::Instance
+            );
+            if enter.stagger > 0 && !holds {
+                self.push(
+                    Severity::Warning,
+                    DiagCode::MotionIgnored,
+                    Some(at("stagger")),
+                    format!("stagger on {id:?} does nothing, because a {} has no children to start in turn", kind_name(node.r#type)),
+                    Some("put the enter motion with its stagger on the container of the list".into()),
+                );
+            }
+        }
+        if let Some(repeat) = &motion.repeat {
+            self.check_time(format!("{id}.motion.loop.duration"), repeat.period(), 1);
+            self.check_time(format!("{id}.motion.loop.delay"), repeat.delay, 0);
+        }
+    }
+
+    fn check_transition(&mut self, link: usize, transition: &Transition) {
+        let at = |field: &str| format!("links[{link}].transition.{field}");
+        self.check_time(at("duration"), transition.duration, 0);
+        self.check_easing(at("easing"), transition.easing);
+        if transition.direction.is_some() && !transition.r#type.takes_direction() {
+            let name = json!(transition.r#type);
+            self.push(
+                Severity::Warning,
+                DiagCode::MotionIgnored,
+                Some(at("direction")),
+                format!(
+                    "a {} transition ignores its direction",
+                    name.as_str().unwrap_or_default()
+                ),
+                Some("remove the direction, or use push, slide or shared-axis".into()),
+            );
+        }
     }
 
     fn check_unbound_text(&mut self, id: &str, text: &str) {
@@ -2187,6 +2278,9 @@ fn check_flows(project: &Project) -> Vec<Diagnostic> {
                 format!("link {i} needs a \"{field}\" for this action"),
                 None,
             );
+        }
+        if let Some(transition) = &link.transition {
+            checker.check_transition(i, transition);
         }
         if link.action == Action::SetState
             && let Some(state) = &link.state

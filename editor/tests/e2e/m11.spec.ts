@@ -3,6 +3,7 @@ import path from "node:path";
 import { inflateSync } from "node:zlib";
 import { expect, test, type Page } from "@playwright/test";
 import { cleanup, copyFixture, repoRoot, runCli, startServer, type RunningServer } from "./support/server";
+import { withoutFrame } from "./support/manipulate";
 
 type Raw = Record<string, any>;
 
@@ -392,6 +393,7 @@ for (const entry of [
         (globalThis as { __PROTODACTYL_TEST__?: boolean }).__PROTODACTYL_TEST__ = true;
       });
       await open(page, server, entry.screen);
+      await withoutFrame(page);
       if (entry.device) await page.getByTestId("device-picker").selectOption(entry.device);
       await page.waitForFunction(
         ([width, height]) => {

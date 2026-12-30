@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 import { cleanup, copyFixture, repoRoot, startServer, type RunningServer } from "./support/server";
+import { withoutFrame } from "./support/manipulate";
 
 const PHOTO_PATH = "/api/files/.protodactyl/photos/";
 
@@ -77,6 +78,7 @@ test("the canvas draws bundled photos like the CLI and fetches each once", async
     const traffic = watch(page);
     await page.goto(`${server!.url}#/screen/m11-photos`);
     await expect(page.getByTestId("canvas-image")).toBeVisible();
+    await withoutFrame(page);
     await waitForRender(page, width, height);
     expect(await differingPixels(page, golden)).toBe(0);
     expect(traffic.requests.length).toBeGreaterThan(8);

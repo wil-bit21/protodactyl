@@ -46,11 +46,23 @@ async function painted(page, selector) {
   await page.waitForTimeout(400);
 }
 
+// The folder in the status bar would show the name of whoever takes the pictures.
+async function withoutFolder(page) {
+  await page.addInitScript(() => {
+    document.addEventListener("DOMContentLoaded", () => {
+      const style = document.createElement("style");
+      style.textContent = '[data-testid="project-folder"] { visibility: hidden; }';
+      document.head.append(style);
+    });
+  });
+  return page;
+}
+
 const shot = (target, name) => target.screenshot({ path: join(media, name) });
 const picture = (file) => `data:image/png;base64,${readFileSync(file).toString("base64")}`;
 
 async function sheet(browser, name, body) {
-  const page = await browser.newPage({ deviceScaleFactor: 2, viewport: { width: 1600, height: 1200 } });
+  const page = await withoutFolder(await browser.newPage({ deviceScaleFactor: 2, viewport: { width: 1600, height: 1200 } }));
   await page.setContent(`<body style="margin:0"><div id="sheet" style="display:inline-flex;align-items:center;gap:48px;padding:40px;background:#2A2A2A">${body}</div>`);
   await shot(page.locator("#sheet"), name);
   await page.close();
@@ -66,19 +78,20 @@ try {
 
   const foodServer = await serve(food);
   servers.push(foodServer.child);
-  const page = await browser.newPage({ deviceScaleFactor: 2, viewport: { width: 1440, height: 900 } });
+  const page = await withoutFolder(await browser.newPage({ deviceScaleFactor: 2, viewport: { width: 1440, height: 900 } }));
   await page.setViewportSize({ width: 1680, height: 1050 });
   await page.goto(foodServer.url);
   await page.getByTestId("screen-home").click();
-  await page.getByTestId("frame-toggle").click();
   await page.mouse.move(840, 1040);
   await painted(page, '[data-testid="canvas-image"]');
   await shot(page, "editor-light.png");
+  await page.emulateMedia({ colorScheme: "dark" });
   await page.getByTestId("canvas-mode-toggle").click();
   await page.mouse.move(840, 1040);
   await painted(page, '[data-testid="canvas-image"]');
   await shot(page, "editor-dark.png");
   await page.getByTestId("canvas-mode-toggle").click();
+  await page.emulateMedia({ colorScheme: "light" });
 
   await page.getByTestId("flows-button").click();
   await page.getByTestId("flow-fit").click();
@@ -98,6 +111,12 @@ try {
   await sheet(browser, "app-screens.png", frames.map((src) => `<img src="${src}" style="width:360px">`).join(""));
   const arrow = '<svg width="80" height="24"><path d="M0 12H64" stroke="#A3A3A3" stroke-width="3"/><path d="M62 2L80 12L62 22z" fill="#A3A3A3"/></svg>';
   await sheet(browser, "app-preview.png", [frames[0], frames[1]].map((src) => `<img src="${src}" style="width:360px">`).join(arrow));
+
+  const links = join(food, "design", "flows.json");
+  const flows = JSON.parse(readFileSync(links, "utf8"));
+  flows.links[0].transition = { type: "expand", duration: 350 };
+  writeFileSync(links, `${JSON.stringify(flows, null, 2)}\n`);
+  cli(food, ["play", "home/ramen-card", "--frames", "5", "--out", join(media, "app-motion.png")]);
 
   const storeServer = await serve(store);
   servers.push(storeServer.child);
@@ -131,4 +150,4 @@ try {
   await browser.close();
   rmSync(work, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
 }
-console.log(`wrote 7 pictures to ${media}`);
+console.log(`wrote 8 pictures to ${media}`);

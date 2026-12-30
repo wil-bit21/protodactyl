@@ -546,10 +546,10 @@ describe("properties panel", () => {
   it("shows only the sections that apply to the node", () => {
     mount();
     const titles = () => [...host.querySelectorAll(".props-section h3")].map((node) => node.textContent);
-    expect(titles()).toEqual(["Identity", "Layout", "Scroll", "Size", "Position", "Fill", "Stroke", "Radius", "Effects", "Visibility", "Interaction", "Compare"]);
+    expect(titles()).toEqual(["Identity", "Layout", "Scroll", "Size", "Position", "Fill", "Stroke", "Radius", "Effects", "Visibility", "Motion", "Interaction", "Compare"]);
     expect(host.querySelector('[data-testid="input-layout.columns"]')).toBeNull();
     mount({ key: "t", node: layoutNode("t", "text"), raw: { id: "t", type: "text", text: "Hi" }, target: { screen: "login", node: "t", state: null } });
-    expect(titles()).toEqual(["Identity", "Size", "Position", "Fill", "Effects", "Text", "Visibility", "Interaction", "Compare"]);
+    expect(titles()).toEqual(["Identity", "Size", "Position", "Fill", "Effects", "Text", "Visibility", "Motion", "Interaction", "Compare"]);
     mount({ key: "root", node: layoutNode("root", "frame"), raw: { ...frameRaw, id: "root" }, isRoot: true, target: { screen: "login", node: "root", state: null } });
     expect(titles()).not.toContain("Position");
   });
@@ -564,7 +564,7 @@ describe("properties panel", () => {
     const raw = { id: "submit", type: "instance", component: "button", variant: { kind: "primary" }, props: { label: "Sign in" } };
     mount({ key: "submit", node: layoutNode("submit", "frame"), raw, component: buttonDoc, target: { screen: "login", node: "submit", state: null } });
     const titles = [...host.querySelectorAll(".props-section h3")].map((node) => node.textContent);
-    expect(titles).toEqual(["Identity", "Size", "Position", "Visibility", "Interaction", "Component", "Compare"]);
+    expect(titles).toEqual(["Identity", "Size", "Position", "Visibility", "Motion", "Interaction", "Component", "Compare"]);
     const kind = input("select-variant.kind") as unknown as HTMLSelectElement;
     expect(kind.value).toBe(JSON.stringify("primary"));
     kind.value = JSON.stringify("secondary");
@@ -632,11 +632,16 @@ describe("properties panel", () => {
       return (hi + 0.05) / (lo + 0.05);
     };
     const css = readFileSync(join(process.cwd(), "src", "theme.css"), "utf8");
-    const colour = (name: string) => new RegExp(`--${name}:\\s*(#[0-9A-Fa-f]{6})`).exec(css)![1];
-    for (const ink of ["text", "text-2", "error", "accent", "warn"]) {
-      for (const ground of ["bg-panel", "bg-raised", "bg-hover"]) {
-        expect(ratio(colour(ink), colour(ground)), `${ink} on ${ground}`).toBeGreaterThanOrEqual(4.5);
+    const colour = (name: string, theme: 1 | 2) => new RegExp(`--${name}:\\s*light-dark\\((#[0-9A-Fa-f]{6}), (#[0-9A-Fa-f]{6})\\)`).exec(css)![theme];
+    for (const theme of [1, 2] as const) {
+      for (const ink of ["text", "text-2", "error", "accent", "warn", "info", "pass"]) {
+        for (const ground of ["bg-panel", "bg-raised", "bg-hover"]) {
+          expect(ratio(colour(ink, theme), colour(ground, theme)), `${ink} on ${ground}, ${theme === 1 ? "light" : "dark"}`).toBeGreaterThanOrEqual(4.5);
+        }
       }
+      expect(ratio(colour("text-2", theme), colour("bg-active", theme))).toBeGreaterThanOrEqual(4.5);
+      expect(ratio(colour("primary-text", theme), colour("primary", theme))).toBeGreaterThanOrEqual(4.5);
+      expect(ratio(colour("ring", theme), colour("bg-panel", theme))).toBeGreaterThanOrEqual(3);
     }
   });
 

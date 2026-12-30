@@ -365,7 +365,7 @@ impl Tokens {
             }
             group.insert(leaf.to_string(), leaf_json);
         }
-        Value::Object(root)
+        crate::canonical::in_order(Value::Object(root))
     }
 
     pub fn entries(&self) -> &BTreeMap<String, Token> {

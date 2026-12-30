@@ -18,6 +18,7 @@ pub struct Override {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub node: Option<Node>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    #[serde(serialize_with = "crate::canonical::ser_in_order")]
     pub set: BTreeMap<String, serde_json::Value>,
 }
 

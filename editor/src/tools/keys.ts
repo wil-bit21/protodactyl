@@ -37,7 +37,7 @@ function pageFocus(target: EventTarget | null): boolean {
 }
 
 export function handleToolKey(event: KeyboardEvent, actions: KeyActions, root: ParentNode = document): boolean {
-  if (event.defaultPrevented || event.repeat) return false;
+  if (event.defaultPrevented || (event.repeat && !(event.key in ARROWS))) return false;
   if (typingTarget(event.target)) return false;
   if (root.querySelector(OVERLAY_SELECTOR)) return false;
   if (event.altKey) return false;

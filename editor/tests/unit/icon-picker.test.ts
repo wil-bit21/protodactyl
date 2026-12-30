@@ -289,8 +289,8 @@ describe("the icon picker from the panel", () => {
     filter.value = "bell";
     filter.dispatchEvent(new Event("input", { bubbles: true }));
     await until(() => expect(shown()).toEqual(["bell", "bell-ring"]));
-    expect(fetcher).toHaveBeenCalledTimes(1);
-    expect(String(fetcher.mock.calls[0][0])).toBe("/api/icons?q=bell&limit=40");
+    const searches = fetcher.mock.calls.map((call) => String(call[0])).filter((url) => url.includes("q="));
+    expect(searches).toEqual(["/api/icons?q=bell&limit=40"]);
     filter.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true, cancelable: true }));
     await until(() => expect(document.querySelector<HTMLElement>('[data-testid="icon-option"][aria-selected="true"]')?.dataset.icon).toBe("bell-ring"));
     filter.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
@@ -298,6 +298,20 @@ describe("the icon picker from the panel", () => {
     expect(sent()).toHaveLength(1);
     expect(batchAt(0)).toEqual([setOp("card", { src: "bell-ring" })]);
     await until(() => expect(document.activeElement).toBe(button));
+  });
+
+  it("draws the found icons and the current one on its button", async () => {
+    const svg = (name: string) => `<svg data-name="${name}"></svg>`;
+    stubIcons([hit("anchor", { svg: svg("anchor") })]);
+    mount({ node: layoutNode("card", "icon"), raw: { id: "card", type: "icon", src: "anchor" } });
+    const button = control<HTMLButtonElement>("icon-button-src");
+    await until(() => expect(button.querySelector('[data-name="anchor"]')).not.toBeNull());
+    button.click();
+    await until(() => expect(exists("icon-filter")).toBe(true));
+    const filter = control<HTMLInputElement>("icon-filter");
+    filter.value = "anchor";
+    filter.dispatchEvent(new Event("input", { bubbles: true }));
+    await until(() => expect(document.querySelector('[data-icon="anchor"] [data-name="anchor"]')).not.toBeNull());
   });
 
   it("closes with Escape, writes nothing and returns focus to the button", async () => {

@@ -33,13 +33,14 @@ pub const ROOT_HINT: &str = "the screen root exists on every platform; put platf
 
 pub const COMPONENT_ROOT_HINT: &str = "a component's root exists wherever its instance does; put platform on the instance or on a child";
 
-const INSTANCE_EFFECTIVE: [&str; 10] = [
+const INSTANCE_EFFECTIVE: [&str; 11] = [
     "name",
     "size",
     "position",
     "constraints",
     "visible",
     "opacity",
+    "motion",
     "role",
     "notes",
     "props",
@@ -432,12 +433,14 @@ fn instance_overrides(instance: &Value, path: &str) -> bool {
     let Some(field) = instance.get(first) else {
         return false;
     };
-    if first != "size" {
-        return true;
-    }
+    let parts: &[&str] = match first {
+        "size" => &["w", "h"],
+        "motion" => &["enter", "loop", "press"],
+        _ => return true,
+    };
     match segments.next() {
-        Some(side) => field.get(side).is_some(),
-        None => field.get("w").is_some() && field.get("h").is_some(),
+        Some(part) => field.get(part).is_some(),
+        None => parts.iter().all(|part| field.get(part).is_some()),
     }
 }
 

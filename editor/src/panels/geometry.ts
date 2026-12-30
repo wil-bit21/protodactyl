@@ -30,6 +30,7 @@ export interface LayoutResult {
   device: string;
   width: number;
   height: number;
+  frameRadius?: number;
   insets?: number[];
   statusBar?: string;
   root: LayoutNode;
@@ -168,6 +169,13 @@ export function fitView(contentW: number, contentH: number, viewW: number, viewH
   return { zoom, panX: (viewW - contentW * zoom) / 2, panY: (viewH - contentH * zoom) / 2 };
 }
 
+export function fitBeside(contentW: number, contentH: number, viewW: number, viewH: number, bar: { right: number; bottom: number }): ViewTransform {
+  const view = fitView(contentW, contentH, viewW, viewH);
+  if (view.panX >= bar.right || view.panY >= bar.bottom || bar.bottom >= viewH / 2) return view;
+  const below = fitView(contentW, contentH, viewW, viewH - bar.bottom, 16);
+  return { ...below, panY: below.panY + bar.bottom };
+}
+
 export function frameOffset(imageWidth: number, scale: number, layoutWidth: number): number {
   return Math.max(0, (imageWidth / scale - layoutWidth) / 2);
 }
@@ -194,6 +202,14 @@ export function outlineRect(view: ViewTransform, offset: number, box: Box): { x:
 }
 
 export type HandleDir = "n" | "ne" | "e" | "se" | "s" | "sw" | "w" | "nw";
+
+const GRIP = 18;
+
+export function handleFrame(rect: { x: number; y: number; width: number; height: number }): { x: number; y: number; width: number; height: number } {
+  const x = Math.max(0, (GRIP - rect.width) / 2);
+  const y = Math.max(0, (GRIP - rect.height) / 2);
+  return { x: rect.x - x, y: rect.y - y, width: rect.width + x * 2, height: rect.height + y * 2 };
+}
 
 export const HANDLE_DIRS: HandleDir[] = ["nw", "n", "ne", "e", "se", "s", "sw", "w"];
 

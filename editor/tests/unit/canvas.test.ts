@@ -1,6 +1,6 @@
 import { h, render } from "preact";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { fitView, frameOffset, hitTest, outlineRect, resizeBox, toLogical, spacingLines, stepZoom, zoomAbout, MAX_ZOOM, MIN_ZOOM, type LayoutNode } from "../../src/panels/geometry";
+import { fitBeside, fitView, handleFrame, frameOffset, hitTest, outlineRect, resizeBox, toLogical, spacingLines, stepZoom, zoomAbout, MAX_ZOOM, MIN_ZOOM, type LayoutNode } from "../../src/panels/geometry";
 import { ScreenCanvas } from "../../src/panels/Canvas";
 import type { Renderer } from "../../src/renderer";
 import { rendererRev } from "../../src/session";
@@ -84,6 +84,22 @@ describe("zoom", () => {
     expect(view.zoom).toBeCloseTo(560 / 800);
     expect(view.panX).toBeCloseTo((1000 - 400 * view.zoom) / 2);
     expect(view.panY).toBeCloseTo(20);
+  });
+
+  it("moves a tall screen below the toolbar and leaves a wide one where it was", () => {
+    const bar = { right: 400, bottom: 46 };
+    const tall = fitBeside(393, 852, 860, 820, bar);
+    expect(tall.panY).toBeGreaterThanOrEqual(bar.bottom + 16);
+    expect(tall.panY + 852 * tall.zoom).toBeLessThanOrEqual(820 - 16 + 0.01);
+    expect(fitBeside(1440, 900, 860, 820, bar)).toEqual(fitView(1440, 900, 860, 820));
+    expect(fitBeside(393, 852, 1600, 820, bar)).toEqual(fitView(393, 852, 1600, 820));
+  });
+});
+
+describe("resize handles", () => {
+  it("move outwards on a thin layer so that its middle can still be dragged", () => {
+    expect(handleFrame({ x: 10, y: 50, width: 200, height: 6 })).toEqual({ x: 10, y: 44, width: 200, height: 18 });
+    expect(handleFrame({ x: 10, y: 50, width: 200, height: 40 })).toEqual({ x: 10, y: 50, width: 200, height: 40 });
   });
 });
 
@@ -206,9 +222,9 @@ describe("canvas does not re-render on zoom and pan", () => {
     render(h(ScreenCanvas, { renderer }), host);
     const stage = host.querySelector('[data-testid="canvas-stage"]') as HTMLElement;
     const zoomOf = () => Number(stage.getAttribute("data-zoom"));
-    await vi.waitFor(() => expect(zoomOf()).toBeCloseTo(fitView(412, 915, 1000, 600).zoom, 3));
-    window.dispatchEvent(new KeyboardEvent("keydown", { key: "F", shiftKey: true }));
     await vi.waitFor(() => expect(zoomOf()).toBeCloseTo(fitView(440, 943, 1000, 600).zoom, 3));
+    window.dispatchEvent(new KeyboardEvent("keydown", { key: "F", shiftKey: true }));
+    await vi.waitFor(() => expect(zoomOf()).toBeCloseTo(fitView(412, 915, 1000, 600).zoom, 3));
     select({ device: "iphone-15" });
     layout.width = 390;
     layout.height = 844;
@@ -321,9 +337,9 @@ describe("tool keys on the canvas", () => {
     const host = open(null);
     window.dispatchEvent(new KeyboardEvent("keydown", { key: "f" }));
     await vi.waitFor(() => expect(activeTool.value).toBe("frame"));
-    expect(deviceFrame.value).toBe(false);
+    expect(deviceFrame.value).toBe(true);
     window.dispatchEvent(new KeyboardEvent("keydown", { key: "F", shiftKey: true }));
-    await vi.waitFor(() => expect(deviceFrame.value).toBe(true));
+    await vi.waitFor(() => expect(deviceFrame.value).toBe(false));
     expect(activeTool.value).toBe("frame");
     window.dispatchEvent(new KeyboardEvent("keydown", { key: "v" }));
     await vi.waitFor(() => expect(activeTool.value).toBe("select"));

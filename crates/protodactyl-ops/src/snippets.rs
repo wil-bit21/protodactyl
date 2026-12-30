@@ -13,7 +13,7 @@ mod adaptive;
 
 const TOKENS: &str = include_str!("../snippets/tokens.json");
 
-const SOURCES: [(&str, &str); 13] = [
+const SOURCES: [(&str, &str); 15] = [
     ("app-bar", include_str!("../snippets/app-bar.json")),
     ("card", include_str!("../snippets/card.json")),
     ("chip-row", include_str!("../snippets/chip-row.json")),
@@ -23,6 +23,11 @@ const SOURCES: [(&str, &str); 13] = [
     ("search-bar", include_str!("../snippets/search-bar.json")),
     ("sheet", include_str!("../snippets/sheet.json")),
     ("skeleton", include_str!("../snippets/skeleton.json")),
+    (
+        "skeleton-list",
+        include_str!("../snippets/skeleton-list.json"),
+    ),
+    ("spinner", include_str!("../snippets/spinner.json")),
     ("status-pad", include_str!("../snippets/status-pad.json")),
     ("tab-bar", include_str!("../snippets/tab-bar.json")),
     ("text-field", include_str!("../snippets/text-field.json")),

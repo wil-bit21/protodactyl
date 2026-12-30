@@ -92,6 +92,7 @@ fn blank(id: &str, kind: NodeKind) -> Result<Node> {
         clip: None,
         scroll: None,
         safe_area: Vec::new(),
+        motion: None,
         compare: None,
         notes: None,
         imported: None,

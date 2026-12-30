@@ -10,10 +10,12 @@ import {
   REPORTS_ROOT,
   boxOnCapture,
   boxOnMockup,
+  dateText,
   findingValue,
   groupFindings,
   loadReport,
   reportFile,
+  reportName,
   stateOf,
   summaryLine,
   type CaptureInfo,
@@ -169,7 +171,7 @@ export function Compare() {
   if (!dir) {
     return (
       <div class="compare-message empty" data-testid="compare-empty">
-        No compare reports yet. Run `protodactyl compare &lt;screen&gt; --capture &lt;dir&gt;` to create one.
+        <p>No compare reports yet. Run <code>protodactyl compare &lt;screen&gt; --capture &lt;dir&gt;</code> to create one.</p>
       </div>
     );
   }
@@ -252,6 +254,22 @@ export function Compare() {
             onClick={(event) => event.stopPropagation()}
             onPointerDown={(event) => event.stopPropagation()}
           >
+            <span class="select">
+              <select
+                class="picker"
+                aria-label="Report"
+                data-testid="compare-report"
+                value={dir}
+                onChange={(event) => navigate({ dir: event.currentTarget.value })}
+              >
+                {!reports.some((entry) => entry.dir === dir) && <option value={dir}>{dir}</option>}
+                {reports.map((entry) => (
+                  <option key={entry.dir} value={entry.dir}>
+                    {reportName(entry)}
+                  </option>
+                ))}
+              </select>
+            </span>
             {modes.map((entry) => (
               <button
                 key={entry.id}
@@ -266,7 +284,7 @@ export function Compare() {
             ))}
             {effective === "overlay" && (
               <label class="opacity">
-                <span class="mono">{opacity}%</span>
+                <span class="percent">{opacity}%</span>
                 <input
                   type="range"
                   class="slider"
@@ -283,6 +301,14 @@ export function Compare() {
         }
         stage={
           <>
+            <span class="compare-pane-name" data-testid="compare-name-mockup" style={{ left: "0px", top: `${mockupHeight}px` }}>
+              {effective === "heatmap" ? "Differences" : effective === "overlay" ? "App over mockup" : "Mockup"}
+            </span>
+            {sideBySide && (
+              <span class="compare-pane-name" data-testid="compare-name-app" style={{ left: `${captureLeft}px`, top: `${captureHeight}px` }}>
+                App
+              </span>
+            )}
             {showCapture && captureImage && (
               <div data-testid="compare-capture-pane" class="compare-capture" style={{ opacity: effective === "overlay" ? String(opacity / 100) : undefined }}>
                 <PaneCanvas image={captureImage} density={captureDensity} testId="compare-capture-image" left={captureLeft} />
@@ -321,11 +347,12 @@ export function CompareFindings() {
       {!report && <div class="empty">{load.status === "error" ? "Report unavailable" : "No report"}</div>}
       {report && (
         <>
-          <div class={`summary-line mono ${report.summary.pass ? "pass" : "fail"}`} data-testid="compare-summary-line">
+          <div class={`summary-line ${report.summary.pass ? "pass" : "fail"}`} data-testid="compare-summary-line">
             {summaryLine(report.summary)}
           </div>
-          <div class="report-meta mono">
+          <div class="report-meta">
             {report.screen}@{report.state || "default"} · {report.device}
+            {report.created && ` · ${dateText(report.created)}`}
           </div>
           {report.findings.length === 0 && <div class="empty">No findings.</div>}
           {groupFindings(report.findings).map((group) => (

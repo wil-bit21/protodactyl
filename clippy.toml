@@ -1,0 +1,2 @@
+# The error type every crate shares holds a JSON value, whose size depends on the build.
+large-error-threshold = 160

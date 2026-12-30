@@ -3,14 +3,15 @@ use std::path::{Path, PathBuf};
 
 use protodactyl_context::{ExportTarget, export_name};
 use protodactyl_model::{
-    Action, Align, Assets, Color, DiskAssets, HConstraint, ImageFit, Justify, LayoutMode, NodeKind,
-    Project, ResolvedEffect, ResolvedNode, ResolvedPaint, Result, Role, ScreenRef, ScrollAxis,
-    SizeSpec, StrokeAlign, TextAlign, TextDecoration, TextOverflow, Trigger, VConstraint,
-    resolve_screen,
+    Action, Align, Assets, Color, DiskAssets, EnterMotion, HConstraint, ImageFit, Justify,
+    LayoutMode, NodeKind, Project, ResolvedEffect, ResolvedNode, ResolvedPaint, Result, Role,
+    ScreenRef, ScrollAxis, SizeSpec, StrokeAlign, TextAlign, TextDecoration, TextOverflow, Trigger,
+    VConstraint, resolve_screen,
 };
 use protodactyl_ops::Op;
 use serde_json::{Value, json};
 
+use super::html_motion::{self, Used, slides, staggered};
 use crate::cli::WriteFlags;
 use crate::commands::common::{Reply, internal, submit, usage};
 
@@ -30,6 +31,8 @@ struct Place<'a> {
     parent: Option<Flow>,
     parent_scrolls: bool,
     instance: Option<(&'a str, &'a str)>,
+    enter: Option<EnterMotion>,
+    index: usize,
 }
 
 struct Page {
@@ -50,6 +53,8 @@ struct Writer<'a> {
     field: bool,
     stylesheet: String,
     single: bool,
+    used: Used,
+    moves: Option<String>,
 }
 
 fn px(value: f64) -> String {
@@ -227,7 +232,7 @@ impl<'a> Writer<'a> {
             .any(|child| child.visible && is_absolute(child, Some(flow)));
         if absolute {
             add("position", "absolute".to_string());
-        } else if free_children {
+        } else if free_children || slides(node) {
             add("position", "relative".to_string());
         }
         if let Some(layout) = node.layout.as_ref().filter(|_| !text) {
@@ -393,7 +398,7 @@ impl<'a> Writer<'a> {
             };
             add("overflow", format!("{x} {y}"));
             add("scrollbar-width", "none".to_string());
-        } else if node.clip && !text {
+        } else if (node.clip || node.children.iter().any(slides)) && !text {
             add("overflow", "hidden".to_string());
         }
     }
@@ -562,6 +567,10 @@ impl<'a> Writer<'a> {
         self.box_rules(node, place, &mut rules);
         self.paint_rules(node, &mut rules);
         let type_class = self.text_rules(node, &mut rules);
+        if let Some(animation) = self.used.animation(node, place.enter) {
+            rules.push(("animation".to_string(), animation));
+        }
+        let press = self.used.press(node);
         let instance = match node.component.as_deref() {
             Some(component) => Some((component, node.id.as_str())),
             None => place.instance,
@@ -578,12 +587,15 @@ impl<'a> Writer<'a> {
             (None, None) => class_word(&node.id),
         };
         let own = self.class(&candidate, &rules);
-        let classes: Vec<String> = type_class.into_iter().chain(own).collect();
+        let classes: Vec<String> = type_class.into_iter().chain(own).chain(press).collect();
         let mut attributes = String::new();
         if !classes.is_empty() {
             attributes.push_str(&format!(" class=\"{}\"", classes.join(" ")));
         }
         attributes.push_str(&format!(" data-mock-id=\"{}\"", escape(&node.id)));
+        if place.enter.is_some() {
+            attributes.push_str(&format!(" style=\"--i: {}\"", place.index));
+        }
         let href = self
             .links
             .get(&(self.screen.clone(), node.id.clone()))
@@ -681,9 +693,11 @@ impl<'a> Writer<'a> {
             parent: Some(flow_of(node)),
             parent_scrolls: node.scroll.is_some(),
             instance,
+            enter: staggered(node),
+            index: 0,
         };
-        for child in children {
-            self.node(child, inner, depth + 1, out);
+        for (index, child) in children.into_iter().enumerate() {
+            self.node(child, Place { index, ..inner }, depth + 1, out);
         }
         if field {
             self.field = false;
@@ -698,6 +712,8 @@ impl<'a> Writer<'a> {
             parent: None,
             parent_scrolls: false,
             instance: None,
+            enter: None,
+            index: 0,
         };
         let resolved = resolve_screen(self.project, &ScreenRef::parse(id)?, None, None)?;
         let mut body = String::new();
@@ -722,8 +738,12 @@ impl<'a> Writer<'a> {
             true => "",
             false => "<link rel=\"stylesheet\" href=\"tokens.css\">\n",
         };
+        let script = match self.moves {
+            Some(_) => format!("<script src=\"{}\"></script>\n", html_motion::SCRIPT),
+            None => String::new(),
+        };
         let html = format!(
-            "<!doctype html>\n<html lang=\"en\"{theme}>\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>{title}</title>\n{tokens}<link rel=\"stylesheet\" href=\"{}\">\n</head>\n<body>\n{body}</body>\n</html>\n",
+            "<!doctype html>\n<html lang=\"en\"{theme}>\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>{title}</title>\n{tokens}<link rel=\"stylesheet\" href=\"{}\">\n{script}</head>\n<body>\n{body}</body>\n</html>\n",
             escape(&self.stylesheet)
         );
         Ok(Page {
@@ -838,10 +858,13 @@ pub fn scaffold(
             (id.clone(), file)
         })
         .collect();
+    let hrefs = links(project, &files);
     let mut writer = Writer {
         project,
         assets: DiskAssets::new(project.design_dir()),
-        links: links(project, &files),
+        moves: html_motion::script(project, &files, &hrefs),
+        used: Used::default(),
+        links: hrefs,
         files,
         classes: BTreeMap::new(),
         taken: BTreeSet::new(),
@@ -861,12 +884,16 @@ pub fn scaffold(
     for (name, body) in &writer.rules {
         css.push_str(&format!("\n.{name} {{\n{body}}}\n"));
     }
+    css.push_str(&writer.used.css(writer.moves.is_some()));
     let target = root.join(&folder);
     let mut written: Vec<(String, Vec<u8>)> = pages
         .iter()
         .map(|page| (page.file.clone(), page.html.clone().into_bytes()))
         .collect();
     written.push((stylesheet.to_string(), css.into_bytes()));
+    if let Some(script) = &writer.moves {
+        written.push((html_motion::SCRIPT.to_string(), script.clone().into_bytes()));
+    }
     let taken: Vec<&str> = written
         .iter()
         .filter(|(name, bytes)| {
@@ -913,6 +940,10 @@ pub fn scaffold(
     } else {
         names.push(address("tokens.css"));
         format!("{stylesheet}, tokens.css")
+    };
+    let styles = match writer.moves {
+        Some(_) => format!("{styles}, {}", html_motion::SCRIPT),
+        None => styles,
     };
     let text = format!(
         "wrote {} pages from the mockup: {}\nalso wrote {styles} and the fonts. Every element carries its data-mock-id.\nfonts and pictures are local files, so the pages make no outside request. open a state with ?state=<name>. Check the pages with: protodactyl compare --all --target web",

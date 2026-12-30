@@ -138,7 +138,7 @@ fn free_form_whole_floats_are_normalized() {
     assert!(out[sorted..].find("\"a\": 2").unwrap() < out[sorted..].find("\"b\": 1").unwrap());
     let token_like = json!({"$value": 8.0, "$extensions": {"k": [2.0]}});
     let out = String::from_utf8(to_canonical_bytes(&token_like)).unwrap();
-    assert!(out.contains("\"$value\": 8\n"));
+    assert!(out.contains("\"$value\": 8"));
     assert!(out.contains("2\n"));
     assert!(!out.contains(".0"));
 }

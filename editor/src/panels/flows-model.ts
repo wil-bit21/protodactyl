@@ -2,6 +2,43 @@ export type Trigger = "tap" | "long-press" | "swipe-left" | "swipe-right" | "aft
 export type Action = "navigate" | "back" | "overlay" | "close-overlay" | "open-url" | "set-state";
 export type OverlayPosition = "center" | "top" | "bottom";
 
+export type TransitionType =
+  | "instant"
+  | "push"
+  | "slide"
+  | "dissolve"
+  | "modal"
+  | "zoom"
+  | "shared-axis"
+  | "fade-through"
+  | "expand"
+  | "smart";
+export type Direction = "left" | "right" | "up" | "down";
+export type EasingName = "linear" | "ease-in" | "ease-out" | "ease-in-out" | "standard" | "emphasized" | "spring" | "bounce";
+export type Easing = EasingName | [number, number, number, number];
+
+export interface Transition {
+  type: TransitionType;
+  duration: number;
+  easing?: Easing;
+  direction?: Direction;
+}
+
+export const TRANSITIONS: TransitionType[] = [
+  "push",
+  "slide",
+  "modal",
+  "dissolve",
+  "smart",
+  "expand",
+  "zoom",
+  "shared-axis",
+  "fade-through",
+  "instant",
+];
+export const DIRECTIONS: Direction[] = ["left", "right", "up", "down"];
+export const EASINGS: EasingName[] = ["standard", "emphasized", "ease-out", "ease-in", "ease-in-out", "linear", "spring", "bounce"];
+
 export interface FlowLink {
   from: string;
   on: Trigger;
@@ -11,6 +48,7 @@ export interface FlowLink {
   url?: string;
   state?: string;
   delay?: number;
+  transition?: Transition;
 }
 
 export interface FlowsDoc {
@@ -26,6 +64,7 @@ export interface OverlayEntry {
 export interface PreviewState {
   history: string[];
   states: Record<string, string | null>;
+  past?: Record<string, string | null>[];
   overlays: OverlayEntry[];
   toast: string | null;
   message: string | null;
@@ -37,6 +76,19 @@ const POSITIONS: OverlayPosition[] = ["center", "top", "bottom"];
 
 function text(value: unknown): string | undefined {
   return typeof value === "string" ? value : undefined;
+}
+
+export function parseTransition(raw: unknown): Transition | undefined {
+  if (typeof raw !== "object" || raw === null) return undefined;
+  const item = raw as Record<string, unknown>;
+  if (!TRANSITIONS.includes(item.type as TransitionType) || typeof item.duration !== "number") return undefined;
+  const curve = Array.isArray(item.easing) && item.easing.length === 4 && item.easing.every((value) => typeof value === "number");
+  return {
+    type: item.type as TransitionType,
+    duration: item.duration,
+    ...(curve || EASINGS.includes(item.easing as EasingName) ? { easing: item.easing as Easing } : {}),
+    ...(DIRECTIONS.includes(item.direction as Direction) ? { direction: item.direction as Direction } : {}),
+  };
 }
 
 export function parseFlows(raw: unknown): FlowsDoc {
@@ -57,6 +109,7 @@ export function parseFlows(raw: unknown): FlowsDoc {
       url: text(item.url),
       state: text(item.state),
       delay: typeof item.delay === "number" ? item.delay : undefined,
+      transition: parseTransition(item.transition),
     });
   }
   return { start: text(doc.start) ?? null, links };
@@ -70,10 +123,16 @@ export function linkNode(link: FlowLink): string {
   return link.from.slice(link.from.indexOf("/") + 1);
 }
 
+export function refOf(ref: string): { screen: string; state: string | null } {
+  const at = ref.indexOf("@");
+  return at < 0 ? { screen: ref, state: null } : { screen: ref.slice(0, at), state: ref.slice(at + 1) || null };
+}
+
 export function flowLayout(screens: string[], flows: FlowsDoc): string[][] {
   if (screens.length === 0) return [];
   const known = new Set(screens);
-  const start = flows.start && known.has(flows.start) ? flows.start : [...screens].sort()[0];
+  const first = refOf(flows.start ?? "").screen;
+  const start = known.has(first) ? first : [...screens].sort()[0];
   const seen = new Set([start]);
   const columns: string[][] = [];
   let frontier = [start];
@@ -84,9 +143,10 @@ export function flowLayout(screens: string[], flows: FlowsDoc): string[][] {
       for (const link of flows.links) {
         if (linkScreen(link) !== id) continue;
         if (link.action !== "navigate" && link.action !== "overlay") continue;
-        if (!link.to || !known.has(link.to) || seen.has(link.to)) continue;
-        seen.add(link.to);
-        next.push(link.to);
+        const to = refOf(link.to ?? "").screen;
+        if (!known.has(to) || seen.has(to)) continue;
+        seen.add(to);
+        next.push(to);
       }
     }
     frontier = next;
@@ -97,7 +157,7 @@ export function flowLayout(screens: string[], flows: FlowsDoc): string[][] {
 }
 
 export function previewStart(screens: string[], flows: FlowsDoc, selected: string | null): string | null {
-  if (flows.start && screens.includes(flows.start)) return flows.start;
+  if (flows.start && screens.includes(refOf(flows.start).screen)) return flows.start;
   if (selected && screens.includes(selected)) return selected;
   return [...screens].sort()[0] ?? null;
 }
@@ -116,13 +176,14 @@ export function arrowOrigin(box: number[] | undefined, screen: { width: number; 
 }
 
 export function nextScreen(history: string[], link: FlowLink): string[] {
-  if (link.action === "navigate" && link.to) return [...history, link.to];
+  if (link.action === "navigate" && link.to) return [...history, refOf(link.to).screen];
   if (link.action === "back" && history.length > 1) return history.slice(0, -1);
   return history;
 }
 
 export function initialPreview(start: string): PreviewState {
-  return { history: [start], states: {}, overlays: [], toast: null, message: null };
+  const { screen, state } = refOf(start);
+  return { history: [screen], states: state ? { [screen]: state } : {}, overlays: [], toast: null, message: null };
 }
 
 export function currentScreen(state: PreviewState): string {
@@ -138,11 +199,21 @@ function withoutState(states: Record<string, string | null>, screen: string): Re
   return rest;
 }
 
+function withState(states: Record<string, string | null>, ref: string): Record<string, string | null> {
+  const { screen, state } = refOf(ref);
+  return state ? { ...states, [screen]: state } : withoutState(states, screen);
+}
+
 export function popPreview(state: PreviewState): PreviewState {
   if (state.overlays.length) return { ...state, overlays: state.overlays.slice(0, -1), toast: null, message: null };
   const history = nextScreen(state.history, { from: "", on: "tap", action: "back" });
   if (history === state.history) return state;
-  return { ...state, history, states: withoutState(state.states, currentScreen(state)), toast: null, message: null };
+  const { past, ...rest } = state;
+  const before = past?.[past.length - 1];
+  const left = currentScreen(state);
+  const again = before && history.includes(left);
+  const states = again ? { ...state.states, [left]: before[left] ?? null } : withoutState(state.states, left);
+  return { ...rest, ...(past && past.length > 1 ? { past: past.slice(0, -1) } : {}), history, states, toast: null, message: null };
 }
 
 function missing(state: PreviewState, target: string): PreviewState {
@@ -152,20 +223,21 @@ function missing(state: PreviewState, target: string): PreviewState {
 export function applyLink(state: PreviewState, link: FlowLink, screens?: string[]): PreviewState {
   switch (link.action) {
     case "navigate": {
-      if (link.to && screens && !screens.includes(link.to)) return missing(state, link.to);
+      if (link.to && screens && !screens.includes(refOf(link.to).screen)) return missing(state, link.to);
       const history = nextScreen(state.history, link);
       if (history === state.history) return state;
-      return { history, states: withoutState(state.states, link.to as string), overlays: [], toast: null, message: null };
+      const past = [...(state.past ?? state.history.slice(1).map(() => ({}))), state.states];
+      return { history, past, states: withState(state.states, link.to as string), overlays: [], toast: null, message: null };
     }
     case "back":
       return popPreview(state);
     case "overlay":
       if (!link.to) return state;
-      if (screens && !screens.includes(link.to)) return missing(state, link.to);
+      if (screens && !screens.includes(refOf(link.to).screen)) return missing(state, link.to);
       return {
         ...state,
-        states: withoutState(state.states, link.to),
-        overlays: [...state.overlays, { screen: link.to, position: link.position ?? "center" }],
+        states: withState(state.states, link.to),
+        overlays: [...state.overlays, { screen: refOf(link.to).screen, position: link.position ?? "center" }],
         toast: null,
         message: null,
       };
@@ -190,7 +262,8 @@ export function syncPreview(state: PreviewState, screens: string[], start: strin
     return { ...initialPreview(start), message: `Screen "${currentScreen(state)}" no longer exists; back at the start` };
   }
   if (history.length === state.history.length && overlays.length === state.overlays.length) return state;
-  return { ...state, history, overlays };
+  const past = state.past?.filter((_, index) => known.has(state.history[index + 1]));
+  return { ...state, history, ...(past ? { past } : {}), overlays };
 }
 
 export function overlayRect(

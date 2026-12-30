@@ -257,3 +257,118 @@ fn the_tokens_can_live_in_the_shared_stylesheet() {
     let home = read(&dir, "index.html");
     assert_eq!(home.matches("rel=\"stylesheet\"").count(), 1);
 }
+
+const MOVING: &str = r##"screen home web-mobile
+  app-bar "Orders"
+  col#list pad=16 gap=12 enter=slide-up:300:stagger=60
+    box#a h=60 w=fill bg=surface-container r=md -> order
+    box#b h=60 w=fill bg=surface-container r=md press=scale -> order
+  row#track h=4 bg=surface-container
+    box#bar 80x4 bg=primary loop=slide
+  row#busy pad=16 gap=16
+    spinner
+    box#shine 100x20 bg=surface-container loop=shimmer
+    box#hop 20x20 bg=primary loop=bounce enter=pop
+screen order web-mobile
+  app-bar "Order" -> back
+  col pad=16 gap=12
+    box#knob 40x40 bg=primary r=full -> state:on
+edit order@on
+  ~ knob w=80 h=80
+"##;
+
+fn moving() -> tempfile::TempDir {
+    let dir = tempfile::tempdir().unwrap();
+    protodactyl(dir.path())
+        .args(["init", "--kit", "ios", "--target", "web"])
+        .assert()
+        .code(0);
+    protodactyl(dir.path())
+        .args(["sketch", "-", "--no-render"])
+        .write_stdin(MOVING)
+        .assert()
+        .code(0);
+    dir
+}
+
+#[test]
+fn generated_pages_move_like_the_mockup() {
+    let dir = moving();
+    protodactyl(dir.path())
+        .args(["scaffold", "html"])
+        .assert()
+        .code(0);
+    let home = read(&dir, "index.html");
+    assert!(
+        home.contains("data-mock-id=\"a\" style=\"--i: 0\""),
+        "{home}"
+    );
+    assert!(
+        home.contains("data-mock-id=\"b\" style=\"--i: 1\""),
+        "{home}"
+    );
+    assert!(home.contains(" press-scale\""), "{home}");
+    assert!(home.contains("<script src=\"motion.js\"></script>"));
+    let css = read(&dir, "screens.css");
+    for part in [
+        "  animation: enter-slide-up 300ms cubic-bezier(0.05, 0.7, 0.1, 1) calc(0ms + var(--i) * 60ms) backwards;\n",
+        "loop-spin 1000ms linear 0ms infinite",
+        "@keyframes enter-slide-up",
+        "@keyframes loop-shimmer",
+        ".press-scale:active",
+        "@view-transition { navigation: auto; }",
+        "@media (prefers-reduced-motion: reduce)",
+    ] {
+        assert!(css.contains(part), "{part}: {css}");
+    }
+    assert_eq!(css.matches("@keyframes loop-spin").count(), 1);
+    let script = read(&dir, "motion.js");
+    for part in [
+        "\"index order\": {",
+        "\"kind\":\"push\"",
+        "\"order order\": {",
+        "\"kind\":\"smart\"",
+    ] {
+        assert!(script.contains(part), "{part}: {script}");
+    }
+}
+
+#[test]
+fn pages_without_links_or_motion_get_no_motion_code() {
+    let dir = tempfile::tempdir().unwrap();
+    protodactyl(dir.path())
+        .args([
+            "sketch",
+            "-",
+            "--no-render",
+            "--kit",
+            "ios",
+            "--target",
+            "web",
+        ])
+        .write_stdin("screen home web-mobile\n  title \"Hi\"\n")
+        .assert()
+        .code(0);
+    protodactyl(dir.path())
+        .args(["scaffold", "html"])
+        .assert()
+        .code(0);
+    assert!(!dir.path().join("motion.js").exists());
+    assert!(!read(&dir, "screens.css").contains("@"));
+}
+
+#[test]
+#[ignore]
+fn edge_moving_pages_are_compared_at_rest() {
+    let dir = moving();
+    let output = protodactyl(dir.path())
+        .args(["scaffold", "html", "--check"])
+        .output()
+        .unwrap();
+    let text = String::from_utf8_lossy(&output.stdout).into_owned();
+    assert_eq!(output.status.code(), Some(0), "{text}");
+    assert!(
+        text.contains("checked: all 3 pages match the mockup"),
+        "{text}"
+    );
+}

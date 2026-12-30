@@ -121,6 +121,15 @@ export function addedIds(screen: RawScreenStates | undefined, state: string | nu
   return ids;
 }
 
+export function parentsOf(root: LayoutNode, id: string): string[] | null {
+  if (root.id === id) return [];
+  for (const child of root.children) {
+    const found = parentsOf(child, id);
+    if (found) return [root.id, ...found];
+  }
+  return null;
+}
+
 export function isInstanceChild(id: string): boolean {
   return id.includes(".");
 }

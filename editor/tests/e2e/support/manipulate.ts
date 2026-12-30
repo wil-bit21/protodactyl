@@ -82,6 +82,16 @@ export async function openLogin(page: Page, url: string): Promise<void> {
   await expect(page.getByTestId("layer-root")).toBeVisible();
 }
 
+export async function withoutFrame(page: Page): Promise<void> {
+  const toggle = page.getByTestId("frame-toggle");
+  if ((await toggle.getAttribute("aria-pressed")) !== "true") return;
+  const width = () => page.getByTestId("canvas-image").evaluate((canvas) => (canvas as HTMLCanvasElement).width);
+  const framed = await width();
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await expect.poll(width).toBeLessThan(framed);
+}
+
 export async function pick(page: Page, id: string): Promise<void> {
   await page.getByTestId(`layer-${id}`).click();
   await expect(page.getByTestId("outline-selected")).toBeVisible();

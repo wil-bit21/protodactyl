@@ -11,10 +11,12 @@ import { showAlert } from "../tools/tool-state";
 import { typingTarget } from "../typing";
 import { CanvasAlert } from "./CanvasAlert";
 import { currentLayout } from "./layout-state";
+import { layerMenu, renameRequest } from "./layer-menu";
+import { openMenu } from "../shell/ContextMenu";
 import { LayerRow, type Editing, type RowActions } from "./LayerRow";
 import { HiddenForPlatform } from "./PlatformLayers";
 import { layoutForm, withoutOtherForm } from "./platform-model";
-import { addedIds, dropForRow, indexRawNames, isInstanceChild, keyNavigate, mergeHidden, rowKind, visibleRows, zoneFor, type DropZone, type NavKey } from "./tree";
+import { addedIds, dropForRow, indexRawNames, parentsOf, isInstanceChild, keyNavigate, mergeHidden, rowKind, visibleRows, zoneFor, type DropZone, type NavKey } from "./tree";
 import "../tools/tools.css";
 
 const DRAG_START = 4;
@@ -108,6 +110,31 @@ export function Layers() {
     setEditing({ id, mode, value: mode === "name" ? (typeof raw?.name === "string" ? raw.name : "") : id, error: null });
   };
 
+  const asked = renameRequest.value;
+  useLayoutEffect(() => {
+    if (!asked) return;
+    renameRequest.value = null;
+    beginEdit(asked.id, asked.mode);
+  }, [asked]);
+
+  const shownFor = useRef<string | null>(null);
+  const wanted = current.node && shown ? `${current.screen}/${current.state ?? ""}/${current.node}` : null;
+  useLayoutEffect(() => {
+    if (!wanted || !current.node || !shown) {
+      if (!current.node) shownFor.current = null;
+      return;
+    }
+    if (shownFor.current === wanted) return;
+    const parents = parentsOf(shown, current.node);
+    if (!parents) return;
+    if (parents.some((id) => collapsed.has(id))) {
+      setCollapsed(new Set([...collapsed].filter((id) => !parents.includes(id))));
+      return;
+    }
+    shownFor.current = wanted;
+    listRef.current?.querySelector<HTMLElement>(`[data-layer-id="${current.node}"]`)?.scrollIntoView?.({ block: "nearest" });
+  }, [wanted, shown, collapsed]);
+
   const commitEdit = async (edit: Editing) => {
     const target = targetOf(edit.id);
     if (!target) return;
@@ -147,13 +174,23 @@ export function Layers() {
       return;
     }
     if (!current.node) return;
-    if (event.key === "Delete" || event.key === "Backspace") {
+    if (event.key === "F2" || (event.key === "Enter" && !(event.target as HTMLElement).closest("button"))) {
+      event.preventDefault();
+      beginEdit(current.node, "name");
+    } else if (event.key === "Delete" || event.key === "Backspace") {
       event.preventDefault();
       void removeNode(current.node, "layers");
     } else if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === "d") {
       event.preventDefault();
       void duplicateNode(current.node, "layers");
     }
+  };
+
+  const onMenuKey = (event: MouseEvent) => {
+    if (event.button === 2 || event.target !== event.currentTarget || !current.node || editing) return;
+    event.preventDefault();
+    const row = listRef.current?.querySelector(".layer-row.active")?.getBoundingClientRect();
+    if (row) openMenu({ x: row.left + 24, y: row.bottom }, current.node, layerMenu(current.node, "layers"));
   };
 
   const rowAt = (x: number, y: number): { id: string; zone: DropZone } | null => {
@@ -269,6 +306,12 @@ export function Layers() {
       listRef.current?.focus();
     },
     open: beginEdit,
+    menu: (id, at) => {
+      if (editing) return;
+      select({ node: id });
+      listRef.current?.focus();
+      openMenu(at, id, layerMenu(id, "layers"));
+    },
     toggle,
     show: (id, visible) => {
       if (!guard(id)) return;
@@ -303,6 +346,7 @@ export function Layers() {
     press: (id, event) => latest.current.press(id, event),
     choose: (id) => latest.current.choose(id),
     open: (id, mode) => latest.current.open(id, mode),
+    menu: (id, at) => latest.current.menu(id, at),
     toggle: (id, open) => latest.current.toggle(id, open),
     show: (id, visible) => latest.current.show(id, visible),
     type: (value) => latest.current.type(value),
@@ -313,9 +357,8 @@ export function Layers() {
 
   return (
     <section data-testid="layers-panel">
-      <div class="panel-head label">Layers</div>
       <CanvasAlert place="layers" />
-      <div class="rows" ref={listRef} role="tree" tabIndex={0} aria-label="Layers" onKeyDown={onKeyDown} onDragStart={(event) => event.preventDefault()}>
+      <div class="rows" ref={listRef} role="tree" tabIndex={0} aria-label="Layers" onKeyDown={onKeyDown} onContextMenu={onMenuKey} onDragStart={(event) => event.preventDefault()}>
         {rows.length === 0 && <div class="empty">{current.screen ? "No layout" : "Select a screen"}</div>}
         {rows.map((row) => {
           const raw = names.get(row.id);

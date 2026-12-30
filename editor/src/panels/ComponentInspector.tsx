@@ -67,7 +67,7 @@ export function ComponentHeader(props: { id: string }) {
   return (
     <section class="component-header" data-testid="component-header">
       <div class="component-header-row">
-        <span class="node-id mono" data-testid="component-id">
+        <span class="node-id" data-testid="component-id">
           {props.id}
         </span>
         <button type="button" class="component-remove" data-testid="component-remove" title="Remove this component" onClick={() => void remove()}>
@@ -138,7 +138,7 @@ export function ComponentSchema(props: { id: string }) {
         {variants.length === 0 && <div class="prop-empty">No variants</div>}
         {variants.map(([name, values]) => (
           <div class="schema-row" key={name} data-testid={`variant-row-${name}`}>
-            <span class="schema-name mono">{name}</span>
+            <span class="schema-name">{name}</span>
             <span class="schema-values mono">{(Array.isArray(values) ? values : []).map(String).join(", ")}</span>
             <button type="button" class="schema-remove" data-testid={`variant-remove-${name}`} aria-label={`Remove variant ${name}`} onClick={() => void removeVariant(name)}>
               Remove
@@ -191,7 +191,7 @@ export function ComponentSchema(props: { id: string }) {
         {propDefs.length === 0 && <div class="prop-empty">No props</div>}
         {propDefs.map(([name, def]) => (
           <div class="schema-row" key={name} data-testid={`prop-row-${name}`}>
-            <span class="schema-name mono">{name}</span>
+            <span class="schema-name">{name}</span>
             <span class="schema-values mono">
               {def?.type ?? ""} · {JSON.stringify(def?.default ?? null)}
             </span>
@@ -220,13 +220,13 @@ export function ComponentSchema(props: { id: string }) {
               setPropForm((current) => ({ ...current, name: value }));
             }}
           />
-          <select data-testid="prop-add-type" aria-label="New prop type" value={propForm.type} onChange={(event) => { const value = event.currentTarget.value; setPropForm((current) => ({ ...current, type: value })); }}>
+          <span class="select"><select data-testid="prop-add-type" aria-label="New prop type" value={propForm.type} onChange={(event) => { const value = event.currentTarget.value; setPropForm((current) => ({ ...current, type: value })); }}>
             {PROP_TYPES.map((type) => (
               <option key={type} value={type}>
                 {type}
               </option>
             ))}
-          </select>
+          </select></span>
           <input
             class="mono"
             data-testid="prop-add-default"

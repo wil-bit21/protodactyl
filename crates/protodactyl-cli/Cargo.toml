@@ -11,6 +11,7 @@ path = "src/main.rs"
 
 [dependencies]
 protodactyl-model = { path = "../protodactyl-model" }
+protodactyl-motion = { path = "../protodactyl-motion" }
 protodactyl-icons = { path = "../protodactyl-icons" }
 protodactyl-photos = { path = "../protodactyl-photos", features = ["bytes"] }
 protodactyl-ops = { path = "../protodactyl-ops" }

@@ -4,7 +4,9 @@ use std::path::{Path, PathBuf};
 use std::time::Duration;
 
 use chromiumoxide::browser::{Browser as Cdp, BrowserConfig};
-use chromiumoxide::cdp::browser_protocol::emulation::SetDeviceMetricsOverrideParams;
+use chromiumoxide::cdp::browser_protocol::emulation::{
+    MediaFeature, SetDeviceMetricsOverrideParams, SetEmulatedMediaParams,
+};
 use chromiumoxide::cdp::browser_protocol::page::{CaptureScreenshotFormat, NavigateParams};
 use chromiumoxide::cdp::js_protocol::runtime::EvaluateParams;
 use chromiumoxide::page::{Page, ScreenshotParams};
@@ -203,6 +205,12 @@ async fn run_capture(
     page.execute(metrics)
         .await
         .map_err(|e| failed(format!("cannot set device metrics: {e}")))?;
+    let still = SetEmulatedMediaParams::builder()
+        .feature(MediaFeature::new("prefers-reduced-motion", "reduce"))
+        .build();
+    page.execute(still)
+        .await
+        .map_err(|e| failed(format!("cannot ask the page for reduced motion: {e}")))?;
     let navigated = page
         .execute(NavigateParams::new(url))
         .await

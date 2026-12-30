@@ -254,6 +254,15 @@ fn to_value<T: serde::Serialize>(value: &T) -> Result<Value> {
     serde_json::to_value(value).map_err(internal)
 }
 
+/// Windows marks long paths with a prefix that means nothing to a reader.
+fn shown_path(path: &Path) -> String {
+    let text = path.display().to_string();
+    match text.strip_prefix(r"\\?\UNC\") {
+        Some(share) => format!(r"\\{share}"),
+        None => text.strip_prefix(r"\\?\").unwrap_or(&text).to_string(),
+    }
+}
+
 fn project_json(snapshot: &Snapshot) -> Result<Value> {
     let project = &snapshot.project;
     let mut screens = Map::new();
@@ -279,6 +288,7 @@ fn project_json(snapshot: &Snapshot) -> Result<Value> {
     let listing = &snapshot.listing;
     Ok(json!({
         "projectRev": snapshot.rev,
+        "folder": shown_path(&project.root),
         "manifest": to_value(&project.manifest)?,
         "tokens": project.tokens.to_json(),
         "screens": screens,
@@ -1273,18 +1283,36 @@ fn limit_of(query: &HashMap<String, String>, default: usize, max: usize) -> usiz
         .clamp(1, max)
 }
 
+fn icon_json(name: &str) -> Value {
+    match protodactyl_icons::resolve(name) {
+        Some(entry) => {
+            json!({"name": name, "tags": entry.tags, "svg": entry.svg().replace("#000000", "currentColor")})
+        }
+        None => json!({"name": name, "tags": []}),
+    }
+}
+
+/// Icons found by a search (`q`), or exactly the ones listed in `names`.
 pub async fn icons(Query(query): Query<HashMap<String, String>>) -> Response {
     let text = query.get("q").cloned().unwrap_or_default();
+    let named = query.get("names").cloned();
     let limit = limit_of(&query, ICON_LIMIT_DEFAULT, ICON_LIMIT_MAX);
     read_json_response(move || {
+        if let Some(named) = named {
+            let results: Vec<Value> = named
+                .split(',')
+                .map(str::trim)
+                .filter(|name| protodactyl_icons::resolve(name).is_some())
+                .take(ICON_LIMIT_MAX)
+                .map(icon_json)
+                .collect();
+            return Ok(json!({"query": "", "results": results}));
+        }
         let found = protodactyl_icons::search_matches(&text, limit);
         let results: Vec<Value> = found
             .iter()
             .map(|(name, kind)| {
-                let tags = protodactyl_icons::resolve(name)
-                    .map(|entry| entry.tags.clone())
-                    .unwrap_or_default();
-                let mut item = json!({"name": name, "tags": tags});
+                let mut item = icon_json(name);
                 match kind {
                     protodactyl_icons::Match::Synonym => item["via"] = json!("synonym"),
                     protodactyl_icons::Match::Alias => item["via"] = json!("alias"),

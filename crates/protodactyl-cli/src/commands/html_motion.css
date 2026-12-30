@@ -1,0 +1,45 @@
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
+::view-transition { background: var(--move-under, transparent); }
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+  animation-duration: var(--move-ms, 250ms);
+  animation-timing-function: var(--move-ease, ease-in-out);
+}
+:where([data-move]:not([data-move|="smart"], [data-move|="dissolve"]))::view-transition-old(root),
+:where([data-move]:not([data-move|="smart"], [data-move|="dissolve"]))::view-transition-new(root) {
+  animation-name: none;
+  animation-fill-mode: both;
+  mix-blend-mode: normal;
+}
+:is([data-move="push-back"], [data-move="modal-back"], [data-move="zoom-back"])::view-transition-old(root) { z-index: 1; }
+:is([data-move="push"], [data-move="slide"], [data-move="modal"])::view-transition-new(root) { animation-name: move-in; }
+:is([data-move="push-back"], [data-move="slide-back"], [data-move="modal-back"])::view-transition-old(root) { animation-name: move-out-back; }
+[data-move="push"]::view-transition-old(root) { animation-name: move-aside; }
+[data-move="push-back"]::view-transition-new(root) { animation-name: move-aside-back; }
+[data-move="slide"]::view-transition-old(root) { animation-name: move-out; }
+[data-move="slide-back"]::view-transition-new(root) { animation-name: move-in-back; }
+[data-move="zoom"]::view-transition-new(root) { animation-name: move-grow; }
+[data-move="zoom-back"]::view-transition-old(root) { animation-name: move-shrink; }
+[data-move="shared-axis"]::view-transition-old(root) { animation-name: move-shift-out; }
+[data-move="shared-axis"]::view-transition-new(root) { animation-name: move-shift-in; }
+[data-move="shared-axis-back"]::view-transition-old(root) { animation-name: move-shift-out-back; }
+[data-move="shared-axis-back"]::view-transition-new(root) { animation-name: move-shift-in-back; }
+[data-move|="fade-through"]::view-transition-old(root) { animation-name: move-fade-out; }
+[data-move|="fade-through"]::view-transition-new(root) { animation-name: move-fade-in; }
+
+@keyframes move-in { from { translate: calc(var(--move-x) * 100%) calc(var(--move-y) * 100%); } }
+@keyframes move-out { to { translate: calc(var(--move-x) * -100%) calc(var(--move-y) * -100%); } }
+@keyframes move-in-back { from { translate: calc(var(--move-x) * -100%) calc(var(--move-y) * -100%); } }
+@keyframes move-out-back { to { translate: calc(var(--move-x) * 100%) calc(var(--move-y) * 100%); } }
+@keyframes move-aside { to { translate: calc(var(--move-x) * -30%) calc(var(--move-y) * -30%); } }
+@keyframes move-aside-back { from { translate: calc(var(--move-x) * -30%) calc(var(--move-y) * -30%); } }
+@keyframes move-grow { from { opacity: 0; scale: 0.85; } }
+@keyframes move-shrink { to { opacity: 0; scale: 0.85; } }
+@keyframes move-shift-in { from { opacity: 0; translate: calc(var(--move-x) * 30px) calc(var(--move-y) * 30px); } }
+@keyframes move-shift-out { to { opacity: 0; translate: calc(var(--move-x) * -30px) calc(var(--move-y) * -30px); } }
+@keyframes move-shift-in-back { from { opacity: 0; translate: calc(var(--move-x) * -30px) calc(var(--move-y) * -30px); } }
+@keyframes move-shift-out-back { to { opacity: 0; translate: calc(var(--move-x) * 30px) calc(var(--move-y) * 30px); } }
+@keyframes move-fade-out { 35%, to { opacity: 0; } }
+@keyframes move-fade-in { from, 30% { opacity: 0; scale: 0.92; } }

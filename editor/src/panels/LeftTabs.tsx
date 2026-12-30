@@ -1,14 +1,12 @@
-import { signal } from "@preact/signals";
 import { useLayoutEffect } from "preact/hooks";
 import { navigate, openTokens, view, viewDir } from "../store";
 import { Components } from "./Components";
 import { Layers } from "./Layers";
+import { leftTab, type LeftTab } from "./left-tab-state";
 import { TokenGroups } from "./Tokens";
 import "./components.css";
 
-export type LeftTab = "layers" | "components" | "tokens";
-
-export const leftTab = signal<LeftTab>("layers");
+export { leftTab, type LeftTab };
 
 const TABS: { id: LeftTab; label: string }[] = [
   { id: "layers", label: "Layers" },
@@ -53,7 +51,7 @@ export function LeftTabs() {
             key={entry.id}
             type="button"
             role="tab"
-            class={`left-tab label${tab === entry.id ? " active" : ""}`}
+            class={`left-tab${tab === entry.id ? " active" : ""}`}
             aria-selected={tab === entry.id}
             tabIndex={tab === entry.id ? 0 : -1}
             data-testid={`left-tab-${entry.id}`}

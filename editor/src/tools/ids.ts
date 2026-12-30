@@ -28,7 +28,7 @@ export function nextFreeId(taken: ReadonlySet<string>, base: string): string {
 }
 
 export function copyId(taken: ReadonlySet<string>, id: string): string {
-  const first = `${id}-copy`;
+  const first = `${id.replace(/-copy(-\d+)?$/, "")}-copy`;
   if (!taken.has(first)) return first;
   for (let n = 2; ; n += 1) {
     const candidate = `${first}-${n}`;

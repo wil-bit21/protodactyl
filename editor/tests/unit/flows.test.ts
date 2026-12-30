@@ -11,6 +11,7 @@ import {
   parseFlows,
   popPreview,
   previewStart,
+  refOf,
   stateOf,
   syncPreview,
   type FlowLink,
@@ -197,5 +198,41 @@ describe("flow labels", () => {
     expect(labelPoint(card, { x: 50, y: 100 }, { x: 200, y: 100 })).toEqual({ x: 150, y: 100 });
     expect(labelPoint({ ...card, x: 300 }, { x: 350, y: 100 }, { x: 200, y: 100 })).toEqual({ x: 250, y: 100 });
     expect(labelPoint(card, { x: 50, y: 150 }, { x: 50, y: 300 })).toEqual({ x: 50, y: 250 });
+  });
+});
+
+describe("links that name a state", () => {
+  const screens = ["home", "detail"];
+
+  it("reads a screen with and without a state", () => {
+    expect(refOf("home")).toEqual({ screen: "home", state: null });
+    expect(refOf("home@empty")).toEqual({ screen: "home", state: "empty" });
+    expect(refOf("home@")).toEqual({ screen: "home", state: null });
+  });
+
+  it("places the target screen beside its source and starts at the named state", () => {
+    const flows = parseFlows({ start: "home@empty", links: [{ from: "home/x", on: "tap", action: "navigate", to: "detail@error" }] });
+    expect(flowLayout(screens, flows)).toEqual([["home"], ["detail"]]);
+    const start = previewStart(screens, flows, null) as string;
+    expect(start).toBe("home@empty");
+    expect(initialPreview(start)).toMatchObject({ history: ["home"], states: { home: "empty" } });
+  });
+
+  it("opens a screen and an overlay in the named state", () => {
+    const opened = applyLink(initialPreview("home"), link({ to: "detail@error" }), screens);
+    expect(opened).toMatchObject({ history: ["home", "detail"], states: { detail: "error" }, message: null });
+    const over = applyLink(initialPreview("home"), link({ action: "overlay", to: "detail@error" }), screens);
+    expect(over).toMatchObject({ overlays: [{ screen: "detail" }], states: { detail: "error" } });
+    expect(applyLink(initialPreview("home"), link({ to: "ghost@x" }), screens).message).toContain("does not exist");
+  });
+
+  it("goes back to the state the same screen had before", () => {
+    const first = initialPreview("home@empty");
+    const full = applyLink(first, link({ to: "home@full" }), screens);
+    expect(stateOf(full, "home")).toBe("full");
+    const detail = applyLink(full, link({ to: "detail" }), screens);
+    const back = popPreview(detail);
+    expect(stateOf(back, "home")).toBe("full");
+    expect(stateOf(popPreview(back), "home")).toBe("empty");
   });
 });

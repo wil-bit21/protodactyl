@@ -135,10 +135,10 @@ test("the eye hides a layer in a state and brings it back", async ({ page }) => 
   const before = bytesOf(project!);
   await page.getByTestId("layer-eye-dot").click();
   await expect(page.getByTestId("layer-dot")).toHaveClass(/layer-hidden/);
-  expect(errorOverrides()).toContainEqual({ target: "dot", set: { visible: false } });
+  await expect.poll(errorOverrides).toContainEqual({ target: "dot", set: { visible: false } });
   await page.getByTestId("layer-eye-dot").click();
   await expect(page.getByTestId("layer-dot")).not.toHaveClass(/layer-hidden/);
-  expect(bytesOf(project!).equals(before)).toBe(true);
+  await expect.poll(() => bytesOf(project!).equals(before)).toBe(true);
 });
 
 test("nudges and a resize in a state write the file the CLI writes for the same edits", async ({ page }) => {
@@ -276,8 +276,9 @@ test("palette_reaches_tools_tokens_components_frame", async ({ page }) => {
   await page.keyboard.press("Escape");
   await runAction(page, "draw a rectangle", "tool:rect");
   await expect(page.getByTestId("tool-rect")).toHaveAttribute("aria-pressed", "true");
-  await runAction(page, "toggle device frame", "toggle-device-frame");
   await expect(page.getByTestId("frame-toggle")).toHaveAttribute("aria-pressed", "true");
+  await runAction(page, "toggle device frame", "toggle-device-frame");
+  await expect(page.getByTestId("frame-toggle")).toHaveAttribute("aria-pressed", "false");
   await runAction(page, "go to token color.primary", "go:token:color.primary");
   await expect(page).toHaveURL(/#\/tokens\/color\.primary/);
   await openPalette(page, "go to");

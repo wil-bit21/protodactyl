@@ -252,6 +252,52 @@ fn collects_tagged_elements_and_styles() {
 
 #[test]
 #[ignore]
+fn a_moving_page_is_captured_at_rest() {
+    let dir = tempfile::tempdir().unwrap();
+    let file = dir.path().join("moving.html");
+    std::fs::write(
+        &file,
+        r#"<!DOCTYPE html><style>
+body { margin: 0 }
+div { width: 100px; height: 40px; background: #2563EB; position: absolute; left: 0 }
+@keyframes in { from { opacity: 0; translate: 0 200px } }
+@keyframes away { to { translate: 300px 0 } }
+@keyframes turn { to { left: 200px } }
+#enter { top: 0; animation: in 5s 3s backwards }
+#loop { top: 50px; animation: turn 1s linear infinite }
+#held { top: 100px; animation: away 60s forwards }
+#asked { top: 150px }
+@media (prefers-reduced-motion: no-preference) { #asked { left: 50px } }
+</style>
+<div data-mock-id="enter" id="enter"></div>
+<div data-mock-id="loop" id="loop"></div>
+<div data-mock-id="held" id="held"></div>
+<div data-mock-id="asked" id="asked"></div>"#,
+    )
+    .unwrap();
+    let path = file.to_string_lossy().replace('\\', "/");
+    let (elements, _) = browser()
+        .capture_page(
+            &format!("file:///{}", path.trim_start_matches('/')),
+            &device(412.0, 915.0, 1.0),
+            "data-mock-id",
+            Duration::from_secs(30),
+        )
+        .unwrap();
+    for (id, bounds) in [
+        ("enter", [0.0, 0.0, 100.0, 40.0]),
+        ("loop", [0.0, 50.0, 100.0, 40.0]),
+        ("held", [300.0, 100.0, 100.0, 40.0]),
+        ("asked", [0.0, 150.0, 100.0, 40.0]),
+    ] {
+        let element = by_id(&elements, id);
+        assert_eq!(element.bounds, Some(bounds), "{id}");
+        assert!(element.visible, "{id}");
+    }
+}
+
+#[test]
+#[ignore]
 fn screenshot_has_device_pixels() {
     let browser = browser();
     let (_, png) = browser

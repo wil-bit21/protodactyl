@@ -37,6 +37,7 @@ protodactyl scaffold html --check
 - Every element carries `data-mock-id`. A component is one set of classes named after it, such as `.dish-card` and `.dish-card-label`, shared by all its uses.
 - A state is a `<template data-state="<name>">` in the page of its screen. A short script shows it for `page.html?state=<name>`.
 - Tap links from the flows become `<a href>`: another page, for back the one page that leads here (`javascript:history.back()` when several do), `?state=<name>` for a state change.
+- Motion is part of the pages: entrances, loops and press feedback are in `screens.css`, page changes are view transitions that `motion.js` picks for each link (browsers without them change pages at once; `expand` plays as `zoom`). All of it is off under `prefers-reduced-motion: reduce`, and captures are taken at rest.
 - Icons are inline SVG in the element's color. Bundled photos and project images are copied to `images/`. A placeholder picture is an empty block with `role="img"`.
 - A text inside an element with the role `textfield` becomes an `<input>`: a `placeholder` when its id contains `placeholder` or `hint`, a `value` otherwise.
 - It records each page in `capture.web`, including one entry for each state, unless the screen has an address already. It refuses to replace a page that differs; `--force` replaces pages and addresses.

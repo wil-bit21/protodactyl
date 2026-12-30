@@ -12,6 +12,7 @@ export default defineConfig({
   workers: 1,
   reporter: "list",
   use: {
+    colorScheme: "dark",
     headless: true,
     viewport: { width: 1440, height: 900 },
   },

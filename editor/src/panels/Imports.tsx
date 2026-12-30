@@ -45,7 +45,7 @@ export function Imports() {
   if (!dir) {
     return (
       <div class="compare-message empty" data-testid="import-empty">
-        No import reports yet. Run `protodactyl import web &lt;screen&gt; --capture &lt;dir&gt;` to create one.
+        <p>No import reports yet. Run <code>protodactyl import web &lt;screen&gt; --capture &lt;dir&gt;</code> to create one.</p>
       </div>
     );
   }
@@ -101,7 +101,7 @@ export function ImportPanel() {
   return (
     <div class="report-panel" data-testid="import-panel">
       <div class="panel-head label">Import</div>
-      <div class="report-meta mono">
+      <div class="report-meta">
         {report.screen} · {report.source}
         {report.adapter ? ` · ${report.adapter}` : ""}
       </div>

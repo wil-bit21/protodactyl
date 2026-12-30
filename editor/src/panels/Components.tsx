@@ -1,10 +1,12 @@
+import { Icon } from "../icons";
 import { useLayoutEffect, useRef, useState } from "preact/hooks";
 import { sendPlan, view } from "../ops";
 import { renderer as defaultRenderer, type Renderer } from "../renderer";
 import { assetRev, rendererRev } from "../session";
 import { modesOf } from "../shell/TopBar";
 import { navigate, openComponent, project, selection, view as viewSignal, viewDir } from "../store";
-import { componentIds, focusNode, planNewComponent, planNewFromSelection, previewKey } from "./components-model";
+import { TYPE_ICON } from "./LayerRow";
+import { componentFocus, componentIds, focusNode, planNewComponent, planNewFromSelection, previewKey } from "./components-model";
 import { AlertLine, alertOf, type Alert } from "./Tokens";
 import { pickComponent } from "../tools/instance";
 import "./go-to-actions";
@@ -39,6 +41,65 @@ function Preview(props: { id: string; renderer: Renderer; mode: string | null })
     <div class="component-preview-box">
       <canvas ref={canvas} class="component-preview" data-testid={`component-preview-${props.id}`} hidden={failed} aria-hidden="true" />
       {failed && <span class="component-preview-failed">No preview</span>}
+    </div>
+  );
+}
+
+interface BaseNode {
+  id?: string;
+  type?: string;
+  children?: BaseNode[];
+}
+
+function baseRows(node: BaseNode | undefined, depth = 0): { id: string; type: string; depth: number }[] {
+  if (!node?.id) return [];
+  return [{ id: node.id, type: node.type ?? "frame", depth }, ...(node.children ?? []).flatMap((child) => baseRows(child, depth + 1))];
+}
+
+function ComponentLayers(props: { id: string }) {
+  const file = view().file(`components/${props.id}.json`) as { base?: BaseNode } | null;
+  const rows = baseRows(file?.base);
+  const focus = componentFocus.value.component === props.id ? componentFocus.value : { node: null, cell: 0 };
+  const active = focus.node ?? rows[0]?.id;
+  const list = useRef<HTMLDivElement>(null);
+  const choose = (id: string) => focusNode(props.id, id === rows[0]?.id ? null : id, focus.cell);
+  useLayoutEffect(() => {
+    list.current?.querySelector<HTMLElement>(".active")?.scrollIntoView?.({ block: "nearest" });
+  }, [active]);
+  return (
+    <div
+      ref={list}
+      class="rows component-layers"
+      role="tree"
+      tabIndex={0}
+      aria-label={`Layers of ${props.id}`}
+      data-testid="component-layers"
+      onKeyDown={(event) => {
+        if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+        event.preventDefault();
+        const at = rows.findIndex((row) => row.id === active) + (event.key === "ArrowDown" ? 1 : -1);
+        if (rows[at]) choose(rows[at].id);
+      }}
+    >
+      {rows.map((row) => (
+        <div
+          key={row.id}
+          role="treeitem"
+          aria-level={row.depth + 1}
+          aria-selected={row.id === active}
+          class={`layer-row${row.id === active ? " active" : ""}`}
+          data-testid={`component-layer-${row.id}`}
+          style={{ paddingLeft: `${12 + row.depth * 12}px` }}
+          onClick={() => choose(row.id)}
+        >
+          <span class="kind" title={row.type}>
+            <Icon name={TYPE_ICON[row.type] ?? "box"} size={13} />
+          </span>
+          <span class="layer-label">
+            <span class="name">{row.id}</span>
+          </span>
+        </div>
+      ))}
     </div>
   );
 }
@@ -113,7 +174,8 @@ export function Components(props: { renderer?: Renderer }) {
           const file = view().file(`components/${id}.json`) as { variants?: Record<string, unknown> } | null;
           const count = Object.keys(file?.variants ?? {}).length;
           return (
-            <div key={id} class="component-item" role="listitem">
+            <div key={id} role="listitem">
+            <div class="component-item">
             <button
               type="button"
               class={`component-card${open === id ? " active" : ""}`}
@@ -125,14 +187,16 @@ export function Components(props: { renderer?: Renderer }) {
               }}
             >
               <Preview id={id} renderer={target} mode={mode} />
-              <span class="component-card-name mono">{id}</span>
-              <span class="component-card-meta">
-                {count} {count === 1 ? "variant" : "variants"}
+              <span class="component-card-text">
+                <span class="component-card-name">{id}</span>
+                <span class="component-card-meta">
+                  {count} {count === 1 ? "variant" : "variants"}
+                </span>
               </span>
             </button>
             <button
               type="button"
-              class="component-insert"
+              class="ghost-icon small component-insert"
               data-testid={`component-insert-${id}`}
               aria-label={`Insert ${id} on the screen`}
               disabled={!current.screen}
@@ -142,8 +206,10 @@ export function Components(props: { renderer?: Renderer }) {
                 pickComponent(id);
               }}
             >
-              Insert on screen
+              <Icon name="plus" size={14} />
             </button>
+            </div>
+            {open === id && <ComponentLayers id={id} />}
             </div>
           );
         })}

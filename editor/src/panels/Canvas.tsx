@@ -2,6 +2,7 @@ import type { ComponentChildren } from "preact";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "preact/hooks";
 import { backdropFor } from "../backdrop";
 import { actionAvailable, NOT_AVAILABLE_HERE, editable } from "../edit-target";
+import { Icon, type IconName } from "../icons";
 import { renderer as defaultRenderer, type RenderImage, type Renderer } from "../renderer";
 import { assetRev, rendererRev } from "../session";
 import { project, pulses, select, selection } from "../store";
@@ -10,11 +11,11 @@ import { typingTarget } from "../typing";
 import { modesOf } from "../shell/TopBar";
 import { createToolController } from "../tools/draw";
 import { handleToolKey, type KeyActions } from "../tools/keys";
-import {
+import { parentLayoutOf,
   createSelectController,
   duplicateNode,
   EMPTY_OVERLAY,
-  nudgeNode,
+  nudgeHeld,
   removeNode,
   type CanvasInteraction,
   type PointerContext,
@@ -32,10 +33,11 @@ import {
   type ToolName,
 } from "../tools/tool-state";
 import {
-  fitView,
+  fitBeside,
   findNode,
   frameOffset,
   HANDLE_DIRS,
+  handleFrame,
   outlineRect,
   toLogical,
   toViewport,
@@ -55,6 +57,9 @@ import { InsertMenu } from "./Insert";
 import { currentLayout } from "./layout-state";
 import { RenderWarnings } from "./RenderWarnings";
 import { mark, recordRender } from "../perf";
+import { canvasZoom } from "../canvas-view";
+import { openMenu } from "../shell/ContextMenu";
+import { layerMenu } from "./layer-menu";
 import "../tools/tool-actions";
 import "../tools/tools.css";
 
@@ -83,6 +88,7 @@ export interface CanvasViewProps {
   overlay?: (context: { view: ViewTransform; offset: number }) => ComponentChildren;
   layer?: (context: LayerContext) => ComponentChildren;
   onDoubleClick?: (point: { x: number; y: number }) => void;
+  onMenu?: (at: { x: number; y: number }, id: string) => void;
   cursor?: string;
   backdrop?: string;
 }
@@ -136,8 +142,29 @@ export function CanvasView(props: CanvasViewProps) {
     if (!current) return;
     const { w, h } = size();
     const extent = extentRef.current;
-    commit(fitView(extent?.width ?? current.width / scale, extent?.height ?? current.height / scale, w, h));
+    const bar = viewportRef.current?.parentElement?.querySelector<HTMLElement>(".canvas-toolbar");
+    const taken = { right: bar ? bar.offsetLeft + bar.offsetWidth : 0, bottom: bar ? bar.offsetTop + bar.offsetHeight : 0 };
+    commit(fitBeside(extent?.width ?? current.width / scale, extent?.height ?? current.height / scale, w, h, taken));
   };
+
+  const zoomBy = (direction: 1 | -1) => {
+    const { w, h } = size();
+    const current = viewRef.current;
+    commit(zoomAbout(current, stepZoom(current.zoom, direction), w / 2, h / 2));
+  };
+  const actual = () => {
+    const { w, h } = size();
+    commit(zoomAbout(viewRef.current, 1, w / 2, h / 2));
+  };
+  const zoomRef = useRef({ fit, actual, zoomBy });
+  zoomRef.current = { fit, actual, zoomBy };
+  useEffect(() => {
+    const own = { fit: () => zoomRef.current.fit(), actual: () => zoomRef.current.actual() };
+    canvasZoom.value = own;
+    return () => {
+      if (canvasZoom.peek() === own) canvasZoom.value = null;
+    };
+  }, []);
 
   const fitted = useRef("");
   useEffect(() => {
@@ -157,10 +184,10 @@ export function CanvasView(props: CanvasViewProps) {
   }, [image]);
 
   useEffect(() => {
-    const zoomBy = (direction: 1 | -1) => {
-      const { w, h } = size();
-      const current = viewRef.current;
-      commit(zoomAbout(current, stepZoom(current.zoom, direction), w / 2, h / 2));
+    const { zoomBy, fit, actual } = {
+      zoomBy: (direction: 1 | -1) => zoomRef.current.zoomBy(direction),
+      fit: () => zoomRef.current.fit(),
+      actual: () => zoomRef.current.actual(),
     };
     const down = (event: KeyboardEvent) => {
       if (event.key === "Alt") setAlt(true);
@@ -176,10 +203,8 @@ export function CanvasView(props: CanvasViewProps) {
       if (event.key === "+" || event.key === "=") zoomBy(1);
       else if (event.key === "-" || event.key === "_") zoomBy(-1);
       else if (event.key === "0") fit();
-      else if (event.key === "1") {
-        const { w, h } = size();
-        commit(zoomAbout(viewRef.current, 1, w / 2, h / 2));
-      } else onKeyRef.current?.(event.key);
+      else if (event.key === "1") actual();
+      else onKeyRef.current?.(event.key);
     };
     const up = (event: KeyboardEvent) => {
       if (event.key === "Alt") setAlt(false);
@@ -299,13 +324,22 @@ export function CanvasView(props: CanvasViewProps) {
     props.onDoubleClick(logical(event));
   };
 
+  const onContextMenu = (event: MouseEvent) => {
+    if (!props.onMenu || !layout || skipsPointer(event.target)) return;
+    event.preventDefault();
+    const point = logical(event);
+    const id = hitTest(layout, point.x, point.y)?.id;
+    if (id) props.onMenu({ x: event.clientX, y: event.clientY }, id);
+  };
+
   const toScreen = (x: number, y: number) => toViewport(view, offset, x, y);
 
   const rectFor = (node: LayoutNode) => outlineRect(view, offset, node.box);
 
   const selected = findNode(layout, selectedId);
   const hovered = hover && hover !== selectedId ? findNode(layout, hover) : null;
-  const measure = alt && selected && hovered ? spacingLines(selected.box, hovered.box) : [];
+  const against = hovered ?? (alt && layout && selected ? parentLayoutOf(layout, selected.id) : null);
+  const measure = alt && selected && against ? spacingLines(selected.box, against.box) : [];
   const pulsing = useMemo(
     () => pulseIds.map((id) => findNode(layout, id)).filter((node): node is LayoutNode => node !== null),
     [pulseIds, layout],
@@ -329,6 +363,7 @@ export function CanvasView(props: CanvasViewProps) {
       onPointerLeave={() => setHover(null)}
       onClick={onClick}
       onDblClick={onDoubleClick}
+      onContextMenu={onContextMenu}
     >
       <DotGrid />
       <div
@@ -339,6 +374,7 @@ export function CanvasView(props: CanvasViewProps) {
           width: `${width}px`,
           height: `${height}px`,
           transform: `translate(${view.panX}px, ${view.panY}px) scale(${view.zoom})`,
+          "--pixel": `${1 / view.zoom}px`,
         }}
       >
         <canvas ref={canvasRef} class="canvas-image" data-testid={`${prefix}canvas-image`} style={{ width: `${width}px`, height: `${height}px`, background: props.backdrop }} />
@@ -371,8 +407,16 @@ export function CanvasView(props: CanvasViewProps) {
       </svg>
       {props.layer && <div class="tool-layer">{props.layer({ view, offset, logical })}</div>}
       {props.toolbar}
-      <div class="canvas-zoom mono" data-testid={`${prefix}zoom-label`}>
-        {Math.round(view.zoom * 100)}%
+      <div class="canvas-zoom" role="group" aria-label="Zoom">
+        <button type="button" class="ghost-icon small" aria-label="Zoom out" title="Zoom out (-)" data-testid={`${prefix}zoom-out`} onClick={() => zoomBy(-1)}>
+          <Icon name="minus" size={14} />
+        </button>
+        <button type="button" class="zoom-percent" aria-label={`Zoom to fit, now ${Math.round(view.zoom * 100)}%`} title="Zoom to fit (0)" data-testid={`${prefix}zoom-label`} onClick={fit}>
+          {Math.round(view.zoom * 100)}%
+        </button>
+        <button type="button" class="ghost-icon small" aria-label="Zoom in" title="Zoom in (+)" data-testid={`${prefix}zoom-in`} onClick={() => zoomBy(1)}>
+          <Icon name="plus" size={14} />
+        </button>
       </div>
     </div>
   );
@@ -387,14 +431,23 @@ interface Rendered {
   warnings: string[];
 }
 
-const TOOLS: { tool: ToolName; key: string; label: string; title: string }[] = [
-  { tool: "select", key: "V", label: "V", title: "Select and move (V)" },
-  { tool: "frame", key: "F", label: "F", title: "Draw a frame (F)" },
-  { tool: "rect", key: "R", label: "R", title: "Draw a rectangle (R)" },
-  { tool: "ellipse", key: "O", label: "O", title: "Draw an ellipse (O)" },
-  { tool: "text", key: "T", label: "T", title: "Add text (T)" },
-  { tool: "instance", key: "I", label: "I", title: "Place a component (I)" },
+const TOOLS: { tool: ToolName; key: string; title: string }[] = [
+  { tool: "select", key: "V", title: "Select and move (V)" },
+  { tool: "frame", key: "F", title: "Draw a frame (F)" },
+  { tool: "rect", key: "R", title: "Draw a rectangle (R)" },
+  { tool: "ellipse", key: "O", title: "Draw an ellipse (O)" },
+  { tool: "text", key: "T", title: "Add text (T)" },
+  { tool: "instance", key: "I", title: "Place a component (I)" },
 ];
+
+const TOOL_ICON: Record<ToolName, IconName> = {
+  select: "mouse-pointer-2",
+  frame: "frame",
+  rect: "square",
+  ellipse: "circle",
+  text: "type",
+  instance: "component",
+};
 
 const HANDLE_POINT: Record<HandleDir, [number, number]> = {
   nw: [0, 0],
@@ -511,7 +564,7 @@ export function ScreenCanvas(props: { renderer?: Renderer; markIds?: string[]; e
       },
       nudge: (dx, dy) => {
         const id = selection.peek().node;
-        if (id) void nudgeNode(id, dx, dy);
+        if (id) void nudgeHeld(id, dx, dy);
       },
       escape: () => {
         let did = controllers.picker.busy();
@@ -527,6 +580,10 @@ export function ScreenCanvas(props: { renderer?: Renderer; markIds?: string[]; e
         }
         if (canvasAlert.peek()) {
           showAlert("canvas", null);
+          did = true;
+        }
+        if (!did && selection.peek().node) {
+          select({ node: null });
           did = true;
         }
         return did;
@@ -578,7 +635,7 @@ export function ScreenCanvas(props: { renderer?: Renderer; markIds?: string[]; e
 
   const toolLayer = (layer: { view: ViewTransform; offset: number; logical: (event: { clientX: number; clientY: number }) => { x: number; y: number } }) => {
     const box = canResize ? findNode(layoutRef.current, selectedNode)?.box : undefined;
-    const rect = box ? outlineRect(layer.view, layer.offset, box) : null;
+    const rect = box ? handleFrame(outlineRect(layer.view, layer.offset, box)) : null;
     const draft = textDraft.value;
     const edit = textEdit.value;
     const draftAt = draft ? toViewport(layer.view, layer.offset, draft.point.x, draft.point.y) : null;
@@ -649,6 +706,7 @@ export function ScreenCanvas(props: { renderer?: Renderer; markIds?: string[]; e
         image={rendered?.image ?? null}
         scale={rendered?.scale ?? ratio}
         offset={offset}
+        stage={rendered?.frame && <div class="device-rim" style={{ borderRadius: `${(rendered.layout.frameRadius ?? 0) + offset}px` }} />}
         layout={rendered?.layout.root ?? null}
         selectedId={current.node}
         pulseIds={pulseIds}
@@ -661,6 +719,14 @@ export function ScreenCanvas(props: { renderer?: Renderer; markIds?: string[]; e
         overlay={editing ? drawOverlay : undefined}
         layer={editing ? toolLayer : undefined}
         onDoubleClick={editing ? (point) => activeTool.peek() === "select" && layoutRef.current && beginTextEdit(layoutRef.current, point) : undefined}
+        onMenu={
+          editing
+            ? (at, id) => {
+                select({ node: id });
+                openMenu(at, id, layerMenu(id, "canvas"));
+              }
+            : undefined
+        }
         cursor={editing && tool !== "select" ? "crosshair" : undefined}
         toolbar={
           <div class="canvas-toolbar">
@@ -682,7 +748,7 @@ export function ScreenCanvas(props: { renderer?: Renderer; markIds?: string[]; e
                     setTool(entry.tool);
                   }}
                 >
-                  {entry.label}
+                  <Icon name={TOOL_ICON[entry.tool]} size={15} />
                 </button>
               ))}
             {editing && componentPickerOpen.value && <ComponentPicker />}
@@ -690,10 +756,11 @@ export function ScreenCanvas(props: { renderer?: Renderer; markIds?: string[]; e
             {editing && <InsertMenu />}
             {editing && <span class="tool-sep" />}
             <button class={frame ? "active" : ""} aria-pressed={frame} data-testid="frame-toggle" title="Device frame (Shift+F)" onClick={toggleFrame}>
+              <Icon name="smartphone" size={14} />
               Device
             </button>
             <button data-testid="canvas-mode-toggle" title="Light and dark (M)" disabled={modes.length < 2} onClick={toggleMode}>
-              ◐
+              <Icon name="contrast" size={15} />
             </button>
           </div>
         }

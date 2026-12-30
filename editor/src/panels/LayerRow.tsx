@@ -1,4 +1,5 @@
 import { Component, type RefObject } from "preact";
+import { Icon, type IconName } from "../icons";
 import { OffscreenBadge } from "./OffscreenBadge";
 import { PlatformBadge } from "./PlatformLayers";
 import type { DropZone } from "./tree";
@@ -14,6 +15,7 @@ export interface RowActions {
   press: (id: string, event: MouseEvent) => void;
   choose: (id: string) => void;
   open: (id: string, mode: "name" | "id") => void;
+  menu: (id: string, at: { x: number; y: number }) => void;
   toggle: (id: string, open: boolean) => void;
   show: (id: string, visible: boolean) => void;
   type: (value: string) => void;
@@ -44,6 +46,17 @@ export interface LayerRowProps {
   input: RefObject<HTMLInputElement | null>;
   act: RowActions;
 }
+
+export const TYPE_ICON: Record<string, IconName> = {
+  frame: "frame",
+  text: "type",
+  icon: "star",
+  image: "image",
+  rect: "square",
+  ellipse: "circle",
+  path: "pen-tool",
+  instance: "component",
+};
 
 function classesOf(props: LayerRowProps): string {
   const classes = ["layer-row"];
@@ -122,6 +135,11 @@ export class LayerRow extends Component<LayerRowProps> {
           if (event.button === 0 && !edit && !onControl(event)) act.press(id, event);
         }}
         onClick={() => act.choose(id)}
+        onContextMenu={(event) => {
+          if (edit) return;
+          event.preventDefault();
+          act.menu(id, { x: event.clientX, y: event.clientY });
+        }}
         onDblClick={(event) => {
           if (!onControl(event)) act.open(id, event.altKey ? "id" : "name");
         }}
@@ -134,7 +152,11 @@ export class LayerRow extends Component<LayerRowProps> {
             act.toggle(id, !props.expanded);
           }}
         >
-          {props.hasChildren ? (props.expanded ? "▾" : "▸") : ""}
+          {props.hasChildren && <Icon name={props.expanded ? "chevron-down" : "chevron-right"} size={12} />}
+        </span>
+        <span class="kind" title={props.type}>
+          <Icon name={TYPE_ICON[props.type] ?? "box"} size={13} />
+          <span class="sr-only">{props.type}</span>
         </span>
         {edit ? (
           <LayerInput edit={edit} input={props.input} act={act} />
@@ -145,17 +167,19 @@ export class LayerRow extends Component<LayerRowProps> {
                 {props.name}
               </span>
             )}
-            <span class="name mono">{id}</span>
+            <span class="name" title={id}>
+              {id}
+            </span>
           </span>
         )}
         {props.added && <span class="added-badge">+</span>}
         <PlatformBadge id={id} platform={props.platform} />
-        {props.offscreen &&<OffscreenBadge testid={`layer-offscreen-${id}`} />}
+        {props.offscreen && <OffscreenBadge testid={`layer-offscreen-${id}`} />}
         {!props.child && !props.root && (
           <button
             type="button"
             class="layer-eye"
-            tabIndex={-1}
+            tabIndex={props.active ? 0 : -1}
             aria-pressed={!hidden}
             aria-label={`${hidden ? "Show" : "Hide"} ${id}`}
             title={hidden ? "Show" : "Hide"}
@@ -165,10 +189,9 @@ export class LayerRow extends Component<LayerRowProps> {
               act.show(id, hidden);
             }}
           >
-            {hidden ? "○" : "●"}
+            <Icon name={hidden ? "eye-off" : "eye"} size={13} />
           </button>
         )}
-        <span class="kind">{props.type}</span>
       </div>
     );
   }

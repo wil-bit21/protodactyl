@@ -17,6 +17,7 @@ mod gradle_wire;
 mod guide;
 mod history;
 pub mod html;
+mod html_motion;
 mod icon;
 mod import;
 mod import_all;
@@ -28,6 +29,7 @@ mod migrate;
 mod node;
 mod outline;
 mod photo;
+mod play;
 mod render;
 mod report;
 mod rn;
@@ -75,6 +77,7 @@ pub fn run(cli: Cli) -> i32 {
         Command::Undo(args) => history::run_undo(json, project, args),
         Command::Redo(args) => history::run_redo(json, project, args),
         Command::History(args) => history::run_history(json, project, args),
+        Command::Play(args) => play::run(json, project, args),
         Command::Render(args) => render::run(json, project, args),
         Command::Inspect(args) => inspect::run(json, project, args),
         Command::Context(args) => context::run(json, project, args),

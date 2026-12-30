@@ -136,6 +136,10 @@ pub enum Command {
     History(HistoryArgs),
     #[command(about = "Draw a screen (or every screen) as a PNG or SVG image")]
     Render(RenderArgs),
+    #[command(
+        about = "Draw motion as a film strip: a screen as it opens, or what a tap on a linked node does"
+    )]
+    Play(PlayArgs),
     #[command(about = "Print a screen's resolved layout: the tree with the box of every node")]
     Inspect(InspectArgs),
     #[command(
@@ -252,6 +256,49 @@ pub struct RenderArgs {
         help = "node id to outline in the image, e.g. card-burger; default none"
     )]
     pub highlight: Option<String>,
+}
+
+#[derive(Debug, Clone, Args)]
+pub struct PlayArgs {
+    #[arg(
+        value_name = "TARGET",
+        help = "a screen, e.g. home or home@loading, to see its entrances and loops; or a linked node, e.g. home/card, to see its press and the transition"
+    )]
+    pub target: String,
+    #[arg(
+        long,
+        default_value_t = 6,
+        value_parser = clap::value_parser!(u32).range(2..=24),
+        help = "how many moments to draw, evenly spread"
+    )]
+    pub frames: u32,
+    #[arg(
+        long,
+        value_parser = clap::value_parser!(u32).range(1..=10000),
+        help = "how long to play, in milliseconds; default until everything is at rest, or one round of a loop"
+    )]
+    pub ms: Option<u32>,
+    #[arg(
+        long,
+        help = "pixels per design unit; default fits the whole strip in one readable picture"
+    )]
+    pub scale: Option<f64>,
+    #[arg(
+        long,
+        help = "token mode, e.g. dark; default is the screen's mode or the first mode"
+    )]
+    pub mode: Option<String>,
+    #[arg(
+        long,
+        help = "device id, e.g. iphone-15; default is the screen's device"
+    )]
+    pub device: Option<String>,
+    #[arg(
+        long,
+        value_name = "FILE",
+        help = "write the PNG here; default design/.protodactyl/renders/_play-<target>.png"
+    )]
+    pub out: Option<PathBuf>,
 }
 
 #[derive(Debug, Subcommand)]
@@ -1025,7 +1072,7 @@ pub enum FlowCommand {
     List,
     #[command(
         about = "Link a node to what happens when the user acts on it, e.g. a tap goes to another screen",
-        after_help = "Example: protodactyl flow link home/card-burger --on tap --action navigate --to detail --transition push:250\nThe first link in a project with no start screen also sets the start to its source screen; change it with protodactyl flow start <screen>"
+        after_help = "Example: protodactyl flow link home/card-burger --on tap --action navigate --to detail --transition push:250\nMore transitions: modal:350, zoom:300:emphasized, shared-axis:300:standard:left, smart:250 (for set-state), or a curve of your own as push:300:0.2,0,0,1\nThe first link in a project with no start screen also sets the start to its source screen; change it with protodactyl flow start <screen>"
     )]
     Link {
         #[arg(help = "the source node as screen/node, e.g. home/card-burger")]
@@ -1050,8 +1097,8 @@ pub enum FlowCommand {
         state: Option<String>,
         #[arg(
             long,
-            value_name = "TYPE:MS",
-            help = "animation as type:milliseconds; type is instant, push, slide or dissolve, e.g. push:250"
+            value_name = "TYPE[:MS[:EASING[:DIRECTION]]]",
+            help = "animation, e.g. push:300:spring; type is instant, push, slide, dissolve, modal, zoom, shared-axis, fade-through, expand or smart; easing is linear, ease-in, ease-out, ease-in-out, standard, emphasized, spring, bounce or x1,y1,x2,y2; direction is left, right, up or down"
         )]
         transition: Option<String>,
         #[arg(

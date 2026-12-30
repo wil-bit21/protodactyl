@@ -77,7 +77,7 @@ export function frameQueue(): FrameQueue {
   };
 }
 
-function parentLayoutOf(root: LayoutNode | null, id: string): LayoutNode | null {
+export function parentLayoutOf(root: LayoutNode | null, id: string): LayoutNode | null {
   if (!root) return null;
   for (const child of root.children) {
     if (child.id === id) return root;
@@ -196,7 +196,38 @@ export async function duplicateNode(id: string, place: Place): Promise<void> {
   if (!actionAvailable(target, "dup")) return refuseUnavailable(place);
   const layout = currentLayout.peek();
   const parent = layout ? parentLayoutOf(layout.layout.root, id) : null;
-  await perform(place, planDuplicate(target, parent ? [parent.box[2], parent.box[3]] : undefined), { component: componentOf(id) });
+  let copy: string | null = null;
+  const plan = planDuplicate(target, parent ? [parent.box[2], parent.box[3]] : undefined);
+  const remembered: Plan = (view) => {
+    const outcome = plan(view);
+    const made = "batch" in outcome ? outcome.batch.find((op) => op.op === "node.dup")?.newId : undefined;
+    copy = typeof made === "string" ? made : null;
+    return outcome;
+  };
+  const result = await perform(place, remembered, { component: componentOf(id) });
+  if (result.ok && copy && selection.value.node === id && selection.value.screen === target.screen) select({ node: copy });
+}
+
+let nudging = false;
+let owed: { id: string; dx: number; dy: number } | null = null;
+
+export async function nudgeHeld(id: string, dx: number, dy: number): Promise<void> {
+  if (nudging) {
+    owed = owed?.id === id ? { id, dx: owed.dx + dx, dy: owed.dy + dy } : { id, dx, dy };
+    return;
+  }
+  nudging = true;
+  try {
+    await nudgeNode(id, dx, dy);
+    while (owed) {
+      const next: { id: string; dx: number; dy: number } = owed;
+      owed = null;
+      if (selection.value.node === next.id) await nudgeNode(next.id, next.dx, next.dy);
+    }
+  } finally {
+    nudging = false;
+    owed = null;
+  }
 }
 
 export async function nudgeNode(id: string, dx: number, dy: number): Promise<void> {

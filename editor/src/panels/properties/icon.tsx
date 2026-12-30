@@ -1,6 +1,7 @@
-import { useContext, useRef, useState } from "preact/hooks";
+import { useContext, useEffect, useRef, useState } from "preact/hooks";
+import { iconDrawing } from "../../api";
 import { type ChangeSpec } from "../../edit-target";
-import { IconPicker } from "../IconPicker";
+import { Drawing, IconPicker } from "../IconPicker";
 import { Panel } from "./context";
 import { Section, setOf, TextField, unsetOf } from "./fields";
 
@@ -9,6 +10,21 @@ export function IconField(props: { field: string; label: string; raw: unknown; f
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const current = typeof props.raw === "string" ? props.raw : null;
+  const shown = current ?? props.fallback ?? null;
+  const [svg, setSvg] = useState<string | null>(null);
+  useEffect(() => {
+    let live = true;
+    setSvg(null);
+    if (shown && !shown.includes("/") && !shown.startsWith("{")) {
+      iconDrawing(shown).then(
+        (found) => live && setSvg(found),
+        () => undefined,
+      );
+    }
+    return () => {
+      live = false;
+    };
+  }, [shown]);
   const close = () => {
     setOpen(false);
     button.current?.focus();
@@ -36,7 +52,7 @@ export function IconField(props: { field: string; label: string; raw: unknown; f
             data-testid={`icon-button-${props.field}`}
             onClick={() => setOpen(!open)}
           >
-            <span aria-hidden="true">{"\u2026"}</span>
+            {svg ? <Drawing svg={svg} /> : <span aria-hidden="true">{"\u2026"}</span>}
           </button>
         }
       />

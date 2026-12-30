@@ -29,12 +29,18 @@ fn token(dir: &tempfile::TempDir, path: &str) -> String {
         .args(["token", "list", "--json"])
         .output()
         .unwrap();
-    json_out(&output)["data"]
-        .to_string()
-        .split('{')
-        .find(|part| part.contains(&format!("\"{path}\"")))
-        .unwrap_or_default()
-        .to_string()
+    let mut left = vec![json_out(&output)["data"].clone()];
+    while let Some(value) = left.pop() {
+        match value {
+            serde_json::Value::Object(map) if map.values().any(|value| value == path) => {
+                return serde_json::Value::Object(map).to_string();
+            }
+            serde_json::Value::Object(map) => left.extend(map.into_iter().map(|(_, value)| value)),
+            serde_json::Value::Array(items) => left.extend(items),
+            _ => {}
+        }
+    }
+    String::new()
 }
 
 const LIBRARY: &str = "color.brand #B4235A\ncomponent tag\n  row pad=8 bg=brand\n    label $name\ncomponent dish\n  col bg=surface\n    headline $title\n    tag \"New\"\ncomponent other\n  row\n    body $name\n";

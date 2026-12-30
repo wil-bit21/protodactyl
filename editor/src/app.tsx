@@ -1,5 +1,6 @@
 import { TopBar } from "./shell/TopBar";
 import { StatusBar } from "./shell/StatusBar";
+import { ContextMenu } from "./shell/ContextMenu";
 import { ScreenCanvas } from "./panels/Canvas";
 import { Compare, CompareFindings } from "./panels/Compare";
 import { Flows } from "./panels/Flows";
@@ -51,6 +52,7 @@ export function App() {
         )}
       </div>
       <StatusBar />
+      <ContextMenu />
     </div>
   );
 }

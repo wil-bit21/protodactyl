@@ -48,6 +48,7 @@ export interface Project {
   reports: ReportEntry[];
   imports: ImportEntry[];
   skipped: { reports: number; imports: number };
+  folder?: string;
 }
 
 export interface HistoryListEntry {
@@ -178,6 +179,7 @@ export interface IconHit {
   name: string;
   tags: string[];
   via?: "synonym" | "alias";
+  svg?: string;
 }
 
 export async function getIcons(query: string, limit: number, signal?: AbortSignal): Promise<IconHit[]> {
@@ -187,6 +189,25 @@ export async function getIcons(query: string, limit: number, signal?: AbortSigna
   const body = await response.json();
   const results = body?.results;
   if (!Array.isArray(results)) throw new Error("the icon search returned no list");
+  return results as IconHit[];
+}
+
+const drawings = new Map<string, Promise<string | null>>();
+
+export function iconDrawing(name: string): Promise<string | null> {
+  const known = drawings.get(name);
+  if (known) return known;
+  const asked = namedIcons([name]).then((found) => found[0]?.svg ?? null);
+  drawings.set(name, asked);
+  asked.catch(() => drawings.delete(name));
+  return asked;
+}
+
+export async function namedIcons(names: string[], signal?: AbortSignal): Promise<IconHit[]> {
+  const response = await fetch(`/api/icons?${new URLSearchParams({ names: names.join(",") })}`, { credentials: "same-origin", signal });
+  if (!response.ok) throw await failure(response);
+  const results = (await response.json())?.results;
+  if (!Array.isArray(results)) throw new Error("the icon list returned no list");
   return results as IconHit[];
 }
 

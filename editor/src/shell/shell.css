@@ -2,39 +2,103 @@
   display: grid;
   grid-template-rows: var(--topbar) 1fr var(--statusbar);
   height: 100%;
+  background: var(--bg-app);
 }
 
 .topbar {
   display: flex;
   align-items: center;
-  gap: var(--space);
-  padding: 0 12px;
-  background: var(--bg-app);
-  border-bottom: 1px solid var(--border);
+  gap: 6px;
+  padding: 0 10px 0 12px;
 }
 
 .topbar .logo {
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  margin-right: 4px;
+  display: flex;
+  align-items: center;
 }
 
 .topbar .project {
-  color: var(--text-2);
-  margin-right: 8px;
-}
-
-.topbar .spacer {
-  flex: 1;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .topbar .picker {
-  min-width: 96px;
+  max-width: 168px;
+  text-overflow: ellipsis;
 }
 
-.topbar .compare {
-  border-color: var(--border);
+.crumb {
+  width: 1px;
+  height: 14px;
+  margin: 0 4px;
+  background: var(--border-strong);
+  transform: rotate(18deg);
+}
+
+.topbar select {
+  background: transparent;
+  border-color: transparent;
+}
+
+.topbar select:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+
+.views {
+  display: flex;
+  gap: 2px;
+  margin: 0 auto;
+}
+
+.view-tab,
+.search-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-2);
+}
+
+.view-tab {
+  height: 26px;
+  padding: 0 10px;
+  font-weight: 500;
+}
+
+.view-tab.active,
+.view-tab:hover:not(:disabled) {
+  color: var(--text);
+}
+
+.search-button {
+  border-color: var(--border-strong);
   background: var(--bg-raised);
+}
+
+.topbar-sep {
+  width: 1px;
+  height: 16px;
+  margin: 0 2px;
+  background: var(--border);
+}
+
+.ghost-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--row);
+  padding: 0;
+  color: var(--text-2);
+}
+
+.ghost-icon.small {
+  width: 24px;
+  height: 24px;
+}
+
+.ghost-icon:hover:not(:disabled) {
+  color: var(--text);
 }
 
 .workspace {
@@ -51,35 +115,48 @@
 }
 
 .left {
-  border-right: 1px solid var(--border);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: 1fr 1fr;
+  grid-template-rows: minmax(120px, 2fr) 3fr;
 }
 
 .left > section + section {
   border-top: 1px solid var(--border);
 }
 
-.right {
-  border-left: 1px solid var(--border);
-}
-
 .panel-head {
   display: flex;
   align-items: center;
-  height: var(--row);
-  padding: 0 12px;
+  justify-content: space-between;
+  flex: none;
+  height: 36px;
+  padding: 0 8px 0 12px;
+}
+
+.panel-title {
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .empty {
-  padding: 0 12px;
+  padding: 4px 12px;
   color: var(--text-2);
+}
+
+.center .empty.compare-message,
+.center > .empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
 }
 
 .center {
   position: relative;
   background: var(--bg-canvas);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   min-width: 0;
   min-height: 0;
   overflow: hidden;
@@ -91,14 +168,30 @@
   align-items: center;
   gap: var(--space);
   padding: 0 12px;
-  background: var(--bg-app);
-  border-top: 1px solid var(--border);
   font-size: 12px;
   color: var(--text-2);
 }
 
 .statusbar .live {
-  color: var(--pass);
+  color: var(--text-2);
+}
+
+.statusbar .live,
+.statusbar .reconnecting {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.statusbar .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.statusbar .live .dot {
+  background: var(--pass);
 }
 
 .statusbar .reconnecting {
@@ -110,11 +203,13 @@
 }
 
 .statusbar .sep {
-  color: var(--text-2);
+  width: 1px;
+  height: 12px;
+  background: var(--border-strong);
 }
 
 .statusbar .activity-toggle {
-  height: 20px;
+  height: 22px;
   padding: 0 6px;
   color: var(--text-2);
 }
@@ -169,6 +264,7 @@
 }
 
 .dotgrid {
+  color: var(--grid-dot);
   position: absolute;
   inset: 0;
   width: 100%;
@@ -187,7 +283,7 @@
 
 .left button.row.active {
   color: var(--text);
-  background: var(--bg-hover);
+  background: var(--bg-active);
 }
 
 .statusbar .activity-toggle {
@@ -205,19 +301,25 @@
 }
 
 .select::after {
-  content: "▾";
+  content: "";
   position: absolute;
-  right: 8px;
-  color: var(--text-2);
+  right: 9px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin-top: -4px;
+  border: solid var(--text-2);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
   pointer-events: none;
 }
 
 .select:has(select:disabled)::after {
-  color: var(--text-3);
+  border-color: var(--text-3);
 }
 
 .statusbar .dismiss {
-  height: 20px;
+  height: 22px;
   padding: 0 6px;
   color: var(--text-2);
 }
@@ -276,9 +378,8 @@
 .problems .problem .severity {
   flex: none;
   width: 56px;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 500;
 }
 
 .problems .problem.error .severity {
@@ -299,4 +400,78 @@
 .problems .problem .hint {
   color: var(--text-2);
   font-size: 12px;
+}
+
+.context-menu {
+  position: fixed;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  min-width: 196px;
+  padding: 4px;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--popover-shadow);
+  outline: none;
+}
+
+.context-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--row);
+  padding: 0 8px;
+  border-color: transparent;
+  background: transparent;
+  text-align: left;
+}
+
+.context-item .icon,
+.context-hint {
+  color: var(--text-2);
+}
+
+.context-item:hover:not(:disabled),
+.context-item:focus-visible {
+  background: var(--bg-hover);
+}
+
+.context-item.danger,
+.context-item.danger .icon {
+  color: var(--error);
+}
+
+.context-item.apart {
+  position: relative;
+  margin-top: 9px;
+}
+
+.context-item.apart::before {
+  content: "";
+  position: absolute;
+  inset: -5px -4px auto;
+  height: 1px;
+  background: var(--border);
+}
+
+.context-label {
+  flex: 1;
+}
+
+.context-hint {
+  font-size: 11px;
+}
+
+.statusbar .folder {
+  margin-left: auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: rtl;
+}
+
+.statusbar .folder + .problems-toggle {
+  margin-left: 0;
 }

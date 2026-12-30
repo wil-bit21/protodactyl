@@ -13,7 +13,9 @@ protodactyl-model = { path = "../protodactyl-model" }
 protodactyl-text = { path = "../protodactyl-text" }
 protodactyl-layout = { path = "../protodactyl-layout" }
 protodactyl-render = { path = "../protodactyl-render" }
+protodactyl-motion = { path = "../protodactyl-motion" }
 protodactyl-ops = { path = "../protodactyl-ops" }
+serde.workspace = true
 serde_json.workspace = true
 wasm-bindgen = "=0.2.130"
 js-sys = "=0.3.107"

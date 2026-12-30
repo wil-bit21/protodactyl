@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import { redo, undo } from "../history";
+import { Icon } from "../icons";
 import { send, sendPlan } from "../ops";
 import {
   behaviourOf,
@@ -187,7 +188,7 @@ export function CommandForm(props: { command: CliCommand; onDone: () => void; on
     >
       <div class="palette-form-head">
         <button type="button" class="palette-back" data-testid="palette-back" aria-label="Back to the list" onClick={props.onBack}>
-          ←
+          <Icon name="arrow-left" size={14} />
         </button>
         <span class="palette-form-name">{command.name}</span>
         <span class="palette-form-about">{command.about}</span>
@@ -287,14 +288,14 @@ function FieldRow(props: { field: FormField; value: string | boolean; error: Fie
         />
       )}
       {field.input === "select" && (
-        <select {...common} value={typeof value === "string" ? value : ""} onChange={(event) => props.onChange((event.currentTarget as HTMLSelectElement).value)}>
+        <span class="select"><select {...common} value={typeof value === "string" ? value : ""} onChange={(event) => props.onChange((event.currentTarget as HTMLSelectElement).value)}>
           <option value="">{field.required ? "Choose" : "None"}</option>
           {field.values?.map((entry) => (
             <option key={entry} value={entry}>
               {entry}
             </option>
           ))}
-        </select>
+        </select></span>
       )}
       <span class="palette-help" id={`${id}-help`}>
         {field.help}

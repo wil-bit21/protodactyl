@@ -1,4 +1,5 @@
 import { useState } from "preact/hooks";
+import { Icon } from "../icons";
 import { select } from "../store";
 import { findNode, type LayoutNode } from "./geometry";
 import "./render-warnings.css";
@@ -39,6 +40,7 @@ export function RenderWarnings(props: { items: string[]; root: LayoutNode | null
   return (
     <div class="render-warnings" role="status" aria-label="Warnings about this drawing" data-testid="render-warnings">
       <button type="button" class="render-warnings-toggle" aria-expanded={open} title={open ? "Fold" : "Show"} data-testid="render-warnings-toggle" onClick={() => setFolded(open ? key : null)}>
+        <Icon name={open ? "chevron-down" : "chevron-right"} size={12} />
         {props.items.length === 1 ? "1 warning" : `${props.items.length} warnings`}
       </button>
       {open && props.items.map((text, index) => {

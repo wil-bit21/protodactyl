@@ -56,9 +56,10 @@
 
 .tokens-table th,
 .tokens-table td {
-  padding: 4px 12px;
+  height: var(--row);
+  padding: 0 12px;
   text-align: left;
-  vertical-align: top;
+  vertical-align: middle;
   border-bottom: 1px solid var(--border);
 }
 
@@ -70,8 +71,6 @@
   color: var(--text-2);
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .token-section th {
@@ -79,16 +78,14 @@
   color: var(--text-2);
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .token-section[aria-current="true"] th {
-  color: var(--accent);
+  color: var(--text);
 }
 
 .token-row[aria-current="true"] {
-  background: var(--bg-raised);
+  background: var(--bg-active);
 }
 
 .token-name-cell {
@@ -176,9 +173,19 @@ textarea.token-input {
   white-space: nowrap;
 }
 
-.token-actions button {
-  height: 24px;
-  color: var(--text-2);
+.token-actions .ghost-icon {
+  opacity: 0;
+}
+
+.token-row:hover .ghost-icon,
+.token-row:focus-within .ghost-icon {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .token-actions .ghost-icon {
+    opacity: 1;
+  }
 }
 
 .token-alert {
@@ -217,7 +224,7 @@ textarea.token-input {
 .ref-file {
   display: block;
   color: var(--text-2);
-  font-size: 10px;
+  font-size: 11px;
   overflow-wrap: anywhere;
 }
 

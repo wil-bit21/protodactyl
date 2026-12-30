@@ -1,3 +1,4 @@
+import { Icon } from "../../icons";
 import { useContext, useRef, useState } from "preact/hooks";
 import { problemsState } from "../../shell/problems";
 import { PhotoPicker } from "../PhotoPicker";
@@ -29,7 +30,7 @@ export function PhotoSource(props: PhotoProps) {
       </div>
       {problem && (
         <div class="prop-error" role="alert" data-testid={`photo-problem-${props.field}`}>
-          <span aria-hidden="true">{"\u2715 "}</span>
+          <Icon name="triangle-alert" size={13} />
           <span class="prop-error-message">{problem.message}</span>
           {problem.hint && <span class="prop-error-hint">{problem.hint}</span>}
         </div>

@@ -1,0 +1,119 @@
+{
+  "description": "Loading list: grey rows of a round picture and two text lines with a light band moving over them; show it in a loading state in place of the list",
+  "params": {
+    "rows": {
+      "kind": "number",
+      "default": 5,
+      "min": 1,
+      "max": 12,
+      "description": "how many rows, 1 to 12"
+    }
+  },
+  "tokens": [
+    "color.surface",
+    "color.surface-container",
+    "radius.full",
+    "radius.sm",
+    "space.md",
+    "space.sm"
+  ],
+  "template": {
+    "id": "skeleton-list",
+    "type": "frame",
+    "name": "Loading list",
+    "layout": {
+      "mode": "column"
+    },
+    "size": {
+      "w": "fill",
+      "h": "hug"
+    },
+    "fill": "{color.surface}",
+    "children": [
+      {
+        "$repeat": "rows",
+        "node": {
+          "id": "row-{item.index}",
+          "type": "frame",
+          "layout": {
+            "mode": "row",
+            "align": "center",
+            "gap": "{space.md}",
+            "padding": [
+              "{space.sm}",
+              "{space.md}",
+              "{space.sm}",
+              "{space.md}"
+            ]
+          },
+          "size": {
+            "w": "fill",
+            "h": "hug",
+            "minH": 72
+          },
+          "children": [
+            {
+              "id": "picture-{item.index}",
+              "type": "frame",
+              "size": {
+                "w": 40,
+                "h": 40
+              },
+              "radius": "{radius.full}",
+              "fill": "{color.surface-container}",
+              "motion": {
+                "loop": {
+                  "type": "shimmer"
+                }
+              }
+            },
+            {
+              "id": "text-{item.index}",
+              "type": "frame",
+              "layout": {
+                "mode": "column",
+                "gap": "{space.sm}"
+              },
+              "size": {
+                "w": "fill",
+                "h": "hug"
+              },
+              "children": [
+                {
+                  "id": "title-{item.index}",
+                  "type": "frame",
+                  "size": {
+                    "w": "fill",
+                    "h": 14
+                  },
+                  "radius": "{radius.sm}",
+                  "fill": "{color.surface-container}",
+                  "motion": {
+                    "loop": {
+                      "type": "shimmer"
+                    }
+                  }
+                },
+                {
+                  "id": "detail-{item.index}",
+                  "type": "frame",
+                  "size": {
+                    "w": 160,
+                    "h": 12
+                  },
+                  "radius": "{radius.sm}",
+                  "fill": "{color.surface-container}",
+                  "motion": {
+                    "loop": {
+                      "type": "shimmer"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

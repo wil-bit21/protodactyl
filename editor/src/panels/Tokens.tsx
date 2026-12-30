@@ -1,3 +1,4 @@
+import { Icon } from "../icons";
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { send, sendPlan, view, type SendResult } from "../ops";
 import { rendererRev } from "../session";
@@ -362,8 +363,8 @@ export function Tokens() {
               )}
             </button>
             {row.kind === "shadow" && !alias && (
-              <button type="button" class="token-mini" data-testid={`token-add-layer-${id}`} title="Add a shadow layer" aria-label={`Add a layer to ${row.path}`} onClick={() => void addLayer(row, mode)}>
-                +
+              <button type="button" class="ghost-icon small" data-testid={`token-add-layer-${id}`} title="Add a shadow layer" aria-label={`Add a layer to ${row.path}`} onClick={() => void addLayer(row, mode)}>
+                <Icon name="plus" size={14} />
               </button>
             )}
           </div>
@@ -398,7 +399,7 @@ export function Tokens() {
               setForm((current) => ({ ...current, path: value }));
             }}
           />
-          <select
+          <span class="select"><select
             data-testid="token-add-type"
             aria-label="New token type"
             value={form.kind}
@@ -409,7 +410,7 @@ export function Tokens() {
                 {kind}
               </option>
             ))}
-          </select>
+          </select></span>
           <input
             class="token-add-value mono"
             data-testid="token-add-value"
@@ -507,14 +508,16 @@ export function Tokens() {
                     <td class="token-actions">
                       <button
                         type="button"
+                        class="ghost-icon small"
+                        title="Rename"
                         data-testid={`token-rename-${row.path}`}
                         aria-label={`Rename ${row.path}`}
                         onClick={() => setRenaming({ path: row.path, text: row.path })}
                       >
-                        Rename
+                        <Icon name="pencil" size={14} />
                       </button>
-                      <button type="button" data-testid={`token-delete-${row.path}`} aria-label={`Delete ${row.path}`} onClick={() => void remove(row.path)}>
-                        Delete
+                      <button type="button" class="ghost-icon small" title="Delete" data-testid={`token-delete-${row.path}`} aria-label={`Delete ${row.path}`} onClick={() => void remove(row.path)}>
+                        <Icon name="trash" size={14} />
                       </button>
                     </td>
                   </tr>

@@ -30,7 +30,7 @@ describe("tools in the palette", () => {
     void run("tool:instance").run();
     expect(componentPickerOpen.value).toBe(true);
     void run("toggle-device-frame").run();
-    expect(deviceFrame.value).toBe(true);
+    expect(deviceFrame.value).toBe(false);
   });
 });
 

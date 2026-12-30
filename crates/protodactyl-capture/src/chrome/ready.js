@@ -10,6 +10,13 @@ async function () {
     parts.push(document.documentElement.scrollWidth + "," + document.documentElement.scrollHeight);
     return parts.join(";");
   };
+  const settle = () => {
+    for (const animation of document.getAnimations()) {
+      if (animation.timeline !== document.timeline) continue;
+      if (animation.effect?.getComputedTiming().endTime === Infinity) animation.cancel();
+      else if (animation.playState === "running" && animation.playbackRate !== 0) animation.finish();
+    }
+  };
   const resources = () => performance.getEntriesByType("resource").length;
   for (;;) {
     if (document.readyState !== "complete" || document.fonts.status !== "loaded") {
@@ -19,9 +26,11 @@ async function () {
     const count = resources();
     await sleep(500);
     if (resources() !== count || document.fonts.status !== "loaded") continue;
+    settle();
     const before = layout();
     await frame();
     await frame();
+    settle();
     if (layout() === before) return true;
   }
 }

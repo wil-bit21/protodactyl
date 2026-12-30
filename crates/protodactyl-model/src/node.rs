@@ -5,6 +5,7 @@ use serde::de::Error as _;
 use serde::{Deserialize, Deserializer, Serialize};
 
 use crate::id::NodeId;
+use crate::motion::Motion;
 use crate::platform::PlatformForm;
 use crate::value::{
     ColorValue, Dim, ImageFit, Paint, SizeValue, TokenRef, ser_num, ser_num_vec, ser_opt_num,
@@ -421,8 +422,10 @@ pub struct Node {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub component: Option<String>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    #[serde(serialize_with = "crate::canonical::ser_in_order")]
     pub variant: BTreeMap<String, serde_json::Value>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    #[serde(serialize_with = "crate::canonical::ser_in_order")]
     pub props: BTreeMap<String, serde_json::Value>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub src: Option<String>,
@@ -467,6 +470,8 @@ pub struct Node {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub safe_area: Vec<Edge>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub motion: Option<Motion>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub compare: Option<CompareOpts>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub notes: Option<String>,
@@ -478,6 +483,7 @@ pub struct Node {
     pub platform: Option<PlatformForm>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     #[schemars(schema_with = "platform_set_schema")]
+    #[serde(serialize_with = "crate::canonical::ser_in_order")]
     pub platform_set: BTreeMap<String, BTreeMap<String, serde_json::Value>>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub children: Vec<Node>,

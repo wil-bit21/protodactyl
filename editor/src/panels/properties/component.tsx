@@ -5,7 +5,8 @@ import { project } from "../../store";
 import { componentIds } from "../components-model";
 import { type ComponentDoc, Panel, type Raw } from "./context";
 import { IconField } from "./icon";
-import { ColorField, CheckField, Section, SelectField, setOf, TextField, unsetOf, ValueField } from "./fields";
+import { openComponentBase } from "../layer-menu";
+import { ActionButton, ColorField, CheckField, Section, SelectField, setOf, TextField, unsetOf, ValueField } from "./fields";
 
 const componentFile = (id: string) => view().file(`components/${id}.json`) as ComponentDoc | null;
 
@@ -39,7 +40,17 @@ export function ComponentSection(props: { component: ComponentDoc | null | undef
   const known = componentIds(project.value?.files).filter((id) => id !== target.component);
   const ids = known.includes(current) ? known : [current, ...known];
   return (
-    <Section title="Component" testid="component">
+    <Section
+      title="Component"
+      testid="component"
+      actions={
+        current && (
+          <ActionButton label="Open component" testid="open-component" onClick={() => openComponentBase(current)}>
+            Open component
+          </ActionButton>
+        )
+      }
+    >
       <SelectField
         field="component"
         label="Component"

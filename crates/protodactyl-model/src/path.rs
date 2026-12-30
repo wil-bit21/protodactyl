@@ -249,10 +249,38 @@ pub fn apply_set<T: Serialize + DeserializeOwned>(
         Some(key) => key.to_string(),
         None => set.keys().cloned().collect::<Vec<_>>().join(", "),
     };
-    Err(ProtodactylError::new(
+    let invalid = ProtodactylError::new(
         ErrorCode::InvalidValue,
         format!("invalid value for \"{named}\": {message}"),
-    ))
+    );
+    Err(match motion_hint(&named, &message) {
+        Some(hint) => invalid.with_hint(hint),
+        None => invalid,
+    })
+}
+
+fn motion_hint(key: &str, message: &str) -> Option<String> {
+    let mut segments = key.split('.').skip_while(|segment| *segment != "motion");
+    segments.next()?;
+    let part = match segments.next() {
+        Some("loop") => ("loop", "spin"),
+        _ => ("enter", "slide-up"),
+    };
+    let whole = format!(
+        "set the whole object, for example motion.{}={{\"type\":\"{}\",\"duration\":300}}",
+        part.0, part.1
+    );
+    if message.contains("missing field `type`") || message.contains("invalid type: string") {
+        return Some(whole);
+    }
+    let mut names = message
+        .strip_prefix("unknown variant ")?
+        .split('`')
+        .skip(1)
+        .step_by(2);
+    let wrong = names.next()?;
+    let near = closest(wrong, names)?;
+    Some(format!("did you mean \"{near}\"?"))
 }
 
 pub(crate) fn explain_scroll_override(

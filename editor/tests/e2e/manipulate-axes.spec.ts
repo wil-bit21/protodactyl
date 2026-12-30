@@ -19,6 +19,7 @@ import {
   watchPosts,
   zoomOf,
   type Post,
+  withoutFrame,
 } from "./support/manipulate";
 
 let server: RunningServer | null = null;
@@ -55,6 +56,7 @@ const STRETCH_Y = "This layer stretches top to bottom. Change its constraint to 
 async function open(page: Page) {
   const posts = watchPosts(page);
   await openLogin(page, url());
+  await withoutFrame(page);
   return posts;
 }
 
@@ -642,7 +644,7 @@ test("a stretched layer dropped into a hidden frame beside its own keeps the wid
   add("hid", "tray", 'layout={"mode":"column"}', 'size={"w":150,"h":50}', "visible=false");
   addRect("moved", "own", ['size={"h":14}', 'position={"x":20,"y":10}', ACROSS]);
   const before = renderedBox(proj(), "moved");
-  await page.setViewportSize({ width: 1440, height: 1500 });
+  await page.setViewportSize({ width: 1440, height: 1600 });
   const posts = await open(page);
   await boxOf(page, "moved");
   await layersDrop(page, "moved", "hid");
@@ -1009,7 +1011,7 @@ test("a Layers drag is abandoned, not written, when the window loses focus", asy
 });
 
 async function leaveRename(page: Page) {
-  await page.getByTestId("layers-panel").locator(".panel-head").click();
+  await page.getByTestId("inspector-tagging").click();
 }
 
 test("leaving the rename box with new text keeps the name", async ({ page }) => {

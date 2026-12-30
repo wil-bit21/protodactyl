@@ -1,11 +1,12 @@
 use std::collections::{BTreeMap, BTreeSet};
 
+use protodactyl_model::motion_text::{enter_text, loop_text, press_text, transition_text};
 use protodactyl_model::{
-    Action, ErrorCode, Node, NodeKind, OverrideOp, Platform, PlatformForm, Project,
+    Action, ErrorCode, Motion, Node, NodeKind, OverrideOp, Platform, PlatformForm, Project,
     ProtodactylError, Result, State,
 };
 use protodactyl_ops::sketch::is_ready_made;
-use serde_json::Value;
+use serde_json::{Value, json};
 
 use crate::commands::init::kit_components;
 
@@ -185,10 +186,50 @@ fn attributes(node: &Node) -> Vec<String> {
     if let Some(edges) = value["safeArea"].as_array() {
         put("safe", edges.iter().map(word).collect::<Vec<_>>().join(","));
     }
+    if let Some(motion) = &node.motion {
+        out.extend(motion_words(motion));
+    }
     if node.visible == Some(false) {
         out.push("hidden".to_string());
     }
     out
+}
+
+fn motion_words(motion: &Motion) -> Vec<String> {
+    [
+        motion
+            .enter
+            .map(|enter| format!("enter={}", enter_text(&enter))),
+        motion
+            .repeat
+            .map(|repeat| format!("loop={}", loop_text(&repeat))),
+        motion
+            .press
+            .map(|press| format!("press={}", press_text(press))),
+    ]
+    .into_iter()
+    .flatten()
+    .collect()
+}
+
+fn changed_words(key: &str, value: &Value) -> Vec<String> {
+    if let Some(part) = key
+        .strip_prefix("motion.")
+        .filter(|part| !part.contains('.'))
+    {
+        if value.is_null() {
+            return vec![format!("{part}=none")];
+        }
+        if let Ok(motion) = serde_json::from_value(json!({ part: value })) {
+            return motion_words(&motion);
+        }
+    }
+    if key == "motion"
+        && let Ok(motion) = serde_json::from_value(value.clone())
+    {
+        return motion_words(&motion);
+    }
+    vec![format!("{key}={}", word(value))]
 }
 
 struct Reader<'a> {
@@ -286,7 +327,7 @@ impl<'a> Reader<'a> {
                     let set: Vec<String> = change
                         .set
                         .iter()
-                        .map(|(key, value)| format!("{key}={}", word(value)))
+                        .flat_map(|(key, value)| changed_words(key, value))
                         .collect();
                     self.lines
                         .push(format!("  ~ {} {}", change.target, set.join(" ")));
@@ -325,6 +366,16 @@ pub(crate) fn links(project: &Project, screen: &str) -> BTreeMap<String, String>
             Action::CloseOverlay => "close".to_string(),
             Action::OpenUrl => link.url.clone().unwrap_or_default(),
             Action::SetState => format!("state:{}", link.state.clone().unwrap_or_default()),
+        };
+        let transition = link.transition.as_ref().map(transition_text);
+        let usual = match link.action {
+            Action::Navigate => "push:250",
+            Action::SetState => "smart:250",
+            _ => "",
+        };
+        let target = match transition.filter(|written| written != usual) {
+            Some(written) => format!("{target} {written}"),
+            None => target,
         };
         found.insert(node.to_string(), target);
     }

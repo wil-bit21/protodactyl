@@ -1,4 +1,5 @@
 import { getFileBytes } from "./api";
+import type { Box, PlayApi, PlayFrame } from "./panels/player";
 import { notify } from "./store";
 
 export interface WasmRenderResult {
@@ -28,6 +29,17 @@ export interface WasmSession {
   render_component?(id: string, mode: string | null | undefined, scale: number, all: boolean): WasmRenderResult;
   component_layout?(id: string, mode: string | null | undefined, all: boolean): unknown;
   warnings?(): string[];
+  play?(castJson: string, now: number): void;
+  play_frame?(now: number): unknown;
+  play_raster?(id: number): WasmRenderResult | undefined;
+  play_rects?(screen: string, ids: string[]): unknown;
+  play_press?(screen: string, id: string, x: number, y: number, now: number): void;
+  play_release?(now: number): void;
+  play_grab?(x: number, y: number, dx: number, dy: number): boolean;
+  play_drag?(dx: number, dy: number, now: number): void;
+  play_let_go?(vx: number, vy: number, now: number): void;
+  play_wheel?(x: number, y: number, dx: number, dy: number, now: number): boolean;
+  play_close?(): void;
 }
 
 export interface WasmModule {
@@ -85,6 +97,7 @@ export interface Renderer {
   renderComponent?(request: ComponentRequest): RenderImage;
   componentLayout?(request: ComponentLayoutRequest): unknown;
   warnings?(): string[];
+  player?: PlayApi;
   refreshAsset(path: string): Promise<void>;
   removeAsset(path: string): void;
   ready(): boolean;
@@ -244,7 +257,34 @@ export function createRenderer(deps: RendererDeps): Renderer {
     return session;
   };
 
+  const player: PlayApi = {
+    play(cast, now) {
+      const target = active();
+      if (!target.play) throw new Error("this renderer cannot play motion");
+      target.play(JSON.stringify(cast), now);
+    },
+    frame: (now) => (session?.play_frame?.(now) as PlayFrame | null | undefined) ?? null,
+    raster(id) {
+      const result = session?.play_raster?.(id);
+      if (!result) return null;
+      try {
+        return { width: result.width, height: result.height, rgba: result.rgba };
+      } finally {
+        result.free();
+      }
+    },
+    rects: (screen, ids) => (session?.play_rects?.(screen, ids) as Record<string, Box> | undefined) ?? {},
+    press: (screen, id, x, y, now) => session?.play_press?.(screen, id, x, y, now),
+    release: (now) => session?.play_release?.(now),
+    grab: (x, y, dx, dy) => session?.play_grab?.(x, y, dx, dy) ?? false,
+    drag: (dx, dy, now) => session?.play_drag?.(dx, dy, now),
+    letGo: (vx, vy, now) => session?.play_let_go?.(vx, vy, now),
+    wheel: (x, y, dx, dy, now) => session?.play_wheel?.(x, y, dx, dy, now) ?? false,
+    close: () => session?.play_close?.(),
+  };
+
   return {
+    player,
     sync(files, rev, fileRevs) {
       const run = queue.then(() => doSync(files, rev, fileRevs));
       queue = run.catch(() => undefined);

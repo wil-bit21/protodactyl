@@ -9,6 +9,8 @@ mod flow_start;
 pub mod flows;
 pub mod id;
 pub mod manifest;
+pub mod motion;
+pub mod motion_text;
 pub mod node;
 pub mod path;
 pub mod photos;
@@ -42,6 +44,10 @@ pub use flows::{Action, FlowLink, Flows, OverlayPosition, Transition, Transition
 pub use id::{NodeAddress, NodeId, ScreenRef};
 pub use manifest::{
     CaptureConfig, DeviceCaptureConfig, FontDecl, Manifest, RnCaptureConfig, Target, Tolerances,
+};
+pub use motion::{
+    Direction, Easing, EasingName, EnterKind, EnterMotion, LoopKind, LoopMotion, MAX_MOTION_MS,
+    Motion, PressKind,
 };
 pub use node::{
     Align, CompareOpts, Constraints, Edge, Effect, EffectEntry, HConstraint, IdSource,

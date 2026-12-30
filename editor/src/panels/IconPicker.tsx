@@ -1,5 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "preact/hooks";
-import { getIcons, type IconHit } from "../api";
+import { getIcons, namedIcons, type IconHit } from "../api";
 import { trapTab } from "./picker-keys";
 
 export const ICON_DEBOUNCE_MS = 200;
@@ -44,6 +44,20 @@ export const COMMON_ICONS = [
 
 const FIRST_PAGE: IconHit[] = COMMON_ICONS.map((name) => ({ name, tags: [] }));
 
+let commonDrawn: Promise<IconHit[]> | null = null;
+
+function drawnCommon(): Promise<IconHit[]> {
+  commonDrawn ??= namedIcons(COMMON_ICONS).catch((error) => {
+    commonDrawn = null;
+    throw error;
+  });
+  return commonDrawn;
+}
+
+export function Drawing(props: { svg?: string }) {
+  return <span class="icon-drawing" aria-hidden="true" dangerouslySetInnerHTML={{ __html: props.svg ?? "" }} />;
+}
+
 type Phase = { kind: "first" } | { kind: "loading" } | { kind: "ready"; query: string; results: IconHit[] } | { kind: "failed"; message: string };
 
 export interface IconPickerProps {
@@ -62,6 +76,7 @@ export function IconPicker(props: IconPickerProps) {
   const [query, setQuery] = useState("");
   const [phase, setPhase] = useState<Phase>({ kind: "first" });
   const [active, setActive] = useState(0);
+  const [common, setCommon] = useState<IconHit[]>(FIRST_PAGE);
   const root = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const latest = useRef(0);
@@ -70,11 +85,25 @@ export function IconPicker(props: IconPickerProps) {
   searchRef.current = props.search;
   const id = useId();
 
-  const items = phase.kind === "first" ? FIRST_PAGE : phase.kind === "ready" ? phase.results : [];
+  const items = phase.kind === "first" ? common : phase.kind === "ready" ? phase.results : [];
   const activeIndex = Math.min(active, Math.max(0, items.length - 1));
 
   useLayoutEffect(() => {
     input.current?.focus();
+  }, []);
+
+  useEffect(() => {
+    let live = true;
+    drawnCommon().then(
+      (drawn) => {
+        const found = new Map(drawn.map((hit) => [hit.name, hit.svg]));
+        if (live) setCommon(FIRST_PAGE.map((hit) => ({ ...hit, svg: found.get(hit.name) })));
+      },
+      () => undefined,
+    );
+    return () => {
+      live = false;
+    };
   }, []);
 
   useLayoutEffect(() => {
@@ -206,6 +235,7 @@ export function IconPicker(props: IconPickerProps) {
             onMouseDown={(event) => event.preventDefault()}
             onClick={() => pick(hit)}
           >
+            <Drawing svg={hit.svg} />
             <span class="token-path mono">{hit.name}</span>
             <span class="token-value">{noteOf(hit)}</span>
           </li>

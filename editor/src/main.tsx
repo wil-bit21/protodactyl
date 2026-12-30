@@ -6,8 +6,10 @@ import { App } from "./app";
 import { installHistoryKeys } from "./history";
 import { handleMessage, loadHistory, loadProject, markAuthFailed, setLive, startRouting } from "./store";
 import { startRendererSync } from "./session";
+import { installTheme } from "./theme-mode";
 import { connect, socketUrl } from "./ws";
 
+installTheme();
 startRouting();
 startRendererSync();
 installHistoryKeys();

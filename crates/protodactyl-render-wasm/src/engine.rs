@@ -1,20 +1,24 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
+use std::sync::Arc;
 
 use protodactyl_layout::{LayoutTree, inspect_json, layout_screen};
 use protodactyl_model::{
     Assets, Component, ErrorCode, Manifest, NodeKind, Project, ProtodactylError, ResolvedNode,
-    ResolvedPaint, ResolvedScreen, Result, Screen, ScreenRef, SrcKind, classify_src, photo_key,
-    resolve_screen,
+    ResolvedPaint, ResolvedScreen, Result, Screen, ScreenRef, SrcKind, Trigger, classify_src,
+    photo_key, resolve_screen,
 };
+use protodactyl_motion::Scene;
 use protodactyl_ops::{Op, apply_ops};
 use protodactyl_render::photo::photo_warning_strings;
 use protodactyl_render::{Image, RenderOptions, render_image};
 use protodactyl_text::FontSet;
 use serde_json::{Value, json};
 
+use crate::stage::{Cast, Stage};
+
 #[derive(Default)]
-struct Store {
+pub(crate) struct Store {
     files: BTreeMap<String, Vec<u8>>,
 }
 
@@ -37,6 +41,8 @@ pub struct Engine {
     layout_bytes: usize,
     canonical: Option<BTreeMap<String, Vec<u8>>>,
     warnings: Vec<String>,
+    edition: u64,
+    pub stage: Stage,
 }
 
 pub fn error_value(error: &ProtodactylError) -> Value {
@@ -167,6 +173,8 @@ impl Engine {
             layout_bytes: 0,
             canonical: None,
             warnings: Vec::new(),
+            edition: 0,
+            stage: Stage::default(),
         })
     }
 
@@ -221,6 +229,7 @@ impl Engine {
         if screens.is_empty() {
             return;
         }
+        self.edition += 1;
         let mut freed = 0;
         self.layouts.retain(|key, entry| {
             let keep = !screens.contains(&key.0.as_str());
@@ -381,6 +390,7 @@ impl Engine {
     }
 
     fn clear_layouts(&mut self) {
+        self.edition += 1;
         self.layouts.clear();
         self.layout_bytes = 0;
     }
@@ -427,6 +437,19 @@ impl Engine {
         inspect_json(resolved, tree, None)
     }
 
+    pub fn framed_layout(
+        &mut self,
+        screen: &str,
+        state: Option<&str>,
+        mode: Option<&str>,
+        device: Option<&str>,
+    ) -> Result<Value> {
+        let mut layout = self.layout(screen, state, mode, device)?;
+        let key = self.prepare(screen, state, mode, device)?;
+        layout["frameRadius"] = json!(self.layouts[&key].0.device.frame_radius.unwrap_or(0.0));
+        Ok(layout)
+    }
+
     pub fn render(
         &mut self,
         screen: &str,
@@ -450,6 +473,71 @@ impl Engine {
         fonts.take_warnings();
         self.warnings = photo_warning_strings(resolved);
         Ok(image)
+    }
+
+    pub fn project(&self) -> &Project {
+        &self.project
+    }
+
+    pub fn edition(&self) -> u64 {
+        self.edition
+    }
+
+    fn scene(&mut self, screen: &str, state: Option<&str>, cast: &Cast) -> Result<Arc<Scene>> {
+        let key = self.prepare(screen, state, cast.mode.as_deref(), cast.device.as_deref())?;
+        let (resolved, tree, _) = self.layouts[&key].clone();
+        let touchable = self
+            .project
+            .flows
+            .links
+            .iter()
+            .filter(|link| link.on != Trigger::AfterDelay && link.from.screen.to_string() == screen)
+            .map(|link| {
+                let path: Vec<String> = link.from.path.iter().map(ToString::to_string).collect();
+                path.join("/")
+            })
+            .collect();
+        let fonts = self.fonts.as_mut().expect("fonts ensured");
+        let assets = &self.assets;
+        Scene::build(
+            resolved,
+            tree,
+            cast.scale,
+            touchable,
+            cast.framed,
+            fonts,
+            assets,
+        )
+        .map(Arc::new)
+    }
+
+    pub fn play(&mut self, cast: &Cast, now: f64) -> Result<()> {
+        let edition = self.edition;
+        self.stage.refresh(cast, edition);
+        let mut wanted = vec![(cast.screen.clone(), cast.state.clone())];
+        for overlay in &cast.overlays {
+            wanted.push((overlay.screen.clone(), overlay.state.clone()));
+        }
+        let mut scenes = Vec::new();
+        for (at, (screen, state)) in wanted.into_iter().enumerate() {
+            let key = (screen, state, at == 0);
+            let scene = match self.stage.scene(&key) {
+                Some(scene) => scene,
+                None => {
+                    let cast = Cast {
+                        framed: cast.framed && at == 0,
+                        ..cast.clone()
+                    };
+                    let scene = self.scene(&key.0, key.1.as_deref(), &cast)?;
+                    self.stage.keep(key, scene.clone());
+                    scene
+                }
+            };
+            scenes.push(scene);
+        }
+        self.ensure_fonts()?;
+        let fonts = self.fonts.as_mut().expect("fonts ensured");
+        self.stage.show(scenes, cast, now, fonts, &self.assets)
     }
 
     pub fn component_variants(&self, id: &str) -> Result<Vec<BTreeMap<String, Value>>> {

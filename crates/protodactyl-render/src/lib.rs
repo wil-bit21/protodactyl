@@ -1,6 +1,7 @@
 mod assets;
 mod effects;
 mod frame;
+pub mod layer;
 mod paint;
 pub mod photo;
 pub mod placeholder;
@@ -21,6 +22,7 @@ use protodactyl_model::{
 use protodactyl_text::FontSet;
 use tiny_skia::{Mask, Pixmap, PixmapPaint, Transform};
 
+pub use frame::BEZEL;
 use paint::{DeviceRect, clamp_radii, fill_path, intersect_clip, shader_for, shape_path};
 
 #[derive(Debug, Clone, PartialEq)]

@@ -40,7 +40,7 @@ Coding agents building an app need two things a picture cannot give them:
 1. **Context while building.** The exact structure of each screen: its elements, layout, spacing, color and type tokens, components, states, and how screens connect.
 2. **A way to check their work.** After building, `compare` reports concrete, fixable differences such as "`submit` is 8 px lower than designed" or "`title` uses 18 px, design says 22 px (`type.headline`)". The agent fixes the difference and checks again.
 
-Protodactyl runs entirely on your machine. There is no cloud account, no emulator in the main loop, and no GPU requirement. Mockups are text files that diff cleanly in git, and people review them in a browser tab with `protodactyl serve`.
+Protodactyl runs entirely on your machine. There is no cloud account, no emulator in the main loop, and no GPU requirement. Mockups are text files that diff cleanly in git, and people review them in a browser tab with `protodactyl serve` or in the [desktop app](#desktop-app), the one part that needs a graphics card.
 
 ## From idea to built app
 
@@ -80,7 +80,23 @@ protodactyl flow start home
   <img src="media/app-flows.png" alt="The flow view in the editor, with arrows from the home screen to the dish screen and on to the basket" width="760" />
 </p>
 
-### 3. Review and change
+### 3. Add motion
+
+Screens can move the way the finished app will: screen changes, sheets, staggered lists, loading shimmer, spinners and press feedback. In a sketch it takes a few characters.
+
+```text
+screen home iphone-15
+  scroll pad=16 gap=12 enter=slide-up:300:stagger=50
+    dish-card#ramen ramen "Miso Ramen" "25 min · $12.00" press=scale -> dish expand:350
+```
+
+The preview plays it, and `protodactyl play home/ramen-card` draws the same moments side by side in one picture, so an agent can check them too. `context` gives the builder the same times and curves in the framework's own terms, and `scaffold html` writes them into the pages, switched off for people who ask for reduced motion. `render` and `compare` always show the screen at rest.
+
+<p align="center">
+  <img src="media/app-motion.png" alt="Five moments of a dish card growing into the dish screen, side by side, drawn by the play command" width="860" />
+</p>
+
+### 4. Review and change
 
 `protodactyl serve` opens the editor. It follows the files, so the agent's changes appear while you watch, and edits you make in the browser go into the same files. Press **Preview** in the flow view to tap through the app on a device frame, starting from the screen set with `flow start`, then ask for changes until you are happy.
 
@@ -88,7 +104,7 @@ protodactyl flow start home
   <img src="media/app-preview.png" alt="The preview before and after tapping a dish card: the home screen, then the dish screen" width="600" />
 </p>
 
-### 4. Hand over to the build
+### 5. Hand over to the build
 
 Before writing code, the agent asks for a brief with `protodactyl context <screen> --target web` (or `flutter`, `compose` or `rn`; `protodactyl init --target web` sets a default for the project). It lists every element with its size, spacing, tokens (under the framework's own names), flows and states. Trimmed from a login screen for the web:
 
@@ -100,7 +116,7 @@ Before writing code, the agent asks for a brief with `protodactyl context <scree
 
 For the web the agent does not have to write the pages at all. `protodactyl scaffold html` writes one HTML page for each screen and state, with a shared stylesheet, the tokens and the fonts. The pages match the mockup when they are written, and the agent goes on from there with data and behavior.
 
-### 5. Check what was built
+### 6. Check what was built
 
 `protodactyl compare <screen> --target web` (the same `--target` values as above, or none once the project has a default) captures the running app, lays it over the mockup and lists each difference with a fix hint. Here the built dashboard has a smaller title, a hard-coded button color and tighter card spacing than the design.
 
@@ -160,6 +176,8 @@ Already have a site? `protodactyl import web <screen> --url <page> --device web-
 - **Compare without an emulator.** Captures run through each framework's own test tooling (Flutter, Jetpack Compose, React Native, web), then `protodactyl compare` reports structural and visual differences with fix hints.
 - **Batched, safe edits.** Every change from the CLI or the editor goes through one operation path, with dry runs, revision checks, undo and redo.
 - **Browser editor.** `protodactyl serve` opens a local editor that follows the files and shows what the agent changes as it happens. You can draw, move and resize elements on the canvas, insert snippets, photos and components, edit properties, tokens, states and links, and run commands from the palette (Ctrl+K). Edits share undo and redo with the CLI. The editor also shows compare and import reports. It binds to `127.0.0.1` only.
+- **Motion that matches the app.** Ten screen transitions, entrances, loops, press feedback, scrolling and changes between states play in the preview, and the build brief carries the same times and curves. `protodactyl play` draws them as a film strip.
+- **Light and dark editor.** The editor follows the system theme, or stays on the one you pick.
 - **Bring your own agent.** Protodactyl has no AI inside and never calls a model. Your agent draws through the [skills](skills) or `protodactyl mcp`.
 - **Compare versions.** `protodactyl diff [version]` draws every screen that changed since a git version, before and after, and lists the changed lines.
 - **Share components.** `protodactyl component pull <folder>` copies components from another project with the tokens and files they use, and updates them when run again.
@@ -168,7 +186,7 @@ Already have a site? `protodactyl import web <screen> --url <page> --device web-
 - **Rendering options.** `render --frame` draws the device frame and system UI, `--mode dark` renders the dark tokens, and `render --all` and `compare --all` cover every screen in one run.
 - **Phone and emulator capture.** `compare --source device|emulator` takes the screen from an Android phone or emulator over adb, and `device add --from-adb` makes a matching device profile.
 - **Import existing screens.** `protodactyl import` turns screens an app has already built into draft mockups.
-- **Bundled icons, photos and parts.** Search and export the 2,199 Lucide icons and 54 public-domain photos from the CLI. Eight device profiles, two starter kits (iOS and Material 3) and 13 ready-made snippets are built in.
+- **Bundled icons, photos and parts.** Search and export the 2,199 Lucide icons and 54 public-domain photos from the CLI. Eight device profiles, two starter kits (iOS and Material 3) and 15 ready-made snippets are built in.
 
 ## Benchmarks
 
@@ -237,6 +255,24 @@ The installer downloads a ready-made binary for your system, checks its SHA-256,
 | `PROTODACTYL_DOWNLOAD_URL` | Download from another address, such as a mirror, instead of GitHub releases |
 
 To uninstall, delete the `protodactyl` binary and the `skills/protodactyl*` folders in `~/.claude` and `~/.codex`, and remove the install folder from your PATH: the `export PATH` line the installer added to your shell profile, or the user Path entry on Windows.
+
+### Desktop app
+
+The editor also comes as a native desktop application, for people who would rather not work in a browser tab. It is drawn by the graphics card through [GPUI](https://www.gpui.rs), without a web view, and does what the browser editor does: the Design, Flows, Compare and Import views, the running preview, and the same tools, properties and shortcuts.
+
+Download `protodactyl-desktop` for Windows x86_64, macOS on Apple silicon or Linux x86_64 from the [releases page](https://github.com/wil-bit21/protodactyl/releases/latest), unpack it and start it. It opens on a list of recent projects. A folder on the command line opens that project:
+
+```sh
+protodactyl-desktop path/to/my-app
+```
+
+<p align="center">
+  <img src="media/desktop-app.png" alt="The desktop app on Windows with a food-delivery home screen in a phone frame, a selected title, and its properties on the right" width="860" />
+</p>
+
+Only the desktop app opens other folders, lists recent projects and creates new ones from a starter kit. Only the browser editor has an address you can bookmark that leads back to the same screen and layer.
+
+It works on the same `design/` files as the CLI and follows them in the same way, so an agent's changes appear while you watch. It does not need `protodactyl serve`. The CLI is a separate download, and agents still need it. Neither download is signed yet, so Windows and macOS may ask you to confirm the first start.
 
 ## Agent skills
 
@@ -328,6 +364,7 @@ Colors, spacing, radii and type styles refer to tokens such as `{color.primary}`
 | `protodactyl migrate` | Upgrade design files written by an older version |
 | `protodactyl validate` | Check the project and report errors and warnings |
 | `protodactyl render` | Render a screen, or all screens, to PNG or SVG |
+| `protodactyl play` | Draw a screen opening, or what a tap does, as a film strip |
 | `protodactyl inspect` | Print a screen's node tree or JSON |
 | `protodactyl context` | Build the developer brief for a screen or component |
 | `protodactyl capture` | Capture a built app's screens through its framework's test tooling |
@@ -341,7 +378,7 @@ Colors, spacing, radii and type styles refer to tokens such as `{color.primary}`
 | `protodactyl undo`, `redo`, `history` | Step through recorded changes |
 | `protodactyl icon`, `photo` | Find, show and export bundled icons and photos |
 
-There are 34 commands in all. Run `protodactyl <command> --help` for options. Add `--json` for stable, machine-readable output with error codes.
+There are 35 commands in all. Run `protodactyl <command> --help` for options. Add `--json` for stable, machine-readable output with error codes.
 
 ## Framework adapters
 
@@ -391,6 +428,12 @@ cd ..
 cargo install --path crates/protodactyl-cli --locked
 ```
 
+The desktop app needs only Rust, plus the graphics headers on Linux (the `desktop` job in `.github/workflows/release.yml` lists the packages):
+
+```sh
+cargo run --release -p protodactyl-desktop -- examples/showcase/food
+```
+
 Checks:
 
 ```sh
@@ -399,7 +442,9 @@ cargo clippy --workspace --all-targets --locked -- -D warnings
 cargo test --workspace --locked
 ```
 
-The browser editor has its own tests:
+Add `--exclude protodactyl-desktop` to the last two if you have not touched the desktop app. They finish much sooner, and Linux then needs no graphics headers.
+
+The look of both editors is described in [`DESIGN.md`](DESIGN.md). The browser editor has its own tests:
 
 ```sh
 cd editor
@@ -424,7 +469,7 @@ cd editor
 npm run screenshots
 ```
 
-The workspace is organized as one Rust crate per concern: model, operations, layout, text, renderer (and its wasm build for the editor), icons, context, capture, compare, import, server and CLI. Each framework adapter is a small library in its own language.
+The workspace is organized as one Rust crate per concern: model, operations, layout, text, renderer (and its wasm build for the editor), icons, motion, context, capture, compare, import, server, CLI and desktop app. Each framework adapter is a small library in its own language.
 
 ## Releasing
 
@@ -439,7 +484,7 @@ The tag must match the version in `crates/protodactyl-cli/Cargo.toml`. Running t
 
 ## Status
 
-Protodactyl is in early development at version 0.1.0. The CLI, the renderer, compare, the browser editor and the flow preview are built. The file format, command set and output may change before a stable release. Please pin a commit if you depend on it.
+Protodactyl is in early development at version 0.1.0. The CLI, the renderer, compare, the browser editor, the flow preview with its motion, and the desktop app are built. The desktop app is the newest part and has been used on Windows only so far. The file format, command set and output may change before a stable release. Please pin a commit if you depend on it.
 
 ## Contributing
 
@@ -448,7 +493,8 @@ Issues and pull requests are welcome. Before opening a pull request, run the che
 ## Third-party components
 
 - **Lucide icons** (ISC License), bundled in `crates/protodactyl-icons/data`. See `crates/protodactyl-icons/data/LICENSE`, or run `protodactyl icon license`.
-- **Inter** (SIL Open Font License 1.1), bundled with the renderer, the editor and the Flutter and Compose adapters, and **JetBrains Mono** (SIL Open Font License 1.1), used by the browser editor.
+- **Inter** (SIL Open Font License 1.1), bundled with the renderer, the editor and the Flutter and Compose adapters, **JetBrains Mono** (SIL Open Font License 1.1), used by both editors, and **Geist** (SIL Open Font License 1.1), used by the browser editor and the desktop app.
+- **GPUI** and **gpui-component** (Apache License 2.0), which draw the desktop app.
 
 ## License
 

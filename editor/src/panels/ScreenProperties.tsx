@@ -1,4 +1,5 @@
 import type { ComponentChildren } from "preact";
+import { Icon } from "../icons";
 import { useEffect, useId, useRef, useState } from "preact/hooks";
 import { getApiJson } from "../api";
 import { send, sendPlan, view } from "../ops";
@@ -103,7 +104,7 @@ function Alert(props: { error: Held | undefined; testid: string }) {
   if (!props.error) return null;
   return (
     <div class="prop-error" role="alert" data-testid={props.testid}>
-      <span aria-hidden="true">{"\u2715 "}</span>
+      <Icon name="triangle-alert" size={13} />
       <span class="prop-error-message">{props.error.message}</span>
       {props.error.hint && <span class="prop-error-hint">{props.error.hint}</span>}
     </div>
@@ -212,7 +213,7 @@ export function ScreenProperties(props: { screen: string; state: string | null }
       <div class="node-id mono">{screen}</div>
       {state === null && goneState.value?.screen === screen && (
         <div class="prop-error" role="alert" data-testid="screen-state-gone">
-          <span aria-hidden="true">{"\u2715 "}</span>
+          <Icon name="triangle-alert" size={13} />
           {goneState.value.refused ? (
             <>
               <span class="prop-error-message">{CHANGED_BY_ANOTHER}</span>
@@ -252,7 +253,7 @@ export function ScreenProperties(props: { screen: string; state: string | null }
             </div>
           )}
           {chosen && (
-            <div class="device-facts mono" data-testid="screen-device-facts">
+            <div class="device-facts" data-testid="screen-device-facts">
               {factsOf(chosen)}
             </div>
           )}

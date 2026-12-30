@@ -61,6 +61,18 @@ function plural(count: number, word: string): string {
   return count === 1 ? `${count} ${word}` : `${count} ${word}s`;
 }
 
+export function dateText(created: string): string {
+  const date = new Date(created);
+  if (Number.isNaN(date.getTime())) return created;
+  const two = (value: number) => String(value).padStart(2, "0");
+  return `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())} ${two(date.getHours())}:${two(date.getMinutes())}`;
+}
+
+export function reportName(entry: { dir: string; screen: string | null; state: string | null; created: string | null }): string {
+  const name = entry.screen ? (entry.state && entry.state !== "default" ? `${entry.screen}@${entry.state}` : entry.screen) : entry.dir;
+  return entry.created ? `${name}  ${dateText(entry.created)}` : name;
+}
+
 export function summaryLine(summary: ReportSummary): string {
   return `${summary.pass ? "PASS" : "FAIL"} · ${plural(summary.errors, "error")} · ${plural(summary.warnings, "warning")} · match ${Math.round(summary.matchRate * 100)}% (${summary.matchedById} by id, ${summary.matchedByHeuristic} heuristic, ${summary.missing} missing)`;
 }

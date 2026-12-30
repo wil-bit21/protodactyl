@@ -1,0 +1,42 @@
+[package]
+name = "protodactyl-desktop"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "The Protodactyl editor as a native desktop application"
+
+[[bin]]
+name = "protodactyl-desktop"
+path = "src/main.rs"
+
+[lib]
+name = "protodactyl_desktop"
+path = "src/lib.rs"
+
+[dependencies]
+protodactyl-model = { path = "../protodactyl-model" }
+protodactyl-ops = { path = "../protodactyl-ops" }
+protodactyl-context = { path = "../protodactyl-context" }
+protodactyl-layout = { path = "../protodactyl-layout" }
+protodactyl-text = { path = "../protodactyl-text" }
+protodactyl-render = { path = "../protodactyl-render" }
+protodactyl-icons = { path = "../protodactyl-icons" }
+protodactyl-motion = { path = "../protodactyl-motion" }
+protodactyl-render-wasm = { path = "../protodactyl-render-wasm" }
+protodactyl-photos = { path = "../protodactyl-photos", features = ["bytes"] }
+serde.workspace = true
+serde_json.workspace = true
+resvg.workspace = true
+image.workspace = true
+gpui = "=0.3.0"
+gpui_platform = { version = "=0.3.0", default-features = false, features = ["font-kit", "wayland", "x11", "runtime_shaders"] }
+gpui-component = "=1.2.0"
+notify = { version = "=8.0.0", default-features = false, features = ["macos_fsevent"] }
+futures.workspace = true
+time = { workspace = true, features = ["local-offset"] }
+smallvec = "1"
+
+[dev-dependencies]
+gpui = { version = "=0.3.0", features = ["test-support"] }
+tempfile.workspace = true

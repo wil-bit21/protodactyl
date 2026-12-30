@@ -132,7 +132,7 @@ fn every_snippet_expands_with_defaults() {
 }
 
 #[test]
-fn there_are_thirteen_snippets_with_the_spec_names() {
+fn there_are_fifteen_snippets_with_the_spec_names() {
     assert_eq!(
         snippets::names(),
         [
@@ -145,6 +145,8 @@ fn there_are_thirteen_snippets_with_the_spec_names() {
             "search-bar",
             "sheet",
             "skeleton",
+            "skeleton-list",
+            "spinner",
             "status-pad",
             "tab-bar",
             "text-field",

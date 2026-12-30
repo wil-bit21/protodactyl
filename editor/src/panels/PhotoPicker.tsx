@@ -1,5 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { photos, type PhotoHit, type PhotoPage } from "../api";
+import { Icon } from "../icons";
 import { useHeldFocus } from "./dialog-focus";
 import { trapTab } from "./picker-keys";
 import "./photos.css";
@@ -135,7 +136,7 @@ export function PhotoPicker(props: PhotoPickerProps) {
         <div class="photo-head">
           <h2 id={`${id}-title`}>Choose a photo</h2>
           <button type="button" aria-label="Close" data-testid="photo-picker-close" onClick={props.onClose}>
-            ×
+            <Icon name="x" size={14} />
           </button>
         </div>
         <div class="photo-controls">

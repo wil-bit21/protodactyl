@@ -4,17 +4,18 @@ use protodactyl_layout::{LayoutBox, LayoutTree, layout_screen};
 use protodactyl_model::photos::index as photo_index;
 use protodactyl_model::{
     Action, Align, Assets, Color, Component, DeviceProfile, Edge, ErrorCode, ImageFit, Justify,
-    LayoutMode, NodeAddress, NodeKind, OverlayPosition, OverrideOp, Platform, Presence, Project,
-    ProtodactylError, ResolveOptions, ResolvedEffect, ResolvedNode, ResolvedPaint, ResolvedScreen,
-    Role, ScreenRef, Scroll, SizeSpec, SrcKind, State, StatusBarStyle, TextAlign, Transition,
-    Trigger, classify_src, resolve_component, resolve_screen, resolve_screen_with, ser_num,
-    ser_num_vec,
+    LayoutMode, Motion, NodeAddress, NodeKind, OverlayPosition, OverrideOp, Platform, Presence,
+    Project, ProtodactylError, ResolveOptions, ResolvedEffect, ResolvedNode, ResolvedPaint,
+    ResolvedScreen, Role, ScreenRef, Scroll, SizeSpec, SrcKind, State, StatusBarStyle, TextAlign,
+    Transition, Trigger, classify_src, resolve_component, resolve_screen, resolve_screen_with,
+    ser_num, ser_num_vec,
 };
 use protodactyl_text::FontSet;
 use serde::Serialize;
 use serde_json::{Value, json};
 
 use crate::Result;
+use crate::motion::{MotionBrief, brief, played, settled};
 use crate::naming::{ExportTarget, export_name_with_modes, target_label};
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -23,6 +24,8 @@ pub struct ContextBundle {
     pub access: String,
     pub header: Header,
     pub flows: FlowsSection,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub motion: Option<MotionBrief>,
     pub tree: ContextNode,
     pub components: Vec<ComponentEntry>,
     pub tokens: Vec<ContextToken>,
@@ -205,6 +208,8 @@ pub struct ContextNode {
     pub tag: bool,
     #[serde(skip_serializing_if = "is_false")]
     pub hidden: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub motion: Option<Motion>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub notes: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -767,6 +772,7 @@ fn build_node(
         },
         tag: should_tag(node, is_root, inside_instance),
         hidden,
+        motion: node.motion.map(settled),
         notes: node.notes.clone(),
         platform: node.platform.map(|form| form.key().to_string()),
         children: node
@@ -861,6 +867,9 @@ fn context_fields(node: &ContextNode) -> BTreeMap<String, Value> {
     }
     fields.insert("tag".to_string(), Value::Bool(node.tag));
     fields.insert("hidden".to_string(), Value::Bool(node.hidden));
+    if let Some(motion) = &node.motion {
+        fields.insert("motion".to_string(), enum_json(motion));
+    }
     fields.insert("notes".to_string(), opt_string(&node.notes));
     fields
 }
@@ -1141,8 +1150,10 @@ fn finish(
             &shadow.export,
         ));
     }
+    let motion = brief(target, &tree, &assembly.states, &assembly.flows);
     Ok(ContextBundle {
         access,
+        motion,
         header: assembly.header,
         flows: assembly.flows,
         tree,
@@ -1241,7 +1252,7 @@ fn flows_for(
                 url: link.url.clone(),
                 state: link.state.clone(),
                 position: link.position,
-                transition: link.transition.clone(),
+                transition: played(link),
             });
         }
         if targets_screen {
@@ -1249,7 +1260,7 @@ fn flows_for(
                 from: link.from.to_string(),
                 on: link.on,
                 action: link.action,
-                transition: link.transition.clone(),
+                transition: played(link),
             });
         }
     }

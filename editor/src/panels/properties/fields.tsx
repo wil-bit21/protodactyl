@@ -1,3 +1,5 @@
+import { Icon } from "../../icons";
+import { signal } from "@preact/signals";
 import { type ComponentChildren } from "preact";
 import { useContext, useId, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { type Op } from "../../api";
@@ -319,7 +321,7 @@ export function ResetButton(props: { label: string; testid: string; field?: stri
       data-testid={props.testid}
       onClick={props.onClick}
     >
-      <span aria-hidden="true">{"\u21ba"}</span>
+      <Icon name="rotate-ccw" size={12} />
     </button>
   );
 }
@@ -373,7 +375,7 @@ export function Row(props: RowProps) {
             data-testid={`token-button-${props.field}`}
             onClick={() => setOpen(!open)}
           >
-            <span aria-hidden="true">{"{}"}</span>
+            <Icon name="braces" size={12} />
           </button>
         )}
         {status?.overridden && (
@@ -384,7 +386,7 @@ export function Row(props: RowProps) {
             title={status.resettable ? "Overridden in this state" : `Overridden in this state. Reset the whole ${wholeOf(field)} to change it.`}
             data-testid={`overridden-${props.field}`}
           >
-            {"\u25cf"}
+            <Icon name="swatch-book" size={14} />
           </span>
         )}
         {reset && <ResetButton label={`Reset ${resetFieldOf(field) === field ? props.label.toLowerCase() : resetFieldOf(field)}`} testid={`reset-${props.field}`} field={props.field} onClick={reset} />}
@@ -420,7 +422,7 @@ function AlertBody(props: { error: FieldError; id?: string; testid: string }) {
   const { error } = props;
   return (
     <div class="prop-error" role="alert" id={props.id} data-testid={props.testid}>
-      <span aria-hidden="true">{"\u2715 "}</span>
+      <Icon name="triangle-alert" size={13} />
       <span class="prop-error-message">{error.message}</span>
       {error.hint && <span class="prop-error-hint">{error.hint}</span>}
       {error.path && <span class="prop-error-path mono">at {error.path}</span>}
@@ -578,7 +580,7 @@ export function ValueField(props: ValueFieldProps) {
       ) : (
         <input
           id={id}
-          class="mono"
+          class="value"
           type="text"
           inputMode="decimal"
           autocomplete="off"
@@ -594,7 +596,7 @@ export function ValueField(props: ValueFieldProps) {
           onBlur={draft.onBlur}
         />
       )}
-      {props.suffix && <span class="prop-suffix mono">{props.suffix}</span>}
+      {props.suffix && <span class="prop-suffix">{props.suffix}</span>}
     </Row>
   );
 }
@@ -841,21 +843,37 @@ export function CheckField(props: CheckFieldProps) {
   );
 }
 
+const folded = signal<ReadonlySet<string>>(new Set());
+
+export function openEverySection(): void {
+  folded.value = new Set();
+}
+
+function toggleSection(testid: string): void {
+  const next = new Set(folded.value);
+  if (!next.delete(testid)) next.add(testid);
+  folded.value = next;
+}
+
 export function Section(props: { title: string; testid: string; children: ComponentChildren; actions?: ComponentChildren }) {
   const id = useId();
   const outer = useContext(Panel);
+  const shut = folded.value.has(props.testid);
   const scoped: PanelContext = { ...outer, commit: (field, changes, label) => outer.commit(field, changes, label, props.testid) };
   return (
     <Panel.Provider value={scoped}>
       <section class="props-section" aria-labelledby={id} data-testid={`props-${props.testid}`} onInput={() => outer.clearSection(props.testid)}>
         <div class="props-head">
           <h3 id={id} class="label">
-            {props.title}
+            <button type="button" class="props-fold" aria-expanded={!shut} data-testid={`fold-${props.testid}`} onClick={() => toggleSection(props.testid)}>
+              {props.title}
+              <Icon name={shut ? "chevron-right" : "chevron-down"} size={12} />
+            </button>
           </h3>
           {props.actions && <div class="props-actions">{props.actions}</div>}
         </div>
         <SectionAlert section={props.testid} />
-        {props.children}
+        {!shut && props.children}
       </section>
     </Panel.Provider>
   );

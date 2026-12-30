@@ -51,6 +51,9 @@ opt-level = 2
 [profile.dev.package.protodactyl-render]
 opt-level = 2
 
+[profile.dev.package.protodactyl-motion]
+opt-level = 2
+
 [profile.dev.package.protodactyl-text]
 opt-level = 2
 

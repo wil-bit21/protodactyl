@@ -1,7 +1,7 @@
 .render-warnings {
   position: absolute;
-  top: 48px;
-  left: 8px;
+  top: 54px;
+  left: 10px;
   z-index: 4;
   display: flex;
   flex-direction: column;
@@ -9,7 +9,7 @@
   max-height: 30%;
   overflow: auto;
   background: var(--bg-raised);
-  border: 1px solid var(--warn);
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   font-size: 12px;
 }
@@ -28,17 +28,12 @@
 }
 
 .render-warnings-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   flex: none;
   color: var(--warn);
   text-align: left;
-}
-
-.render-warnings-toggle::before {
-  content: "▸ ";
-}
-
-.render-warnings-toggle[aria-expanded="true"]::before {
-  content: "▾ ";
 }
 
 .render-warning-message {

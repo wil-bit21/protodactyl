@@ -450,7 +450,7 @@ fn flow_link_with_transition_and_bad_transition() {
             "--to",
             "login",
             "--transition",
-            "slide",
+            "slide:fast",
             "--json",
         ])
         .output()

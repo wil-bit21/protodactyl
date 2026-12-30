@@ -1,5 +1,6 @@
 import { useEffect, useState } from "preact/hooks";
 import { activity, dismissError, navigate, project, status, statusHold } from "../store";
+import { Icon } from "../icons";
 import { Activity } from "./Activity";
 import { activityOpen } from "./activity-state";
 import { Problems } from "./ProblemsList";
@@ -28,29 +29,31 @@ export function StatusBar() {
     <footer class="statusbar" data-testid="statusbar">
       {state.live ? (
         <span class="live" data-testid="live-indicator">
-          ● live
+          <span class="dot" aria-hidden="true" />
+          live
         </span>
       ) : (
         <span class="reconnecting" data-testid="live-indicator">
-          {state.authFailed ? "○ disconnected" : "○ reconnecting"}
+          <span class="dot" aria-hidden="true" />
+          {state.authFailed ? "disconnected" : "reconnecting"}
         </span>
       )}
       {state.level === "error" && state.message && (
         <>
-          <span class="sep">·</span>
+          <span class="sep" aria-hidden="true" />
           <span class="error" role="alert" data-testid="status-error">
             {state.message}
           </span>
           {holding && (
             <button class="link dismiss" aria-label="Dismiss this message" title="Dismiss" data-testid="status-error-dismiss" onClick={dismissError}>
-              ✕
+              <Icon name="x" size={12} />
             </button>
           )}
         </>
       )}
       {line && (last || line.message) && (
         <>
-          <span class="sep">·</span>
+          <span class="sep" aria-hidden="true" />
           <span role="status" data-testid="last-activity">
             {line.message ?? "edited"}
             {line.message ? (line.at !== undefined ? ` ${ago(now - line.at)}` : "") : last ? ` ${ago(now - last.time)}` : ""}
@@ -59,7 +62,7 @@ export function StatusBar() {
       )}
       {summary && (
         <>
-          <span class="sep">·</span>
+          <span class="sep" aria-hidden="true" />
           <button
             class="link"
             data-testid="compare-summary"
@@ -69,6 +72,11 @@ export function StatusBar() {
             last compare: {summary}
           </button>
         </>
+      )}
+      {project.value?.folder && (
+        <span class="folder" title={project.value.folder} data-testid="project-folder">
+          <bdi>{project.value.folder}</bdi>
+        </span>
       )}
       <button
         class={`problems-toggle ${tone}`}

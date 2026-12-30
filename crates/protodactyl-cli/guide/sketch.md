@@ -60,7 +60,7 @@ A line without indentation is a statement. Lines indented under it belong to it.
 | `icon <name>` | A 24 by 24 icon. `-filled` at the end of a name fills it: `icon heart-filled`. Names: `protodactyl icon search <word>`. |
 | `img <subject>` | A picture, full width and 160 high unless sized. One word draws a placeholder for that subject; `nature/fern` picks a bundled photo of that category; `photo:<id>` pins one. |
 | `btn "Label"` | The kit's button. `kind=tinted`, `icon=plus`, `hug` for a narrow one. It is full width, but narrow in a `row` that holds other things than buttons. |
-| any component id | That component. Quoted values fill its texts in order, bare words fill its pictures and icons, `name=value` sets one value or variant. One use also takes its own `w`, `h`, `bg`, `border`, `r`, `shadow` and `opacity`; everything else is changed in the component. |
+| any component id | That component. Quoted values fill its texts in order, bare words fill its pictures and icons, `name=value` sets one value or variant. One use also takes its own `w`, `h`, `bg`, `border`, `r`, `shadow`, `opacity`, `enter`, `loop` and `press`; everything else is changed in the component. |
 | `app-bar "Title"` | Top bar with a back button. `action=search` adds an icon at the end. `-> back` links the back button. |
 | `large-title "Title"`, `sheet "Title"`, `toast "Text"` | Ready-made parts. |
 | `search-bar "Placeholder"`, `text-field "Label" "Placeholder"` | Fields. |
@@ -68,7 +68,8 @@ A line without indentation is a statement. Lines indented under it belong to it.
 | `list-row "Title" "Subtitle"` | A list row. `leading=<icon>` or `avatar="Ana Ruiz"`. |
 | `card "Title" "meta"` | A photo card. `category=nature`. |
 | `tab-bar house:Home\|search:Search` | Bottom tabs, each `icon:Label`. `selected=2`. Give the `scroll` above it `pad=0,0,100`. With a `bar` or another part under the `scroll`, the tabs stand below that part instead of over it. |
-| `skeleton`, `keyboard`, `status-pad` | Loading lines, an on-screen keyboard, room for the status bar. |
+| `skeleton`, `skeleton-list rows=5`, `spinner size=28` | Loading lines, a list of rows that shimmer, a spinner that turns. |
+| `keyboard`, `status-pad` | An on-screen keyboard, room for the status bar. |
 
 The first screen element clears the status bar by itself.
 
@@ -87,12 +88,43 @@ Attributes:
 | `border` | `outline-variant` or `outline-variant,2` (color, width). |
 | `opacity`, `lines`, `role`, `fit`, `note` | `opacity=0.5`; `lines=2` cuts text with an ellipsis; `note="…"` is a remark for the builder. |
 | `abs` | `abs=12,8` places it freely from the top left of its parent; a negative number measures from the right or bottom. |
+| `enter`, `loop`, `press` | How it moves: see Motion below. |
 | `safe` | `safe=top,bottom` keeps it clear of the system bars. |
 | a dotted path | Any field of the node, as in `protodactyl schema node`: `layout.rows=2`. |
 
 Flags: `fill` (full width; `h=fill` is full height), `grow` (take the space that is left), `hug`, `center`, `muted` (secondary text color), `scroll`, `clip`, `hidden`, `show`, `strike`, `underline`.
 
-Links: `-> <screen>`, `-> back`, `-> overlay:<screen>`, `-> close`, `-> state:<name>`, `-> https://…` and `-> none` to remove a link.
+Links: `-> <screen>`, `-> back`, `-> overlay:<screen>`, `-> close`, `-> state:<name>`, `-> https://…` and `-> none` to remove a link. A word after the target sets how the change looks: `-> detail push:300`.
+
+## Motion
+
+Give a mockup the motion the finished app will have. Preview plays it, `context` hands it to the builder and `scaffold html` writes it into the pages. `render` and `compare` show everything at rest.
+
+| In the app | In the mockup |
+| --- | --- |
+| Open a detail screen | `-> detail push:300`; the way back plays it in reverse |
+| Full-screen form or player | `-> compose modal:300` |
+| Bottom sheet, dialog, toast | `-> overlay:sheet`; it slides up at the bottom and scales in at the center |
+| Switch tabs | `-> search fade-through:200` (Material) or `-> search instant` (iOS) |
+| Card grows into its detail screen | `-> detail expand:350` |
+| Toggle, expand, select, load | `-> state:on`; what changed moves, resizes and recolors in 250 ms |
+| List appears | `enter=slide-up:300:stagger=50` on the container of the rows |
+| Success mark, badge | `enter=pop` |
+| Loading | `skeleton-list` or `loop=shimmer` on a placeholder block; `spinner` in a button |
+| Press a card or button | `press=scale`, `press=ripple` (Android) or `press=highlight` |
+
+| Part | Form |
+| --- | --- |
+| `enter=` plays once when the screen opens | `<type>[:<ms>[:<easing>]][:delay=<ms>][:stagger=<ms>]`. Types: `fade`, `slide-up`, `slide-down`, `slide-left`, `slide-right`, `scale`, `pop`. With `stagger` the children enter one after the other. |
+| `loop=` repeats | `<type>[:<ms>][:delay=<ms>]`. Types: `spin`, `pulse`, `shimmer`, `bounce`, `blink`, `slide`. |
+| `press=` answers a finger | `ripple`, `highlight`, `scale` or `none`. |
+| after a link target | `<type>[:<ms>[:<easing>[:<direction>]]]`. Types: `instant`, `push`, `slide`, `modal`, `dissolve`, `zoom`, `shared-axis`, `fade-through`, `expand`, `smart`. Direction, for `push`, `slide`, `modal` and `shared-axis`: `left`, `right`, `up`, `down`. |
+
+Easings: `linear`, `ease-in`, `ease-out`, `ease-in-out`, `standard`, `emphasized`, `spring`, `bounce` or four numbers of a cubic Bezier curve, `0.2,0,0,1`. Leave out what you do not need: each type has its own time and easing. A link to a screen is `push` and a link to a state is `smart` when nothing is said. `smart` pairs elements by id, so keep the ids the same in both. `enter=none` and `loop=none` remove motion.
+
+Look at the motion before you hand it over: `protodactyl play home` draws the screen as it opens and `protodactyl play home/card` draws a tap on a linked node, each as one picture of six moments from left to right. `--frames` and `--ms` look closer.
+
+Keep it as quiet as a real app: one entrance for a screen, 150 to 400 ms, and loops only for loading or something live.
 
 ## Layout checks
 

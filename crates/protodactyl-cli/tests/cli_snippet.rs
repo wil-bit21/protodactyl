@@ -5,7 +5,7 @@ use std::path::Path;
 use common::{json_out, protodactyl, read_tree};
 use serde_json::{Value, json};
 
-const SNIPPETS: [&str; 13] = [
+const SNIPPETS: [&str; 15] = [
     "app-bar",
     "card",
     "chip-row",
@@ -15,6 +15,8 @@ const SNIPPETS: [&str; 13] = [
     "search-bar",
     "sheet",
     "skeleton",
+    "skeleton-list",
+    "spinner",
     "status-pad",
     "tab-bar",
     "text-field",
@@ -470,10 +472,23 @@ fn projects_with_other_mode_names_get_one_value_and_a_note() {
 #[test]
 fn every_snippet_inserts_into_a_starter_project_and_renders() {
     let d = project_with_screen("s");
+    let (code, v) = run(d.path(), &["screen", "add", "waiting", "--json"]);
+    assert_eq!(code, 0, "{v}");
+    let (code, v) = run(
+        d.path(),
+        &["node", "set", "waiting/root", "safeArea=top", "--json"],
+    );
+    assert_eq!(code, 0, "{v}");
     for name in SNIPPETS {
+        let screen = match name {
+            "skeleton-list" | "spinner" => "waiting",
+            _ => "s",
+        };
         let (code, v) = run(
             d.path(),
-            &["snippet", "insert", "s", name, "--parent", "root", "--json"],
+            &[
+                "snippet", "insert", screen, name, "--parent", "root", "--json",
+            ],
         );
         assert_eq!(code, 0, "{name}: {v}");
         assert_eq!(v["data"]["addedTokens"], json!([]), "{name}: {v}");

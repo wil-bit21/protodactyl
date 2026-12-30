@@ -4,6 +4,7 @@ import { h, render } from "preact";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LayerRow } from "../../src/panels/LayerRow";
 import { Layers, nodePathOf } from "../../src/panels/Layers";
+import { closeMenu, ContextMenu } from "../../src/shell/ContextMenu";
 import type { LayoutNode } from "../../src/panels/geometry";
 import { currentLayout } from "../../src/panels/layout-state";
 import { dropForRow, mergeHidden, zoneFor } from "../../src/panels/tree";
@@ -147,12 +148,12 @@ describe("drawing the rows again", () => {
 });
 
 describe("layers rows", () => {
-  it("shows the name first and the id in mono after it", () => {
+  it("shows the name first and the id after it", () => {
     mount();
     const label = el("layer-card").querySelector(".layer-label")!;
     expect(label.children[0].textContent).toBe("Card");
     expect(label.children[1].textContent).toBe("card");
-    expect(label.children[1].classList.contains("mono")).toBe(true);
+    expect(label.children[1].classList.contains("name")).toBe(true);
     const plain = el("layer-title").querySelector(".layer-label")!;
     expect(plain.children).toHaveLength(1);
     expect(plain.children[0].textContent).toBe("title");
@@ -630,5 +631,91 @@ describe("row drop rules", () => {
     expect(dropForRow(raw.root, "card", "note", "into")).toMatchObject({ refused: 'cannot move "card" into itself or one of its descendants' });
     expect(dropForRow(raw.root, "title", "email.label", "before")).toMatchObject({ refused: expect.stringContaining(EDIT_THE_COMPONENT) });
     expect(dropForRow(raw.root, "title", "root", "before")).toMatchObject({ refused: expect.any(String) });
+  });
+});
+
+describe("reaching a layer without the mouse, and its menu", () => {
+  const items = () => [...document.querySelectorAll<HTMLButtonElement>('[data-testid="context-menu"] button')].map((item) => `${item.querySelector(".context-label")?.textContent}${item.disabled ? " (off)" : ""}`);
+  const rightClick = (testid: string) => el(testid).dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 5, clientY: 5 }));
+  let menuHost: HTMLElement;
+
+  beforeEach(() => {
+    menuHost = document.createElement("div");
+    document.body.appendChild(menuHost);
+    render(h(ContextMenu, {}), menuHost);
+  });
+
+  afterEach(() => {
+    closeMenu();
+    render(null, menuHost);
+    menuHost.remove();
+  });
+
+  it("opens the parents of a layer selected elsewhere and scrolls to it, but lets a person close them again", async () => {
+    const scrolled = vi.fn();
+    Element.prototype.scrollIntoView = scrolled as unknown as typeof Element.prototype.scrollIntoView;
+    mount();
+    el("layer-card").querySelector<HTMLElement>(".twisty")!.click();
+    await wait(10);
+    expect(host.querySelector('[data-testid="layer-note"]')).toBeNull();
+    selection.value = { ...selection.value, node: "note" };
+    await vi.waitFor(() => {
+      expect(el("layer-note").getAttribute("aria-selected")).toBe("true");
+      expect(scrolled).toHaveBeenCalled();
+    });
+    el("layer-card").querySelector<HTMLElement>(".twisty")!.click();
+    await wait(20);
+    expect(host.querySelector('[data-testid="layer-note"]')).toBeNull();
+  });
+
+  it("renames with F2 and with Enter", async () => {
+    for (const key of ["F2", "Enter"]) {
+      mount();
+      selection.value = { ...selection.value, node: "title" };
+      await wait(10);
+      host.querySelector('[role="tree"]')!.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
+      await vi.waitFor(() => expect(el("layer-name-input")).toBe(document.activeElement));
+      render(null, host);
+      await wait(10);
+    }
+  });
+
+  it("lists what a layer can do, and moves it one place", async () => {
+    mount();
+    rightClick("layer-title");
+    await wait(10);
+    expect(selection.value.node).toBe("title");
+    expect(items()).toEqual(["Duplicate", "Rename", "Change id", "Move earlier (off)", "Move later", "Make component", "Delete"]);
+    document.querySelector<HTMLElement>('[data-testid="menu-later"]')!.click();
+    await wait(10);
+    expect(batchOf().batch).toEqual([{ op: "node.mv", screen: "login", id: "title", parent: "root", index: 1 }]);
+    expect(document.querySelector('[data-testid="context-menu"]')).toBeNull();
+  });
+
+  it("offers the component of an instance, and only that for a layer inside it", async () => {
+    mount();
+    rightClick("layer-email");
+    await wait(10);
+    expect(items()[0]).toBe("Open component");
+    expect(items()).not.toContain("Make component");
+    rightClick("layer-email.label");
+    await wait(10);
+    expect(items()).toEqual(["Open component"]);
+  });
+
+  it("starts the id field from the menu", async () => {
+    mount();
+    rightClick("layer-title");
+    await wait(10);
+    document.querySelector<HTMLElement>('[data-testid="menu-change-id"]')!.click();
+    await vi.waitFor(() => expect((el("layer-id-input") as HTMLInputElement).value).toBe("title"));
+  });
+
+  it("keeps the eye button of the selected row in the tab order", async () => {
+    mount();
+    selection.value = { ...selection.value, node: "title" };
+    await wait(10);
+    expect(el("layer-eye-title").tabIndex).toBe(0);
+    expect(el("layer-eye-card").tabIndex).toBe(-1);
   });
 });

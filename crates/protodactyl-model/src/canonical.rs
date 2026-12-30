@@ -1,7 +1,8 @@
 use std::io;
 
-use serde::Serialize;
 use serde::de::DeserializeOwned;
+use serde::{Serialize, Serializer};
+use serde_json::Value;
 use serde_json::ser::{Formatter, PrettyFormatter};
 
 use crate::error::{ErrorCode, ProtodactylError, Result};
@@ -78,6 +79,33 @@ impl Formatter for CanonicalFormatter {
     fn end_object_value<W: ?Sized + io::Write>(&mut self, writer: &mut W) -> io::Result<()> {
         self.0.end_object_value(writer)
     }
+}
+
+/// Sorts the keys of every object. `serde_json` keeps them sorted by itself, unless another crate in
+/// the build turns on its `preserve_order` feature, and a file must read the same from every build.
+pub(crate) fn in_order(value: Value) -> Value {
+    match value {
+        Value::Object(map) => {
+            let mut pairs: Vec<(String, Value)> = map.into_iter().collect();
+            pairs.sort_by(|a, b| a.0.cmp(&b.0));
+            Value::Object(
+                pairs
+                    .into_iter()
+                    .map(|(key, value)| (key, in_order(value)))
+                    .collect(),
+            )
+        }
+        Value::Array(items) => Value::Array(items.into_iter().map(in_order).collect()),
+        other => other,
+    }
+}
+
+pub(crate) fn ser_in_order<T: Serialize, S: Serializer>(
+    value: &T,
+    serializer: S,
+) -> std::result::Result<S::Ok, S::Error> {
+    let value = serde_json::to_value(value).map_err(serde::ser::Error::custom)?;
+    in_order(value).serialize(serializer)
 }
 
 pub fn to_canonical_bytes<T: Serialize>(v: &T) -> Vec<u8> {

@@ -3,6 +3,7 @@ use wasm_bindgen::Clamped;
 use wasm_bindgen::prelude::*;
 
 use crate::engine::{Engine, error_value, internal_error_value};
+use crate::stage::Cast;
 
 pub fn encode_json(text: &str) -> JsValue {
     match js_sys::JSON::parse(text) {
@@ -101,7 +102,7 @@ impl Session {
         device: Option<String>,
     ) -> Result<JsValue, JsValue> {
         self.engine
-            .layout(screen, state.as_deref(), mode.as_deref(), device.as_deref())
+            .framed_layout(screen, state.as_deref(), mode.as_deref(), device.as_deref())
             .map(|value| to_js(&value))
             .map_err(js_error)
     }
@@ -130,6 +131,76 @@ impl Session {
                 rgba: image.rgba,
             })
             .map_err(js_error)
+    }
+
+    pub fn play(&mut self, cast_json: &str, now: f64) -> Result<(), JsValue> {
+        let cast: Cast = serde_json::from_str(cast_json).map_err(|error| {
+            to_js(&internal_error_value(&format!(
+                "cannot read the preview request: {error}"
+            )))
+        })?;
+        self.engine.play(&cast, now).map_err(js_error)
+    }
+
+    pub fn play_frame(&mut self, now: f64) -> JsValue {
+        let frame = self.engine.stage.frame(now);
+        to_js(&serde_json::to_value(frame).unwrap_or_default())
+    }
+
+    pub fn play_raster(&self, id: u32) -> Option<RenderResult> {
+        let raster = self.engine.stage.raster(id)?;
+        Some(RenderResult {
+            width: raster.pixels.width(),
+            height: raster.pixels.height(),
+            rgba: raster.straight_rgba(),
+        })
+    }
+
+    pub fn play_rects(&self, screen: &str, ids: Vec<String>) -> JsValue {
+        let rects = self.engine.stage.hit_rects(screen, &ids);
+        to_js(&serde_json::to_value(rects).unwrap_or_default())
+    }
+
+    pub fn play_press(&mut self, screen: &str, id: &str, x: f64, y: f64, now: f64) {
+        if let Some(player) = self.engine.stage.player() {
+            player.press(screen, id, (x, y), now);
+        }
+    }
+
+    pub fn play_release(&mut self, now: f64) {
+        if let Some(player) = self.engine.stage.player() {
+            player.release(now);
+        }
+    }
+
+    pub fn play_grab(&mut self, x: f64, y: f64, dx: f64, dy: f64) -> bool {
+        self.engine
+            .stage
+            .player()
+            .is_some_and(|player| player.grab((x, y), (dx, dy)))
+    }
+
+    pub fn play_drag(&mut self, dx: f64, dy: f64, now: f64) {
+        if let Some(player) = self.engine.stage.player() {
+            player.drag((dx, dy), now);
+        }
+    }
+
+    pub fn play_let_go(&mut self, vx: f64, vy: f64, now: f64) {
+        if let Some(player) = self.engine.stage.player() {
+            player.let_go((vx, vy), now);
+        }
+    }
+
+    pub fn play_wheel(&mut self, x: f64, y: f64, dx: f64, dy: f64, now: f64) -> bool {
+        self.engine
+            .stage
+            .player()
+            .is_some_and(|player| player.wheel((x, y), (dx, dy), now))
+    }
+
+    pub fn play_close(&mut self) {
+        self.engine.stage.close();
     }
 
     pub fn component_layout(

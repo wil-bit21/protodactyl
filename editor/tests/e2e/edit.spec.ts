@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { cleanup, copyFixture, runCli, startServer, type RunningServer } from "./support/server";
+import { withoutFrame } from "./support/manipulate";
 
 let server: RunningServer | null = null;
 let project: string | null = null;
@@ -381,6 +382,7 @@ for (const section of sections) {
   test(`${section.name} section writes the file and the canvas, and one undo restores both`, async ({ page }) => {
     section.setup?.();
     await open(page, section.node);
+    if (section.name === "radius") await withoutFrame(page);
     const original = bytes();
     const pixels = await canvasHash(page);
     await section.act(page);
@@ -519,7 +521,7 @@ test("every control of the panel has a name, a visible focus and at least 24 by 
   });
   expect(problems).toEqual([]);
   const sections = await page.locator(".props-section h3").allTextContents();
-  expect(sections).toEqual(["Identity", "Layout", "Scroll", "Size", "Fill", "Stroke", "Radius", "Effects", "Visibility", "Interaction", "Compare", "Details"]);
+  expect(sections).toEqual(["Identity", "Layout", "Scroll", "Size", "Fill", "Stroke", "Radius", "Effects", "Visibility", "Motion", "Interaction", "Compare", "Details"]);
 });
 
 async function thumbHash(target: Page): Promise<string> {

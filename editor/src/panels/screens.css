@@ -1,14 +1,6 @@
 .screens-actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  padding: 8px 12px;
-  border-top: 1px solid var(--border);
-}
-
-.screens-actions .text-button:disabled {
-  color: var(--text-3);
-  cursor: default;
+  gap: 0;
 }
 
 .screens-form {
@@ -56,7 +48,9 @@
 
 .start-tag {
   flex: none;
-  color: var(--accent);
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 500;
 }
 
 .screen-props .screen-name {
@@ -97,7 +91,6 @@
   min-height: calc(var(--input) * 2);
   padding: 6px 8px;
   resize: vertical;
-  font-family: var(--font-mono);
   line-height: 1.4;
 }
 

@@ -20,8 +20,8 @@ const unknownAsset = {
 
 describe("which sections a node shows", () => {
   it("shows Image for an image node and Icon for an icon node, placed after Position", () => {
-    expect(sectionsFor("image", false)).toEqual(["identity", "size", "position", "image", "fill", "stroke", "radius", "effects", "visibility", "interaction", "compare"]);
-    expect(sectionsFor("icon", false)).toEqual(["identity", "size", "position", "icon", "fill", "effects", "visibility", "interaction", "compare"]);
+    expect(sectionsFor("image", false)).toEqual(["identity", "size", "position", "image", "fill", "stroke", "radius", "effects", "visibility", "motion", "interaction", "compare"]);
+    expect(sectionsFor("icon", false)).toEqual(["identity", "size", "position", "icon", "fill", "effects", "visibility", "motion", "interaction", "compare"]);
     expect(sectionsFor("frame", false)).not.toContain("image");
     expect(sectionsFor("frame", false)).not.toContain("icon");
     expect(sectionsFor("text", false)).not.toContain("icon");

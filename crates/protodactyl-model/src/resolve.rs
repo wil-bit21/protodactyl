@@ -10,6 +10,7 @@ use crate::component::Component;
 use crate::devices::DeviceProfile;
 use crate::error::{ErrorCode, ProtodactylError, Result};
 use crate::id::ScreenRef;
+use crate::motion::Motion;
 use crate::node::{
     Align, CompareOpts, Constraints, Edge, Effect, EffectEntry, Justify, LayoutMode, Node,
     NodeKind, Padding, Position, Radius, Role, Scroll, Stroke, StrokeAlign, TextAlign,
@@ -72,6 +73,8 @@ pub struct ResolvedNode {
     pub component: Option<String>,
     pub variant: BTreeMap<String, serde_json::Value>,
     pub compare: Option<CompareOpts>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub motion: Option<Motion>,
     pub tokens: BTreeMap<String, String>,
     #[serde(skip)]
     pub props: BTreeMap<String, Value>,
@@ -1200,6 +1203,9 @@ impl Resolver<'_> {
         if node.opacity.is_some() {
             base.opacity = node.opacity;
         }
+        if let Some(over) = node.motion {
+            base.motion = Some(over.over(base.motion.unwrap_or_default()));
+        }
         if node.fill.is_some() {
             base.fill = node.fill.clone();
         }
@@ -1671,6 +1677,7 @@ impl Resolver<'_> {
             component: node.component.clone(),
             variant: node.variant.clone(),
             compare: node.compare.clone(),
+            motion: node.motion.filter(|motion| !motion.is_empty()),
             tokens,
             props: BTreeMap::new(),
             notes: node.notes.clone(),

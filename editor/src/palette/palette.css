@@ -35,7 +35,7 @@
 
 .palette-input:focus-visible {
   outline: none;
-  border-bottom-color: var(--accent);
+  border-bottom-color: var(--ring);
 }
 
 .palette-input::placeholder {
@@ -50,7 +50,7 @@
 
 .palette-list {
   overflow: auto;
-  padding: 4px 0;
+  padding: 6px;
   min-height: 0;
 }
 
@@ -58,13 +58,14 @@
   display: flex;
   align-items: center;
   gap: var(--space);
-  min-height: var(--row);
-  padding: 0 12px;
+  min-height: 32px;
+  padding: 0 8px;
+  border-radius: var(--radius);
   cursor: pointer;
 }
 
 .palette-item.selected {
-  background: var(--bg-hover);
+  background: var(--bg-active);
 }
 
 .palette-title {
@@ -93,7 +94,6 @@
 .palette-tag {
   margin-left: auto;
   color: var(--text-2);
-  font-family: var(--font-mono);
   font-size: 11px;
 }
 
@@ -205,7 +205,7 @@
 
 .palette-field input::placeholder,
 .palette-field textarea::placeholder {
-  color: var(--text-3);
+  color: var(--text-2);
 }
 
 .palette-field [aria-invalid="true"] {
@@ -252,13 +252,13 @@
 }
 
 .palette-actions .primary {
-  background: var(--accent);
-  color: var(--bg-app);
+  background: var(--primary);
+  color: var(--primary-text);
 }
 
 .palette-actions .primary:hover:not(:disabled) {
-  background: var(--accent);
-  filter: brightness(1.1);
+  background: var(--primary);
+  opacity: 0.88;
 }
 
 .palette-keys {

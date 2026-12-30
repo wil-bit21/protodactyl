@@ -9,7 +9,14 @@
 
 ## Flows
 
-- Outgoing: `submit` on `tap` → navigate to `home` (push, 250 ms)
+- Outgoing: `submit` on `tap` → navigate to `home` (push, 250 ms, emphasized)
+
+## Motion
+
+Move like the mockup does, with these times and curves; stay still when the system asks for reduced motion.
+
+- Easing: `emphasized` = `Cubic(0.05, 0.7, 0.1, 1)`
+- Screens: `push` the new screen slides in from the right over the old one, which moves 30% as far (`CupertinoPageRoute`).
 
 ## Layout
 

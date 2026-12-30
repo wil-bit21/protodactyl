@@ -1,3 +1,4 @@
+import { Icon } from "../icons";
 import { openComponent } from "../store";
 import { canvasAlert, layersAlert, showAlert, type Place } from "../tools/tool-state";
 import { EDIT_THE_COMPONENT } from "../tools/drop";
@@ -32,7 +33,7 @@ export function CanvasAlert(props: { place: Place }) {
         </button>
       )}
       <button type="button" class="tool-alert-dismiss" aria-label="Dismiss" data-testid={`${prefix}-alert-dismiss`} onClick={() => showAlert(props.place, null)}>
-        ×
+        <Icon name="x" size={14} />
       </button>
     </div>
   );

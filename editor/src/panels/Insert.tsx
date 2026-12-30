@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { actionAvailable, NOT_AVAILABLE_HERE } from "../edit-target";
+import { Icon } from "../icons";
 import { selection } from "../store";
 import { insertIcon, insertImage, insertSnippet, listSnippets, type SnippetInfo } from "../tools/instance";
 import { insertPhoto } from "../tools/photo";
@@ -79,6 +80,7 @@ export function InsertMenu() {
           setOpen(!open);
         }}
       >
+        <Icon name="plus" size={14} />
         Insert
       </button>
       {open && form && (
@@ -140,7 +142,7 @@ export function InsertMenu() {
                 </button>
                 {snippet.choices.length > 0 && (
                   <button type="button" role="menuitem" class="snippet-options" aria-label={`Options of ${snippet.name}`} title="Choose its platform and options first" data-testid={`snippet-options-${snippet.name}`} onClick={() => setForm(snippet)}>
-                    …
+                    <Icon name="ellipsis" size={14} />
                   </button>
                 )}
               </div>
@@ -149,37 +151,40 @@ export function InsertMenu() {
           <button
             type="button"
             role="menuitem"
-            class="tool-menu-item"
+            class="tool-menu-item with-icon"
             data-testid="insert-icon"
             onClick={() => {
               setOpen(false);
               setIcons(true);
             }}
           >
-            Icon…
+            <Icon name="star" size={14} />
+            Icon
           </button>
           <button
             type="button"
             role="menuitem"
-            class="tool-menu-item"
+            class="tool-menu-item with-icon"
             data-testid="insert-photo"
             onClick={() => {
               close();
               setPhotos(true);
             }}
           >
-            Photo…
+            <Icon name="image" size={14} />
+            Photo
           </button>
           <button
             type="button"
             role="menuitem"
-            class="tool-menu-item"
+            class="tool-menu-item with-icon"
             data-testid="insert-image"
             onClick={() => {
               close();
               void insertImage();
             }}
           >
+            <Icon name="square" size={14} />
             Image placeholder
           </button>
         </div>

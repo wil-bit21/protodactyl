@@ -1,0 +1,17 @@
+[package]
+name = "protodactyl-motion"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+protodactyl-model = { path = "../protodactyl-model" }
+protodactyl-text = { path = "../protodactyl-text" }
+protodactyl-layout = { path = "../protodactyl-layout" }
+protodactyl-render = { path = "../protodactyl-render" }
+serde.workspace = true
+tiny-skia.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

@@ -307,7 +307,7 @@ export function Annotations(props: { screen: string; node: string | null; list: 
 
   return (
     <section class="inspector-section" data-testid="inspector-annotations">
-      <div class="label">Annotations</div>
+      <div class="props-head"><h3 class="label">Annotations</h3></div>
       {shown.length === 0 && <div class="empty-line">None</div>}
       {shown.map((entry, index) => (
         <div class="annotation" key={`${entry.target}-${index}`} data-testid="annotation">
@@ -446,14 +446,14 @@ export function Inspector() {
       <Annotations screen={current.screen} node={node?.id ?? null} list={rawScreen?.annotations ?? []} />
       {!hasTarget && (
         <section class="inspector-section" data-testid="inspector-no-target">
-          <div class="label">No target framework</div>
+          <div class="props-head"><h3 class="label">No target framework</h3></div>
           <div class="hint">Set one to see how to tag this layer in your code: flutter, compose, rn or web.</div>
           <div class="mono hint">{'protodactyl config set targets=["web"]'}</div>
         </section>
       )}
       {hasTarget && tagging && (
         <section class="inspector-section" data-testid="inspector-tagging">
-          <div class="label">Tag in {tagging.target}</div>
+          <div class="props-head"><h3 class="label">Tag in {tagging.target}</h3></div>
           <div class="mono hint">{hint}</div>
           {tagging.alternative && <div class="mono hint">{tagging.alternative.replace("<id>", node?.id ?? "<id>")}</div>}
         </section>

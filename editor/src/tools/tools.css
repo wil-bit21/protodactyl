@@ -12,8 +12,8 @@
 }
 
 .tool-btn.active {
-  background: var(--bg-hover);
-  color: var(--text);
+  background: var(--primary);
+  color: var(--primary-text);
 }
 
 .tool-handle {
@@ -107,7 +107,8 @@
   padding: 6px 8px;
   color: var(--error);
   background: var(--bg-raised);
-  border: 1px solid var(--error);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 1px 3px var(--shadow);
   border-radius: var(--radius-lg);
   font-size: 12px;
   overflow-wrap: anywhere;
@@ -183,6 +184,13 @@
   border-color: transparent;
   background: transparent;
   text-align: left;
+}
+
+.tool-menu-item.with-icon {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
 }
 
 .tool-menu-item small {
@@ -268,8 +276,9 @@
 .layer-row .layer-label .layer-title {
   overflow: hidden;
   text-overflow: ellipsis;
+  flex: 0 1 auto;
   color: var(--text);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .layer-row .layer-label .name {
@@ -279,17 +288,35 @@
 }
 
 .layer-row .layer-label .layer-title + .name {
+  flex-shrink: 1000;
   color: var(--text-2);
+  font-size: 12px;
 }
 
 .layer-row .layer-eye {
-  height: 20px;
-  min-width: 20px;
-  padding: 0 4px;
-  border-color: transparent;
-  background: transparent;
+  position: absolute;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  height: 22px;
+  width: 22px;
+  padding: 0;
   color: var(--text-2);
-  font-size: 11px;
+  opacity: 0;
+}
+
+.layer-row:hover .layer-eye,
+.layer-row.active .layer-eye,
+.layer-row .layer-eye:focus-visible,
+.layer-row .layer-eye[aria-pressed="false"] {
+  opacity: 1;
+}
+
+.layer-row:hover,
+.layer-row.active,
+.layer-row.layer-hidden,
+.layer-row:has(.layer-eye:focus-visible) {
+  padding-right: 28px;
 }
 
 .layer-row.layer-hidden .layer-label {

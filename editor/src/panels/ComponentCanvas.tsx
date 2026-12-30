@@ -1,5 +1,6 @@
 import { signal } from "@preact/signals";
 import { useLayoutEffect, useState } from "preact/hooks";
+import { Icon } from "../icons";
 import { renderer as defaultRenderer, type RenderImage, type Renderer } from "../renderer";
 import { assetRev, rendererRev } from "../session";
 import { modesOf } from "../shell/TopBar";
@@ -91,7 +92,7 @@ export function VariantCells(props: { layout: ComponentLayout }) {
       <div class="variant-labels">
         {boxes.map((box, index) =>
           box ? (
-            <div key={index} class="variant-label mono" data-testid={`variant-label-${index}`} style={labelStyle(box, metrics)}>
+            <div key={index} class="variant-label" data-testid={`variant-label-${index}`} style={labelStyle(box, metrics)}>
               {parts[index].map((part) => (
                 <div key={part} class="variant-label-line">
                   {part}
@@ -218,12 +219,13 @@ export function ComponentCanvas(props: { renderer?: Renderer }) {
         toolbar={
           <div class="canvas-toolbar">
             <button type="button" data-testid="component-back" title="Back to screens" onClick={() => navigate({ view: "screen", dir: null })}>
+              <Icon name="arrow-left" size={14} />
               Screens
             </button>
             <button type="button" data-testid="component-mode-toggle" title="Light and dark (M)" disabled={modes.length < 2} onClick={toggleMode}>
-              ◐
+              <Icon name="contrast" size={15} />
             </button>
-            <span class="component-title mono" data-testid="component-title">
+            <span class="component-title" data-testid="component-title">
               {id}
             </span>
             {constants && (

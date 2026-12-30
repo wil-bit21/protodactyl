@@ -8,6 +8,8 @@ export interface ThumbRequest {
   screen: string;
   state: string | null;
   scale?: number;
+  mode?: string | null;
+  device?: string | null;
 }
 
 export interface ThumbImage extends RenderImage {
@@ -40,7 +42,7 @@ export function createThumbCache(target: () => Renderer, scale = 0.25, settled: 
         await new Promise((resolve) => setTimeout(resolve, 0));
         let image: ThumbImage | null = null;
         try {
-          const wanted = { screen: request.screen, state: request.state };
+          const wanted = { screen: request.screen, state: request.state, ...(request.mode ? { mode: request.mode } : {}), ...(request.device ? { device: request.device } : {}) };
           const rendered = target().render({ ...wanted, scale: request.scale ?? scale });
           const layout = target().layout(wanted) as { mode?: string } | null;
           image = { width: rendered.width, height: rendered.height, rgba: rendered.rgba, backdrop: backdropFor(layout?.mode) };

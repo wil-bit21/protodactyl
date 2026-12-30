@@ -5,7 +5,7 @@ export type ToolName = "select" | "frame" | "rect" | "ellipse" | "text" | "insta
 
 export const activeTool = signal<ToolName>("select");
 
-export const deviceFrame = signal(false);
+export const deviceFrame = signal(true);
 
 export const pendingComponent = signal<string | null>(null);
 
@@ -37,7 +37,7 @@ export function showAlert(place: Place, alert: AlertState | null): void {
 
 export function resetTools(): void {
   activeTool.value = "select";
-  deviceFrame.value = false;
+  deviceFrame.value = true;
   pendingComponent.value = null;
   componentPickerOpen.value = false;
   canvasAlert.value = null;

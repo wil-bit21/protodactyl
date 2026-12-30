@@ -201,7 +201,7 @@ test("a duplicate in a free frame lies beside its original, and one undo takes i
   const zoom = await zoomOf(page);
   await page.keyboard.press("Control+d");
   await expect.poll(() => nodeIn(proj(), "dot-copy")?.position).toEqual({ x: 28, y: 28 });
-  await expect(page.getByTestId("inspector-id")).toHaveText("dot");
+  await expect(page.getByTestId("inspector-id")).toHaveText("dot-copy");
   const copy = await boxOf(page, "dot-copy");
   expect(copy.x - dot.x).toBeCloseTo(8 * zoom, 0);
   await page.keyboard.press("Control+z");

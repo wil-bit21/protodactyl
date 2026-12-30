@@ -1,12 +1,13 @@
 use std::collections::{BTreeMap, BTreeSet};
 
+use protodactyl_model::motion_text::{parse_enter, parse_loop, parse_press, parse_transition};
 use protodactyl_model::path::{apply_set, parse_cli_value};
 use protodactyl_model::schema::FileKind;
 use protodactyl_model::suggest::closest;
 use protodactyl_model::{
     Action, Align, Component, Edge, ErrorCode, LayoutMode, Node, NodeAddress, NodeId, NodeKind,
     Padding, Platform, Project, PropDef, PropType, ProtodactylError, Result, Screen, SizeValue,
-    State, TokenType, Transition, TransitionType, Trigger, icon_exists, suggest_icon,
+    State, TokenType, Trigger, icon_exists, suggest_icon,
 };
 use protodactyl_model::{Override, OverrideOp};
 use serde_json::{Value, json};
@@ -38,10 +39,10 @@ const FLAGS: [&str; 11] = [
     "strike",
     "underline",
 ];
-const KEYS: [&str; 30] = [
+const KEYS: [&str; 33] = [
     "w", "h", "minw", "maxw", "minh", "maxh", "pad", "gap", "align", "justify", "cols", "bg",
     "color", "r", "shadow", "border", "opacity", "scroll", "safe", "lines", "role", "src", "text",
-    "style", "abs", "mode", "note", "icon", "fit", "name",
+    "style", "abs", "mode", "note", "icon", "fit", "name", "enter", "loop", "press",
 ];
 const INSIDE_ONLY: [&str; 13] = [
     "color", "pad", "gap", "align", "justify", "cols", "mode", "lines", "text", "style", "src",
@@ -427,6 +428,10 @@ impl Sketcher {
                 ("maxLines".to_string(), parse_cli_value(raw)),
                 ("overflow".to_string(), json!("ellipsis")),
             ]),
+            "enter" | "loop" if raw == "none" => one(&format!("motion.{key}"), Value::Null),
+            "enter" => one("motion.enter", json!(parse_enter(raw)?)),
+            "loop" => one("motion.loop", json!(parse_loop(raw)?)),
+            "press" => one("motion.press", json!(parse_press(raw)?)),
             "role" => one("role", json!(raw)),
             "fit" => one("fit", json!(raw)),
             "name" => one("name", json!(raw)),
@@ -576,7 +581,7 @@ impl Sketcher {
                         component.id.as_str()
                     ))
                     .with_hint(format!(
-                        "set it inside `edit {}`; one use takes its own texts, w, h, bg, border, r, shadow and opacity",
+                        "set it inside `edit {}`; one use takes its own texts, w, h, bg, border, r, shadow, opacity, enter, loop and press",
                         component.id
                     )));
                 }
@@ -1231,11 +1236,17 @@ impl Sketcher {
     fn link(&mut self, screen: &str, links: Vec<(String, Vec<Word>, usize)>) -> Result<()> {
         for (node, words, number) in links {
             let raw = words.iter().map(|w| w.text.as_str()).collect::<Vec<_>>();
-            let [target] = raw.as_slice() else {
-                return Err(invalid(format!(
-                    "line {number}: -> takes one target at the end of the line"
-                ))
-                .with_hint("for example -> dish, -> back, -> state:empty or -> overlay:cart"));
+            let (target, written) = match raw.as_slice() {
+                [target] => (target, None),
+                [target, transition] if *target != "none" => (target, Some(*transition)),
+                _ => {
+                    return Err(invalid(format!(
+                        "line {number}: -> takes one target and at most one transition at the end of the line"
+                    ))
+                    .with_hint(
+                        "for example -> dish, -> dish modal:350, -> back, -> state:empty or -> overlay:cart",
+                    ));
+                }
             };
             let from = NodeAddress::parse(&format!("{screen}/{node}"))?;
             let on = Trigger::Tap;
@@ -1253,10 +1264,25 @@ impl Sketcher {
                 _ if *target == "close" => (Action::CloseOverlay, None, None, None),
                 _ => (Action::Navigate, Some(target.to_string()), None, None),
             };
-            let transition = (action == Action::Navigate).then_some(Transition {
-                r#type: TransitionType::Push,
-                duration: 250,
-            });
+            if written.is_some() && action == Action::OpenUrl {
+                return Err(invalid(format!(
+                    "line {number}: a link to an address has no transition"
+                ))
+                .with_hint("remove what follows the address"));
+            }
+            let usual = match action {
+                Action::Navigate => Some("push"),
+                Action::SetState => Some("smart"),
+                _ => None,
+            };
+            let transition = written
+                .or(usual)
+                .map(parse_transition)
+                .transpose()
+                .map_err(|mut error| {
+                    error.message = format!("line {number}: {}", error.message);
+                    error
+                })?;
             self.links.push(Op::FlowLink {
                 from,
                 on,
@@ -1959,6 +1985,7 @@ fn set(node: &Node, pairs: Pairs) -> Result<Node> {
             &BTreeMap::from([(path, value)]),
         )?;
     }
+    node.motion = node.motion.filter(|motion| !motion.is_empty());
     Ok(node)
 }
 

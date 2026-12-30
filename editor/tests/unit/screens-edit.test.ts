@@ -19,6 +19,7 @@ import {
 } from "../../src/panels/screens-edit";
 import { CHANGED_BY_ANOTHER } from "../../src/refusal";
 import { refusedState } from "../../src/state-overrides";
+import { ContextMenu } from "../../src/shell/ContextMenu";
 import { project, resetStore, select, selection } from "../../src/store";
 
 const files = vi.hoisted(() => ({}) as Record<string, unknown>);
@@ -145,6 +146,45 @@ describe("Screens panel", () => {
     await wait();
     expect(control("screen-login").textContent).toContain("start");
     expect(control("screen-home").textContent).not.toContain("start");
+  });
+
+  it("opens on the start screen, in its state, when nothing is selected", async () => {
+    project.value = { ...project.value!, screens: { about: { id: "about" }, ...project.value!.screens }, flows: { schema: "protodactyl/1", start: "login@error", links: [] } };
+    select({ screen: null, state: null, node: null });
+    render(null, host);
+    render(h(Screens, {}), host);
+    await vi.waitFor(() => expect(selection.value).toMatchObject({ screen: "login", state: "error" }));
+  });
+
+  it("renames with a double-click and with F2", async () => {
+    control("screen-login").dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
+    await wait();
+    expect((control("screens-rename-input") as HTMLInputElement).value).toBe("login");
+    select({ screen: "home", state: null, node: null });
+    await wait();
+    host.querySelector('[role="listbox"]')!.dispatchEvent(new KeyboardEvent("keydown", { key: "F2", bubbles: true, cancelable: true }));
+    await wait();
+    expect((control("screens-rename-input") as HTMLInputElement).value).toBe("home");
+  });
+
+  it("offers a menu on a screen and on a state, for the row under the pointer", async () => {
+    const menuHost = document.createElement("div");
+    document.body.appendChild(menuHost);
+    render(h(ContextMenu, {}), menuHost);
+    const open = async (testid: string) => {
+      control(testid).dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true }));
+      await wait(10);
+      return [...menuHost.querySelectorAll(".context-label")].map((label) => label.textContent);
+    };
+    expect(await open("screen-home")).toEqual(["Play from here", "Add state", "Rename", "Start here", "Delete"]);
+    expect(selection.value.screen).toBe("home");
+    expect(await open("screen-login")).toEqual(["Play from here", "Add state", "Rename", "Delete"]);
+    expect(await open("state-login@error")).toEqual(["Play from here", "Add state", "Start here", "Delete"]);
+    menuHost.querySelector<HTMLElement>('[data-testid="menu-delete"]')!.click();
+    await wait();
+    expect(sent()[0][0]).toEqual([{ op: "state.rm", screen: "login", state: "error" }]);
+    render(null, menuHost);
+    menuHost.remove();
   });
 
   it("adds a screen with the next free id and selects it", async () => {

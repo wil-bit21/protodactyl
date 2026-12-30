@@ -102,6 +102,7 @@ If you do not know the ids, `protodactyl inspect <screen> --format sketch` print
 - Colors: `primary` `on-primary` `surface` `surface-container` `on-surface` `on-surface-variant` `outline-variant` or `#RRGGBB`. Spacing: numbers or `xs` to `xl`. Radius: numbers, `sm` to `xl` or `full`.
 - Without `#id` an id comes from the quoted text (`add-to-cart`), else from the kind; in a component `name` also finds the element that shows `$name`. Ids are unique in a screen.
 - Links: `-> screen`, `back`, `state:name`, `overlay:screen`, `close`. A link goes on the line that uses a component, never inside the component; draw a part that holds several links, such as a sidebar, on each screen.
+- Motion, as the real app will have it: after a link target `push:300` `modal` `fade-through:200` (tabs) `expand` (card to detail) `instant`, `:spring` to change the easing; links to a state animate by themselves. `enter=slide-up:300:stagger=50` on a list's container, `enter=pop`, `loop=spin|pulse|shimmer`, `press=scale|ripple`. Loading: `skeleton-list`, `spinner`.
 - A sheet or dialog is a screen of its own, drawn over the screen that opens it: `screen add iphone-15 bg=#00000066`, then `spacer`, then `col pad=16 gap=16 bg=surface r=xl`; open it with `-> overlay:add`.
 - Devices: `iphone-15` `pixel-8` `web-mobile` `web-desktop`.
 
@@ -120,6 +121,24 @@ What the request says about the look comes before these rules.
 - `list-row` has a chevron: use it only for rows that open something. A choice is a `row` with `icon square` or `icon circle`.
 - 4 to 8 between things that belong together, 16 to 24 between groups. A subtitle sits right under its title.
 - An empty state is one centered group: a large icon, the message, the button.
+
+## Give it the app's motion
+
+The user runs the mockup in Preview, so it should move like the app will. Add this while drawing, in the same sketch:
+
+| In the app | In the mockup |
+| --- | --- |
+| Open a detail screen | `-> detail push:300`; the way back plays it in reverse |
+| Full-screen form or player | `-> compose modal:300` |
+| Bottom sheet, dialog, toast | `-> overlay:sheet`; it slides up at the bottom and scales in at the center |
+| Switch tabs | `-> search fade-through:200` (Material) or `-> search instant` (iOS) |
+| Card grows into its detail screen | `-> detail expand:350` |
+| Toggle, expand, select, load | `-> state:on`; what changed moves, resizes and recolors in 250 ms |
+| List appears | `enter=slide-up:300:stagger=50` on the container of the rows |
+| Loading | `skeleton-list` or `loop=shimmer` on a placeholder block; `spinner` in a button |
+| Press a card or button | `press=scale`, `press=ripple` (Android) or `press=highlight` |
+
+One entrance for a screen, 150 to 400 ms, loops only for loading or something live. Look at it with `protodactyl play home` (the screen opening) or `protodactyl play home/card` (a tap on a linked node): one picture, six moments from left to right. All other pictures and checks show everything at rest, so motion never causes a finding. All types and easings: the Motion part of `protodactyl guide --topic sketch`.
 
 ## Check, then stop
 

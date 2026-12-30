@@ -56,6 +56,14 @@ describe("tool keys", () => {
     expect(set.calls).toEqual(["remove", "remove", "duplicate", "duplicate", "nudge:-1,0", "nudge:0,8"]);
   });
 
+  it("keeps nudging while an arrow is held and repeats nothing else", () => {
+    const set = actions();
+    expect(handleToolKey(press("ArrowRight", { repeat: true }), set)).toBe(true);
+    expect(handleToolKey(press("Delete", { repeat: true }), set)).toBe(false);
+    expect(handleToolKey(press("d", { ctrlKey: true, repeat: true }), set)).toBe(false);
+    expect(set.calls).toEqual(["nudge:1,0"]);
+  });
+
   it("does nothing to a selection that is not there", () => {
     const set = actions(false);
     expect(handleToolKey(press("Delete"), set)).toBe(false);

@@ -15,6 +15,7 @@ describe("next_free_id", () => {
     expect(copyId(new Set(["email"]), "email")).toBe("email-copy");
     expect(copyId(new Set(["email", "email-copy"]), "email")).toBe("email-copy-2");
     expect(copyId(new Set(["email", "email-copy", "email-copy-2"]), "email")).toBe("email-copy-3");
+    expect(copyId(new Set(["email", "email-copy"]), "email-copy")).toBe("email-copy-2");
   });
 
   it("collects every id under a node", () => {

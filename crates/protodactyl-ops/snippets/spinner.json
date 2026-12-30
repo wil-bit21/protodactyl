@@ -1,0 +1,55 @@
+{
+  "description": "Turning loading indicator: grey spokes on iOS, an arc in the primary color on Android; center it in its parent or put it in a button or row",
+  "params": {
+    "size": {
+      "kind": "number",
+      "default": 28,
+      "min": 12,
+      "max": 96,
+      "description": "width and height, 12 to 96"
+    },
+    "platform": {
+      "kind": "choice",
+      "default": "adaptive",
+      "description": "adaptive draws the iOS form on iOS and web devices and the Material 3 form on Android devices, decided when rendering; ios or android fix one form",
+      "choices": [
+        "adaptive",
+        "ios",
+        "android"
+      ]
+    }
+  },
+  "tokens": [
+    "color.on-surface-variant",
+    "color.primary"
+  ],
+  "template": {
+    "id": "spinner",
+    "type": "icon",
+    "name": "Spinner",
+    "src": {
+      "$switch": "platform",
+      "ios": "loader",
+      "android": "loader-circle"
+    },
+    "size": {
+      "w": "{param.size}",
+      "h": "{param.size}"
+    },
+    "fill": {
+      "$switch": "platform",
+      "ios": "{color.on-surface-variant}",
+      "android": "{color.primary}"
+    },
+    "motion": {
+      "loop": {
+        "type": "spin",
+        "duration": {
+          "$switch": "platform",
+          "ios": 1000,
+          "android": 1300
+        }
+      }
+    }
+  }
+}

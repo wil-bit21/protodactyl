@@ -1,12 +1,17 @@
-import { signal } from "@preact/signals";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "preact/hooks";
-import { renderer as defaultRenderer, type RenderImage, type Renderer } from "../renderer";
+import { Icon } from "../icons";
+import { renderer as defaultRenderer, type Renderer } from "../renderer";
 import { assetRev, rendererRev } from "../session";
+import { switchMode } from "../palette/actions";
+import { motionReduced, toggleMotion } from "../motion-mode";
+import { openMenu } from "../shell/ContextMenu";
 import { navigate, openScreen, project, selection } from "../store";
-import { CanvasView } from "./Canvas";
 import { typingTarget } from "../typing";
 import { Thumb } from "./Screens";
-import { findNode, frameOffset, type LayoutNode, type LayoutResult } from "./geometry";
+import { PreviewStage, type Placed } from "./PreviewStage";
+import { findNode, type LayoutResult } from "./geometry";
+import type { Box } from "./player";
+import { playFrom, playStart, previewOpen, stopPreview } from "./play-state";
 import {
   applyLink,
   arrowOrigin,
@@ -20,14 +25,16 @@ import {
   parseFlows,
   popPreview,
   previewStart,
+  refOf,
   stateOf,
   syncPreview,
   type FlowLink,
   type PreviewState,
+  type Transition,
   type Trigger,
 } from "./flows-model";
 
-export const previewOpen = signal(false);
+export { previewOpen };
 
 const FALLBACK = { w: 240, h: 520 };
 const LABEL_H = 28;
@@ -37,7 +44,7 @@ const ROW_GAP = 24;
 const PAD = 24;
 const LONG_PRESS_MS = 500;
 const SWIPE_PX = 40;
-const FADE_MS = 120;
+const BEZEL = 16;
 const TOAST_MS = 3000;
 
 interface CardBox {
@@ -48,9 +55,9 @@ interface CardBox {
   h: number;
 }
 
-function readLayout(target: Renderer, screen: string): LayoutResult | null {
+function readLayout(target: Renderer, screen: string, mode: string | null, device: string | null): LayoutResult | null {
   try {
-    return target.layout({ screen }) as LayoutResult;
+    return target.layout({ screen, ...(mode ? { mode } : {}), ...(device ? { device } : {}) }) as LayoutResult;
   } catch {
     return null;
   }
@@ -94,6 +101,7 @@ export function labelPoint(from: CardBox, origin: { x: number; y: number }, end:
 function endLabel(link: FlowLink): string {
   if (link.action === "set-state") return `set-state ${link.state ?? ""}`.trim();
   if (link.action === "open-url") return "url";
+  if (link.to && refOf(link.to).state) return `@${refOf(link.to).state}`;
   return link.action;
 }
 
@@ -102,13 +110,15 @@ function FlowMap(props: { renderer: Renderer; fit: boolean }) {
   const revision = rendererRev.value;
   const screens = Object.keys(current?.screens ?? {});
   const flows = parseFlows(current?.flows);
+  const { mode, device } = selection.value;
+  const start = flows.start ? refOf(flows.start) : null;
   const columns = flowLayout(screens, flows);
   const layouts = useMemo(() => {
     const out: Record<string, LayoutResult | null> = {};
     if (revision === null) return out;
-    for (const id of screens) out[id] = readLayout(props.renderer, id);
+    for (const id of screens) out[id] = readLayout(props.renderer, id, mode, device);
     return out;
-  }, [revision, screens.join("|")]);
+  }, [revision, screens.join("|"), mode, device]);
   const sizes: Record<string, { w: number; h: number; scale: number }> = {};
   for (const id of screens) {
     const layout = layouts[id];
@@ -147,7 +157,7 @@ function FlowMap(props: { renderer: Renderer; fit: boolean }) {
     const origin = at
       ? { x: source.x + BORDER + at.x * scale, y: source.y + BORDER + LABEL_H + at.y * scale }
       : { x: source.x + source.w / 2, y: source.y + source.h / 2 };
-    const target = link.to && (link.action === "navigate" || link.action === "overlay") ? byId.get(link.to) : undefined;
+    const target = link.to && (link.action === "navigate" || link.action === "overlay") ? byId.get(refOf(link.to).screen) : undefined;
     if (!target || target.id === source.id) {
       return (
         <g key={index} data-testid={`flow-arrow-${index}`} data-action={link.action}>
@@ -165,6 +175,7 @@ function FlowMap(props: { renderer: Renderer; fit: boolean }) {
         <line class="flow-line" x1={origin.x} y1={origin.y} x2={end.x} y2={end.y} marker-end="url(#flow-head)" />
         <text class="flow-label" x={label.x} y={label.y - 8} text-anchor="middle">
           {link.on}
+          {link.to && refOf(link.to).state ? ` @${refOf(link.to).state}` : ""}
         </text>
       </g>
     );
@@ -184,16 +195,47 @@ function FlowMap(props: { renderer: Renderer; fit: boolean }) {
             data-testid={`flow-card-${card.id}`}
             style={{ left: `${card.x}px`, top: `${card.y}px`, width: `${card.w}px` }}
             onClick={() => open(card.id)}
+            onContextMenu={(event) => {
+              event.preventDefault();
+              openMenu({ x: event.clientX, y: event.clientY }, card.id, [
+                { id: "play", label: "Play from here", icon: "play", run: () => playFrom(card.id) },
+                { id: "open", label: "Open screen", icon: "frame", run: () => open(card.id) },
+              ]);
+            }}
             onKeyDown={(event) => {
-              if (event.key === "Enter") {
+              if (event.key === "Enter" && event.target === event.currentTarget) {
                 event.preventDefault();
                 open(card.id);
+              } else if ((event.key === "p" || event.key === "P") && !event.repeat && !event.ctrlKey && !event.metaKey && !event.altKey) {
+                event.stopPropagation();
+                playFrom(card.id);
               }
             }}
           >
-            <span class="flow-name mono">{card.id}</span>
+            <div class="flow-head-row">
+              <span class="flow-name">{card.id}</span>
+              {start?.screen === card.id && (
+                <span class="start-tag label" data-testid={`flow-start-${card.id}`} title="The flow starts here">
+                  {start.state ? `start @${start.state}` : "start"}
+                </span>
+              )}
+              <button
+                type="button"
+                class="ghost-icon small"
+                aria-label={`Play from ${card.id}`}
+                title="Play from here (P on the focused card)"
+                tabIndex={-1}
+                data-testid={`flow-play-${card.id}`}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  playFrom(card.id);
+                }}
+              >
+                <Icon name="play" size={13} />
+              </button>
+            </div>
             <div class="flow-thumb" style={{ height: `${card.h - LABEL_H - BORDER * 2}px` }}>
-              <Thumb screen={card.id} state={null} scale={thumbScale(card.id)} />
+              <Thumb screen={card.id} state={null} scale={thumbScale(card.id)} mode={mode} device={device} />
             </div>
           </div>
         ))}
@@ -211,19 +253,7 @@ function FlowMap(props: { renderer: Renderer; fit: boolean }) {
   );
 }
 
-function ImageCanvas(props: { image: RenderImage; width: number; height: number; class?: string }) {
-  const ref = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const canvas = ref.current;
-    if (!canvas) return;
-    canvas.width = props.image.width;
-    canvas.height = props.image.height;
-    canvas.getContext("2d")?.putImageData(new ImageData(props.image.rgba as Uint8ClampedArray<ArrayBuffer>, props.image.width, props.image.height), 0, 0);
-  }, [props.image]);
-  return <canvas ref={ref} class={props.class} style={{ width: `${props.width}px`, height: `${props.height}px` }} />;
-}
-
-function Hotspot(props: { testId: string; label: string; box: [number, number, number, number]; dx: number; dy: number; links: FlowLink[]; onFire: (link: FlowLink) => void }) {
+function Hotspot(props: { screen: string; id: string; box: Box; left: number; top: number; links: FlowLink[]; onFire: (link: FlowLink) => void }) {
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const gesture = useRef({ x: 0, fired: false });
   const pick = (trigger: Trigger) => props.links.find((link) => link.on === trigger);
@@ -240,9 +270,11 @@ function Hotspot(props: { testId: string; label: string; box: [number, number, n
   return (
     <button
       class="hotspot"
-      data-testid={props.testId}
-      aria-label={props.label}
-      style={{ left: `${props.dx + props.box[0]}px`, top: `${props.dy + props.box[1]}px`, width: `${props.box[2]}px`, height: `${props.box[3]}px` }}
+      data-testid={`preview-node-${props.screen}-${props.id}`}
+      data-screen={props.screen}
+      data-touch={props.id}
+      aria-label={`${props.screen} ${props.id}`}
+      style={{ left: `${props.box[0] - props.left}px`, top: `${props.box[1] - props.top}px`, width: `${props.box[2]}px`, height: `${props.box[3]}px` }}
       onPointerDown={(event) => {
         gesture.current = { x: event.clientX, fired: false };
         stop();
@@ -271,8 +303,7 @@ function Hotspot(props: { testId: string; label: string; box: [number, number, n
   );
 }
 
-function hotspotsFor(screen: string, root: LayoutNode | null, links: FlowLink[], dx: number, dy: number, onFire: (link: FlowLink) => void) {
-  if (!root) return null;
+function hotspotsFor(screen: string, placed: Placed, links: FlowLink[], left: number, top: number, onFire: (link: FlowLink) => void) {
   const groups = new Map<string, FlowLink[]>();
   for (const link of links) {
     if (linkScreen(link) !== screen || link.on === "after-delay") continue;
@@ -280,82 +311,75 @@ function hotspotsFor(screen: string, root: LayoutNode | null, links: FlowLink[],
     groups.set(id, [...(groups.get(id) ?? []), link]);
   }
   const entries = [...groups]
-    .map(([id, group]) => ({ id, group, node: findNode(root, id) }))
-    .filter((entry): entry is { id: string; group: FlowLink[]; node: LayoutNode } => entry.node !== null)
-    .sort((a, b) => b.node.box[2] * b.node.box[3] - a.node.box[2] * a.node.box[3]);
+    .map(([id, group]) => ({ id, group, box: placed.rect(screen, id) }))
+    .filter((entry): entry is { id: string; group: FlowLink[]; box: Box } => entry.box !== null)
+    .sort((a, b) => b.box[2] * b.box[3] - a.box[2] * a.box[3]);
   return entries.map((entry) => (
-    <Hotspot key={entry.id} testId={`preview-node-${screen}-${entry.id}`} label={`${screen} ${entry.id}`} box={entry.node.box} dx={dx} dy={dy} links={entry.group} onFire={onFire} />
+    <Hotspot key={entry.id} screen={screen} id={entry.id} box={entry.box} left={left} top={top} links={entry.group} onFire={onFire} />
   ));
 }
 
-interface Shot {
-  screen: string;
-  image: RenderImage;
-  layout: LayoutResult;
-  offset: number;
+interface Step {
+  transition: Transition | null;
+  back: boolean;
+  origin: string | null;
 }
 
-function shoot(target: Renderer, screen: string, state: string | null, frame: boolean, ratio: number): Shot {
-  const request = { screen, state, mode: selection.value.mode, device: selection.value.device };
-  const layout = target.layout(request) as LayoutResult;
-  const image = target.render({ ...request, scale: ratio, frame });
-  return { screen, image, layout, offset: frame ? frameOffset(image.width, ratio, layout.width) : 0 };
-}
+const STILL: Step = { transition: null, back: false, origin: null };
 
 function Preview(props: { renderer: Renderer; start: string; links: FlowLink[]; screens: string[] }) {
   const { renderer: target, links, screens } = props;
   const [state, setState] = useState<PreviewState>(() => initialPreview(props.start));
-  const [leaving, setLeaving] = useState<Shot | null>(null);
+  const [failure, setFailure] = useState<string | null>(null);
+  const [round, setRound] = useState(0);
+  const step = useRef<Step>(STILL);
   const revision = rendererRev.value;
   const assets = assetRev.value;
-  const ratio = window.devicePixelRatio || 1;
+  const { mode, device } = selection.value;
   const screen = currentScreen(state);
   const screensKey = screens.join("|");
   const baseState = stateOf(state, screen);
   const overlayKey = state.overlays.map((entry) => `${entry.screen}:${stateOf(state, entry.screen) ?? ""}`).join("|");
 
+  const explain = (error: unknown) => {
+    const detail = error as { code?: string; message?: string };
+    return detail?.message ? `${detail.code ?? "ERROR"}: ${detail.message}` : String(error);
+  };
+
   const result = useMemo(() => {
-    if (revision === null) return { base: null, overlays: [] as Shot[], error: null as string | null };
+    if (revision === null) return { base: null, overlays: [] as LayoutResult[], error: null as string | null };
     try {
-      const base = shoot(target, screen, baseState, true, ratio);
-      const overlays = state.overlays.map((entry) => shoot(target, entry.screen, stateOf(state, entry.screen), false, ratio));
-      return { base, overlays, error: null };
-    } catch (failure) {
-      const detail = failure as { code?: string; message?: string };
-      return { base: null, overlays: [], error: detail?.message ? `${detail.code ?? "ERROR"}: ${detail.message}` : String(failure) };
+      const size = (name: string) => target.layout({ screen: name, state: stateOf(state, name), mode, device }) as LayoutResult;
+      return { base: size(screen), overlays: state.overlays.map((entry) => size(entry.screen)), error: null };
+    } catch (error) {
+      return { base: null, overlays: [], error: explain(error) };
     }
-  }, [revision, assets, screen, baseState, overlayKey, ratio]);
+  }, [revision, assets, screen, baseState, overlayKey, mode, device]);
+  useEffect(() => setFailure(null), [revision, screen, baseState, overlayKey]);
 
-  const previous = useRef<Shot | null>(null);
-  const fade = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(() => {
-    const before = previous.current;
-    previous.current = result.base;
-    if (!before || !result.base || before.screen === result.base.screen) return;
-    setLeaving(before);
-    if (fade.current !== null) clearTimeout(fade.current);
-    fade.current = setTimeout(() => {
-      fade.current = null;
-      setLeaving(null);
-    }, FADE_MS);
-  }, [result.base]);
-  useEffect(
-    () => () => {
-      if (fade.current !== null) clearTimeout(fade.current);
-    },
-    [],
-  );
+  const change = (next: (value: PreviewState) => PreviewState, how: Step = STILL) => {
+    step.current = how;
+    setState(next);
+  };
 
   useEffect(() => {
-    setState((value) => syncPreview(value, screens, props.start));
+    change((value) => syncPreview(value, screens, props.start));
   }, [screensKey, props.start]);
 
+  const fire = (link: FlowLink) =>
+    change((value) => applyLink(value, link, screens), {
+      transition: link.transition ?? null,
+      back: link.action === "back" || link.action === "close-overlay",
+      origin: link.on === "after-delay" ? null : linkNode(link),
+    });
+  const goBack = () => change(popPreview, { ...STILL, back: true });
+
   const delayScreens = [screen, ...state.overlays.map((entry) => entry.screen)];
-  const delayKey = delayScreens.join("|");
+  const delayKey = [...delayScreens, baseState ?? "", overlayKey, round].join("|");
   useEffect(() => {
     const timers = links
       .filter((link) => link.on === "after-delay" && delayScreens.includes(linkScreen(link)))
-      .map((link) => setTimeout(() => setState((value) => applyLink(value, link, screens)), link.delay ?? 1000));
+      .map((link) => setTimeout(() => fire(link), link.delay ?? 1000));
     return () => timers.forEach(clearTimeout);
   }, [delayKey, links, screensKey]);
 
@@ -365,83 +389,112 @@ function Preview(props: { renderer: Renderer; start: string; links: FlowLink[]; 
     return () => clearTimeout(timer);
   }, [state.toast]);
 
-  const fire = (link: FlowLink) => setState((value) => applyLink(value, link, screens));
   const canBack = state.history.length > 1 || state.overlays.length > 0;
   const { base, overlays } = result;
-
-  const stage = base && (
-    <>
-      <div class="preview-base" inert={state.overlays.length > 0} aria-hidden={state.overlays.length > 0 ? "true" : undefined}>
-        {hotspotsFor(screen, base.layout.root, links, base.offset, base.offset, fire)}
-      </div>
-      {state.overlays.length > 0 && <div class="preview-scrim" data-testid="preview-scrim" onClick={() => setState((value) => popPreview(value))} />}
-      {overlays.map((shot, index) => {
-        const entry = state.overlays[index];
-        const rect = overlayRect(entry.position, { w: base.layout.width, h: base.layout.height }, { w: shot.layout.width, h: shot.layout.height }, base.offset);
-        return (
-          <div
-            key={index}
-            class="preview-overlay"
-            data-testid="preview-overlay"
-            data-position={entry.position}
-            data-screen={shot.screen}
-            data-state={stateOf(state, shot.screen) ?? ""}
-            style={{ left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px` }}
-          >
-            <ImageCanvas image={shot.image} width={rect.width} height={rect.height} />
-            {hotspotsFor(shot.screen, shot.layout.root, links, 0, 0, fire)}
-          </div>
-        );
-      })}
-    </>
-  );
+  const api = target.player;
+  const error = result.error ?? failure ?? (api ? null : "This renderer cannot play a preview");
+  const linked = (name: string) => [...new Set(links.filter((link) => linkScreen(link) === name && link.on !== "after-delay").map(linkNode))];
+  const watch = [screen, ...state.overlays.map((entry) => entry.screen)].map((name) => ({ screen: name, ids: linked(name) }));
 
   return (
     <div class="preview" data-testid="preview" data-screen={screen} data-state={baseState ?? ""} data-ready={base ? "true" : "false"} data-overlays={state.overlays.length}>
       <div class="preview-bar">
-        <button data-testid="preview-back" disabled={!canBack} onClick={() => setState((value) => popPreview(value))}>
+        <button class="with-icon" data-testid="preview-back" disabled={!canBack} onClick={goBack}>
+          <Icon name="arrow-left" size={14} />
           Back
         </button>
-        <span class="mono preview-path" data-testid="preview-path">
+        <button
+          class="ghost-icon"
+          data-testid="preview-restart"
+          aria-label="Restart preview"
+          title="Restart preview"
+          onClick={() => {
+            api?.close();
+            setRound((value) => value + 1);
+            change(() => initialPreview(props.start));
+          }}
+        >
+          <Icon name="rotate-ccw" size={14} />
+        </button>
+        <span class="preview-path" data-testid="preview-path">
           {state.history.join(" / ")}
           {baseState ? ` @${baseState}` : ""}
         </span>
         <span class="spacer" />
-        <button data-testid="preview-exit" onClick={() => (previewOpen.value = false)}>
+        <button
+          class={`ghost-icon${motionReduced.value ? " active" : ""}`}
+          aria-label="Reduce motion"
+          aria-pressed={motionReduced.value}
+          title={motionReduced.value ? "Motion is reduced. Click to play animations in full." : "Reduce motion"}
+          data-testid="preview-motion"
+          onClick={toggleMotion}
+        >
+          <Icon name="activity" size={14} />
+        </button>
+        <button data-testid="preview-exit" onClick={stopPreview}>
           Exit preview
         </button>
       </div>
       <div class="preview-body">
-        {leaving && (
-          <div class="preview-layer preview-leaving" aria-hidden="true">
-            <CanvasView image={leaving.image} scale={ratio} offset={leaving.offset} layout={null} selectedId={null} pulseIds={[]} fitKey={`leaving-${leaving.screen}`} onSelect={() => undefined} testPrefix="leaving-" />
-          </div>
+        {base && api && (
+          <PreviewStage
+            key={round}
+            api={api}
+            cast={{
+              screen,
+              state: baseState,
+              overlays: state.overlays.map((entry) => ({ screen: entry.screen, state: stateOf(state, entry.screen), position: entry.position })),
+              mode,
+              device,
+              ...step.current,
+            }}
+            size={{ width: base.width, height: base.height, bezel: BEZEL, radius: base.frameRadius ?? 0 }}
+            revision={`${revision}:${assets}`}
+            watch={watch}
+            onError={(problem) => setFailure(explain(problem))}
+          >
+            {(placed) => (
+              <>
+                <div class="preview-base" inert={state.overlays.length > 0} aria-hidden={state.overlays.length > 0 ? "true" : undefined}>
+                  {hotspotsFor(screen, placed, links, 0, 0, fire)}
+                </div>
+                {state.overlays.length > 0 && <div class="preview-scrim" data-testid="preview-scrim" onClick={goBack} />}
+                {overlays.map((layout, index) => {
+                  const entry = state.overlays[index];
+                  if (!entry) return null;
+                  const rect = overlayRect(entry.position, { w: base.width, h: base.height }, { w: layout.width, h: layout.height }, 0);
+                  const left = rect.left * placed.scale;
+                  const top = rect.top * placed.scale;
+                  return (
+                    <div
+                      key={index}
+                      class="preview-overlay"
+                      data-testid="preview-overlay"
+                      data-position={entry.position}
+                      data-screen={entry.screen}
+                      data-state={stateOf(state, entry.screen) ?? ""}
+                      style={{ left: `${left}px`, top: `${top}px`, width: `${rect.width * placed.scale}px`, height: `${rect.height * placed.scale}px` }}
+                    >
+                      {hotspotsFor(entry.screen, placed, links, left, top, fire)}
+                    </div>
+                  );
+                })}
+              </>
+            )}
+          </PreviewStage>
         )}
-        <div class="preview-layer preview-current" key={screen}>
-          <CanvasView
-            image={base?.image ?? null}
-            scale={ratio}
-            offset={base?.offset ?? 0}
-            layout={null}
-            selectedId={null}
-            pulseIds={[]}
-            fitKey={`${screen}|${base?.image.width ?? 0}`}
-            onSelect={() => undefined}
-            stage={stage}
-          />
-        </div>
-        {result.error && (
-          <div class="canvas-error" data-testid="preview-error">
-            {result.error}
+        {error && (
+          <div class="canvas-error" role="alert" data-testid="preview-error">
+            {error}
           </div>
         )}
         {state.message && (
-          <div class="preview-message mono" role="status" data-testid="preview-message">
+          <div class="preview-message" role="status" data-testid="preview-message">
             {state.message}
           </div>
         )}
         {state.toast && (
-          <div class="preview-toast mono" role="status" data-testid="preview-toast">
+          <div class="preview-toast" role="status" data-testid="preview-toast">
             Open URL: {state.toast}
           </div>
         )}
@@ -456,25 +509,25 @@ export function Flows(props: { renderer?: Renderer }) {
   const flowsKey = JSON.stringify(current?.flows ?? null);
   const flows = useMemo(() => parseFlows(current?.flows), [flowsKey]);
   const screens = Object.keys(current?.screens ?? {});
-  const start = previewStart(screens, flows, selection.value.screen);
+  const wanted = playStart.value;
+  const start = wanted && screens.includes(refOf(wanted).screen) ? wanted : previewStart(screens, flows, selection.value.screen);
   const open = previewOpen.value;
   const [fit, setFit] = useState(false);
 
   useEffect(() => {
     const down = (event: KeyboardEvent) => {
       if (event.ctrlKey || event.metaKey || event.altKey || typingTarget(event.target)) return;
-      if (event.key === "Escape" && previewOpen.value) previewOpen.value = false;
-      else if ((event.key === "p" || event.key === "P") && !event.repeat && start) previewOpen.value = !previewOpen.value;
+      if (event.key === "Escape" && previewOpen.value && !document.querySelector('[role="dialog"], [role="menu"]')) stopPreview();
+      else if ((event.key === "m" || event.key === "M") && !event.repeat) switchMode();
+      else if ((event.key === "p" || event.key === "P") && !event.repeat && start) previewOpen.value ? stopPreview() : (previewOpen.value = true);
     };
     window.addEventListener("keydown", down);
     return () => window.removeEventListener("keydown", down);
   }, [start]);
 
-  useEffect(() => () => {
-    previewOpen.value = false;
-  }, []);
+  useEffect(() => stopPreview, []);
 
-  if (open && start) return <Preview renderer={target} start={start} links={flows.links} screens={screens} />;
+  if (open && start) return <Preview key={wanted ?? ""} renderer={target} start={start} links={flows.links} screens={screens} />;
 
   return (
     <div class="flows" data-testid="flows">

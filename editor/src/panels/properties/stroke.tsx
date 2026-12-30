@@ -43,6 +43,7 @@ export function StrokeSection() {
             label="Width"
             raw={stroke.width}
             min={0}
+            tokenType="dimension"
             set={(value) => setOf("stroke.width", value)}
             unset={resetChanges("stroke.width")}
           />

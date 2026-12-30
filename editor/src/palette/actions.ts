@@ -1,6 +1,11 @@
 import { canRedo, canUndo, redo, undo } from "../history";
 import { activityOpen } from "../shell/activity-state";
 import { problemsOpen } from "../shell/problems";
+import { canvasZoom } from "../canvas-view";
+import { motionReduced, toggleMotion } from "../motion-mode";
+import { leftTab, type LeftTab } from "../panels/left-tab-state";
+import { playFrom } from "../panels/play-state";
+import { chooseTheme, themeChoice, type ThemeChoice } from "../theme-mode";
 import { navigate, openScreen, project, select, selection, view } from "../store";
 
 export interface PaletteAction {
@@ -49,7 +54,7 @@ function modesOf(): string[] {
   return Array.isArray(modes) ? modes.filter((mode): mode is string => typeof mode === "string") : [];
 }
 
-function switchMode(): void {
+export function switchMode(): void {
   const modes = modesOf();
   if (modes.length < 2) return;
   const screen = selection.value.screen ? project.value?.screens[selection.value.screen] : undefined;
@@ -125,6 +130,78 @@ const EDITOR_ACTIONS: PaletteAction[] = [
       problemsOpen.value = true;
     },
   },
+  {
+    id: "play",
+    title: "Play the mockup",
+    group: "view",
+    keywords: ["preview", "prototype", "run", "simulate"],
+    enabled: () => Object.keys(project.value?.screens ?? {}).length > 0,
+    run: () => playFrom(null),
+  },
+  {
+    id: "play-here",
+    title: "Play from this screen",
+    group: "view",
+    keywords: ["preview", "prototype", "run", "simulate"],
+    enabled: () => selection.value.screen !== null,
+    run: () => {
+      const { screen, state } = selection.value;
+      if (screen) playFrom(state ? `${screen}@${state}` : screen);
+    },
+  },
+  {
+    id: "zoom-fit",
+    title: "Zoom to fit",
+    group: "view",
+    keywords: ["canvas", "whole", "reset"],
+    shortcut: "0",
+    enabled: () => canvasZoom.value !== null,
+    run: () => canvasZoom.value?.fit(),
+  },
+  {
+    id: "zoom-actual",
+    title: "Zoom to 100%",
+    group: "view",
+    keywords: ["canvas", "actual size"],
+    shortcut: "1",
+    enabled: () => canvasZoom.value !== null,
+    run: () => canvasZoom.value?.actual(),
+  },
+  {
+    id: "reduce-motion",
+    title: "Reduce motion in the preview",
+    group: "view",
+    keywords: ["animation", "accessibility"],
+    enabled: () => !motionReduced.value,
+    run: toggleMotion,
+  },
+  {
+    id: "full-motion",
+    title: "Play animations in the preview",
+    group: "view",
+    keywords: ["motion", "accessibility"],
+    enabled: () => motionReduced.value,
+    run: toggleMotion,
+  },
+  ...(["layers", "components", "tokens"] as LeftTab[]).map((tab) => ({
+    id: `show-${tab}`,
+    title: `Show ${tab}`,
+    group: "view" as const,
+    keywords: ["panel", "tab", "list"],
+    run: () => {
+      if (tab === "tokens") navigate({ view: "tokens", dir: null });
+      else if (tab === "layers" && (view.value === "tokens" || view.value === "component")) navigate({ view: "screen", dir: null });
+      leftTab.value = tab;
+    },
+  })),
+  ...(["system", "light", "dark"] as ThemeChoice[]).map((choice) => ({
+    id: `theme-${choice}`,
+    title: choice === "system" ? "Editor theme: follow the system" : `Editor theme: ${choice}`,
+    group: "view" as const,
+    keywords: ["appearance", "colors", "mode"],
+    enabled: () => themeChoice.value !== choice,
+    run: () => chooseTheme(choice),
+  })),
 ];
 
 export function registerEditorActions(): () => void {

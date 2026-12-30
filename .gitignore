@@ -32,3 +32,10 @@ coverage/
 *.log
 .env
 .env.*
+
+/.claude/agents/
+/.claude/skills/
+/.claude/settings.local.json
+/.github/agents/
+/.github/skills/
+/skills-polishing/

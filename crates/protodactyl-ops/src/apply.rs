@@ -255,6 +255,7 @@ fn root_node() -> Node {
         clip: None,
         scroll: None,
         safe_area: Vec::new(),
+        motion: None,
         compare: None,
         notes: None,
         imported: None,
@@ -691,6 +692,7 @@ fn node_set(
         None => None,
     };
     let mut updated = apply_set(node, FileKind::Screen, &["root"], &rest)?;
+    updated.motion = updated.motion.filter(|motion| !motion.is_empty());
     if let Some(new_id) = &new_id {
         updated.id = new_id.clone();
     }
@@ -735,12 +737,13 @@ fn node_unset(project: &mut Project, screen: &str, id: &str, keys: &[String]) ->
     for key in keys {
         unset_path(&mut doc, key)?;
     }
-    let updated: Node = serde_json::from_value(doc).map_err(|e| {
+    let mut updated: Node = serde_json::from_value(doc).map_err(|e| {
         ProtodactylError::new(
             ErrorCode::InvalidValue,
             format!("cannot unset {}: {e}", keys.join(", ")),
         )
     })?;
+    updated.motion = updated.motion.filter(|motion| !motion.is_empty());
     let slot = project
         .screen_mut(screen)?
         .root

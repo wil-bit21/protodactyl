@@ -410,7 +410,7 @@ A state can carry its own `statusBar` next to its `overrides`. Write it with `sc
 
 ## Flow links
 
-A flow link says what a gesture on a node does. `from` is `screen/node`. `on` is `tap`, `long-press`, `swipe-left`, `swipe-right` or `after-delay` (with `delay` in ms, `--delay 1500` on the command line). `action` is `navigate`, `back`, `overlay`, `close-overlay`, `open-url` or `set-state`. A `navigate` or `overlay` needs `to` (a screen id). `transition` is `{ "type": "instant" | "push" | "slide" | "dissolve", "duration": ms }`. `flow.start` picks the first screen: the editor's Preview and the prototype open there. The first `flow link` in a project with no start sets it to that link's source screen and says so; change it with `protodactyl flow start <screen>`. `validate` warns `FLOW_START_MISSING` when links exist and no start is set. Command line: `protodactyl flow link home/card-latte --on tap --action navigate --to detail --transition push:250`.
+A flow link says what a gesture on a node does. `from` is `screen/node`. `on` is `tap`, `long-press`, `swipe-left`, `swipe-right` or `after-delay` (with `delay` in ms, `--delay 1500` on the command line). `action` is `navigate`, `back`, `overlay`, `close-overlay`, `open-url` or `set-state`. A `navigate` or `overlay` needs `to` (a screen id). `transition` is `{ "type", "duration": ms, "easing", "direction" }`; the last two are optional and the Motion part of the sketch chapter lists the types. `flow.start` picks the first screen: the editor's Preview and the prototype open there. The first `flow link` in a project with no start sets it to that link's source screen and says so; change it with `protodactyl flow start <screen>`. `validate` warns `FLOW_START_MISSING` when links exist and no start is set. Command line: `protodactyl flow link home/card-latte --on tap --action navigate --to detail --transition push:250`, or with an easing and a direction `--transition push:300:spring:up`.
 
 This block makes a small `detail` screen, which the Replace section below replaces whole, and links to it and back.
 
@@ -446,9 +446,18 @@ This block makes a small `detail` screen, which the Replace section below replac
 ]
 ```
 
+## Motion fields
+
+`motion` on any node says how it moves: `enter` plays once when the screen opens, `loop` repeats, `press` answers a finger. Only `type` is needed; `duration`, `delay` and `stagger` are in ms, at most 10000. The Motion part of the sketch chapter lists every type and easing and what real apps use them for.
+
+- `protodactyl node set home/list 'motion={"enter":{"type":"slide-up","stagger":50}}'` sets it whole, `motion.enter.duration=300` changes one field and `protodactyl node unset home/list motion.loop` removes a part. A part must exist before one of its fields can be set.
+- States, `platformSet` and component uses can change motion like any other field: `"set": { "motion.loop": { "type": "pulse" } }`.
+- A link without `transition` plays `push` for a screen and `smart` for a state. `back` reverses the way in.
+- `validate` warns `MOTION_IGNORED` about motion that does nothing.
+
 ## Snippets
 
-A snippet is a ready-made part of a screen: `app-bar`, `tab-bar`, `search-bar`, `chip-row`, `card`, `list-row`, `large-title`, `status-pad`, `sheet`, `toast`, `keyboard`, `skeleton` and `text-field`. Use them. They are sized and spaced like real apps, and they use tokens.
+A snippet is a ready-made part of a screen: `app-bar`, `tab-bar`, `search-bar`, `chip-row`, `card`, `list-row`, `large-title`, `status-pad`, `sheet`, `toast`, `keyboard`, `skeleton`, `skeleton-list`, `spinner` and `text-field`. Use them. They are sized and spaced like real apps, and they use tokens.
 
 - `protodactyl snippet list` lists them with their params. `protodactyl snippet show <name>` is the reference for one: params with types and defaults, the tokens it uses and the node tree it inserts. For `list-row` it includes `avatar`, a placeholder seed that swaps the icon circle for a picture.
 - `protodactyl snippet insert <screen> <name> --parent <id> [--id x] [--index n] [--set param=value]` inserts it, and the `snippet.insert` op does the same with `params`. A value that is valid JSON is read as JSON, so lists work: `--set items='["All","Pizza"]'`.

@@ -6,8 +6,8 @@ use protodactyl_render::{Image, encode_png};
 use crate::commands::common::internal;
 
 const FOLDER: &str = "design/.protodactyl/renders";
-const GAP: u32 = 16;
-const WIDEST: u32 = 1568;
+pub(crate) const GAP: u32 = 16;
+pub(crate) const WIDEST: u32 = 1568;
 const PAPER: [u8; 4] = [255, 255, 255, 255];
 
 pub(crate) struct Shot {
@@ -57,19 +57,24 @@ fn over_paper(pixel: &[u8]) -> [u8; 4] {
     [mix(pixel[0]), mix(pixel[1]), mix(pixel[2]), 255]
 }
 
-fn join(shots: &[Shot]) -> Image {
-    let width = shots.iter().map(|shot| shot.image.width).sum::<u32>()
-        + GAP * (shots.len() as u32).saturating_sub(1);
-    let height = shots
-        .iter()
-        .map(|shot| shot.image.height)
-        .max()
-        .unwrap_or(0);
+fn side_by_side(shots: &[Shot]) -> Image {
+    let images: Vec<&Image> = shots.iter().map(|shot| &shot.image).collect();
+    join_all(&images)
+}
+
+pub(crate) fn join(images: &[Image]) -> Image {
+    join_all(&images.iter().collect::<Vec<_>>())
+}
+
+fn join_all(images: &[&Image]) -> Image {
+    let width = images.iter().map(|image| image.width).sum::<u32>()
+        + GAP * (images.len() as u32).saturating_sub(1);
+    let height = images.iter().map(|image| image.height).max().unwrap_or(0);
     let mut rgba = PAPER.repeat(width as usize * height as usize);
     let mut left = 0_usize;
-    for shot in shots {
-        let wide = shot.image.width as usize;
-        for (row, line) in shot.image.rgba.chunks_exact(wide * 4).enumerate() {
+    for image in images {
+        let wide = image.width as usize;
+        for (row, line) in image.rgba.chunks_exact(wide * 4).enumerate() {
             let from = (row * width as usize + left) * 4;
             for (to, pixel) in rgba[from..from + wide * 4]
                 .as_chunks_mut::<4>()
@@ -121,7 +126,7 @@ pub(crate) fn write(root: &Path, shots: &[Shot]) -> Result<Vec<Picture>> {
             1 => "_sheet.png".to_string(),
             number => format!("_sheet-{number}.png"),
         };
-        std::fs::write(folder.join(&name), encode_png(&join(part))).map_err(internal)?;
+        std::fs::write(folder.join(&name), encode_png(&side_by_side(part))).map_err(internal)?;
         pictures.push(Picture {
             label: format!("{FOLDER}/{name}"),
             screens,
@@ -134,7 +139,7 @@ pub(crate) fn write_pair(root: &Path, label: &str, shots: &[Shot]) -> Result<Str
     let folder = root.join(FOLDER);
     std::fs::create_dir_all(&folder).map_err(internal)?;
     let name = format!("_diff-{label}.png");
-    std::fs::write(folder.join(&name), encode_png(&join(shots))).map_err(internal)?;
+    std::fs::write(folder.join(&name), encode_png(&side_by_side(shots))).map_err(internal)?;
     Ok(format!("{FOLDER}/{name}"))
 }
 

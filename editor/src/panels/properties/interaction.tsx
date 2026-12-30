@@ -1,3 +1,4 @@
+import { Icon } from "../../icons";
 import { useContext, useId, useRef, useState } from "preact/hooks";
 import type { Op } from "../../api";
 import { send, sendPlan, view } from "../../ops";
@@ -10,6 +11,7 @@ import { project } from "../../store";
 import "../screens.css";
 import { Panel } from "./context";
 import { Row, Section } from "./fields";
+import { EASING_OPTIONS } from "./motion";
 
 type Raw = Record<string, any>;
 
@@ -22,6 +24,8 @@ export interface LinkForm {
   position: string;
   transition: string;
   duration: string;
+  easing?: string;
+  direction?: string;
   delay: string;
 }
 
@@ -50,16 +54,34 @@ const POSITIONS: [string, string][] = [
 ];
 
 const TRANSITIONS: [string, string][] = [
-  ["", "None"],
-  ["instant", "Instant"],
+  ["", "Default"],
   ["push", "Push"],
   ["slide", "Slide"],
+  ["modal", "Rise from below"],
   ["dissolve", "Dissolve"],
+  ["smart", "Move matching layers"],
+  ["expand", "Expand from layer"],
+  ["zoom", "Zoom"],
+  ["shared-axis", "Shared axis"],
+  ["fade-through", "Fade through"],
+  ["instant", "Instant"],
+];
+
+const DIRECTED = ["push", "slide", "modal", "shared-axis"];
+
+const DIRECTION_OPTIONS: [string, string][] = [
+  ["", "Default direction"],
+  ["left", "Moves left"],
+  ["right", "Moves right"],
+  ["up", "Moves up"],
+  ["down", "Moves down"],
 ];
 
 const DEFAULT_DURATION = 250;
 const WHOLE = /^\d+$/;
 
+const MOVES = ["navigate", "overlay", "set-state"];
+const CUSTOM = "custom";
 const CONTROLLED = ["to", "url", "state", "position", "transition"];
 
 function nodeOf(from: string): string {
@@ -76,17 +98,24 @@ export function buildLink(from: string, form: LinkForm, existing: Raw | null): O
     if (!form.to) return "Choose the screen to go to";
     link.to = form.to;
     if (form.action === "overlay" && form.position) link.position = form.position;
-    if (form.transition) {
-      const text = form.duration.trim();
-      if (text && !WHOLE.test(text)) return "Enter the transition time in milliseconds as a whole number";
-      link.transition = { type: form.transition, duration: text ? Number(text) : DEFAULT_DURATION };
-    }
   } else if (form.action === "open-url") {
     if (!form.url.trim()) return "Enter the address to open";
     link.url = form.url.trim();
   } else if (form.action === "set-state") {
     if (!form.state) return "Choose the state to show";
     link.state = form.state;
+  }
+  if (form.transition && MOVES.includes(form.action)) {
+    const text = form.duration.trim();
+    if (text && !WHOLE.test(text)) return "Enter the transition time in milliseconds as a whole number";
+    const kept = (existing?.transition as Raw | undefined)?.easing;
+    const easing = form.easing === CUSTOM ? kept : form.easing;
+    link.transition = {
+      type: form.transition,
+      duration: text ? Number(text) : DEFAULT_DURATION,
+      ...(easing ? { easing } : {}),
+      ...(form.direction && DIRECTED.includes(form.transition) ? { direction: form.direction } : {}),
+    };
   }
   if (form.on === "after-delay") {
     const text = form.delay.trim();
@@ -141,6 +170,8 @@ function formOf(link: Raw | null, on: string): LinkForm {
     position: typeof link?.position === "string" ? link.position : "",
     transition: typeof transition?.type === "string" ? transition.type : "",
     duration: typeof transition?.duration === "number" ? String(transition.duration) : "",
+    easing: Array.isArray(transition?.easing) ? CUSTOM : typeof transition?.easing === "string" ? transition.easing : "",
+    direction: typeof transition?.direction === "string" ? transition.direction : "",
     delay: typeof link?.delay === "number" ? String(link.delay) : "",
   };
 }
@@ -174,7 +205,7 @@ function Choice(props: { id: string; testid: string; value: string; options: [st
 
 function InteractionForm() {
   const ctx = useContext(Panel);
-  const ids = [useId(), useId(), useId(), useId(), useId(), useId(), useId(), useId()];
+  const ids = [useId(), useId(), useId(), useId(), useId(), useId(), useId(), useId(), useId(), useId()];
   const [on, setOn] = useState("tap");
   const [draft, setDraft] = useState<{ key: string; form: LinkForm } | null>(null);
   const [held, setHeld] = useState<Held | null>(null);
@@ -230,7 +261,7 @@ function InteractionForm() {
     <Section title="Interaction" testid="interaction">
       {held && (
         <div class="prop-error" role="alert" data-testid="interaction-error">
-          <span aria-hidden="true">{"\u2715 "}</span>
+          <Icon name="triangle-alert" size={13} />
           <span class="prop-error-message">{held.message}</span>
           {held.hint && <span class="prop-error-hint">{held.hint}</span>}
         </div>
@@ -239,7 +270,7 @@ function InteractionForm() {
         <ul class="interaction-list">
           {mine.map((link) => (
             <li class="interaction-item" key={String(link.on)} data-testid={`interaction-link-${link.on}`}>
-              <span class="summary mono">{summaryOf(link)}</span>
+              <span class="summary">{summaryOf(link)}</span>
               <button type="button" class="text-button" aria-label={`Remove ${link.on} interaction`} data-testid={`interaction-remove-${link.on}`} onClick={() => remove(String(link.on))}>
                 Remove
               </button>
@@ -274,25 +305,6 @@ function InteractionForm() {
             <Choice id={ids[3]} testid="interaction-position" value={form.position} options={POSITIONS} onPick={(value) => change({ position: value })} />
           </Row>
         )}
-        {(form.action === "navigate" || form.action === "overlay") && (
-          <Row label="Transition" field="interaction.transition" controlId={ids[4]} testid="interaction-row-transition">
-            <Choice id={ids[4]} testid="interaction-transition" value={form.transition} options={TRANSITIONS} onPick={(value) => change({ transition: value })} />
-            {form.transition && (
-              <input
-                type="text"
-                inputMode="numeric"
-                class="mono"
-                autocomplete="off"
-                aria-label="Transition time in milliseconds"
-                placeholder={String(DEFAULT_DURATION)}
-                value={form.duration}
-                data-testid="interaction-duration"
-                onInput={(event) => change({ duration: event.currentTarget.value })}
-              />
-            )}
-            {form.transition && <span class="prop-suffix mono">ms</span>}
-          </Row>
-        )}
         {form.action === "open-url" && (
           <Row label="Address" field="interaction.url" controlId={ids[5]} testid="interaction-row-url">
             <input
@@ -313,19 +325,48 @@ function InteractionForm() {
             <Choice id={ids[6]} testid="interaction-state" value={form.state} options={states} onPick={(value) => change({ state: value })} />
           </Row>
         )}
+        {MOVES.includes(form.action) && (
+          <Row label="Transition" field="interaction.transition" controlId={ids[4]} testid="interaction-row-transition">
+            <Choice id={ids[4]} testid="interaction-transition" value={form.transition} options={TRANSITIONS} onPick={(value) => change({ transition: value })} />
+            {form.transition && (
+              <input
+                type="text"
+                inputMode="numeric"
+                class="value"
+                autocomplete="off"
+                aria-label="Transition time in milliseconds"
+                placeholder={String(DEFAULT_DURATION)}
+                value={form.duration}
+                data-testid="interaction-duration"
+                onInput={(event) => change({ duration: event.currentTarget.value })}
+              />
+            )}
+            {form.transition && <span class="prop-suffix">ms</span>}
+          </Row>
+        )}
+        {MOVES.includes(form.action) && form.transition && form.transition !== "instant" && (
+          <Row label="Curve" field="interaction.easing" controlId={ids[8]} testid="interaction-row-easing">
+            <Choice id={ids[8]} testid="interaction-easing" value={form.easing ?? ""} options={form.easing === CUSTOM ? [...EASING_OPTIONS, [CUSTOM, "Custom"]] : EASING_OPTIONS} onPick={(value) => change({ easing: value })} />
+          </Row>
+        )}
+        {MOVES.includes(form.action) && DIRECTED.includes(form.transition) && (
+          <Row label="Direction" field="interaction.direction" controlId={ids[9]} testid="interaction-row-direction">
+            <Choice id={ids[9]} testid="interaction-direction" value={form.direction ?? ""} options={DIRECTION_OPTIONS} onPick={(value) => change({ direction: value })} />
+          </Row>
+        )}
         {on === "after-delay" && (
           <Row label="Delay" field="interaction.delay" controlId={ids[7]} testid="interaction-row-delay">
             <input
               id={ids[7]}
               type="text"
               inputMode="numeric"
-              class="mono"
+              class="value"
               autocomplete="off"
               value={form.delay}
               data-testid="interaction-delay"
               onInput={(event) => change({ delay: event.currentTarget.value })}
             />
-            <span class="prop-suffix mono">ms</span>
+            <span class="prop-suffix">ms</span>
           </Row>
         )}
         <div class="interaction-form-actions">

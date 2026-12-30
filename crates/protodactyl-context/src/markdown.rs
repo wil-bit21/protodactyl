@@ -5,6 +5,7 @@ use serde::Serialize;
 use serde_json::Value;
 
 use crate::bundle::{Change, ContextBundle, ContextLayout, ContextNode, ContextToken};
+use crate::motion::{motion_words, transition_words};
 
 pub fn to_markdown(bundle: &ContextBundle) -> String {
     let screen = match &bundle.header.state {
@@ -20,6 +21,10 @@ pub fn to_markdown(bundle: &ContextBundle) -> String {
 
     add_section(&mut markdown, "Header", header_lines(bundle));
     add_section(&mut markdown, "Flows", flow_lines(bundle));
+    let motion = motion_section(bundle);
+    if !motion.is_empty() {
+        add_section(&mut markdown, "Motion", motion);
+    }
     add_section(&mut markdown, "Layout", layout_lines(bundle));
     let behaviour = scroll_section(bundle);
     if !behaviour.is_empty() {
@@ -138,12 +143,33 @@ fn flow_lines(bundle: &ContextBundle) -> String {
 
 fn append_transition(line: &mut String, transition: Option<&protodactyl_model::Transition>) {
     if let Some(transition) = transition {
-        line.push_str(&format!(
-            " ({}, {} ms)",
-            enum_name(&transition.r#type),
-            transition.duration
-        ));
+        line.push_str(&format!(" ({})", transition_words(transition)));
     }
+}
+
+fn motion_section(bundle: &ContextBundle) -> String {
+    let Some(motion) = &bundle.motion else {
+        return String::new();
+    };
+    let mut lines = vec![
+        "Move like the mockup does, with these times and curves; stay still when the system asks for reduced motion.\n"
+            .to_string(),
+    ];
+    if !motion.easings.is_empty() {
+        let easings: Vec<String> = motion
+            .easings
+            .iter()
+            .map(|(name, native)| format!("`{name}` = `{native}`"))
+            .collect();
+        lines.push(format!("- Easing: {}", easings.join("; ")));
+    }
+    lines.extend(motion.how.iter().map(|how| format!("- {how}")));
+    lines.join("\n")
+}
+
+fn motion_value(value: &Value) -> String {
+    serde_json::from_value(value.clone())
+        .map_or_else(|_| "none".to_string(), |motion| motion_words(&motion))
 }
 
 fn layout_lines(bundle: &ContextBundle) -> String {
@@ -264,6 +290,9 @@ fn append_node_lines(
         if let Some(align) = align {
             parts.push(format!("text-align {align}"));
         }
+    }
+    if let Some(motion) = &node.motion {
+        parts.push(motion_words(motion));
     }
     if node.tag {
         parts.push("[tag]".to_string());
@@ -960,6 +989,12 @@ fn change_line(change: &Change, bundle: &ContextBundle) -> String {
                 )
             }
         }
+        "motion" => format!(
+            "- `{}` motion: {} → {}",
+            change.node,
+            motion_value(&change.from),
+            motion_value(&change.to)
+        ),
         field => format!(
             "- `{}` {field}: {} → {}",
             change.node, change.from, change.to

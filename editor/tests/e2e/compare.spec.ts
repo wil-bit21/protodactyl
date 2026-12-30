@@ -41,6 +41,8 @@ test("finding_selects_node_on_both_images", async ({ page }) => {
   await expect(page.getByTestId("compare-outline-mockup")).toHaveCount(0);
 
   const first = page.getByTestId("finding-row").first();
+  const cut = await page.getByTestId("finding-row").evaluateAll((rows) => rows.filter((row) => row.scrollWidth > row.clientWidth).length);
+  expect(cut).toBe(0);
   await expect(first).toContainText("position");
   await expect(first).toContainText("card");
   await first.click();

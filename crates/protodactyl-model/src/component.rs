@@ -21,14 +21,17 @@ pub enum PropType {
 #[serde(deny_unknown_fields)]
 pub struct PropDef {
     pub r#type: PropType,
+    #[serde(serialize_with = "crate::canonical::ser_in_order")]
     pub default: serde_json::Value,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct VariantRule {
+    #[serde(serialize_with = "crate::canonical::ser_in_order")]
     pub when: BTreeMap<String, serde_json::Value>,
     pub target: String,
+    #[serde(serialize_with = "crate::canonical::ser_in_order")]
     pub set: BTreeMap<String, serde_json::Value>,
 }
 
@@ -40,6 +43,7 @@ pub struct Component {
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub props: BTreeMap<String, PropDef>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    #[serde(serialize_with = "crate::canonical::ser_in_order")]
     pub variants: BTreeMap<String, Vec<serde_json::Value>>,
     pub base: Node,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]

@@ -1,20 +1,24 @@
 .platform-switch {
   display: inline-flex;
-  border: 1px solid var(--border);
+  gap: 2px;
+  padding: 2px;
+  background: var(--bg-hover);
   border-radius: var(--radius);
-  overflow: hidden;
 }
 
 .platform-switch button {
+  height: 24px;
+  padding: 0 8px;
   border: 0;
-  border-radius: 0;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--text-2);
+  font-size: 12px;
 }
 
 .platform-switch button.active {
-  background: var(--bg-hover);
-  color: var(--accent);
+  background: var(--bg-selected);
+  color: var(--text);
 }
 
 .platform-badge {

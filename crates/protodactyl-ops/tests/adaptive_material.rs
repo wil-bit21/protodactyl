@@ -60,7 +60,7 @@ fn all_snippets_offer_adaptive() {
     let mut offered = 0;
     for name in snippets::names() {
         let snippet = snippets::get(name).unwrap();
-        if ["skeleton", "status-pad"].contains(&name) {
+        if ["skeleton", "skeleton-list", "status-pad"].contains(&name) {
             assert!(!snippet.params.contains_key("platform"), "{name}");
             continue;
         }
@@ -69,7 +69,7 @@ fn all_snippets_offer_adaptive() {
         assert_eq!(def.choices, ["adaptive", "ios", "android"], "{name}");
         offered += 1;
     }
-    assert_eq!(offered, 11);
+    assert_eq!(offered, 12);
 }
 
 #[test]

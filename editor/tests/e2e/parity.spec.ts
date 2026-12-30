@@ -70,7 +70,7 @@ for (const fixture of ["render", "basic"] as const) {
           });
           await page.goto(`${server!.url}#/screen/${entry.screen}${entry.state ? `@${entry.state}` : ""}`);
           await expect(page.getByTestId("canvas-image")).toBeVisible();
-          if (entry.frame) await page.getByTestId("frame-toggle").click();
+          if (!entry.frame) await page.getByTestId("frame-toggle").click();
           await page.waitForFunction(
             ([width, height]) => {
               const last = (globalThis as { __PROTODACTYL_LAST_RENDER__?: { width: number; height: number } }).__PROTODACTYL_LAST_RENDER__;

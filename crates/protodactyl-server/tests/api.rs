@@ -734,6 +734,24 @@ async fn read_endpoints_serve_what_the_editor_needs() {
     let results = icons["results"].as_array().unwrap();
     assert!(!results.is_empty() && results.len() <= 3);
     assert!(results[0]["name"].is_string());
+    let drawing = results[0]["svg"].as_str().unwrap();
+    assert!(drawing.starts_with("<svg") && drawing.contains("currentColor"));
+    assert!(!drawing.contains("#000000"));
+    let named = get(
+        &app,
+        "/api/icons?names=house,no-such-icon,star",
+        HOST,
+        Some("tok"),
+    )
+    .await;
+    let named = body_json(named).await;
+    let named: Vec<&str> = named["results"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|icon| icon["name"].as_str().unwrap())
+        .collect();
+    assert_eq!(named, ["house", "star"]);
     let huge = get(&app, "/api/icons?q=a&limit=999999", HOST, Some("tok")).await;
     assert!(body_json(huge).await["results"].as_array().unwrap().len() <= 200);
     let snippets = body_json(get(&app, "/api/snippets", HOST, Some("tok")).await).await;

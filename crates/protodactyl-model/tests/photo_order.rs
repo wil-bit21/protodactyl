@@ -40,6 +40,7 @@ fn node(id: &str, kind: NodeKind, src: Option<&str>, children: Vec<ResolvedNode>
         component: None,
         variant: BTreeMap::new(),
         compare: None,
+        motion: None,
         tokens: BTreeMap::new(),
         props: BTreeMap::new(),
         notes: None,

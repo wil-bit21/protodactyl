@@ -1,6 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const editor = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -31,5 +31,5 @@ run(process.env.WASM_BINDGEN || "wasm-bindgen", [
   out,
   "--out-name",
   "protodactyl_render",
-  join(root, "target", "wasm32-unknown-unknown", "release", "protodactyl_render_wasm.wasm"),
+  join(process.env.CARGO_TARGET_DIR ? resolve(root, process.env.CARGO_TARGET_DIR) : join(root, "target"), "wasm32-unknown-unknown", "release", "protodactyl_render_wasm.wasm"),
 ]);

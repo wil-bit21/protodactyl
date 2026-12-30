@@ -20,6 +20,7 @@ import { TextSection } from "./properties/text";
 import { VisibilitySection } from "./properties/visibility";
 import { noteRefusal, resetFailure } from "../state-overrides";
 import { InteractionSection } from "./properties/interaction";
+import { MotionSection } from "./properties/motion";
 import { StateNotice } from "./properties/interaction";
 import { CompareSection } from "./properties/compare";
 import { ComponentSection, SlotSection } from "./properties/component";
@@ -55,7 +56,7 @@ export function sectionsFor(type: string, isRoot: boolean): string[] {
   if (RADIUS_TYPES.has(type)) list.push("radius");
   if (type !== "instance") list.push("effects");
   if (type === "text") list.push("text");
-  list.push("visibility");
+  list.push("visibility", "motion");
   list.push("interaction");
   if (type === "instance") list.push("component");
   list.push("compare");
@@ -181,6 +182,7 @@ export function Properties(props: PropertiesProps) {
           {has("effects") && <EffectsSection />}
           {has("text") && <TextSection />}
           {has("visibility") && <VisibilitySection isRoot={props.isRoot === true} />}
+          {has("motion") && <MotionSection />}
           {has("interaction") && <InteractionSection />}
           {has("component") && <ComponentSection component={props.component} />}
           <SlotSection isRoot={props.isRoot === true} />

@@ -66,6 +66,7 @@ Attributes: `w` `h` `72x72` `pad=16` `pad=12,16` (vertical, horizontal) `gap` `a
 Colors: `primary` `on-primary` `surface` `surface-container` `on-surface` `on-surface-variant` `outline-variant` or `#RRGGBB`. Spacing: numbers or `xs` to `xl`. Radius: numbers, `sm` to `xl` or `full`.
 Without `#id` an id comes from the quoted text (`add-to-cart`), else from the kind; in a component `name` also finds the element that shows `$name`. Ids are unique in a screen.
 Links: `-> screen`, `back`, `state:name`, `overlay:screen`, `close`. A link goes on the line that uses a component, never inside the component; draw a part that holds several links, such as a sidebar, on each screen.
+Motion, as the real app will have it: after a link target `push:300` `modal` `fade-through:200` (tabs) `expand` (card to detail) `instant`, `:spring` to change the easing; links to a state animate by themselves. `enter=slide-up:300:stagger=50` on a list's container, `enter=pop`, `loop=spin|pulse|shimmer`, `press=scale|ripple`. Loading: `skeleton-list`, `spinner`.
 A sheet or dialog is a screen of its own, drawn over the screen that opens it: `screen add iphone-15 bg=#00000066`, then `spacer`, then `col pad=16 gap=16 bg=surface r=xl`; open it with `-> overlay:add`.
 Devices: `iphone-15` `pixel-8` `web-mobile` `web-desktop`.
 
